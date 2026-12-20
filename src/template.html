@@ -1,0 +1,602 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fret Lab</title><meta name="description" content="Practise bass and guitar with an interactive fretboard, circle of fifths, triads, inversions, scales and modes."><meta name="theme-color" content="#fbfaf7"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNyIgcj0iMTYiIGZpbGw9IiNlOWE3MmEiLz48cGF0aCBkPSJNMCAxM2gzNk0wIDE5aDM2TTAgMjVoMzZNMCAzMWgzNiIgc3Ryb2tlPSIjMTIxMjEwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#172637;font:16px system-ui,sans-serif;--green:#007d72;--line:#dfe5eb}header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1120px,94%);margin:auto}nav,.row,.tools,.mid,button,.item{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:68px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750}.brand svg{width:36px;height:36px}button,select,input{font:inherit;color:inherit}button,select{background:white;border:1px solid var(--line);border-radius:10px;padding:0 14px;height:41px;cursor:pointer;font-size:14px;font-weight:550;justify-content:center}button:hover,select:hover{background:#f0f6f7}button svg{width:19px;height:19px}button.flat{background:transparent;border:none;padding:0 7px}.flat:hover{color:var(--green)}h1{font-size:clamp(25px,3vw,34px);margin:0;letter-spacing:-1.3px;font-weight:680}h2{font-size:20px;margin:0;letter-spacing:-.6px}.heading{margin:26px 0 20px}.grid{display:grid;grid-template-columns:42fr 58fr;gap:20px}section,dialog{border:1px solid var(--line);background:white;border-radius:20px;padding:24px;box-shadow:0 3px 6px #273e5005;color:inherit}.wheel{display:grid;place-items:center;position:relative;padding:18px;background:linear-gradient(145deg,#fff,#fbfefd)}#circle{width:100%;max-width:390px;display:block}g[role]{cursor:pointer}g[role]:focus{outline:none}g[role]:focus-visible path{stroke:#193040;stroke-width:2}svg text{font-family:inherit;user-select:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields label,.small{color:#536174;font-size:14px;font-weight:540}select{display:block;width:100%;margin-top:7px;height:45px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23536174' stroke-width='1.7'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center!important;padding-right:32px;font-size:16px;color:#172637}.panel{display:flex;flex-direction:column;justify-content:center;gap:20px}.strip{display:flex;gap:10px;margin-top:11px}.tile{flex:1;height:82px;border-radius:12px;display:grid;align-content:center;text-align:center;gap:1px;border:2px solid transparent}.tile b{font-size:25px;font-weight:650}.tile span{font-size:15px;font-weight:550}.on{border-color:currentColor}.player{border-top:1px solid var(--line);padding-top:18px}.mid{justify-content:center;gap:5px}#play{width:54px;height:54px;border-radius:50%;background:var(--green);color:white;border:none}#play:hover{background:#00645b}.tempo{border:1px solid var(--line);border-radius:10px;gap:0;font-size:14px}.tempo input{width:40px;height:38px;appearance:textfield;border:0;text-align:center;font-size:16px;font-weight:600}.tempo input::-webkit-inner-spin-button{appearance:none}.tempo span{font-size:12px;color:#556678;margin-right:5px}button[aria-pressed=true]{background:#e0f5ef;color:#006c60;border-color:#b8e5dc}.switch:after{content:'';width:31px;height:18px;background:radial-gradient(circle at 9px,#fff 6px,transparent 7px),#9ba8b5;border-radius:12px}.switch[aria-pressed=true]:after{background:radial-gradient(circle at 22px,#fff 6px,transparent 7px),var(--green)}.switch{border:none!important;background:none!important;padding:0}
+.board{margin:20px 0 35px;padding-bottom:18px}.tools{flex-wrap:wrap}.tools button{height:34px;padding:0 12px;border-radius:20px}.scroll{overflow:auto;padding:15px 0 5px}.neck{min-width:640px;display:grid;grid-template-columns:35px repeat(13,1fr);text-align:center;align-items:center;font-size:14px;color:#556477}.cell{position:relative;width:100%;height:36px;border:none;border-radius:0;background:linear-gradient(#bac5cd,#bac5cd) center/100% var(--th) no-repeat;border-right:1px solid #cad4dc;padding:0}.cell:hover{background:#eff5f5}.cell.open{border-right:3px solid #82919e}.cell i{border-radius:50%;font:600 14px/30px system-ui;min-width:30px;padding:0 3px}.cell:active i,.cell.hit i{outline:2px solid currentColor;outline-offset:2px}.num{padding:8px 0 0;font-size:13px}.tab{min-width:0;grid-template-columns:35px repeat(4,1fr)}.tab .cell{cursor:auto;border:0}.tab i{background:white}.tab .hit{color:var(--green)}dialog{width:min(420px,94%);line-height:1.55}dialog::backdrop{background:#122b4055}.item{justify-content:space-between;margin:18px 0}input{accent-color:var(--green)}[hidden]{display:none!important}p{color:#46566a}#status{color:var(--green);font-weight:600}.panel .small{display:flex;gap:6px;align-items:center}.toggle{display:flex;gap:8px;align-items:center;font-size:14px}.toggle input{width:17px;height:17px}
+@media(max-width:960px){.grid{grid-template-columns:38fr 62fr;gap:12px}section{padding:16px}.wheel{padding:5px}.player{flex-wrap:wrap}.panel{gap:16px}.tools{gap:5px}.board>.row{flex-wrap:wrap}}
+@media(max-width:760px){.grid{display:flex;flex-direction:column}.wheel{padding:8px}#circle{width:235px}nav{height:56px}.heading{margin:14px 0}.fields{gap:10px}select{font-size:14px;padding-left:8px;padding-right:23px;background-position:right 4px center!important}.fields label{min-width:0}.panel{padding:14px}.tile{height:64px}.tile b{font-size:21px}.player{gap:8px}.mid{gap:0}#play{width:44px;height:44px}.switch{width:100%;justify-content:flex-end;height:25px}.tools button{padding:0 8px;font-size:13px}.board{margin-top:12px}.brand{font-size:20px}.brand svg{width:30px}.hideMobile{display:none}.tempo button{padding:0 5px}.heading button{font-size:13px}.panel .small{font-size:13px}}
+
+.wheel{padding:8px}#circle{max-width:423px}#circle g:hover text{fill:#123941}
+.score{position:relative;margin-top:4px;height:166px;color:#273a48}
+.staff{position:absolute;inset:0 0 0 35px;display:grid;grid-template-columns:repeat(4,1fr)}
+.staff svg{width:100%;height:166px;overflow:visible;min-width:0}
+.staff .hit{color:var(--green);background:#effbf880;border-radius:10px}
+.score .lines{position:absolute;left:0;right:0;top:52px;height:49px;background:repeating-linear-gradient(#798591 0 1px,transparent 1px 12px);border-right:2px solid}
+.score .clef{position:absolute;left:0;top:52px;width:34px}
+@media(max-width:760px){#circle{width:min(100%,330px)}.tools{gap:5px}.tools button{padding:0 7px}}
+a{color:inherit;text-decoration:none}.brand{cursor:pointer}
+#home{text-align:center;margin:clamp(48px,10vh,115px) auto 48px;width:min(930px,92%)}
+#home h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.8px}#home p{font-size:18px;margin:12px auto 42px}
+#switcher{font-weight:600;color:var(--green);border:1px solid var(--line);border-radius:9px;padding:8px 13px;font-size:14px}
+#practice{display:flex;gap:4px;background:#e9edf1;border-radius:12px;padding:4px}#practice a{padding:10px 17px;font-weight:600;font-size:16px;border-radius:9px;color:#526174}#practice a[aria-current=page]{background:white;color:var(--green);box-shadow:0 1px 4px #20344019}
+#scaleCard{text-align:center;padding:20px;width:100%}#modeName{font-size:28px}#modeChord{margin:6px 0 20px;color:var(--green)}#scaleNotes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#scaleNotes button{height:65px;padding:0;gap:0}#scaleNotes button:hover,#scaleNotes .playing{border-color:currentColor}#formula{margin-top:18px;white-space:pre-wrap}
+#guide{max-height:85vh}
+@media(max-width:700px){.choices{grid-template-columns:1fr;gap:16px}#home{margin-top:34px;max-width:416px}#home p{font-size:15px;margin-bottom:24px}.picture{padding:0 8%}.picture svg{height:clamp(148px,22vh,212px)}.caption{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.caption strong{font-size:22px}.caption span{font-size:13px}#practice a{font-size:14px;padding:9px 8px}#switcher{padding:7px}nav .mid{gap:3px}#scaleCard{padding:10px}#scaleNotes button{height:52px}#scaleNotes b{font-size:18px}#modeName{font-size:22px}.heading{gap:2px;flex-wrap:wrap}.brand{font-size:18px}#audioSettings{font-size:0;gap:0}}
+@media(max-width:365px){#reset{font-size:0;gap:0;padding:0 4px}#practice a{padding:10px 6px;font-size:13px}}#scaleNav{display:flex;gap:18px;align-items:center;margin:-4px 0 18px;font-size:14px;color:#536174}
+#lessons{gap:0;border:1px solid #d4e0e4;border-radius:11px;background:white;padding:3px}
+#lessons button{border:0;height:34px;border-radius:8px}#lessons button[aria-pressed=true]{background:#007d72;color:white}
+#scaleCard{padding:12px;min-width:0;text-align:left}#scaleCard h2{font-size:21px;margin:0 0 15px 4px}
+#scaleRows button{display:grid;grid-template-columns:1fr auto;gap:4px;width:100%;height:auto;min-height:52px;background:white;border:1px solid transparent;border-bottom-color:var(--line);text-align:left;padding:8px 10px;color:inherit}
+#scaleRows button:hover{background:#f0f6f7}#scaleRows button[aria-pressed=true]{background:#e4f6f1;border-color:#69bcac;color:#005f56}
+#scaleRows small{font-size:13px;font-weight:500}#scaleRows strong{font-size:15px}#scaleRows em{font-size:13px;display:inline-block;min-width:27px;color:#607382;font-style:normal}
+.series{grid-column:1/-1;display:flex;gap:3px}.series span{flex:1;font-weight:500;text-align:center;border-radius:5px;font-size:14px}
+#formula{margin:13px 4px 0;line-height:1.5;color:#43576a}
+#modeName{font-size:23px}#modeChord{margin:0;font-size:14px;font-weight:600}
+#scaleFields{gap:11px 15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#scaleFields label{min-width:0}#scaleFields select{font-size:15px;height:40px;margin-top:4px}
+#scaleFields .toggle{align-self:end;height:42px}
+#scaleFields .toggle input{flex-shrink:0;margin:0}
+#neck .cell.inZone{background-color:#edf8f6}
+#scaleNotes{margin:16px 0;max-height:315px;overflow:auto}
+.grid.learning{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.learning .panel{gap:15px}
+#scaleRows button:focus-visible{outline:2px solid var(--green)}
+@media(max-width:760px){.grid.learning{display:flex}#scaleNav{align-items:start;flex-direction:column;gap:8px;margin:0 0 12px}#scaleCard{padding:8px}#scaleRows button{grid-template-columns:125px 1fr;padding:7px 2px;min-height:40px}#scaleRows small{display:none}.series{grid-column:2;gap:0}.series span{font-size:12px}#scaleRows strong{font-size:13px}#scaleRows em{min-width:21px;font-size:11px}#scaleFields select{font-size:14px}#modeName{font-size:20px}#scaleCard h2{margin-bottom:6px;font-size:18px}#lessons{width:100%}#lessons button{flex:1;padding:0 6px}#scaleFields{gap:9px}#formula{font-size:13px}.learning .panel{gap:10px}}
+#chordFields label:last-child{grid-column:1/-1}
+#notes{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:6px}
+#notes .tile{padding:0;min-width:0;width:100%;height:68px;gap:0}
+#notes .tile:hover{border-color:currentColor}
+#notes .tile b{font-size:21px}
+#notes:has(.tile:nth-child(17)) .tile{height:48px}
+#notes:has(.tile:nth-child(17)) b{font-size:17px}
+#pattern:empty,#status:empty,#formula:empty{display:none}
+#pattern:empty+#status{margin-left:auto}
+#phrase>.row:has(#status:empty):has(#pattern:empty)+#notes{margin-top:0}
+#neck{position:relative;min-width:0}
+#neck .cell i{z-index:2;position:relative}
+#neck .cell{position:relative}
+#neck .trace{position:absolute;pointer-events:none;inset:0;z-index:1;width:100%;height:100%}
+#neck .cell.anchor i{box-shadow:0 0 0 2px #008578}
+#neck .cell i{font-size:14px}
+#fret{padding-top:8px}
+#neckTools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 4px}
+#neckTools .mid{gap:0}
+#neckTools button{height:34px;padding:0 12px;border-radius:9px 0 0 9px}
+#neckTools button+button{border-radius:0 9px 9px 0;border-left:none}
+#zone{margin:0;width:auto;font-size:14px;height:34px}
+#zoneHint{font-size:14px;color:#805114}
+#neckTools label{display:flex;align-items:center;gap:8px;font-size:14px;color:#536174}
+#systems{overflow-x:auto}
+#systems .system{min-width:var(--systemMin);margin:8px 0 0}
+#systems .system+.system{border-top:1px solid var(--line)}
+#systems .tab{grid-template-columns:35px repeat(var(--beats),minmax(0,1fr));min-width:0}
+#systems .staff{grid-template-columns:repeat(var(--beats),minmax(0,1fr))}
+#systems .tab .cell:nth-child(4n){border-right:0}
+#systems .tab .cell.break{border-left:1px solid #8997a3}
+.score .lines.divided:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #8997a3}
+#systems .score{height:166px}
+#systems .scroll{overflow:visible;padding:8px 0}
+#systems .system:not(:first-child) h2{display:none}
+.grid.solo{grid-template-columns:1fr}
+.solo .wheel{display:none}
+.solo #scaleFields{grid-template-columns:repeat(4,minmax(0,1fr))}
+.solo .panel{padding:18px 24px}
+.solo .player{padding-top:10px}
+#scaleFields label.toggle{align-self:center;height:auto}
+#scaleFields #playOptions{grid-column:1/-1}
+#playOptions summary{cursor:pointer;color:var(--green);font-size:14px;font-weight:600}
+#playOptions[open] summary{margin-bottom:10px}
+#playOptions .row label{flex:1}
+#scaleRows button{min-height:45px;padding:5px 9px}
+#scaleCard{padding:8px}
+#scaleHeading{margin-bottom:8px!important}
+#scaleNav{margin-bottom:12px}
+.heading{margin:17px 0}
+#views button,#neckTools button{font-weight:550}
+@media(max-width:960px){#notes{gap:4px}#notes .tile b{font-size:17px}.learning #notes .tile{height:58px}.solo #scaleFields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.solo .panel{padding:14px}#neckTools{gap:5px;flex-wrap:wrap}#neckTools button{font-size:13px;padding:0 8px}#zone{font-size:13px}#neckTools label span{display:none}#notes .tile b{font-size:16px}#notes .tile span{font-size:13px}#scaleRows button{padding:5px 2px;min-height:36px}#notes .tile{height:55px}#scaleNav{margin:0 0 10px}.board{padding:12px}#neck .cell i{font-size:12px;min-width:24px;line-height:24px;padding:0 1px}.learning .panel{gap:12px}#scaleRows small{display:none}.heading{margin:12px 0}}
+@media(max-width:520px){#notes .tile b{font-size:14px}#notes .tile span{font-size:12px}#notes{gap:3px}#notes .tile{padding:0;border-width:1px}#systems .staff svg{transform:scaleY(1.0)}.grid.learning #scaleFields label{font-size:13px}.grid.learning #scaleFields select{font-size:13px}}
+#showViews{display:none}
+@media(max-width:760px){#showViews{display:flex;height:32px}#showViews[aria-expanded=false]+#views{display:none}#views{width:100%}#views button{font-size:12px;padding:0 6px}#neckTools{margin:9px 0 0}#scaleFields .toggle{font-size:13px}}
+#focusToggle{color:#006c60;border-color:#b6ddd7;background:#ecf9f6;height:37px;padding:0 12px;gap:7px}
+#focusToggle:hover{background:#d8f3ec}
+#focusTitle{display:none;min-width:0}
+.focused header,.focused .heading,.focused #scaleNav,.focused .wheel,.focused .fields,.focused #nowScale,.focused .board>.row,.focused #neckTools,.focused #zoneHint{display:none!important}
+.focused main{display:flex;flex-direction:column;padding:0 0 20px}.focused main>*{min-width:0}
+
+
+.focused #focusTitle{display:flex;flex-direction:column;gap:2px}
+#focusTitle strong{font-size:24px;letter-spacing:-.7px;line-height:1.2}
+#focusTitle small{font-size:14px;color:#536174}
+.focused .player{order:-1;display:flex;position:sticky;top:0;z-index:8;flex-wrap:nowrap;background:#f6f8fa;border:0;border-bottom:1px solid var(--line);padding:15px 0;gap:16px}
+.focused #focusTitle{margin-right:auto}
+.focused #phrase{width:100%}
+.focused #notes .tile{height:78px}
+.focused #notes .tile b{font-size:26px}
+.focused #notes:has(.tile:nth-child(17)) .tile{height:50px}
+.focused #notes:has(.tile:nth-child(17)) b{font-size:17px}
+.focused .board{margin:16px 0 0;padding:14px 22px}
+.focused .board:has(#fret[hidden]):has(#systems[hidden]){display:none}
+.focused .board h2{font-size:16px;margin:6px 0 0!important;color:#536174}
+.focused #systems .system{margin:0}
+.focused #fret{padding-top:0}
+.focused #systems .tab .cell{height:29px}
+.focused #systems .tab i{line-height:24px}
+.focused .grid .panel{display:contents}
+.focused .grid{display:contents}
+.focused .player{margin-bottom:14px}
+@media(max-width:850px){.focused .player{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:10px 0}.focused #focusTitle{grid-column:1/3;grid-row:1}.focused #focusToggle{grid-column:3;grid-row:1;justify-self:end}.focused .tempo{justify-self:start}.focused #demo{justify-self:end;width:auto}.focused .board{padding:12px}.focused #notes .tile b{font-size:18px}.focused #notes .tile{height:58px}}
+@media(max-width:540px){#navTools{gap:1px}#focusToggle{font-size:13px;padding:0 7px;height:34px}#focusToggle svg{display:none}.focused #focusToggle{font-size:14px;padding:0 10px}#focusTitle strong{font-size:21px}#focusTitle small{font-size:12px}.focused #demo{font-size:0;gap:5px}.focused #demo:before{content:'Demo';font-size:13px}.focused .player{gap:5px}.focused #notes .tile b{font-size:15px}.focused #notes .tile{height:52px}.focused .player>.mid:not(.tempo) button.flat{padding:0 4px}.focused .tempo input{width:34px}.focused .tempo span{font-size:11px;margin-right:0}}
+@media(max-width:365px){.brand{font-size:16px}.brand svg{width:24px}.focused #demo:before{font-size:11px}.focused .tempo span{display:none}#navTools .flat{padding:0 4px}}
+/* THEME */
+</style>
+<header><nav><a href="#home" class="brand mid"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="17" cy="17" r="16" fill="var(--gold)"/><path d="M0 13h36M0 19h36M0 25h36M0 31h36" stroke="var(--ink)" stroke-width="3"/></svg>Fret Lab</a><div class="mid" id="navTools" hidden><a id="switcher" href="#home" title="Switch instrument"></a><button id="focusToggle" title="Focus mode (F)" aria-keyshortcuts="f" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Focus</span></button><button class="flat" id="audioSettings" aria-label="Sound settings" data-icon="sound">Sound</button><button class="flat" id="help" data-icon="help" aria-label="Practice guide"><span class="hideMobile">Guide</span></button></div></nav></header>
+<div id="home"><h1>Fret Lab</h1><h2>Choose your instrument</h2><div class="choices"><a href="#bass/circle" class="print bass"><strong>Bass</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i></span></a><a href="#guitar/circle" class="print guitar"><strong>Guitar</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i><i></i><i></i></span></a></div></div><main hidden><div class="row heading"><div id="practice"><a id="circleLink">Circle of fifths</a><a id="scaleLink">Scales &amp; modes</a></div><button class="flat" id="reset" aria-label="Reset" data-icon="reset">Reset</button></div>
+<div id="scaleNav" hidden><div class="mid" id="lessons"><button>Explore</button><button>Compare</button><button>Practise</button></div><span id="lessonHint"></span></div>
+<div class="grid"><section class="wheel"><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+<section class="panel"><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
+<div class="fields" id="scaleFields" hidden>
+<label><span id="rootTitle">Parent key</span><select id="scaleKey"></select></label>
+<label id="modeLabel">Scale / mode<select id="mode"></select></label>
+<label>Next up<select id="cycle"></select></label>
+<label>Sound<select id="backing"><option>Scale only</option><option>Chord first</option><option>Root drone</option><option>Chords throughout</option></select></label>
+<label>Direction<select id="order"><option>Ascending</option><option>Descending</option><option>Up &amp; down</option></select></label>
+<label>Exercise<select id="drill"><option>Full scale</option><option>Triad</option><option>Seventh arpeggio</option><option>Colour tones</option><option>Thirds</option><option>Groups of 4</option></select></label>
+<label class="toggle"><input type="checkbox" id="echo">Listen and repeat</label>
+</div>
+<div class="fields" id="chordFields">
+
+<label>Chord quality<select id="quality"><option>Major</option><option>Minor</option><option>Major 7</option><option>Minor 7</option><option>Dominant 7</option><option>Diminished</option><option>Half-dim 7</option></select></label>
+<label>Direction<select id="direction"><option>Descending fifths</option><option>Ascending fifths</option></select></label>
+<label>Exercise<select id="exercise"></select></label></div>
+<div id="phrase"><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div></div>
+<div class="row player"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button></div>
+<div class="mid"><button id="prev" class="flat" aria-label="Previous chord" data-icon="prev"></button><button id="play" aria-label="Play"></button><button id="next" class="flat" aria-label="Next chord" data-icon="next"></button></div>
+<button class="switch" id="demo" aria-pressed="true">Bass demo</button></div></section></div>
+<section class="board"><div class="row"><h2>Practice view</h2><button id="showViews" aria-controls="views" aria-expanded="false">Display</button><div class="tools" id="views"><button aria-pressed="true">Degrees</button><button aria-pressed="true">Notes</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">Tab</button><button aria-pressed="true">Notation</button><button aria-pressed="true" id="colours">Colour</button></div></div>
+<div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="true">Shape</button><button id="allView" aria-pressed="false">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option></select></label>
+</div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
+<div id="systems"></div><template id="musicTemplate"><div class="notation"><h2 style="margin-top:15px" class="clefName">Bass clef</h2>
+<div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
+<div class="tabs"><h2 style="margin-top:15px">Tablature</h2><div class="scroll"><div class="neck tab"></div></div></div></template></section></main>
+<dialog id="sound"><div class="row"><h2>Sound & playback</h2><button class="flat" aria-label="Close">✕</button></div>
+<label class="item">Piano<input type="range" id="piano" value="65"></label><label class="item"><span id="demoLabel">Bass demo</span><input type="range" id="bass" value="70"></label><label class="item">Metronome<input type="range" id="click" value="0"></label>
+<label class="item">Bars per shape<select style="width:90px" id="bars"><option>1</option><option>2</option><option>4</option></select></label>
+<label class="toggle"><input type="checkbox" id="count"> Four-beat count-in</label><label class="toggle"><input type="checkbox" id="loop"> Repeat current chord</label></dialog>
+<dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
+<div class="legend" id="legend"></div><p>Flats use a lighter shade. Sharps use a darker shade. Switch off Colour in Practice view to practise without colour cues. A black outline marks playback. Underlines mark changed notes.</p><p>Choose your views, then press F or tap Focus to hide setup. Press Escape or tap Exit focus to return. Playback continues while you switch.</p><p>Tap the instrument name to switch. In Explore, choose a parent key and select a mode. Compare keeps the root steady and highlights changes in amber. Tap any note tile to hear it. Shape shows the positions used in the tab. The outline marks the first note. The line connects pitches from low to high. Follow the tiles for playing order. All frets shows alternative positions. The scale repeats until you choose to move by fifths. Up &amp; down repeats the octave on the downbeat. Jazz melodic minor uses the same notes both ways.</p><p>Chord first plays a single bar before the scale. Listen and repeat gives you the same number of bars to answer. A soft pulse keeps time on your turn when the metronome is off. The Piano slider also controls the root drone.</p><p>Fret area keeps the tab close to the chosen frets. Colour tones highlight the characteristic notes of a mode. Thirds and groups stay inside one octave. All modes follows the rows, changing key at the end if you choose a fifth.</p><p>The three rings share a major key. From the outside in, C major lines up with its relative minor (Am) and its seventh-degree diminished triad (B°). Choose a chord directly or change quality to stay in the same column. Each ring travels in fifths.</p>
+<p>The staff shows one quarter note per beat. Both instruments sound one octave below the written pitch. Accidentals last for the bar in the same octave. The notes line up with the tab below.</p>
+<p>Press play or use the space bar. Each tile lasts one beat in 4/4. In Circle of fifths, tap any chord to start there. The piano plays it at the start of each bar.</p>
+<p>Listen once, then turn off the demo and play along. Hide any of the five views to test yourself. Tap a fret to hear it. Tab shows one suggested fingering in standard tuning, E–A–D–G for bass or E–A–D–G–B–E for guitar.</p>
+<p>Pick a single inversion to take it around the circle. All inversions plays root position, first and second inversion on each chord. The last beat repeats the starting note an octave higher.</p>
+<p>Seventh exercises use major 7, minor 7 dominant 7 or half-diminished 7. Selecting one upgrades a plain triad to its matching seventh chord.</p>
+<!-- RESEARCH --><button id="download">Save offline HTML</button></dialog>
+<script>
+const source='<!doctype html>'+document.documentElement.outerHTML.split('<script>')[0];
+const $=id=>document.getElementById(id),icons={sound:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8zM13 14h4v6h-4z',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',prev:'M5 5v14M19 5L8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',play:'M6 4l13 8-13 8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z'};
+function icon(k){return '<svg viewBox="0 0 24 24" fill="'+(['play','pause','prev','next'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),patterns=[
+['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Root + fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Root + octave',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
+patterns.forEach(([n])=>$('exercise').add(new Option(n)))
+const idx=id=>$(id).selectedIndex,pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>pressed(views[i]),tuning=[43,38,33,28];
+/* PALETTE */
+let pos=0,shape=0,bar=0,beat=-1,running=false,countdown=0;
+const dir=()=>idx('direction')?1:-1,qual=()=>idx('quality'),ex=()=>idx('exercise');
+const rings=[keys,'A E B F♯ C♯ G♯ D♯ B♭ F C G D'.split(' '),'B F♯ C♯ G♯ D♯ A♯ E♯ C G D A E'.split(' ')];
+const ring=q=>[0,1,0,1,0,2,2][q],pitch=(i,q)=>(7*i+[0,9,11][ring(q)])%12;
+const symbol=(i,q=qual())=>rings[ring(q)][i]+['','m','maj7','m7','7','°','ø7'][q];
+const seventh=q=>[2,3,4,6].includes(q);
+function intervals(q){return [0,q===1||q===3||q>=5?3:4,q>=5?6:7,...(seventh(q)?[q===2?11:10]:[])]}
+function music(i,q,e,s){
+ const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return compactShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1]))
+}
+function compactShape(notes){
+ if(!notes.length)return notes
+ let best=notes,bestCost=Infinity;
+ // Score whole shapes, so repeated notes always use the same fret.
+ const pitches=[...new Set(notes.map(n=>n.m))].sort((a,b)=>a-b)
+ for(let half=0;half<=30;half++){
+ const centre=half/2,points=new Map()
+ for(const m of pitches){
+ const options=tuning.map((t,string)=>({string,f:m-t})).filter(p=>p.f>=0&&p.f<=15)
+ options.sort((a,b)=>Math.abs(a.f-centre)-Math.abs(b.f-centre))
+ points.set(m,options[0])
+ }
+ const fs=[...points.values()].map(p=>p.f),low=Math.min(...fs),high=Math.max(...fs)
+ const width=high-low
+ const cost=width*12+high*.35+(low===0?3:0)+fs.reduce((sum,f)=>sum+Math.abs(f-centre)*.15,0)
+ if(cost<bestCost){bestCost=cost;best=notes.map(n=>({...n,...points.get(n.m)}))}
+ }
+ return best
+}
+function sequence(pc,keyName,steps,pat){
+ const base=tuning.at(-1),root=base+(pc-base%12+12)%12,letters='CDEFGAB';
+ return pat.map(d=>{
+ const j=(d-1)%7,interval=steps[j]+12*Math.floor((d-1)/7),m=root+interval,l=(letters.indexOf(keyName[0])+j)%7,a=(pc+interval-[0,2,4,5,7,9,11][l]+18)%12-6;
+ const name=letters[l]+(a<0?'♭':'♯').repeat(Math.abs(a)),degree=(steps[j]<[0,2,4,5,7,9,11][j]?'♭':steps[j]>[0,2,4,5,7,9,11][j]?'♯':'')+d;
+ const writtenOctave=(m-[0,2,4,5,7,9,11][l]-a)/12;
+ const y=100-6*(writtenOctave*7+l-(guitar?30:18));
+ const possible=tuning.map((t,string)=>({string,f:m-t})).filter(x=>x.f>=0&&x.f<=15);
+ const target=Math.min(9,Math.max(2,root-base-2));
+ possible.sort((x,y)=>Math.abs(x.f-target)-Math.abs(y.f-target));
+ return {d,degree,name,m,y,...possible[0],color:paint(name)}
+ })
+}
+let guitar=false,scales=false,tonic=0;
+const modes=['Ionian','Dorian','Phrygian','Lydian','Mixolydian','Aeolian','Locrian','Harmonic minor','Melodic minor'];
+const modeSteps=[[0,2,4,5,7,9,11],[0,2,3,5,7,9,10],[0,1,3,5,7,8,10],[0,2,4,6,7,9,11],[0,2,4,5,7,9,10],[0,2,3,5,7,8,10],[0,1,3,5,6,8,10],[0,2,3,5,7,8,11],[0,2,3,5,7,9,11]];
+const scaleKeys='C D♭ D E♭ E F F♯ G A♭ A B♭ B'.split(' ');
+function scaleRun(pc,mode,order){
+ const up=[1,2,3,4,5,6,7,8],down=up.slice().reverse();
+ return sequence(pc,scaleKeys[pc],modeSteps[mode],order===2?up.concat(down):order?down:up)
+}
+let lesson=0,parentKey=0,previous=0,stage='demo',leadBeat=0;
+const bright=[3,0,4,1,5,2,6],roman=['I','ii','iii','IV','V','vi','vii°'];
+const qualityName=['maj7','m7','m7','maj7','7','m7','ø7','m(maj7)','m(maj7)'];
+const major=modeSteps[0],degrees=[1,2,3,4,5,6,7];
+function relative(pc,m){
+ const spelled=sequence(pc,scaleKeys[pc],major,degrees);
+ return {pc:(pc+major[m])%12,label:spelled[m].name}
+}
+function rootFor(m){return lesson===0?relative(parentKey,m):{pc:tonic,label:scaleKeys[tonic]}}
+function patternFor(m,drill,order){
+ const up=[[1,2,3,4,5,6,7,8],[1,3,5,8],[1,3,5,7],
+ [[1,3,5,7],[1,3,5,6],[1,2,3,1],[1,3,4,5],[1,3,5,7],[1,3,5,6],[1,3,5,1],[1,5,6,7],[1,3,6,7]][m],
+ [1,3,2,4,3,5,4,6,5,7,6,8],[1,2,3,4,2,3,4,5,3,4,5,6,4,5,6,7,5,6,7,8]][drill]
+ const down=[...up].reverse();
+ return order===2?up.concat(down):order?down:up
+}
+function lineFor(pc,name,mode,pat,zone){
+ const notes=sequence(pc,name,modeSteps[mode],pat)
+ if(!zone)return compactShape(notes);
+ const lo=(zone-1)*4,hi=lo+7;
+ const root=tuning.at(-1)+(pc-tuning.at(-1)%12+12)%12;
+ const shift=root<lo+tuning.at(-1)?12:0;
+ const opts=[shift,shift+12,shift-12].map(offset=>{
+ let cost=0;
+ const line=notes.map(n=>{
+ const m=n.m+offset;
+ const choices=tuning.map((t,string)=>({string,f:m-t})).filter(x=>x.f>=0&&x.f<=15);
+ const dist=f=>Math.abs(f-lo-3.5);
+ choices.sort((a,b)=>dist(a.f)-dist(b.f));
+ const pick=choices[0];
+ if(!pick){cost=Infinity;return n}
+ cost+=Math.max(0,lo-pick.f,pick.f-hi)*100+dist(pick.f)
+ return {...n,m,y:n.y-offset*3.5,...pick}
+ });return {cost,line}
+ })
+ return opts.sort((a,b)=>a.cost-b.cost)[0].line
+}
+function buildLine(pat){
+ const m=idx('mode'),r=rootFor(m);
+ return lineFor(r.pc,r.label,m,pat,idx('zone'))
+}
+let cachedPattern='',cachedNotes;
+function run(){
+ const m=idx('mode'),root=rootFor(m),drill=idx('drill'),order=idx('order');
+ const k=[guitar,root.label,m,drill,order,idx('zone')].join('/');
+ if(k!==cachedPattern){cachedNotes=buildLine(patternFor(m,drill,order));cachedPattern=k}
+ return cachedNotes
+}
+const current=()=>scales?run().slice(bar*4,bar*4+4):music(pos,qual(),ex(),shape)
+function changed(d){return lesson===1&&modeSteps[previous][(d-1)%7]!==modeSteps[idx('mode')][(d-1)%7]}
+function setLesson(l){
+ let mode=idx('mode');
+ if(l!==2&&mode>=7)mode=0;
+ if(l===0&&lesson!==0)parentKey=(tonic-major[mode]+12)%12;
+ lesson=l;$('mode').selectedIndex=mode;
+ previous=mode===0?3:bright[(bright.indexOf(mode)+6)%7];
+ $('modeLabel').hidden=l!==2;
+ $('rootTitle').textContent=l===0?'Parent key':'Root';
+ $('lessonHint').textContent=['Same seven notes. Change which note feels like home.','Keep one root. Listen for the notes that change.','Tap any note to hear it.'][l];
+ Array.from($('lessons').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===l));
+ $('cycle').replaceChildren(...(l===2?['Repeat root','Up a fifth','Down a fifth']:['Repeat mode','All modes','All, then +5th','All, then −5th']).map(n=>new Option(n)));
+ $('scaleKey').replaceChildren(...scaleKeys.map(k=>new Option(k+(l===0?' major':''))));
+ $('prev').ariaLabel=l===2?'Previous root':'Previous mode';$('next').ariaLabel=l===2?'Next root':'Next mode';
+}
+function displayScale(){
+ const mode=idx('mode'),r=rootFor(mode),steps=modeSteps[mode],ns=run();
+ tonic=r.pc;$('scaleKey').selectedIndex=lesson===0?parentKey:tonic;
+ $('modeName').textContent=r.label+' '+modes[mode];
+ $('modeChord').textContent='Chord · '+r.label+qualityName[mode];
+ $('scaleHeading').textContent=lesson===0?scaleKeys[parentKey]+' major · Relative modes':lesson===1?r.label+' · Parallel modes':'Your pattern';
+ $('scaleRows').hidden=lesson===2;document.querySelector('.grid').classList.toggle('solo',lesson===2);
+ if(lesson!==2){
+ $('scaleRows').innerHTML=(lesson===0?[0,1,2,3,4,5,6]:bright).map((m,i)=>{
+ const rr=rootFor(m),notes=sequence(rr.pc,rr.label,modeSteps[m],degrees);
+ return '<button data-mode="'+m+'" aria-pressed="'+(m===mode)+'"><strong>'+(lesson===0?'<em>'+roman[m]+'</em>':'')+rr.label+' '+modes[m]+'</strong><small>'+rr.label+qualityName[m]+'</small><div class="series">'+notes.map(n=>'<span style="--pitch:'+paint(n.name,!show(5))[0]+'" class="'+(m===mode&&changed(n.d)?'altered':'')+'">'+(show(1)?n.name:show(0)?n.degree:'·')+'</span>').join('')+'</div></button>'
+ }).join('')
+ }
+ let hint=lesson===0?'':lesson===2?'Tap a note to hear it.':'';
+ if(lesson===1){
+ const old=sequence(tonic,r.label,modeSteps[previous],degrees),now=sequence(tonic,r.label,steps,degrees);
+ hint='From '+modes[previous]+' · '+now.filter(n=>changed(n.d)).map(n=>show(1)?old[n.d-1].name+' becomes '+n.name:old[n.d-1].degree+' becomes '+n.degree).join(', ');
+ if(previous===mode)hint='Choose a different mode to compare notes.';else if(!show(1)&&!show(0))hint='Outlines mark the notes that changed.'
+ }
+ $('formula').textContent=hint;
+}
+function wheel(){
+ const xy=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].join(' ');let html='';
+ const active=ring(qual()),next=(pos+dir()+12)%12;
+
+ for(let row=0;row<3;row++){
+ const q=active===row?qual():[0,1,5][row],outer=[198,151,108][row],inner=[152,109,68][row];
+ for(let i=0;i<12;i++){
+ const a=i*Math.PI/6,b=a-.260,c=a+.260,sel=i===pos&&active===row,label=symbol(i,q);
+ const [ringColor,ink]=paint(rings[row][i],!show(5));
+ const fill=sel?ringColor:'#fbfaf7',type=sel?ink:'#121210';
+ const dot=xy((outer+inner)/2+13,a)
+ const size=Math.min([20,17,15][row],(outer+inner)*.38/label.length);
+ html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+label+'</text></g>'
+ }}
+ $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text><text y="36" font-size="14" fill="#121210">Next · '+symbol(next)+'</text></g>';
+}
+function notation(ns,staff,offset){
+ const seen=new Set();
+ staff.innerHTML=ns.map(({name,y},i)=>{if(i===4)seen.clear();
+ const acc=seen.has(y)?'':name.slice(1);seen.add(y);
+ let ink='';
+ for(let line=112;line<=y;line+=12)ink+='<path d="M-13 '+line+'h26"/>';
+ for(let line=40;line>=y;line-=12)ink+='<path d="M-13 '+line+'h26"/>';
+ const down=y<=76,x=down?-6.6:6.6;
+ ink+='<path stroke-width="1.6" d="M'+x+' '+y+'v'+(down?35:-35)+'"/><ellipse rx="7.5" ry="5" transform="translate(0 '+y+') rotate(-22)" fill="'+paint(name,!show(5))[0]+'" stroke="#131310" stroke-width="1.35"/>';
+ [...acc].forEach((a,k)=>{ink+='<g transform="translate('+(-18-10*k)+' '+y+')">'+(a==='♯'?'<path fill="none" stroke-width="1.4" d="M-3 -11V12M3 -13V10"/><path stroke-width="3" d="M-6 -3l12 -4M-6 6l12 -4"/>':'<path d="M-3 -16V6Q9 -1 2 -4Q0 -5 -3 -2V0Q5 -6 -3 6Z"/>')+'</g>'});
+ return '<svg class="'+(i===4?'break':'')+'" role="img" aria-label="Beat '+(offset+i+1)+' '+name+'" data-beats="'+(offset+i)+'" viewBox="-13 0 26 166" fill="currentColor" stroke="currentColor">'+ink+'</svg>'
+ }).join('')
+}
+function style(n){
+ const [fill,ink]=paint(n.name,!show(5));
+ return 'background:'+fill+';color:'+ink
+}
+$('legend').innerHTML=Object.keys(palette).map(name=>'<b style="'+style({name})+'">'+name+'</b>').join('')
+
+function renderNeck(ns){
+ const shaped=pressed($('shapeView'))&&ns.length>0;
+ $('shapeView').parentNode.hidden=!ns.length;
+ $('shapeView').disabled=!ns.length;
+ $('neckTools').hidden=!show(2)||!ns.length;$('zoneWrap').hidden=!scales;
+ const z=scales?idx('zone'):0,lo=(z-1)*4;
+ $('zoneHint').hidden=!show(2)||!z||!ns.some(n=>n.f<lo||n.f>lo+7);
+ const frets=ns.map(n=>n.f);
+ const first=shaped?Math.max(0,Math.min(...frets)-1):0;
+ const last=shaped?Math.min(15,Math.max(first+5,Math.max(...frets)+1)):Math.max(z===3?15:12,...frets);
+ const cols=last-first+1;
+ const tones=scales?buildLine(degrees):!ns.length?music(pos,qual(),seventh(qual())?14:0,0):ns;
+ let neck='';
+ tuning.forEach((t,r)=>{
+ const str=(guitar?'eBGDAE':'GDAE')[r];neck+='<b>'+str+'</b>';
+ for(let f=first;f<=last;f++){
+ const here=x=>x.f===f&&x.string===r;
+ const n=shaped?ns.find(here):tones.find(x=>(x.m-t-f)%12===0);
+ const active=ns.map((x,i)=>here(x)?i:'').join(' ');
+ const inside=z&&f>=lo&&f<=lo+7;
+ neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+(shaped&&here(ns[0])?'anchor':'')+'" style="--th:'+(1+r*.65)+'px" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?n.name:show(0)?n.degree:'•')+'</i>':'')+'</button>'
+ }
+ })
+ const el=$('neck');
+ el.style.gridTemplateColumns='30px repeat('+cols+',minmax(0,1fr))';
+ el.style.minWidth=(30+cols*(shaped?31:40))+'px';
+ el.innerHTML=neck+'<b></b>'+Array.from({length:cols},(_,i)=>'<div class="num">'+(first+i)+'</div>').join('');
+ if(shaped){
+ const path=[...new Map(ns.map(n=>[n.m,n])).values()].sort((a,b)=>a.m-b.m);
+ const pts=path.map(n=>(n.f-first+.5)+','+(n.string+.5)).join(' ');
+ el.insertAdjacentHTML('beforeend','<svg class="trace" aria-hidden="true" style="left:30px;width:calc(100% - 30px);height:'+(36*tuning.length)+'px" viewBox="0 0 '+cols+' '+tuning.length+'" preserveAspectRatio="none"><polyline points="'+pts+'" vector-effect="non-scaling-stroke" fill="none" stroke="#252521" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ }
+}
+function scores(ns){
+ const area=$('systems');area.hidden=!ns.length||(!show(3)&&!show(4));area.replaceChildren();
+ if(area.hidden)return;
+ for(let offset=0;offset<ns.length;offset+=8){
+ const group=ns.slice(offset,offset+8), block=document.createElement('div');
+ block.className='system';block.style.setProperty('--beats',8>ns.length?4:8);
+ block.style.setProperty('--systemMin',35+Math.min(8,ns.length)*(show(4)?28:24)+'px');
+ block.innerHTML=$('musicTemplate').innerHTML;
+ const treble=block.querySelector('.treble');
+ block.querySelector('.clef').toggleAttribute('hidden',guitar);treble.toggleAttribute('hidden',!guitar)
+ block.querySelector('.clefName').textContent=guitar?'Treble clef':'Bass clef';
+ block.querySelector('.lines').classList.toggle('divided',group.length>4);block.querySelector('.notation').hidden=!show(4);block.querySelector('.tabs').hidden=!show(3);
+ notation(group,block.querySelector('.staff'),offset);
+ let tab='';
+ tuning.forEach((t,r)=>{
+ tab+='<b>'+(guitar?'eBGDAE':'GDAE')[r]+'</b>';
+ tab+=group.map((n,i)=>'<div class="cell '+(i===4?'break':'')+'" style="--th:1px" data-beats="'+(n.string===r?offset+i:'')+'">'+(n.string===r?'<i style="'+style(n)+'">'+n.f+'</i>':'')+'</div>').join('')
+ })
+ block.querySelector('.tab').innerHTML=tab;
+ area.append(block)
+ }
+}
+function render(){
+ document.body.classList.toggle('mono',!show(5));
+
+ const compact=window.innerWidth<480;
+ Array.from($('mode').options).forEach((o,i)=>o.text=(compact?{0:'Major',5:'Natural minor',7:'Harm. minor',8:'Melodic minor'}:{0:'Major (Ionian)',5:'Natural minor (Aeolian)',8:'Jazz melodic minor'})[i]||modes[i]);
+ Array.from($('direction').options).forEach((o,i)=>o.text=compact?['Descending','Ascending'][i]:['Descending fifths','Ascending fifths'][i]);
+ const short={2:'Up / down',6:'1 + 5',7:'1 + 3',8:'1 + 8',9:'Root pos.',10:'1st inv.',11:'2nd inv.',12:'All inv.',13:'1–3–7–3',14:'7th up',15:'7th down',16:'3–7–3–7',17:'1–2–3–5',18:'1–3–5–1',19:'1–5–8–3',21:'Chords'};
+ Array.from($('exercise').options).forEach((o,i)=>o.text=compact&&short[i]?short[i]:patterns[i][0]);
+
+ if(scales)displayScale();else wheel();const ns=scales?run():current(),only=!ns.length;
+ $('pattern').textContent=!scales&&ex()===12?patterns[9+shape][0]:only?'Piano accompaniment':'';
+ const count=ns.length||4;
+ $('notes').style.setProperty('--count',Math.min(count,8));
+ $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i],hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+n.name+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
+ $('fret').hidden=!show(2);
+ renderNeck(ns);scores(ns);updateFocusTitle();highlight()
+}
+function highlight(){
+ const step=beat<0?-1:(scales?bar*4:0)+beat;
+ $('status').textContent=countdown?'Count in · '+countdown:scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
+ [...$('notes').children].forEach((c,i)=>c.classList.toggle('on',i===step));
+ document.querySelectorAll('.hit').forEach(c=>c.classList.remove('hit'));if(step>=0)document.querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
+ $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':'Play')
+}
+let ctx,buses={},timer,due=0,remaining=0;
+function audio(){
+ if(!ctx){ctx=new AudioContext();for(let id of ['piano','bass','click','manual']){let g=buses[id]=ctx.createGain();g.connect(ctx.destination)}mix()}
+ if(ctx.state==='suspended')ctx.resume()
+}
+function mix(){if(ctx)for(let id of Object.keys(buses))buses[id].gain.setTargetAtTime(id==='manual'?.65:id==='bass'&&!pressed($('demo'))?0:+$(id).value/100,ctx.currentTime,.01)}
+function tone(m,id,duration,kind=id){
+ const t=ctx.currentTime,f=440*2**((m-69)/12),parts=kind==='piano'?[.105,.054,.027,.012,.009]:kind==='bass'&&guitar?[.23,.095,.066,.043,.025,.016]:kind==='bass'?[.29,.13,.059,.025]:[.24];
+ parts.forEach((amp,j)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*(j+1)*(1+j*j*.00009);o.connect(g);g.connect(buses[id]);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.04,duration/(1+j*.45)));o.start(t);o.stop(t+duration+.02)})
+}
+function silence(){if(ctx){stopDrone();Object.values(buses).forEach(g=>g.disconnect());ctx.close();ctx=null}}
+function move(n,automatic=false){
+ if(scales){
+ if(lesson===2)tonic=(tonic+n*(idx('cycle')===2?5:7)+12)%12;
+ else{
+ const list=lesson===0?[0,1,2,3,4,5,6]:bright;
+ previous=idx('mode');const next=(list.indexOf(previous)+n+7)%7;
+ $('mode').selectedIndex=list[next];
+ if(automatic&&next===0&&idx('cycle')>=2){
+ const step=idx('cycle')===2?7:5;
+ if(lesson===0)parentKey=(parentKey+step)%12;else tonic=(tonic+step)%12
+ }
+ }
+ }else pos=(pos+n*dir()+12)%12;
+ shape=bar=0;beat=-1
+}
+let drone=null;
+function stopDrone(){
+ if(!drone)return;
+ const {o,g}=drone,t=ctx.currentTime;g.gain.setTargetAtTime(0,t,.012);o.stop(t+.08);drone=null
+}
+function startDrone(){
+ if(drone&&drone.pc===tonic)return;
+ stopDrone();const o=ctx.createOscillator(),g=ctx.createGain();
+ o.frequency.value=440*2**((36+tonic-69)/12);o.type='triangle';g.gain.value=0;g.gain.setTargetAtTime(.18,ctx.currentTime,.03);
+ o.connect(g);g.connect(buses.piano);o.start();drone={o,g,pc:tonic}
+}
+function beginScale(){stage=idx('backing')===1?'intro':'demo';leadBeat=0;beat=-1;bar=0}
+function scaleTick(sec){
+ if(stage!=='intro'&&beat===3){
+ beat=-1;bar++;
+ if(bar>=run().length/4){
+ bar=0;
+ if(stage==='demo'&&$('echo').checked)stage='turn';
+ else{if(idx('cycle')){move(1,true);render()}beginScale()}
+ }
+ }
+ const sound=idx('backing');
+ if(sound===2)startDrone()
+ const chord=()=>[0,2,4,6].forEach(j=>tone(48+tonic+modeSteps[idx('mode')][j],'piano',sec*3.9))
+ if(stage==='intro'){
+ if(leadBeat===0)chord();
+ tone(leadBeat?84:91,'click',.07);leadBeat++;highlight();if(leadBeat===4)stage='demo';return
+ }
+ beat++;
+ if(beat===0&&sound===3)chord()
+ if(stage==='demo')tone(current()[beat].m,'bass',sec*.98)
+ tone(beat?84:91,stage==='turn'&&+$('click').value===0?'manual':'click',.07,'click')
+ highlight()
+}
+function tick(){
+ if(!running)return;
+ const sec=60/tempo();
+ if(remaining){countdown=remaining--;tone(countdown===4?91:84,'manual',.08,'click');highlight()}
+ else if(scales){countdown=0;scaleTick(sec)}else{
+ countdown=0;
+ if(++beat===4){beat=0;if(++bar>=+$('bars').value){bar=0;if(ex()!==12||++shape===3){shape=0;if(!$('loop').checked){move(1);beat=0}}}render()}
+ if(beat===0){let root=48+pitch(pos,qual());intervals(qual()).forEach(v=>tone(root+v,'piano',sec*4))}
+ let n=current()[beat];if(n)tone(n.m,'bass',sec*1.22);tone(beat?84:91,'click',.07);highlight()
+ }
+ due+=sec*1000;if(due<performance.now())due=performance.now()+sec*1000;timer=setTimeout(tick,Math.max(0,due-performance.now()))
+}
+function pause(){clearTimeout(timer);running=false;countdown=0;silence();highlight()}
+function start(){audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;remaining=beat===-1&&$('count').checked?4:0;due=performance.now();tick()}
+function restart(fn){let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
+function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
+$('play').onclick=()=>running?pause():start()
+$('next').onclick=()=>restart(()=>move(1));$('prev').onclick=()=>restart(()=>move(-1))
+$('bpm').onchange=()=>$('bpm').value=tempo()
+for(let [id,n] of [['minus',-5],['plus',5]])$(id).onclick=()=>$('bpm').value=Math.max(30,Math.min(200,tempo()+n))
+function toggle(b){b.setAttribute('aria-pressed',!pressed(b))}
+$('demo').onclick=()=>{toggle($('demo'));mix()}
+$('showViews').onclick=()=>{const b=$('showViews');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}
+views.forEach(b=>b.onclick=()=>{toggle(b);render()})
+for(let id of ['direction','exercise','quality','bars'])$(id).onchange=()=>restart(()=>{
+
+ if(ex()>=13&&ex()<=16&&!seventh(qual())){if(id==='quality')$('exercise').selectedIndex=0;else $('quality').selectedIndex=qual()===5?6:qual()+2}
+})
+function choose(e){let g=e.target.closest('[data-i]');if(g){pos=+g.dataset.i;$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
+$('circle').onclick=choose;$('circle').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e)}}
+$('neck').onclick=e=>{let b=e.target.closest('[data-m]');if(b){audio();tone(+b.dataset.m,'manual',1,'bass')}}
+for(let id of ['piano','bass','click'])$(id).oninput=mix
+for(let [id,d] of [['audioSettings','sound'],['help','guide']]){$(id).onclick=()=>$(d).showModal();$(d).querySelector('button').onclick=()=>$(d).close()}
+const focusButton=$('focusToggle'),focusHome=focusButton.parentNode;
+const focused=()=>document.body.classList.contains('focused');
+function updateFocusTitle(){
+ if(!focused())return
+ const title=scales?$('modeName').textContent:symbol(pos);
+ const detail=scales?$('drill').value:patterns[ex()===12?9+shape:ex()][0];
+ $('focusName').textContent=title;
+ $('focusInfo').textContent=detail+(scales?' · '+$('order').value:' · Next '+symbol((pos+dir()+12)%12));
+}
+let priorScroll=0;
+function setFocus(on,restore=true){
+ if(on===focused())return;
+ if(on)priorScroll=window.scrollY;
+ document.body.classList.toggle('focused',on);
+ if(on)document.querySelector('.player').append(focusButton);
+ else focusHome.insertBefore(focusButton,$('audioSettings'));
+ focusButton.lastElementChild.textContent=on?'Exit focus':'Focus';
+ focusButton.title=on?'Exit focus (Esc)':'Focus mode (F)';
+ focusButton.setAttribute('aria-pressed',String(on));
+ updateFocusTitle();
+ if(restore){
+ window.scrollTo(0,on?0:priorScroll);
+ if(on)$('play').focus({preventScroll:true});else focusButton.focus({preventScroll:true})
+ }
+}
+focusButton.onclick=()=>setFocus(!focused());
+document.onkeydown=e=>{
+ if(!$('home').hidden||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Escape'&&focused()){e.preventDefault();setFocus(false);return}
+ if(e.target.matches('input,select,textarea,[contenteditable]'))return;
+ if(e.key.toLowerCase()==='f'){e.preventDefault();if(!e.repeat)setFocus(!focused());return}
+ if(e.code==='Space'&&(e.target===document.body||e.target===$('play')||e.target===focusButton)){
+ e.preventDefault();if(!e.repeat)$('play').click()
+ }
+}
+document.onvisibilitychange=()=>{if(document.hidden&&running)pause()}
+$('reset').onclick=()=>{pause();document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);document.querySelectorAll('input').forEach(i=>{i.value=i.defaultValue;i.checked=false});[...views,$('demo')].forEach(b=>b.setAttribute('aria-pressed',true));$('shapeView').setAttribute('aria-pressed',true);$('allView').setAttribute('aria-pressed',false);parentKey=tonic=pos=shape=bar=0;beat=-1;stage='demo';leadBeat=0;setLesson(lesson);render()}
+window.matchMedia('(max-width:479px)').onchange=render;
+const scriptText=document.currentScript.textContent;
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source,'<script>',scriptText,'<\/script></body></html>'],{type:'text/html'}));a.download='Fret-Lab.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+scaleKeys.forEach(k=>$('scaleKey').add(new Option(k)))
+modes.forEach((m,i)=>$('mode').add(new Option(({0:'Major (Ionian)',5:'Natural minor (Aeolian)',8:'Jazz melodic minor'})[i]||m)))
+for(let id of ['scaleKey','mode','order','cycle','zone','drill','backing','echo'])$(id).onchange=()=>restart(()=>{
+ if(id==='scaleKey'){if(lesson===0)parentKey=idx('scaleKey');else tonic=idx('scaleKey')}
+ if((id==='echo'&&$('echo').checked)||id==='backing')$('demo').setAttribute('aria-pressed','true')
+})
+$('lessons').onclick=e=>{const b=e.target.closest('button');if(b)restart(()=>setLesson([...$('lessons').children].indexOf(b)))}
+$('scaleRows').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;restart(()=>{
+ const m=+b.dataset.mode;if(idx('mode')!==m)previous=idx('mode');$('mode').selectedIndex=m
+})}
+for(const id of ['shapeView','allView'])$(id).onclick=()=>{
+ for(const other of ['shapeView','allView'])$(other).setAttribute('aria-pressed',other===id);
+ render();$('fret').scrollLeft=0
+}
+$('notes').onclick=e=>{const b=e.target.closest('[data-note]');if(b){audio();tone(+b.dataset.note,'manual',1,'bass')}}
+function route(){
+ setFocus(false,false);
+ pause();bar=shape=0;beat=-1;stage='demo';leadBeat=0;
+ const [instrument,practice]=location.hash.slice(1).split('/');
+ const home=!['bass','guitar'].includes(instrument);
+ $('home').hidden=!home;document.querySelector('main').hidden=$('navTools').hidden=home;
+ if(home){document.title='Fret Lab';window.scrollTo(0,0);return}
+ guitar=instrument==='guitar';scales=practice==='scales';
+ tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:[43,38,33,28]));
+ const title=guitar?'Guitar':'Bass';
+ $('switcher').textContent=title+' ▾';$('switcher').setAttribute('aria-label',title+' · Switch instrument');
+ $('demo').textContent=$('demoLabel').textContent=title+' demo';
+ $('circleLink').href='#'+instrument+'/circle';$('scaleLink').href='#'+instrument+'/scales';
+ $('circleLink').setAttribute('aria-current',scales?'false':'page');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
+ $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales);$('chordFields').hidden=scales;
+ $('loop').parentNode.hidden=$('bars').parentNode.hidden=scales;
+ $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';
+ $('scaleNav').hidden=$('nowScale').hidden=!scales;document.querySelector('.grid').classList.toggle('learning',scales);document.querySelector('.grid').classList.toggle('solo',scales&&lesson===2);
+ if(scales){$('prev').ariaLabel=lesson===2?'Previous root':'Previous mode';$('next').ariaLabel=lesson===2?'Next root':'Next mode'}
+ document.body.classList.toggle('mono',!show(5));document.title=title+' · '+(scales?'Scales & modes':'Circle of fifths')+' · Fret Lab';
+ render();window.scrollTo(0,0)
+}
+setLesson(0);window.onhashchange=route;route()
+</script></html>
