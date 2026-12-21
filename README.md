@@ -50,4 +50,4 @@ Open Edit rhythm and toggle steps. Hold to next sustains until the next attack o
 
 ## Fret Lab logo
 
-The homepage and header use the same vector mark from src/fret-lab.svg. The build embeds it in the HTML along with the 64 × 64 src/favicon.png fallback, so the browser icon works in the standalone download and on GitHub Pages.
+Keep favicon.ico, favicon.svg and favicon.png beside index.html. Run `node build.cjs` to copy them from src and refresh the offline cache version. The standalone HTML download embeds its icons.

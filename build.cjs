@@ -7,11 +7,17 @@ const support=coffeeUrl?`<a href="${escapeHtml(coffeeUrl)}" target="_blank" rel=
 const footer=`<footer id="credit"><span>© ${escapeHtml(year)} ${escapeHtml(name)}</span>${support}</footer>`
 const icon=read('fret-lab.svg').trim()
 const mark=icon.replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
-const favicon='<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,'+fs.readFileSync('src/favicon.png').toString('base64')+'">\n'+'<link rel="icon" sizes="any" type="image/svg+xml" href="data:image/svg+xml;base64,'+Buffer.from(icon).toString('base64')+'">'
+const embeddedIcons='<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,'+fs.readFileSync('src/favicon.png').toString('base64')+'">\n'+'<link rel="icon" sizes="any" type="image/svg+xml" href="data:image/svg+xml;base64,'+Buffer.from(icon).toString('base64')+'">'
+for(const ext of ['png','ico'])fs.copyFileSync('src/favicon.'+ext,'favicon.'+ext)
+fs.writeFileSync('favicon.svg',icon)
+const favicon=`<link rel="icon" href="./favicon.ico?v=621" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=621">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=621">`
 const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+read('theme.css')).replace('/* PALETTE */',read('palette.js'))
  .replace('/* HARMONY */',read('harmony.js')).replace('/* UI */',read('rhythm.js')+'\n'+read('groove.js')+'\n'+read('essential.js')).replace('<!-- OPTIONS -->',read('options.html')).replace('/* ESSENTIAL */',read('essential.css'))
  .replace('<!-- RHYTHM -->',read('rhythm.html'))
  .replaceAll('<!-- MARK -->',mark).replace('<!-- ICON -->',favicon)
+ .replace('/* PORTABLE_ICONS */', JSON.stringify(embeddedIcons))
  .replace('<!-- FOOTER -->',()=>footer)
 fs.writeFileSync('index.html',html)
 const revision=require('node:crypto').createHash('sha256').update(html).digest('hex').slice(0,16)
