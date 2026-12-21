@@ -1,47 +1,27 @@
-# Fret Lab
+# Fret Lab · Essential edition
 
-Practise bass or guitar with the circle of fifths, chords, inversions and scales. See the same notes on the fretboard, in standard notation and in tab. Use the demo, adjust the tempo and practise from memory by turning off colour or labels.
+A static practice tool for four-string bass and six-string guitar. Standard tuning. Open index.html in your browser. No installation, account, database or paid API is needed.
 
-## Open locally
+## Start playing
 
-Open the top-level **index.html** in a modern browser. Select your instrument and press Play. Audio starts after a user action. Press F for Focus and Escape to leave it. No installation, database or account is needed.
+Choose an instrument. Next time the main address opens your last section. Use the instrument name in the header to switch. The site remembers exercise choices, tempo and display settings per instrument in this browser.
 
-## Publish with GitHub Pages
+- Scales & Modes opens in Explore. Compare shows related modes of a parent major key or parallel modes on one root. The comparison table covers the seven diatonic modes. When entering Compare from a pentatonic, blues or other scale, the app uses a related major or natural minor mode.
+- Arpeggios uses the circle of fifths. Pick a chord and press Play. For a fixed-root comparison, select Four triad sounds as the chord quality. The plus sign means augmented.
+- Harmony separates progressions and exercises. Try Jazz ii–V–I at 65 BPM. Play roots, guide tones and then a walking line. Select a bar to start there. Why? explains the sound. Edit chords accepts one symbol per bar, up to 16. Examples include Dm7, G7, Cmaj7, Cm, Fdim, Caug, Bdim7 and Bm7b5. Apply chord changes before writing individual bars. Replacing a chart resets bar overrides.
 
-1. Unzip the download and open the folder containing index.html.
-2. Create a repository at [github.com/new](https://github.com/new). Name it **fret-lab**, set visibility to **Public** and enable **Add a README** to create the main branch. Public visibility makes all uploaded files readable by anyone.
-3. Choose **Add file → Upload files**. Drag the contents of the extracted folder into the uploader, including the src folder. Keep index.html at the top level. Do not upload the ZIP or its enclosing folder. Replace the starter README with this one and commit to main.
-4. Open **Settings → Pages**. Set **Source** to **Deploy from a branch**. Select **main** and **/ (root)**, then **Save**.
-5. After publishing, open **Settings → Pages → Visit site**. For a personal account, the usual URL is https://YOUR-USERNAME.github.io/fret-lab/ with your GitHub username in place of YOUR-USERNAME.
+Use Sound to change backing, direction, count-in and loop settings. Display opens note labels, tab and notation. Space starts or pauses playback and F toggles Focus. Timer is a separate countdown that pauses playback at zero. Switching browser tabs pauses audio. Synthesized playback can drift under heavy load.
 
-Allow up to ten minutes. If you see a 404 or the README, check that index.html is lowercase and directly beside README.md on the published branch. Look in Actions for the Pages deployment status.
+## Saved lines
 
-## Make changes
+Guide → Transfer saved lines exports both instruments or imports saved lines from earlier JSON backups. Opening the new build in the same browser at the same site path copies valid Phase 3 or 4 saved lines and preferred tempos once. The older data stays in its previous storage key. Practice history and ratings are no longer displayed. Export your lines before moving hosts or clearing browser data.
 
-The homepage is prebuilt. GitHub Pages serves it directly. No build workflow, npm install or credentials are required.
+## Development
 
-For development, edit the files under src, then run these commands at the repository root with Node.js 22 or newer.
+Edit src/template.html, src/essential.js, src/harmony.js and the styles. Run node build.cjs followed by node test.cjs with Node 22 or newer. Publish index.html and sw.js together. The service worker supports offline reopening on standard GitHub Pages domains and localhost after the first successful visit. Guide also offers a standalone HTML download.
 
-```sh
-node build.cjs
-node test.cjs
-```
+DM Sans and Poppins are embedded with their OFL licences in src/fonts.css.
 
-Commit the updated source and generated index.html together. Editing only the generated file will lose those changes at the next build. Publishing from main does not run the build script automatically.
+## GitHub Pages
 
-| File | Purpose |
-| --- | --- |
-| index.html | Ready-to-publish app with embedded fonts, styles, scripts and offline download |
-| src/template.html | Interface, theory, exercise patterns and Web Audio |
-| src/theme.css | Bauhaus design and responsive layout |
-| src/palette.js | Note spelling, permanent colours and label contrast |
-| src/fonts.css | Local DM Sans and Poppins fonts and their SIL Open Font Licenses |
-| src/roadmap.html | Learning research and priorities shown in Guide |
-| build.cjs | Builds the standalone homepage |
-| test.cjs | Checks music, fingering, playback logic and colour contrast |
-
-## Privacy and licensing
-
-The app has no backend, microphone capture, analytics or paid API calls. External research links open third-party websites. Hosting services operate under their own privacy policies. The bundled font licences apply to the fonts. No software licence has been chosen for the application code.
-
-[GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Unzip and upload the contents to the top level of your repository. Keep index.html and sw.js at the top level. Under Settings → Pages, choose Deploy from a branch, main, / (root) and Save. For an existing site, replace the previous files and src folder. Your old ZIP remains a separate backup.

@@ -1,0 +1,13 @@
+<dialog id="timerBox"><div class="row"><h2>Timer</h2><button data-close aria-label="Close timer">×</button></div>
+<p>Playback stops when the timer ends.</p>
+<label>Minutes<input type="number" id="minutes" min="1" max="120" value="5"></label>
+<div class="tools"><button id="startTimer">Start</button><button id="stopTimer">Clear</button></div></dialog>
+<dialog id="lines"><div class="row"><h2>Saved lines</h2><button data-close aria-label="Close lines">×</button></div><div id="lineList"></div></dialog>
+<dialog id="editor"><div class="row"><h2>Edit progression</h2><button data-close aria-label="Close editor">×</button></div>
+<form id="chartForm"><label>One chord per bar<input id="chartInput" maxlength="160" autocomplete="off" spellcheck="false"></label>
+<p>Enter up to 16 chords, for example Dm7 G7 Cmaj7 Cmaj7.</p>
+<div class="tools"><button>Use chords</button><button type="button" id="saveLine">Save line</button></div></form>
+<p role="status" id="chartError"></p>
+<details><summary>Write a line by bar</summary><p>Apply your chords first. Select a bar and choose a pattern or write four notes.</p>
+<div class="pair"><label>Bar<select id="barEdit"></select></label><label>Pattern<select id="override"></select></label></div>
+<div id="compose" hidden></div></details></dialog>

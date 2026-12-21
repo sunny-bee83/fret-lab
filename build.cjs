@@ -1,5 +1,7 @@
-// Bundle locally so the website and its saved offline copy use the same resources.
 const fs=require('node:fs')
 const read=name=>fs.readFileSync('src/'+name,'utf8')
-const html=read('template.html').replace('<!-- RESEARCH -->',read('roadmap.html')).replace('/* THEME */',read('fonts.css')+'\n'+read('theme.css')).replace('/* PALETTE */',read('palette.js'))
+const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+read('theme.css')).replace('/* PALETTE */',read('palette.js'))
+ .replace('/* HARMONY */',read('harmony.js')).replace('/* UI */',read('groove.js')+'\n'+read('essential.js')).replace('<!-- OPTIONS -->',read('options.html')).replace('/* ESSENTIAL */',read('essential.css'))
 fs.writeFileSync('index.html',html)
+const revision=require('node:crypto').createHash('sha256').update(html).digest('hex').slice(0,16)
+fs.writeFileSync('sw.js',read('sw.js').replace('BUILD_ID',revision))

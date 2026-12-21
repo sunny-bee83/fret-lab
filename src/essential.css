@@ -1,0 +1,69 @@
+[hidden]{display:none!important}
+#practice{display:flex;align-items:center}
+#practice a{white-space:nowrap}
+#scaleNav{margin:0 0 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#lessons{padding:0;border:1px solid var(--ink);gap:0}
+#lessons button{height:36px;padding:0 16px}
+#lessons button[aria-pressed=true],#changes button[aria-pressed=true],#qualities button[aria-pressed=true],#startTimer,#chartForm button:first-child{background:var(--ink);color:var(--paper)}
+#comparison{width:auto;height:38px;margin:0}
+#lessonHint{font-size:14px}
+#coach{padding:24px 26px 24px 0;border-right:1px solid var(--line)}
+.training .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)}
+.training .wheel,.focused #coach,.focused #insight,.focused #qualities,.focused #now{display:none!important}
+#changes,#qualities{display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(22%,92px),1fr));margin:18px 0}
+#changes button,#qualities button{font-weight:700;font-size:20px;height:68px;letter-spacing:-.04em;padding:0 5px;position:relative}
+#qualities button{height:45px;font-size:17px}
+#changes button[aria-pressed=true],#qualities button[aria-pressed=true]{box-shadow:inset 0 -5px var(--gold)}
+#changes small{position:absolute;left:5px;top:3px;font-size:11px;font-weight:400}
+#changes button{padding-top:9px}
+.pair,#compose:not([hidden]){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(86px,1fr);gap:10px}
+#compose:not([hidden]){grid-template-columns:1fr 1fr;margin-top:12px}
+#coach label,#editor label,#timerBox label{font-size:14px;color:#504d47;font-weight:600;min-width:0}
+#editor input,#timerBox input{display:block;width:100%;font:inherit;font-size:17px;padding:10px 12px;margin:6px 0 14px;background:var(--paper);border:1px solid #99968c}
+dialog{padding:22px;max-height:90dvh;width:min(500px,94vw);overflow:auto}
+dialog::backdrop{background:#17171466}
+dialog>.row{margin-bottom:16px}
+dialog [data-close]{font-size:22px;padding:4px 12px}
+dialog #lineList button{height:auto;min-height:44px;width:100%;margin:4px 0}
+#insight{margin:14px 0 0;line-height:1.5;max-width:64ch}
+summary{cursor:pointer;font-weight:650;font-size:15px}
+#insight p{margin:8px 0}
+#now,#nowScale{align-items:baseline;gap:12px;margin-bottom:18px}
+#now h2,#nowScale h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.055em;line-height:1.12;margin:0}
+#now span,#modeChord{font-size:15px;color:#55504b}
+#chordFields label:last-child{grid-column:auto}
+#chordFields,#study{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#chordFields select,#study select{font-size:15px;width:100%}
+#showViews{display:inline-flex}
+#showViews[aria-expanded=false]+#views{display:none}
+#views{width:100%;margin-top:8px}
+.board>.row{flex-wrap:wrap}
+#timer{font-variant-numeric:tabular-nums;gap:6px}
+#timer:before{content:'';width:12px;height:12px;border:2px solid currentColor;border-radius:100%;background:conic-gradient(var(--gold) 90deg,transparent 90deg)}
+#timer.running{background:var(--ink);color:var(--paper)}
+#sound select{width:52%;margin:0}
+#sound .item{min-height:44px}
+#notice:empty{display:none}
+#notice{text-align:center;font-weight:600}
+#neckTools{margin-top:10px}
+#notes .tile{min-height:64px}
+#scaleNav #lessonHint:empty{display:none}
+@media(max-width:760px){
+#practice{gap:12px}#practice a{font-size:15px;letter-spacing:-.045em}
+#timer{font-size:13px;min-height:32px;padding:0 5px}
+#scaleNav{flex-direction:row;align-items:center;gap:9px}
+#lessonHint{width:100%;font-size:13px}
+#coach{padding:12px 0;border:0;border-bottom:1px solid var(--line)}
+#changes{margin:12px 0}#changes button{height:56px;font-size:17px}
+#now,#nowScale{margin-bottom:12px}
+#chordFields select,#study select{font-size:14px}
+#scaleNav #lessons button{padding:0 10px}
+}
+@media(max-width:520px){.heading{flex-wrap:wrap;gap:8px}#practice{width:100%;justify-content:space-between}#practice a{font-size:clamp(13px,4.25vw,17px)}#timer{margin-left:auto}#coach select{font-size:14px}#scaleFields .toggle{font-size:13px}}
+body:not(.training) #now{display:none}
+#insight{width:100%}
+#editor details{margin-top:12px}
+#changes button{overflow-wrap:anywhere}
+#scaleNav[hidden],#views[hidden]{display:none!important}
+@media(max-width:760px){.training .grid{display:flex;flex-direction:column}.training .panel,.training #coach{width:100%}#changes button{font-size:clamp(14px,4vw,18px)}}
+@media(max-width:520px){#practice a{padding:6px 0}.heading{margin-bottom:8px}#timer{font-size:12px;min-height:30px;height:30px}#changes{grid-template-columns:repeat(3,1fr)}#changes:has(button:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}

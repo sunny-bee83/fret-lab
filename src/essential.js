@@ -1,0 +1,206 @@
+let studying=false,chart=[],cursor=0,edits=[],resolved=[],endTime=0
+const figureNames={Roots:'Roots',Octaves:'Root + octave',Fifths:'Root + fifth',Triad:'Triads','First inversion':'First inversion','Second inversion':'Second inversion',Sevenths:'Seventh arpeggios','Guide tones':'Guide tones','Voice leading':'Voice leading',Walk:'Walking · from below','Walk from above':'Walking · from above'}
+const item=()=>lessonBar(chart,cursor,edits[cursor]||$('figure').value,idx('area'))
+const symbols=()=>chart.map(c=>c.symbol).join(' ')
+const lineData=()=>({chords:symbols(),figure:$('figure').value,edits:JSON.parse(JSON.stringify(edits))})
+const basePath=location.pathname.replace(/index\.html$/,'')
+const storageKey='fretlab.essential:'+basePath
+const readLocal=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+const prefs=readLocal(storageKey)||{bass:{lines:[]},guitar:{lines:[]}}
+const pref=()=>guitar?prefs.guitar:prefs.bass
+const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{$('notice').textContent='Storage unavailable. Export your lines before leaving.'}}
+function addLines(data){
+ let count=0
+ for(const id of ['bass','guitar']){
+ const lines=data[id]?.lines
+ if(!Array.isArray(lines)||lines.length>500||!lines.every(validLine))throw Error()
+ }
+ for(const id of ['bass','guitar'])for(const l of data[id].lines){
+ const entry={chords:l.chords,figure:l.figure,edits:l.edits}
+ if(prefs[id].lines.length<500&&!prefs[id].lines.some(x=>JSON.stringify(x)===JSON.stringify(entry))){prefs[id].lines.push(entry);count++}
+ }
+ return count
+}
+function savePrefs(){
+ if(!$('home').hidden)return
+ const p=pref()
+ p.values=Object.fromEntries(['quality','exercise','direction','drill','mode','order','cycle','backing','groove','zone','area','song','keyOf','bars','comparison'].map(id=>[id,idx(id)]))
+ Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:views.map(pressed),demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'harmony':scales?'scales':'circle'})
+ prefs.last=guitar?'guitar':'bass'
+ save()
+}
+function restore(){
+ const p=pref()
+ for(const id of ['quality','exercise','direction','drill','mode','order','backing','groove','zone','area','song','keyOf','bars','comparison'])$(id).selectedIndex=0
+ $('figure').value='Sevenths'
+ $('bpm').value=p.bpm||80
+ pos=p.pos||0;parentKey=p.parentKey||0;tonic=p.tonic||0;triadIndex=p.triadIndex||0
+ $('mode').selectedIndex=p.values?.mode||0
+ lesson=p.lesson??2;setLesson(lesson)
+ for(const [id,v] of Object.entries(p.values||{}))if($(id)?.options?.[v])$(id).selectedIndex=v
+ if(validLine(p.line)){chart=parseChart(p.line.chords);edits=JSON.parse(JSON.stringify(p.line.edits));$('figure').value=p.line.figure}
+ else{chart=parseChart(songs[0][1]);edits=[]}
+ cursor=0
+ views.forEach((b,i)=>b.setAttribute('aria-pressed',p.views?.[i]??(i!==3&&i!==4)))
+ $('demo').setAttribute('aria-pressed',p.demo??true)
+ $('shapeView').setAttribute('aria-pressed',p.shape??true);$('allView').setAttribute('aria-pressed',p.shape===false)
+}
+function studyChange(fn){pause();beat=-1;bar=0;fn();render()}
+function displayMusic(){
+ let why=''
+ resolved=[]
+ $('qualities').hidden=scales||studying||!four()
+ if(studying){
+ const c=chart[cursor],next=chart[(cursor+1)%chart.length],line=item()
+ $('barName').textContent=c.symbol
+ $('barInfo').textContent='Next · '+next.symbol
+ $('changes').replaceChildren(...chart.map((ch,i)=>{
+ const b=document.createElement('button'),n=document.createElement('small')
+ n.textContent=i+1;b.append(n,ch.symbol);b.setAttribute('aria-pressed',i===cursor)
+ b.onclick=()=>restart(()=>cursor=i)
+ return b
+ }))
+ $('figure').parentNode.firstChild.textContent=edits.some(Boolean)?'Default exercise':'Exercise'
+ why=songs[idx('song')][2]+' '+line.reason
+ if(edits[cursor])why='This bar uses '+line.pattern+'. '+why
+ if(line.pattern.startsWith('Walk'))resolved=[line.notes[3].m,chordNotes(next,[1])[0].m]
+ else{
+ const pairs=c.tones.flatMap(v=>next.tones.map(w=>[60+c.pc+v,(next.pc+w-c.pc-v+30)%12-6]))
+ const pair=pairs.find(x=>x[0]===60+c.pc+c.tones[3]&&x[1]===-1)||pairs.find(x=>x[1]===-1)||pairs.find(x=>x[1]===1)
+ if(pair)resolved=[pair[0],pair[0]+pair[1]]
+ }
+ }else if(scales){
+ const m=idx('mode'),r=rootFor(m)
+ const notes=buildLine(patternFor(m,0,0))
+ why=['A major scale. Listen for the half steps between 3 and 4, then 7 and 8.','A minor sound with a natural sixth. Compare it with Aeolian.','The flat second sits a half step above the root.','The raised fourth gives Lydian its characteristic sound.','A major scale with a flat seventh. Try it over a dominant seventh.','Natural minor lowers the third, sixth and seventh of major.','The flat fifth gives the tonic triad a diminished sound.','A raised seventh pulls toward the root of this minor scale.','Jazz melodic minor uses a natural sixth and seventh in both directions.','The major pentatonic leaves out the fourth and seventh.','The minor pentatonic uses 1, ♭3, 4, 5 and ♭7.','The blue note sits between the fourth and the fifth.'][m]
+ why+=' '+r.label+' '+modes[m]+' · '+notes.map(n=>n.degree).join('  ')
+ resolved=notes.map(n=>n.m)
+ }else{
+ $('barName').textContent=symbol(pos)
+ $('barInfo').textContent='Next · '+(four()?symbol(pos,triads[(triadIndex+1)%4]):symbol((pos+dir()+12)%12))
+ if(four())$('qualities').replaceChildren(...triads.map((q,k)=>{
+ const b=document.createElement('button');b.textContent=symbol(pos,q);b.setAttribute('aria-pressed',k===triadIndex)
+ b.onclick=()=>restart(()=>triadIndex=k);return b
+ }))
+ const q=qual(),steps=intervals(q),start=48+pitch(pos,q)
+ why=symbol(pos)+' · '+['Major uses a major third and perfect fifth.','Minor lowers the third by a semitone.','The major seventh sits one semitone below the octave.','A minor triad plus a minor seventh.','A major third and flat seventh create tension.','The minor third and flat fifth divide the triad into two equal minor thirds.','A diminished triad with a minor seventh.','Raising the fifth divides this triad into two major thirds.','Lower the fifth of a minor chord by one semitone.','Lower the third of a major chord by one semitone.'][q]
+ if(ex()===10||ex()===11||ex()===12)why+=' An inversion changes the lowest note while keeping the same chord tones.'
+ if(ex()===6||ex()===4)why+=' The fifth is '+steps[2]+' semitones from the root.'
+ resolved=steps.map(v=>start+v)
+ }
+ $('why').textContent=why;$('hearWhy').hidden=!resolved.length
+ $('hearWhy').textContent=studying?'Hear the movement':scales?'Hear the scale':'Hear the chord tones'
+}
+function studyTick(sec){
+ countdown=0
+ if(++beat===4){
+ beat=0
+ if(++bar>=+$('bars').value){bar=0;if(!$('loop').checked)cursor=(cursor+1)%chart.length}
+ render()
+ }
+ const c=chart[cursor]
+ if(!beat)c.tones.forEach(n=>tone(48+c.pc+n,'piano',sec*4))
+ tone(item().notes[beat].m,'bass',sec*.99)
+ tone(beat?84:91,'click',.07);highlight()
+ return true
+}
+function editBar(){
+ const i=idx('barEdit'),entry=edits[i],custom=Array.isArray(entry)
+ $('override').value=custom?'Custom':entry||''
+ $('compose').hidden=!custom
+ if(!custom)return
+ const c=chart[i],notes=chordNotes(c,c.tones.length===4?[1,3,5,7,8]:[1,3,5,8])
+ $('compose').replaceChildren(...entry.map((degree,j)=>{
+ const label=document.createElement('label'),menu=document.createElement('select')
+ label.append('Beat '+(j+1),menu)
+ notes.forEach(n=>menu.add(new Option(n.degree+' · '+n.name,n.d)))
+ menu.value=degree;menu.onchange=()=>{entry[j]=+menu.value;render();savePrefs()}
+ return label
+ }))
+}
+function fillEditor(){
+ $('chartInput').value=symbols()
+ $('barEdit').replaceChildren(...chart.map((c,i)=>new Option((i+1)+' · '+c.symbol,i)))
+ $('barEdit').selectedIndex=cursor;editBar()
+}
+function useChart(){
+ const bars=parseChart($('chartInput').value)
+ if(bars.map(c=>c.symbol).join(' ')!==symbols()){
+ chart=bars;cursor=0;edits=[];$('keyOf').selectedIndex=0;$('song').selectedIndex=songs.length-1
+ }
+ fillEditor();render();savePrefs()
+}
+function countdownTimer(){
+ const s=Math.max(0,Math.ceil((endTime-Date.now())/1000))
+ $('timer').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Timer'
+ $('timer').classList.toggle('running',!!s)
+ if(!s&&endTime){endTime=0;pause();setFocus(false);$('notice').textContent='Time’s up. Playback paused.'}
+}
+function initEssential(){
+ const old=readLocal('fretlab.v1:'+basePath)
+ if(!prefs.migrated&&old){
+ try{addLines(old);for(const id of ['bass','guitar'])prefs[id].bpm=old[id].bpm;prefs.migrated=true;save()}catch{}
+ }
+ songs.forEach(([name])=>$('song').add(new Option(name)))
+ scaleKeys.forEach(name=>$('keyOf').add(new Option(name)))
+ $('override').add(new Option('Use default',''))
+ for(const [value,label] of Object.entries(figureNames))for(const id of ['figure','override'])$(id).add(new Option(label,value))
+ $('override').add(new Option('Custom line','Custom'))
+ $('song').onchange=()=>{
+ if(idx('song')===songs.length-1){$('write').click();render();return}
+ restart(()=>{chart=transposeChart(parseChart(songs[idx('song')][1]),idx('keyOf'),'C',scaleKeys[idx('keyOf')]);cursor=0;edits=[]})
+ }
+ $('keyOf').onchange=()=>restart(()=>{chart=transposeChart(chart,idx('keyOf')-(pref().values?.keyOf||0),scaleKeys[pref().values?.keyOf||0],scaleKeys[idx('keyOf')]);cursor=0})
+ $('area').onchange=()=>restart(()=>{})
+ $('figure').onchange=()=>restart(()=>{})
+ $('barEdit').onchange=editBar
+ $('override').onchange=()=>{edits[idx('barEdit')]=$('override').value==='Custom'?[1,3,5,8]:$('override').value;editBar();render();savePrefs()}
+ for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close()
+ $('write').onclick=()=>{pause();beat=-1;bar=0;fillEditor();$('chartError').textContent='';$('editor').showModal()}
+ $('chartForm').onsubmit=e=>{e.preventDefault();try{useChart();$('editor').close()}catch(error){$('chartError').textContent=error.message}}
+ $('saveLine').onclick=()=>{
+ try{
+ useChart();const l=lineData()
+ if(pref().lines.length>=500)throw Error("Line storage full. Export a backup first.")
+ if(!pref().lines.some(x=>JSON.stringify(l)===JSON.stringify(x)))pref().lines.push(l)
+ save();$('chartError').textContent='Saved. Open Saved lines to play it again.'
+ }catch(error){$('chartError').textContent=error.message}
+ }
+ $('saved').onclick=()=>{
+ pause();$('lineList').replaceChildren(...pref().lines.map(l=>{
+ const b=document.createElement('button');b.textContent=l.chords+' · '+figureNames[l.figure]
+ b.onclick=()=>{studyChange(()=>{
+ chart=parseChart(l.chords);edits=JSON.parse(JSON.stringify(l.edits));$('figure').value=l.figure
+ $('song').selectedIndex=songs.length-1;$('keyOf').selectedIndex=cursor=0
+ });$('lines').close();savePrefs()}
+ return b
+ }))
+ if(!pref().lines.length)$('lineList').textContent='Use Edit chords → Save line to keep a progression here.'
+ $('lines').showModal()
+ }
+ $('exportLines').onclick=()=>{
+ const a=document.createElement('a'),data={bass:{lines:prefs.bass.lines},guitar:{lines:prefs.guitar.lines}}
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='fret-lab-lines.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+ }
+ $('importLines').onclick=()=>$('backupFile').click()
+ $('backupFile').onchange=async()=>{
+ const f=$('backupFile').files[0];if(!f)return
+ try{if(f.size>2000000)throw Error();const n=addLines(JSON.parse(await f.text()));save();$('backupStatus').textContent=n+' lines added.'}
+ catch{$('backupStatus').textContent='Unrecognized backup. No lines added.'}
+ $('backupFile').value=''
+ }
+ $('hearWhy').onclick=()=>{pause();audio();const now=ctx.currentTime;resolved.forEach((m,i)=>tone(m,'manual',.52,'bass',now+i*.55))}
+ $('timer').onclick=()=>{$('startTimer').textContent=endTime?'Restart':'Start';$('timerBox').showModal()}
+ $('startTimer').onclick=()=>{endTime=Date.now()+Math.round(Math.min(120,Math.max(1,+$('minutes').value||5)))*60000;$('timerBox').close();$('notice').textContent='';countdownTimer()}
+ $('stopTimer').onclick=()=>{endTime=0;countdownTimer();$('timerBox').close();$('notice').textContent=''}
+ setInterval(()=>{if(endTime)countdownTimer()},500)
+ $('drums').oninput=mix
+ if('serviceWorker' in navigator&&(location.hostname.endsWith('.github.io')||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineInfo').textContent='Offline copy ready in this browser.'}).catch(()=>{})
+ }
+ if(!location.hash&&prefs.last)history.replaceState(null,'','#'+prefs.last+'/'+prefs[prefs.last].tab)
+ window.onhashchange=route;route()
+ document.addEventListener('change',savePrefs)
+ document.addEventListener('click',savePrefs)
+ window.addEventListener('pagehide',savePrefs)
+}

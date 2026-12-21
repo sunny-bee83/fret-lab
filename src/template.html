@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fret Lab</title><meta name="description" content="Practise bass and guitar with an interactive fretboard, circle of fifths, triads, inversions, scales and modes."><meta name="theme-color" content="#fbfaf7"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNyIgcj0iMTYiIGZpbGw9IiNlOWE3MmEiLz48cGF0aCBkPSJNMCAxM2gzNk0wIDE5aDM2TTAgMjVoMzZNMCAzMWgzNiIgc3Ryb2tlPSIjMTIxMjEwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fret Lab</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#172637;font:16px system-ui,sans-serif;--green:#007d72;--line:#dfe5eb}header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1120px,94%);margin:auto}nav,.row,.tools,.mid,button,.item{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:68px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750}.brand svg{width:36px;height:36px}button,select,input{font:inherit;color:inherit}button,select{background:white;border:1px solid var(--line);border-radius:10px;padding:0 14px;height:41px;cursor:pointer;font-size:14px;font-weight:550;justify-content:center}button:hover,select:hover{background:#f0f6f7}button svg{width:19px;height:19px}button.flat{background:transparent;border:none;padding:0 7px}.flat:hover{color:var(--green)}h1{font-size:clamp(25px,3vw,34px);margin:0;letter-spacing:-1.3px;font-weight:680}h2{font-size:20px;margin:0;letter-spacing:-.6px}.heading{margin:26px 0 20px}.grid{display:grid;grid-template-columns:42fr 58fr;gap:20px}section,dialog{border:1px solid var(--line);background:white;border-radius:20px;padding:24px;box-shadow:0 3px 6px #273e5005;color:inherit}.wheel{display:grid;place-items:center;position:relative;padding:18px;background:linear-gradient(145deg,#fff,#fbfefd)}#circle{width:100%;max-width:390px;display:block}g[role]{cursor:pointer}g[role]:focus{outline:none}g[role]:focus-visible path{stroke:#193040;stroke-width:2}svg text{font-family:inherit;user-select:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields label,.small{color:#536174;font-size:14px;font-weight:540}select{display:block;width:100%;margin-top:7px;height:45px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23536174' stroke-width='1.7'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center!important;padding-right:32px;font-size:16px;color:#172637}.panel{display:flex;flex-direction:column;justify-content:center;gap:20px}.strip{display:flex;gap:10px;margin-top:11px}.tile{flex:1;height:82px;border-radius:12px;display:grid;align-content:center;text-align:center;gap:1px;border:2px solid transparent}.tile b{font-size:25px;font-weight:650}.tile span{font-size:15px;font-weight:550}.on{border-color:currentColor}.player{border-top:1px solid var(--line);padding-top:18px}.mid{justify-content:center;gap:5px}#play{width:54px;height:54px;border-radius:50%;background:var(--green);color:white;border:none}#play:hover{background:#00645b}.tempo{border:1px solid var(--line);border-radius:10px;gap:0;font-size:14px}.tempo input{width:40px;height:38px;appearance:textfield;border:0;text-align:center;font-size:16px;font-weight:600}.tempo input::-webkit-inner-spin-button{appearance:none}.tempo span{font-size:12px;color:#556678;margin-right:5px}button[aria-pressed=true]{background:#e0f5ef;color:#006c60;border-color:#b8e5dc}.switch:after{content:'';width:31px;height:18px;background:radial-gradient(circle at 9px,#fff 6px,transparent 7px),#9ba8b5;border-radius:12px}.switch[aria-pressed=true]:after{background:radial-gradient(circle at 22px,#fff 6px,transparent 7px),var(--green)}.switch{border:none!important;background:none!important;padding:0}
 .board{margin:20px 0 35px;padding-bottom:18px}.tools{flex-wrap:wrap}.tools button{height:34px;padding:0 12px;border-radius:20px}.scroll{overflow:auto;padding:15px 0 5px}.neck{min-width:640px;display:grid;grid-template-columns:35px repeat(13,1fr);text-align:center;align-items:center;font-size:14px;color:#556477}.cell{position:relative;width:100%;height:36px;border:none;border-radius:0;background:linear-gradient(#bac5cd,#bac5cd) center/100% var(--th) no-repeat;border-right:1px solid #cad4dc;padding:0}.cell:hover{background:#eff5f5}.cell.open{border-right:3px solid #82919e}.cell i{border-radius:50%;font:600 14px/30px system-ui;min-width:30px;padding:0 3px}.cell:active i,.cell.hit i{outline:2px solid currentColor;outline-offset:2px}.num{padding:8px 0 0;font-size:13px}.tab{min-width:0;grid-template-columns:35px repeat(4,1fr)}.tab .cell{cursor:auto;border:0}.tab i{background:white}.tab .hit{color:var(--green)}dialog{width:min(420px,94%);line-height:1.55}dialog::backdrop{background:#122b4055}.item{justify-content:space-between;margin:18px 0}input{accent-color:var(--green)}[hidden]{display:none!important}p{color:#46566a}#status{color:var(--green);font-weight:600}.panel .small{display:flex;gap:6px;align-items:center}.toggle{display:flex;gap:8px;align-items:center;font-size:14px}.toggle input{width:17px;height:17px}
@@ -127,67 +127,74 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 @media(max-width:540px){#navTools{gap:1px}#focusToggle{font-size:13px;padding:0 7px;height:34px}#focusToggle svg{display:none}.focused #focusToggle{font-size:14px;padding:0 10px}#focusTitle strong{font-size:21px}#focusTitle small{font-size:12px}.focused #demo{font-size:0;gap:5px}.focused #demo:before{content:'Demo';font-size:13px}.focused .player{gap:5px}.focused #notes .tile b{font-size:15px}.focused #notes .tile{height:52px}.focused .player>.mid:not(.tempo) button.flat{padding:0 4px}.focused .tempo input{width:34px}.focused .tempo span{font-size:11px;margin-right:0}}
 @media(max-width:365px){.brand{font-size:16px}.brand svg{width:24px}.focused #demo:before{font-size:11px}.focused .tempo span{display:none}#navTools .flat{padding:0 4px}}
 /* THEME */
+/* ESSENTIAL */
 </style>
 <header><nav><a href="#home" class="brand mid"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="17" cy="17" r="16" fill="var(--gold)"/><path d="M0 13h36M0 19h36M0 25h36M0 31h36" stroke="var(--ink)" stroke-width="3"/></svg>Fret Lab</a><div class="mid" id="navTools" hidden><a id="switcher" href="#home" title="Switch instrument"></a><button id="focusToggle" title="Focus mode (F)" aria-keyshortcuts="f" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Focus</span></button><button class="flat" id="audioSettings" aria-label="Sound settings" data-icon="sound">Sound</button><button class="flat" id="help" data-icon="help" aria-label="Practice guide"><span class="hideMobile">Guide</span></button></div></nav></header>
-<div id="home"><h1>Fret Lab</h1><h2>Choose your instrument</h2><div class="choices"><a href="#bass/circle" class="print bass"><strong>Bass</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i></span></a><a href="#guitar/circle" class="print guitar"><strong>Guitar</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i><i></i><i></i></span></a></div></div><main hidden><div class="row heading"><div id="practice"><a id="circleLink">Circle of fifths</a><a id="scaleLink">Scales &amp; modes</a></div><button class="flat" id="reset" aria-label="Reset" data-icon="reset">Reset</button></div>
-<div id="scaleNav" hidden><div class="mid" id="lessons"><button>Explore</button><button>Compare</button><button>Practise</button></div><span id="lessonHint"></span></div>
-<div class="grid"><section class="wheel"><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
-<section class="panel"><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
+<div id="home"><h1>Fret Lab</h1><h2>Choose your instrument</h2><div class="choices"><a href="#bass/circle" class="print bass"><strong>Bass</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i></span></a><a href="#guitar/circle" class="print guitar"><strong>Guitar</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i><i></i><i></i></span></a></div></div><main hidden><div class="row heading"><div id="practice"><a id="scaleLink">Scales &amp; Modes</a><a id="circleLink">Arpeggios</a><a id="studyLink">Harmony</a></div><button id="timer">Timer</button></div>
+<div id="notice" role="status"></div>
+<div id="scaleNav" hidden><div id="lessons" class="mid"><button>Explore</button><button>Compare</button></div><select id="comparison" aria-label="Compare modes"><option>Relative modes</option><option>Parallel modes</option></select><span id="lessonHint"></span></div>
+<div class="grid"><section id="coach" hidden>
+<div class="pair"><label>Progression<select id="song"></select></label><label>Key<select id="keyOf"></select></label></div>
+<div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
+</section><section class="wheel"><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+<section class="panel">
+<div id="now" class="row"><h2 id="barName"></h2><span id="barInfo"></span></div>
+<div class="fields" id="study" hidden><label>Exercise<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
 <div class="fields" id="scaleFields" hidden>
 <label><span id="rootTitle">Parent key</span><select id="scaleKey"></select></label>
 <label id="modeLabel">Scale / mode<select id="mode"></select></label>
-<label>Next up<select id="cycle"></select></label>
-<label>Sound<select id="backing"><option>Scale only</option><option>Chord first</option><option>Root drone</option><option>Chords throughout</option></select></label>
+
+
 <label>Direction<select id="order"><option>Ascending</option><option>Descending</option><option>Up &amp; down</option></select></label>
 <label>Exercise<select id="drill"><option>Full scale</option><option>Triad</option><option>Seventh arpeggio</option><option>Colour tones</option><option>Thirds</option><option>Groups of 4</option></select></label>
-<label class="toggle"><input type="checkbox" id="echo">Listen and repeat</label>
+
 </div>
 <div class="fields" id="chordFields">
 
-<label>Chord quality<select id="quality"><option>Major</option><option>Minor</option><option>Major 7</option><option>Minor 7</option><option>Dominant 7</option><option>Diminished</option><option>Half-dim 7</option></select></label>
-<label>Direction<select id="direction"><option>Descending fifths</option><option>Ascending fifths</option></select></label>
+<label>Chord quality<select id="quality"><option>Major</option><option>Minor</option><option>Major 7</option><option>Minor 7</option><option>Dominant 7</option><option>Diminished</option><option>Half-dim 7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
+
 <label>Exercise<select id="exercise"></select></label></div>
-<div id="phrase"><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div></div>
+<div id="qualities" hidden></div><div id="phrase"><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div></div>
 <div class="row player"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button></div>
 <div class="mid"><button id="prev" class="flat" aria-label="Previous chord" data-icon="prev"></button><button id="play" aria-label="Play"></button><button id="next" class="flat" aria-label="Next chord" data-icon="next"></button></div>
-<button class="switch" id="demo" aria-pressed="true">Bass demo</button></div></section></div>
-<section class="board"><div class="row"><h2>Practice view</h2><button id="showViews" aria-controls="views" aria-expanded="false">Display</button><div class="tools" id="views"><button aria-pressed="true">Degrees</button><button aria-pressed="true">Notes</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">Tab</button><button aria-pressed="true">Notation</button><button aria-pressed="true" id="colours">Colour</button></div></div>
+<button class="switch" id="demo" aria-pressed="true">Bass demo</button></div><details id="insight"><summary>Why?</summary><p id="why"></p><button id="hearWhy">Hear the change</button></details></section></div>
+<section class="board"><div class="row"><h2>Instrument</h2><button id="showViews" aria-controls="views" aria-expanded="false">Display</button><div class="tools" id="views"><button aria-pressed="true">Degrees</button><button aria-pressed="true">Notes</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">Tab</button><button aria-pressed="true">Notation</button><button aria-pressed="true" id="colours">Colour</button></div></div>
 <div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="true">Shape</button><button id="allView" aria-pressed="false">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option></select></label>
 </div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
 <div id="systems"></div><template id="musicTemplate"><div class="notation"><h2 style="margin-top:15px" class="clefName">Bass clef</h2>
 <div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
 <div class="tabs"><h2 style="margin-top:15px">Tablature</h2><div class="scroll"><div class="neck tab"></div></div></div></template></section></main>
+<!-- OPTIONS -->
 <dialog id="sound"><div class="row"><h2>Sound & playback</h2><button class="flat" aria-label="Close">✕</button></div>
-<label class="item">Piano<input type="range" id="piano" value="65"></label><label class="item"><span id="demoLabel">Bass demo</span><input type="range" id="bass" value="70"></label><label class="item">Metronome<input type="range" id="click" value="0"></label>
+<label class="item">Backing<select id="groove"><option>Piano</option><option>Jazz swing</option><option>Straight 8ths</option></select></label><label class="item">Next up<select id="cycle"></select></label><label class="item">Scale sound<select id="backing"><option>Scale only</option><option>Chord first</option><option>Root drone</option><option>Chords throughout</option></select></label><label class="item">Circle direction<select id="direction"><option>Descending fifths</option><option>Ascending fifths</option></select></label><label class="toggle"><input type="checkbox" id="echo">Listen and repeat</label><label class="item">Drums<input type="range" id="drums" value="50"></label><label class="item">Piano<input type="range" id="piano" value="65"></label><label class="item"><span id="demoLabel">Bass demo</span><input type="range" id="bass" value="70"></label><label class="item">Metronome<input type="range" id="click" value="0"></label>
 <label class="item">Bars per shape<select style="width:90px" id="bars"><option>1</option><option>2</option><option>4</option></select></label>
 <label class="toggle"><input type="checkbox" id="count"> Four-beat count-in</label><label class="toggle"><input type="checkbox" id="loop"> Repeat current chord</label></dialog>
 <dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
-<div class="legend" id="legend"></div><p>Flats use a lighter shade. Sharps use a darker shade. Switch off Colour in Practice view to practise without colour cues. A black outline marks playback. Underlines mark changed notes.</p><p>Choose your views, then press F or tap Focus to hide setup. Press Escape or tap Exit focus to return. Playback continues while you switch.</p><p>Tap the instrument name to switch. In Explore, choose a parent key and select a mode. Compare keeps the root steady and highlights changes in amber. Tap any note tile to hear it. Shape shows the positions used in the tab. The outline marks the first note. The line connects pitches from low to high. Follow the tiles for playing order. All frets shows alternative positions. The scale repeats until you choose to move by fifths. Up &amp; down repeats the octave on the downbeat. Jazz melodic minor uses the same notes both ways.</p><p>Chord first plays a single bar before the scale. Listen and repeat gives you the same number of bars to answer. A soft pulse keeps time on your turn when the metronome is off. The Piano slider also controls the root drone.</p><p>Fret area keeps the tab close to the chosen frets. Colour tones highlight the characteristic notes of a mode. Thirds and groups stay inside one octave. All modes follows the rows, changing key at the end if you choose a fifth.</p><p>The three rings share a major key. From the outside in, C major lines up with its relative minor (Am) and its seventh-degree diminished triad (B°). Choose a chord directly or change quality to stay in the same column. Each ring travels in fifths.</p>
-<p>The staff shows one quarter note per beat. Both instruments sound one octave below the written pitch. Accidentals last for the bar in the same octave. The notes line up with the tab below.</p>
-<p>Press play or use the space bar. Each tile lasts one beat in 4/4. In Circle of fifths, tap any chord to start there. The piano plays it at the start of each bar.</p>
-<p>Listen once, then turn off the demo and play along. Hide any of the five views to test yourself. Tap a fret to hear it. Tab shows one suggested fingering in standard tuning, E–A–D–G for bass or E–A–D–G–B–E for guitar.</p>
-<p>Pick a single inversion to take it around the circle. All inversions plays root position, first and second inversion on each chord. The last beat repeats the starting note an octave higher.</p>
-<p>Seventh exercises use major 7, minor 7 dominant 7 or half-diminished 7. Selecting one upgrades a plain triad to its matching seventh chord.</p>
-<!-- RESEARCH --><button id="download">Save offline HTML</button></dialog>
+<p>Tap a chord on the circle, a mode in Compare or a bar in Harmony. Press Space to play. Switch the demo off to play along. Press F for Focus and Escape to return.</p>
+<p>Open Sound for backing, loop, count-in and direction. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
+<div class="legend" id="legend"></div><p>Harmony → Edit chords lets you write and save your own lines. Your lines and preferences stay in this browser.</p>
+<details><summary>Transfer saved lines</summary><p>Import adds lines from this or an earlier version. It leaves existing lines and older practice records untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p></details>
+<p id="offlineInfo">Download one file to practise offline. Export lines separately before changing sites.</p><button id="download">Save offline HTML</button></dialog>
 <script>
 const source='<!doctype html>'+document.documentElement.outerHTML.split('<script>')[0];
 const $=id=>document.getElementById(id),icons={sound:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8zM13 14h4v6h-4z',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',prev:'M5 5v14M19 5L8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',play:'M6 4l13 8-13 8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z'};
 function icon(k){return '<svg viewBox="0 0 24 24" fill="'+(['play','pause','prev','next'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'}
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
 const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),patterns=[
-['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Root + fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Root + octave',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
+['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Hear the fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Roots & octaves',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
 patterns.forEach(([n])=>$('exercise').add(new Option(n)))
 const idx=id=>$(id).selectedIndex,pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>pressed(views[i]),tuning=[43,38,33,28];
 /* PALETTE */
 let pos=0,shape=0,bar=0,beat=-1,running=false,countdown=0;
-const dir=()=>idx('direction')?1:-1,qual=()=>idx('quality'),ex=()=>idx('exercise');
+let triadIndex=0;const four=()=>idx('quality')===8,triads=[0,9,8,7];
+const dir=()=>idx('direction')?1:-1,qual=()=>four()?triads[triadIndex]:idx('quality'),ex=()=>idx('exercise');
 const rings=[keys,'A E B F♯ C♯ G♯ D♯ B♭ F C G D'.split(' '),'B F♯ C♯ G♯ D♯ A♯ E♯ C G D A E'.split(' ')];
-const ring=q=>[0,1,0,1,0,2,2][q],pitch=(i,q)=>(7*i+[0,9,11][ring(q)])%12;
-const symbol=(i,q=qual())=>rings[ring(q)][i]+['','m','maj7','m7','7','°','ø7'][q];
+const ring=q=>[0,1,0,1,0,2,2,0,0,0][q],pitch=(i,q)=>(7*i+[0,9,11][ring(q)])%12;
+const symbol=(i,q=qual())=>rings[ring(q)][i]+['','m','maj7','m7','7','°','ø7','+','°','m'][q];
 const seventh=q=>[2,3,4,6].includes(q);
-function intervals(q){return [0,q===1||q===3||q>=5?3:4,q>=5?6:7,...(seventh(q)?[q===2?11:10]:[])]}
+function intervals(q){return [0,q===1||q===3||q===5||q===6||q===8||q===9?3:4,q===7?8:q===9?7:q>=5?6:7,...(seventh(q)?[q===2?11:10]:[])]}
 function music(i,q,e,s){
- const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return compactShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1]))
+ const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return compactShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1].map(d=>q===7&&d===12&&pc===3&&!guitar?5:d)))
 }
 function compactShape(notes){
  if(!notes.length)return notes
@@ -222,8 +229,8 @@ function sequence(pc,keyName,steps,pat){
  })
 }
 let guitar=false,scales=false,tonic=0;
-const modes=['Ionian','Dorian','Phrygian','Lydian','Mixolydian','Aeolian','Locrian','Harmonic minor','Melodic minor'];
-const modeSteps=[[0,2,4,5,7,9,11],[0,2,3,5,7,9,10],[0,1,3,5,7,8,10],[0,2,4,6,7,9,11],[0,2,4,5,7,9,10],[0,2,3,5,7,8,10],[0,1,3,5,6,8,10],[0,2,3,5,7,8,11],[0,2,3,5,7,9,11]];
+const modes=['Ionian','Dorian','Phrygian','Lydian','Mixolydian','Aeolian','Locrian','Harmonic minor','Melodic minor','Major pentatonic','Minor pentatonic','Blues'];
+const modeSteps=[[0,2,4,5,7,9,11],[0,2,3,5,7,9,10],[0,1,3,5,7,8,10],[0,2,4,6,7,9,11],[0,2,4,5,7,9,10],[0,2,3,5,7,8,10],[0,1,3,5,6,8,10],[0,2,3,5,7,8,11],[0,2,3,5,7,9,11],[0,2,4,5,7,9,11],[0,2,3,5,7,8,10],[0,2,3,5,7,8,10]];
 const scaleKeys='C D♭ D E♭ E F F♯ G A♭ A B♭ B'.split(' ');
 function scaleRun(pc,mode,order){
  const up=[1,2,3,4,5,6,7,8],down=up.slice().reverse();
@@ -231,7 +238,7 @@ function scaleRun(pc,mode,order){
 }
 let lesson=0,parentKey=0,previous=0,stage='demo',leadBeat=0;
 const bright=[3,0,4,1,5,2,6],roman=['I','ii','iii','IV','V','vi','vii°'];
-const qualityName=['maj7','m7','m7','maj7','7','m7','ø7','m(maj7)','m(maj7)'];
+const qualityName=['maj7','m7','m7','maj7','7','m7','ø7','m(maj7)','m(maj7)','6','m7','m7'];
 const major=modeSteps[0],degrees=[1,2,3,4,5,6,7];
 function relative(pc,m){
  const spelled=sequence(pc,scaleKeys[pc],major,degrees);
@@ -239,6 +246,11 @@ function relative(pc,m){
 }
 function rootFor(m){return lesson===0?relative(parentKey,m):{pc:tonic,label:scaleKeys[tonic]}}
 function patternFor(m,drill,order){
+ if(m>=9){
+ const scale=[[1,2,3,5,6,8],[1,3,4,5,7,8],[1,3,4,0,5,7,8]][m-9]
+ const up=drill===0?scale:drill===1?[1,3,5,8]:drill===2?[1,3,5,m===9?6:7]:drill===3?[[1,2,3,6],[1,3,4,7],[4,0,5,7]][m-9]:drill===4?scale.slice(0,-2).flatMap((n,i)=>[n,scale[i+2]]):scale.slice(0,-3).flatMap((n,i)=>scale.slice(i,i+4))
+ return order===2?up.concat([...up].reverse()):order?[...up].reverse():up
+ }
  const up=[[1,2,3,4,5,6,7,8],[1,3,5,8],[1,3,5,7],
  [[1,3,5,7],[1,3,5,6],[1,2,3,1],[1,3,4,5],[1,3,5,7],[1,3,5,6],[1,3,5,1],[1,5,6,7],[1,3,6,7]][m],
  [1,3,2,4,3,5,4,6,5,7,6,8],[1,2,3,4,2,3,4,5,3,4,5,6,4,5,6,7,5,6,7,8]][drill]
@@ -246,7 +258,11 @@ function patternFor(m,drill,order){
  return order===2?up.concat(down):order?down:up
 }
 function lineFor(pc,name,mode,pat,zone){
- const notes=sequence(pc,name,modeSteps[mode],pat)
+ const notes=sequence(pc,name,modeSteps[mode],pat.map(d=>d||5))
+ if(mode===11&&pat.includes(0)){
+ const blue=sequence(pc,name,[0,2,3,5,6,8,10],[5])[0]
+ pat.forEach((d,i)=>{if(!d)notes[i]={...blue}})
+ }
  if(!zone)return compactShape(notes);
  const lo=(zone-1)*4,hi=lo+7;
  const root=tuning.at(-1)+(pc-tuning.at(-1)%12+12)%12;
@@ -281,14 +297,15 @@ const current=()=>scales?run().slice(bar*4,bar*4+4):music(pos,qual(),ex(),shape)
 function changed(d){return lesson===1&&modeSteps[previous][(d-1)%7]!==modeSteps[idx('mode')][(d-1)%7]}
 function setLesson(l){
  let mode=idx('mode');
- if(l!==2&&mode>=7)mode=0;
+ if(l!==2&&mode>=7)mode=mode===9?0:5;
  if(l===0&&lesson!==0)parentKey=(tonic-major[mode]+12)%12;
  lesson=l;$('mode').selectedIndex=mode;
  previous=mode===0?3:bright[(bright.indexOf(mode)+6)%7];
  $('modeLabel').hidden=l!==2;
  $('rootTitle').textContent=l===0?'Parent key':'Root';
- $('lessonHint').textContent=['Same seven notes. Change which note feels like home.','Keep one root. Listen for the notes that change.','Tap any note to hear it.'][l];
- Array.from($('lessons').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===l));
+ $('lessonHint').textContent=['Same notes, different roots.','Same root, different notes.',''][l];
+ Array.from($('lessons').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===(l===2?0:1)));
+ $('comparison').hidden=l===2;if(l!==2)$('comparison').selectedIndex=l;
  $('cycle').replaceChildren(...(l===2?['Repeat root','Up a fifth','Down a fifth']:['Repeat mode','All modes','All, then +5th','All, then −5th']).map(n=>new Option(n)));
  $('scaleKey').replaceChildren(...scaleKeys.map(k=>new Option(k+(l===0?' major':''))));
  $('prev').ariaLabel=l===2?'Previous root':'Previous mode';$('next').ariaLabel=l===2?'Next root':'Next mode';
@@ -296,7 +313,8 @@ function setLesson(l){
 function displayScale(){
  const mode=idx('mode'),r=rootFor(mode),steps=modeSteps[mode],ns=run();
  tonic=r.pc;$('scaleKey').selectedIndex=lesson===0?parentKey:tonic;
- $('modeName').textContent=r.label+' '+modes[mode];
+ $('drill').options[2].text=mode===9?'Sixth arpeggio':'Seventh arpeggio';
+ $('modeName').textContent=r.label+' '+(mode===0?'Major':mode===5?'Natural minor':modes[mode]);
  $('modeChord').textContent='Chord · '+r.label+qualityName[mode];
  $('scaleHeading').textContent=lesson===0?scaleKeys[parentKey]+' major · Relative modes':lesson===1?r.label+' · Parallel modes':'Your pattern';
  $('scaleRows').hidden=lesson===2;document.querySelector('.grid').classList.toggle('solo',lesson===2);
@@ -314,21 +332,24 @@ function displayScale(){
  }
  $('formula').textContent=hint;
 }
+/* HARMONY */
 function wheel(){
  const xy=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].join(' ');let html='';
  const active=ring(qual()),next=(pos+dir()+12)%12;
 
  for(let row=0;row<3;row++){
- const q=active===row?qual():[0,1,5][row],outer=[198,151,108][row],inner=[152,109,68][row];
+ const q=active===row?(four()?0:qual()):[0,1,5][row],outer=[198,151,108][row],inner=[152,109,68][row];
  for(let i=0;i<12;i++){
  const a=i*Math.PI/6,b=a-.260,c=a+.260,sel=i===pos&&active===row,label=symbol(i,q);
  const [ringColor,ink]=paint(rings[row][i],!show(5));
  const fill=sel?ringColor:'#fbfaf7',type=sel?ink:'#121210';
- const dot=xy((outer+inner)/2+13,a)
- const size=Math.min([20,17,15][row],(outer+inner)*.38/label.length);
- html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+label+'</text></g>'
+ const root=rings[row][i],suffix=label.slice(root.length)
+ const split=['maj7','m7','ø7'].includes(suffix)
+ const size=split?[16,15,14][row]:Math.min([20,17,15][row],label.length>2?14:19)
+ const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?11:12)+'">'+suffix+'</tspan>':label
+ html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
  }}
- $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text><text y="36" font-size="14" fill="#121210">Next · '+symbol(next)+'</text></g>';
+ $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text><text y="36" font-size="14" fill="#121210">Next · '+(four()?symbol(pos,triads[(triadIndex+1)%4]):symbol(next))+'</text></g>';
 }
 function notation(ns,staff,offset){
  const seen=new Set();
@@ -360,7 +381,7 @@ function renderNeck(ns){
  const first=shaped?Math.max(0,Math.min(...frets)-1):0;
  const last=shaped?Math.min(15,Math.max(first+5,Math.max(...frets)+1)):Math.max(z===3?15:12,...frets);
  const cols=last-first+1;
- const tones=scales?buildLine(degrees):!ns.length?music(pos,qual(),seventh(qual())?14:0,0):ns;
+ const tones=scales?buildLine(patternFor(idx('mode'),0,0)):!ns.length?music(pos,qual(),seventh(qual())?14:0,0):ns;
  let neck='';
  tuning.forEach((t,r)=>{
  const str=(guitar?'eBGDAE':'GDAE')[r];neck+='<b>'+str+'</b>';
@@ -387,7 +408,7 @@ function scores(ns){
  if(area.hidden)return;
  for(let offset=0;offset<ns.length;offset+=8){
  const group=ns.slice(offset,offset+8), block=document.createElement('div');
- block.className='system';block.style.setProperty('--beats',8>ns.length?4:8);
+ block.className='system';block.style.setProperty('--beats',group.length);
  block.style.setProperty('--systemMin',35+Math.min(8,ns.length)*(show(4)?28:24)+'px');
  block.innerHTML=$('musicTemplate').innerHTML;
  const treble=block.querySelector('.treble');
@@ -404,6 +425,7 @@ function scores(ns){
  area.append(block)
  }
 }
+/* UI */
 function render(){
  document.body.classList.toggle('mono',!show(5));
 
@@ -413,30 +435,34 @@ function render(){
  const short={2:'Up / down',6:'1 + 5',7:'1 + 3',8:'1 + 8',9:'Root pos.',10:'1st inv.',11:'2nd inv.',12:'All inv.',13:'1–3–7–3',14:'7th up',15:'7th down',16:'3–7–3–7',17:'1–2–3–5',18:'1–3–5–1',19:'1–5–8–3',21:'Chords'};
  Array.from($('exercise').options).forEach((o,i)=>o.text=compact&&short[i]?short[i]:patterns[i][0]);
 
- if(scales)displayScale();else wheel();const ns=scales?run():current(),only=!ns.length;
- $('pattern').textContent=!scales&&ex()===12?patterns[9+shape][0]:only?'Piano accompaniment':'';
+ if(scales)displayScale();else if(!studying)wheel()
+ displayMusic()
+ const ns=studying?item().notes:scales?run():current(),only=!ns.length;
+ $('pattern').textContent=studying?'':!scales&&ex()===12?patterns[9+shape][0]:only?'Piano accompaniment':'';
  const count=ns.length||4;
  $('notes').style.setProperty('--count',Math.min(count,8));
- $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i],hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+n.name+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
+ $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i];
+ const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+n.name+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
  $('fret').hidden=!show(2);
- renderNeck(ns);scores(ns);updateFocusTitle();highlight()
+ renderNeck(ns);scores(ns)
+ updateFocusTitle();highlight()
 }
 function highlight(){
  const step=beat<0?-1:(scales?bar*4:0)+beat;
  $('status').textContent=countdown?'Count in · '+countdown:scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
  [...$('notes').children].forEach((c,i)=>c.classList.toggle('on',i===step));
  document.querySelectorAll('.hit').forEach(c=>c.classList.remove('hit'));if(step>=0)document.querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
- $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':'Play')
+ $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':studying?'Start playback':'Play')
 }
 let ctx,buses={},timer,due=0,remaining=0;
 function audio(){
- if(!ctx){ctx=new AudioContext();for(let id of ['piano','bass','click','manual']){let g=buses[id]=ctx.createGain();g.connect(ctx.destination)}mix()}
+ if(!ctx){ctx=new AudioContext();for(let id of ['piano','bass','click','manual','drums']){let g=buses[id]=ctx.createGain();g.connect(ctx.destination)}mix()}
  if(ctx.state==='suspended')ctx.resume()
 }
 function mix(){if(ctx)for(let id of Object.keys(buses))buses[id].gain.setTargetAtTime(id==='manual'?.65:id==='bass'&&!pressed($('demo'))?0:+$(id).value/100,ctx.currentTime,.01)}
-function tone(m,id,duration,kind=id){
- const t=ctx.currentTime,f=440*2**((m-69)/12),parts=kind==='piano'?[.105,.054,.027,.012,.009]:kind==='bass'&&guitar?[.23,.095,.066,.043,.025,.016]:kind==='bass'?[.29,.13,.059,.025]:[.24];
- parts.forEach((amp,j)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*(j+1)*(1+j*j*.00009);o.connect(g);g.connect(buses[id]);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.04,duration/(1+j*.45)));o.start(t);o.stop(t+duration+.02)})
+function tone(m,id,duration,kind=id,t=ctx.currentTime,strength=1){
+ const f=440*2**((m-69)/12),parts=kind==='piano'?[.105,.054,.027,.012,.009]:kind==='bass'&&guitar?[.23,.095,.066,.043,.025,.016]:kind==='bass'?[.29,.13,.059,.025]:[.24];
+ parts.forEach((amp,j)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*(j+1)*(1+j*j*.00009);o.connect(g);g.connect(buses[id]);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp*strength,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.04,duration/(1+j*.45)));o.start(t);o.stop(t+duration+.02)})
 }
 function silence(){if(ctx){stopDrone();Object.values(buses).forEach(g=>g.disconnect());ctx.close();ctx=null}}
 function move(n,automatic=false){
@@ -451,7 +477,7 @@ function move(n,automatic=false){
  if(lesson===0)parentKey=(parentKey+step)%12;else tonic=(tonic+step)%12
  }
  }
- }else pos=(pos+n*dir()+12)%12;
+ }else if(four())triadIndex=(triadIndex+n+4)%4;else pos=(pos+n*dir()+12)%12;
  shape=bar=0;beat=-1
 }
 let drone=null;
@@ -467,7 +493,7 @@ function startDrone(){
 }
 function beginScale(){stage=idx('backing')===1?'intro':'demo';leadBeat=0;beat=-1;bar=0}
 function scaleTick(sec){
- if(stage!=='intro'&&beat===3){
+ if(stage!=='intro'&&(beat===3||bar*4+beat+1>=run().length)){
  beat=-1;bar++;
  if(bar>=run().length/4){
  bar=0;
@@ -477,7 +503,7 @@ function scaleTick(sec){
  }
  const sound=idx('backing');
  if(sound===2)startDrone()
- const chord=()=>[0,2,4,6].forEach(j=>tone(48+tonic+modeSteps[idx('mode')][j],'piano',sec*3.9))
+ const chord=()=>[0,2,4,6].forEach(j=>tone(48+tonic+(idx('mode')===9&&j===6?9:modeSteps[idx('mode')][j]),'piano',sec*3.9))
  if(stage==='intro'){
  if(leadBeat===0)chord();
  tone(leadBeat?84:91,'click',.07);leadBeat++;highlight();if(leadBeat===4)stage='demo';return
@@ -492,20 +518,22 @@ function tick(){
  if(!running)return;
  const sec=60/tempo();
  if(remaining){countdown=remaining--;tone(countdown===4?91:84,'manual',.08,'click');highlight()}
- else if(scales){countdown=0;scaleTick(sec)}else{
+ else if(studying){if(!studyTick(sec))return}else if(scales){countdown=0;scaleTick(sec)}else{
  countdown=0;
  if(++beat===4){beat=0;if(++bar>=+$('bars').value){bar=0;if(ex()!==12||++shape===3){shape=0;if(!$('loop').checked){move(1);beat=0}}}render()}
  if(beat===0){let root=48+pitch(pos,qual());intervals(qual()).forEach(v=>tone(root+v,'piano',sec*4))}
  let n=current()[beat];if(n)tone(n.m,'bass',sec*1.22);tone(beat?84:91,'click',.07);highlight()
  }
+ if(!countdown&&beat>=0){playBand(beat,sec)}
  due+=sec*1000;if(due<performance.now())due=performance.now()+sec*1000;timer=setTimeout(tick,Math.max(0,due-performance.now()))
 }
 function pause(){clearTimeout(timer);running=false;countdown=0;silence();highlight()}
 function start(){audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;remaining=beat===-1&&$('count').checked?4:0;due=performance.now();tick()}
-function restart(fn){let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
+function restart(fn){if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
 $('play').onclick=()=>running?pause():start()
-$('next').onclick=()=>restart(()=>move(1));$('prev').onclick=()=>restart(()=>move(-1))
+function skip(n){restart(()=>{if(studying)cursor=(cursor+n+chart.length)%chart.length;else move(n)})}
+$('next').onclick=()=>skip(1);$('prev').onclick=()=>skip(-1)
 $('bpm').onchange=()=>$('bpm').value=tempo()
 for(let [id,n] of [['minus',-5],['plus',5]])$(id).onclick=()=>$('bpm').value=Math.max(30,Math.min(200,tempo()+n))
 function toggle(b){b.setAttribute('aria-pressed',!pressed(b))}
@@ -514,9 +542,10 @@ $('showViews').onclick=()=>{const b=$('showViews');b.setAttribute('aria-expanded
 views.forEach(b=>b.onclick=()=>{toggle(b);render()})
 for(let id of ['direction','exercise','quality','bars'])$(id).onchange=()=>restart(()=>{
 
- if(ex()>=13&&ex()<=16&&!seventh(qual())){if(id==='quality')$('exercise').selectedIndex=0;else $('quality').selectedIndex=qual()===5?6:qual()+2}
+ if(id==='quality')triadIndex=0;
+ if(ex()>=13&&ex()<=16&&!seventh(qual())){if(id==='quality')$('exercise').selectedIndex=0;else $('quality').selectedIndex=qual()===5?6:qual()===1?3:2}
 })
-function choose(e){let g=e.target.closest('[data-i]');if(g){pos=+g.dataset.i;$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
+function choose(e){let g=e.target.closest('[data-i]');if(g){pos=+g.dataset.i;if(!four()||+g.dataset.q!==0)$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
 $('circle').onclick=choose;$('circle').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e)}}
 $('neck').onclick=e=>{let b=e.target.closest('[data-m]');if(b){audio();tone(+b.dataset.m,'manual',1,'bass')}}
 for(let id of ['piano','bass','click'])$(id).oninput=mix
@@ -525,10 +554,11 @@ const focusButton=$('focusToggle'),focusHome=focusButton.parentNode;
 const focused=()=>document.body.classList.contains('focused');
 function updateFocusTitle(){
  if(!focused())return
+ if(studying){$('focusName').textContent=chart[cursor].symbol;$('focusInfo').textContent=$('barInfo').textContent;return}
  const title=scales?$('modeName').textContent:symbol(pos);
  const detail=scales?$('drill').value:patterns[ex()===12?9+shape:ex()][0];
  $('focusName').textContent=title;
- $('focusInfo').textContent=detail+(scales?' · '+$('order').value:' · Next '+symbol((pos+dir()+12)%12));
+ $('focusInfo').textContent=detail+(scales?' · '+$('order').value:' · '+$('barInfo').textContent);
 }
 let priorScroll=0;
 function setFocus(on,restore=true){
@@ -557,7 +587,6 @@ document.onkeydown=e=>{
  }
 }
 document.onvisibilitychange=()=>{if(document.hidden&&running)pause()}
-$('reset').onclick=()=>{pause();document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);document.querySelectorAll('input').forEach(i=>{i.value=i.defaultValue;i.checked=false});[...views,$('demo')].forEach(b=>b.setAttribute('aria-pressed',true));$('shapeView').setAttribute('aria-pressed',true);$('allView').setAttribute('aria-pressed',false);parentKey=tonic=pos=shape=bar=0;beat=-1;stage='demo';leadBeat=0;setLesson(lesson);render()}
 window.matchMedia('(max-width:479px)').onchange=render;
 const scriptText=document.currentScript.textContent;
 $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source,'<script>',scriptText,'<\/script></body></html>'],{type:'text/html'}));a.download='Fret-Lab.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -567,7 +596,8 @@ for(let id of ['scaleKey','mode','order','cycle','zone','drill','backing','echo'
  if(id==='scaleKey'){if(lesson===0)parentKey=idx('scaleKey');else tonic=idx('scaleKey')}
  if((id==='echo'&&$('echo').checked)||id==='backing')$('demo').setAttribute('aria-pressed','true')
 })
-$('lessons').onclick=e=>{const b=e.target.closest('button');if(b)restart(()=>setLesson([...$('lessons').children].indexOf(b)))}
+$('lessons').onclick=e=>{const b=e.target.closest('button');if(b)restart(()=>setLesson(b===$('lessons').firstElementChild?2:idx('comparison')))}
+$('comparison').onchange=()=>restart(()=>setLesson(idx('comparison')))
 $('scaleRows').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;restart(()=>{
  const m=+b.dataset.mode;if(idx('mode')!==m)previous=idx('mode');$('mode').selectedIndex=m
 })}
@@ -582,21 +612,30 @@ function route(){
  const [instrument,practice]=location.hash.slice(1).split('/');
  const home=!['bass','guitar'].includes(instrument);
  $('home').hidden=!home;document.querySelector('main').hidden=$('navTools').hidden=home;
- if(home){document.title='Fret Lab';window.scrollTo(0,0);return}
- guitar=instrument==='guitar';scales=practice==='scales';
+ if(home){document.body.classList.remove('mono');document.title='Fret Lab';window.scrollTo(0,0);return}
+ guitar=instrument==='guitar';scales=practice==='scales';studying=['lessons','harmony'].includes(practice)
+ cursor=0;restore()
+ document.body.classList.toggle('training',studying)
+ $('studyLink').href='#'+instrument+'/harmony'
+ $('studyLink').setAttribute('aria-current',studying?'page':'false')
+ $('study').hidden=$('coach').hidden=!studying
+ $('now').hidden=scales;$('insight').open=false
+ for(const id of ['cycle','backing','echo'])$(id).parentNode.hidden=!scales
+ $('direction').parentNode.hidden=scales||studying
+ $('demo').disabled=false
  tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:[43,38,33,28]));
  const title=guitar?'Guitar':'Bass';
  $('switcher').textContent=title+' ▾';$('switcher').setAttribute('aria-label',title+' · Switch instrument');
  $('demo').textContent=$('demoLabel').textContent=title+' demo';
  $('circleLink').href='#'+instrument+'/circle';$('scaleLink').href='#'+instrument+'/scales';
- $('circleLink').setAttribute('aria-current',scales?'false':'page');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
- $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales);$('chordFields').hidden=scales;
+ $('circleLink').setAttribute('aria-current',scales||studying?'false':'page');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
+ $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales||studying);$('chordFields').hidden=scales||studying;
  $('loop').parentNode.hidden=$('bars').parentNode.hidden=scales;
  $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';
  $('scaleNav').hidden=$('nowScale').hidden=!scales;document.querySelector('.grid').classList.toggle('learning',scales);document.querySelector('.grid').classList.toggle('solo',scales&&lesson===2);
  if(scales){$('prev').ariaLabel=lesson===2?'Previous root':'Previous mode';$('next').ariaLabel=lesson===2?'Next root':'Next mode'}
- document.body.classList.toggle('mono',!show(5));document.title=title+' · '+(scales?'Scales & modes':'Circle of fifths')+' · Fret Lab';
- render();window.scrollTo(0,0)
+ document.body.classList.toggle('mono',!show(5));document.title=title+' · '+(studying?'Harmony':scales?'Scales & Modes':'Arpeggios')+' · Fret Lab';
+ render();savePrefs();window.scrollTo(0,0)
 }
-setLesson(0);window.onhashchange=route;route()
+initEssential()
 </script></html>

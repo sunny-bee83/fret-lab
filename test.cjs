@@ -50,14 +50,14 @@ const verify=new Function('assert',lib+`
 let count=0
 for(const g of [false,true]){
  guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
- for(let key=0;key<12;key++)for(let m=0;m<9;m++){
+ for(let key=0;key<12;key++)for(let m=0;m<12;m++){
  if(m<7){
  const rr=relative(key,m)
  assert.deepEqual(sequence(rr.pc,rr.label,modeSteps[m],degrees).map(n=>n.name).sort(),sequence(key,scaleKeys[key],major,degrees).map(n=>n.name).sort())
  }
  for(let z=0;z<=3;z++)for(let drill=0;drill<6;drill++)for(let order=0;order<3;order++){
  const line=lineFor(key,scaleKeys[key],m,patternFor(m,drill,order),z);
- assert.equal(line.length%4,0)
+ if(m<9)assert.equal(line.length%4,0)
  for(const n of line){
  assert.equal(n.m,tuning[n.string]+n.f)
  assert.ok(n.y>=0&&n.y<=148,'staff: '+n.y)
@@ -117,3 +117,55 @@ for(const key of 'CDEFGAB'){
 assert.notEqual(paint('C♯')[0],paint('D♭')[0])
 assert.deepEqual(music(0,0,0,0)[1].color,music(4,0,0,0)[0].color)
 console.log('35 note colours verified, minimum contrast',minimum)
+
+new Function('assert',lib+`
+assert.throws(()=>parseChart('Cm9'))
+assert.throws(()=>parseChart('C '.repeat(17)))
+const jazz=parseChart('Dm7 | G7 Cmaj7')
+assert.deepEqual(lessonBar(jazz,0,'Sevenths').notes.map(n=>n.name),['D','F','A','C'])
+assert.match(lessonBar(jazz,1,'Guide tones').reason,/F moves down a semitone to E/)
+assert.deepEqual(transposeChart(jazz,2).map(c=>c.symbol),['Em7','A7','Dmaj7'])
+for(const instrument of [false,true]){
+ guitar=instrument
+ tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:[43,38,33,28]))
+ for(const l of songs)parseChart(l[1]).forEach((c,i,a)=>assert.equal(lessonBar(a,i,"Walk").notes.length,4))
+ for(const root of new Set([...flats,...sharps]))for(const q of Object.keys(chordsDB)){
+ const changes=parseChart(root+q+' E')
+ for(const area of [0,1,2])for(const pattern of [...Object.keys(figures),[8,5,3,1]]){
+ const result=lessonBar(changes,0,pattern,area)
+ assert.equal(result.notes.length,4)
+ for(const n of result.notes){
+ assert.equal(tuning[n.string]+n.f,n.m)
+ assert.ok(n.f>=0&&n.f<=15)
+ assert.equal((naturalPC[n.name[0]]+(n.name.includes('♭')?-1:1)*(n.name.length-1)+12)%12,n.m%12)
+ }
+ }
+ }
+}
+`)(assert)
+new Function('assert',lib+`
+for(const g of [false,true]){
+ guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+ for(let i=0;i<12;i++){
+ for(const q of triads)assert.equal(pitch(i,q),pitch(i,0))
+ for(const q of [7,8])for(let e=0;e<patterns.length;e++)for(const n of music(i,q,e,0))assert.equal(tuning[n.string]+n.f,n.m)
+ }
+ assert.deepEqual(lineFor(0,'C',11,patternFor(11,0,0),0).map(n=>n.name),['C','E♭','F','G♭','G','B♭','C'])
+}
+assert(validLine({chords:'Dm7 G7 Cmaj7',figure:'Walk',edits:[null,[1,3,5,7]]}))
+assert(!validLine({chords:'C',figure:'Walk',edits:[[1,3,5,7]]}))
+`)(assert)
+console.log('Progressions, inversions, blues, parallel triads and saved lines passed.')
+new Function('assert',lib+`
+assert.deepEqual(transposeChart(parseChart('Dm7 G7 Cmaj7'),4,'C','E').map(c=>c.symbol),['F♯m7','B7','Emaj7'])
+for(const [name,symbols] of songs)for(const [k,key] of scaleKeys.entries()){
+ const chart=transposeChart(parseChart(symbols),k,'C',key)
+ for(let j=0;j<chart.length;j++)for(const figure in figures){
+ const line=lessonBar(chart,j,figure)
+ assert.equal(line.notes.length,4)
+ for(const n of line.notes)assert.equal(tuning[n.string]+n.f,n.m)
+ }
+}
+`)(assert)
+assert(!/getUserMedia|Plan practice|Ear training|Check answer/.test(html))
+console.log('All progressions and keys passed. No planner, quiz or microphone code in the build.')
