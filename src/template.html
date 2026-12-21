@@ -131,16 +131,16 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 /* ESSENTIAL */
 </style>
 <header><nav><a href="#home" class="brand mid"><!-- MARK -->Fret Lab</a><div class="mid" id="navTools" hidden><a id="switcher" href="#home" title="Switch instrument"></a><button id="focusToggle" title="Focus mode (F)" aria-keyshortcuts="f" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Focus</span></button><button class="flat" id="audioSettings" aria-label="Sound settings" data-icon="sound">Sound</button><button class="flat" id="help" data-icon="help" aria-label="Practice guide"><span class="hideMobile">Guide</span></button></div></nav></header>
-<div id="home"><h1><!-- MARK -->Fret Lab</h1><h2>Choose your instrument</h2><div class="choices"><a href="#bass/circle" class="print bass"><strong>Bass</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i></span></a><a href="#guitar/circle" class="print guitar"><strong>Guitar</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i><i></i><i></i></span></a></div></div><main hidden><div class="row heading"><div id="practice"><a id="scaleLink">Scales &amp; Modes</a><a id="circleLink">Arpeggios</a><a id="studyLink">Harmony</a></div><button id="timer">Timer</button></div>
+<div id="home"><h1><!-- MARK -->Fret Lab</h1><h2>Choose your instrument</h2><div class="choices"><a href="#bass/circle" class="print bass"><strong>Bass</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i></span></a><a href="#guitar/circle" class="print guitar"><strong>Guitar</strong><span class="disc"></span><span class="block"></span><span class="strings"><i></i><i></i><i></i><i></i><i></i><i></i></span></a></div></div><main hidden><div class="row heading"><div id="practice"><a id="scaleLink">Scales &amp; Modes</a><a id="circleLink">Chords &amp; Progressions</a></div><button id="timer">Timer</button></div>
 <div id="notice" role="status"></div>
 <div id="scaleNav" hidden><div id="lessons" class="mid"><button>Explore</button><button>Compare</button></div><select id="comparison" aria-label="Compare modes"><option>Relative modes</option><option>Parallel modes</option></select><span id="lessonHint"></span></div>
-<div class="grid"><section id="coach" hidden>
-<div class="pair"><label>Progression<select id="song"></select></label><label>Key<select id="keyOf"></select></label></div>
-<label id="timingLabel" hidden>Timing<select id="timing"><option>One bar · 1 + 1 + 2</option><option>One bar per chord</option><option>Two bars · walking bass</option></select></label><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
-</section><section class="wheel"><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button><button id="arcClear" hidden>Clear ×</button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
-<section class="panel">
+<div class="grid"><section class="wheel"><label id="progressionLabel">Progression<select id="progression"></select></label><small id="keyHint" hidden>Tap a root to transpose</small><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button><button id="arcClear" hidden>Clear ×</button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+<section class="panel"><section id="coach" hidden>
+<div hidden><select id="song"></select><select id="keyOf"></select></div>
+<div class="row" id="timelineHead"><small id="timelineInfo"></small><button id="rangePick">↻ Loop</button><button id="rangeClear" hidden>Clear ×</button></div><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
+</section>
 <div id="now" class="row"><h2 id="barName"></h2><span id="barInfo"></span></div>
-<div class="fields" id="study" hidden><label hidden id="walkLabel">Walking bass<select id="walkStyle"><option>Roots</option><option>Root + fifth</option><option>Chord tones</option><option selected>From below</option><option>From above</option></select></label><label>Exercise<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
+<div id="unified" class="fields"><label>Exercise<select id="playPattern"></select></label><label id="timingLabel" hidden>Timing<select id="timing"><option>1 beat each · roots</option><option selected>4 beats per chord</option><option>2 beats each · walk</option></select></label><small id="timingHelp" hidden></small></div><div class="fields" id="study" hidden><label hidden id="walkLabel">Walking bass<select id="walkStyle"><option>Roots</option><option>Root + fifth</option><option>Chord tones</option><option selected>From below</option><option>From above</option></select></label><label>Exercise<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
 <div class="fields" id="scaleFields" hidden>
 <label><span id="rootTitle">Parent key</span><select id="scaleKey"></select></label>
 <label id="modeLabel">Scale / mode<select id="mode"></select></label>
@@ -172,7 +172,7 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 <label class="item">Bars per shape<select style="width:90px" id="bars"><option>1</option><option>2</option><option>4</option></select></label>
 <label class="toggle"><input type="checkbox" id="count"> Four-beat count-in</label><label class="toggle"><input type="checkbox" id="loop"> Repeat current chord</label></dialog>
 <dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
-<p>Tap a chord on the circle, a mode in Compare or a bar in Harmony. Press Space to play. Switch the demo off to play along. Press F for Focus and Escape to return.</p>
+<p>Pick a progression. Tap the circle to change key and a chord on the timeline to start there. Choose a full-bar exercise to loop part of a progression. Press Space to play. Switch the demo off to play along. Press F for Focus and Escape to return.</p>
 <p>Choose Loop, then tap the first and last chords or drag between them. Change direction to reverse a loop. Edit rhythm lets you toggle attacks. Hold to next sustains notes until the next attack or bar line. As written restores original timing.</p><p>Open Sound for backing, loop, count-in and direction. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
 <div class="legend" id="legend"></div><p>Harmony → Edit chords lets you write and save your own lines. Your lines and preferences stay in this browser.</p>
 <details><summary>Transfer saved lines</summary><p>Import adds lines from this or an earlier version. It leaves existing lines and older practice records untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p></details>
@@ -296,7 +296,7 @@ function run(){
  if(k!==cachedPattern){cachedNotes=buildLine(patternFor(m,drill,order));cachedPattern=k}
  return cachedNotes
 }
-const current=()=>scales?run().slice(bar*4,bar*4+4):music(pos,qual(),ex(),shape)
+const current=()=>scales?run().slice(bar*4,bar*4+4):circleNotes()
 function changed(d){return lesson===1&&modeSteps[previous][(d-1)%7]!==modeSteps[idx('mode')][(d-1)%7]}
 function setLesson(l){
  let mode=idx('mode');
@@ -337,6 +337,7 @@ function displayScale(){
 }
 /* HARMONY */
 function wheel(){
+ $('circle').setAttribute('viewBox','-200 -200 400 400')
  const xy=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].join(' ');let html='';
  const active=ring(qual()),next=circleNext();
 
@@ -439,7 +440,8 @@ function render(){
  const short={2:'Up / down',6:'1 + 5',7:'1 + 3',8:'1 + 8',9:'Root pos.',10:'1st inv.',11:'2nd inv.',12:'All inv.',13:'1–3–7–3',14:'7th up',15:'7th down',16:'3–7–3–7',17:'1–2–3–5',18:'1–3–5–1',19:'1–5–8–3',21:'Chords'};
  Array.from($('exercise').options).forEach((o,i)=>o.text=compact&&short[i]?short[i]:patterns[i][0]);
 
- if(scales)displayScale();else if(!studying)wheel()
+ if(scales)displayScale();else if(studying)progressionWheel();else wheel()
+ syncControls()
  displayMusic()
  const ns=studying?item().notes:scales?run():current(),only=!ns.length;
  $('pattern').textContent=studying?'':!scales&&ex()===12?patterns[9+shape][0]:only?'Piano accompaniment':'';
@@ -543,7 +545,7 @@ function start(){if(picking){picking=false;anchor=null;render()}audio();if(scale
 function restart(fn){carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
 $('play').onclick=()=>running?pause():start()
-function skip(n){restart(()=>{if(studying)cursor=(cursor+n+chart.length)%chart.length;else move(n)})}
+function skip(n){restart(()=>{if(studying)cursor=chartNext(n);else move(n)})}
 $('next').onclick=()=>skip(1);$('prev').onclick=()=>skip(-1)
 $('bpm').onchange=()=>$('bpm').value=tempo()
 for(let [id,n] of [['minus',-5],['plus',5]])$(id).onclick=()=>$('bpm').value=Math.max(30,Math.min(200,tempo()+n))
@@ -559,6 +561,12 @@ for(let id of ['direction','exercise','quality','bars'])$(id).onchange=()=>resta
 })
 function choose(e){let g=e.target.closest('[data-i]');if(g){
  if(ignoreClick&&e.type==='click'&&e.detail){ignoreClick=false;return}
+ if(studying){
+ const cell=[...$('circle').querySelectorAll('[data-i]')].indexOf(g)
+ transposeTo(+g.dataset.pc)
+ if(e.type==='keydown')$('circle').querySelectorAll('[data-i]')[cell].focus({preventScroll:true})
+ return
+ }
  if(picking){selectArc(g);return}
  if(!arc.includes(+g.dataset.i))arc=[]
  pos=+g.dataset.i;if(!four()||+g.dataset.q!==0)$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
@@ -572,7 +580,7 @@ function updateFocusTitle(){
  if(!focused())return
  if(studying){$('focusName').textContent=chart[cursor].symbol;$('focusInfo').textContent=$('barInfo').textContent;return}
  const title=scales?$('modeName').textContent:symbol(pos);
- const detail=scales?$('drill').value:patterns[ex()===12?9+shape:ex()][0];
+ const detail=scales?$('drill').value:$('playPattern').selectedOptions[0].text;
  $('focusName').textContent=title;
  $('focusInfo').textContent=detail+(scales?' · '+$('order').value:' · '+$('barInfo').textContent);
 }
@@ -595,6 +603,7 @@ function setFocus(on,restore=true){
 focusButton.onclick=()=>setFocus(!focused());
 document.onkeydown=e=>{
  if(!$('home').hidden||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Escape'&&selectRange){$('rangePick').click();return}
  if(e.key==='Escape'&&picking){$('arcPick').click();return}
  if(e.key==='Escape'&&focused()){e.preventDefault();setFocus(false);return}
  if(e.target.matches('input,select,textarea,[contenteditable]'))return;
@@ -635,11 +644,12 @@ function route(){
  const home=!['bass','guitar'].includes(instrument);
  $('home').hidden=!home;document.querySelector('main').hidden=$('navTools').hidden=home;
  if(home){document.body.classList.remove('mono');document.title='Fret Lab';window.scrollTo(0,0);return}
- guitar=instrument==='guitar';scales=practice==='scales';studying=['lessons','harmony'].includes(practice)
+ guitar=instrument==='guitar';scales=practice==='scales';studying=!scales&&(['lessons','harmony'].includes(practice)||!!pref().progressionOn)
+ if(['lessons','harmony'].includes(practice))history.replaceState(null,'','#'+instrument+'/circle')
+ clearRange()
  cursor=0;restore()
  document.body.classList.toggle('training',studying)
- $('studyLink').href='#'+instrument+'/harmony'
- $('studyLink').setAttribute('aria-current',studying?'page':'false')
+
  $('study').hidden=$('coach').hidden=!studying
  $('now').hidden=scales;$('insight').open=false
  for(const id of ['cycle','backing','echo'])$(id).parentNode.hidden=!scales
@@ -650,14 +660,15 @@ function route(){
  $('switcher').textContent=title+' ▾';$('switcher').setAttribute('aria-label',title+' · Switch instrument');
  $('demo').textContent=$('demoLabel').textContent=title+' demo';
  $('circleLink').href='#'+instrument+'/circle';$('scaleLink').href='#'+instrument+'/scales';
- $('circleLink').setAttribute('aria-current',scales||studying?'false':'page');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
- $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales||studying);$('chordFields').hidden=scales||studying;
+ $('circleLink').setAttribute('aria-current',scales?'false':'page');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
+ $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales);$('chordFields').hidden=scales||studying;
  $('loop').parentNode.hidden=$('bars').parentNode.hidden=scales;
  $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';
  $('scaleNav').hidden=$('nowScale').hidden=!scales;document.querySelector('.grid').classList.toggle('learning',scales);document.querySelector('.grid').classList.toggle('solo',scales&&lesson===2);
  if(scales){$('prev').ariaLabel=lesson===2?'Previous root':'Previous mode';$('next').ariaLabel=lesson===2?'Next root':'Next mode'}
- document.body.classList.toggle('mono',!show(5));document.title=title+' · '+(studying?'Harmony':scales?'Scales & Modes':'Arpeggios')+' · Fret Lab';
+ document.body.classList.toggle('mono',!show(5));document.title=title+' · '+(scales?'Scales & Modes':'Chords & Progressions')+' · Fret Lab';
  render();savePrefs();window.scrollTo(0,0)
 }
+/* PROGRESSION */
 initEssential()
 </script></html>

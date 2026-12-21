@@ -18,6 +18,7 @@ const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+re
  .replace('<!-- RHYTHM -->',read('rhythm.html'))
  .replaceAll('<!-- MARK -->',mark).replace('<!-- ICON -->',favicon)
  .replace('/* PORTABLE_ICONS */', JSON.stringify(embeddedIcons))
+ .replace('/* PROGRESSION */',read('progression.js'))
  .replace('<!-- FOOTER -->',()=>footer)
 fs.writeFileSync('index.html',html)
 const revision=require('node:crypto').createHash('sha256').update(html).digest('hex').slice(0,16)

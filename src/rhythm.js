@@ -46,7 +46,7 @@ function selectArc(g,end){
  if(end==null){render();$('circle').querySelector('[data-i="'+i+'"][data-q="'+(four()?0:qual())+'"]')?.focus({preventScroll:true});return}
  }
  arc=arcRange(anchor,end??i,dir());pos=anchor;anchor=null;picking=false
- $('loop').checked=false;triadIndex=0;restart(()=>{});savePrefs()
+ $('loop').checked=false;triadIndex=0;restart(()=>{if(quickCadence()||walking())cursor=0});savePrefs()
 }
 $('arcPick').onclick=()=>{pause();anchor=null;picking=!picking;render()}
 $('arcClear').onclick=()=>restart(()=>{arc=[];anchor=null;picking=false})
@@ -88,7 +88,7 @@ function rhythmPlan(ns){
  const limit=list[k+1]??16
  let i=ns.length?(offset+k)%ns.length:-1,end=16
  if(scales)i=offset+k<ns.length?offset+k:-1
- if(quickCadence()){i=Math.min(2,Math.floor(t/4));end=[4,8,16][i]}
+ if(quickCadence()){i=Math.floor(t/4);end=(i+1)*4}
  if(walking()){
  const first=bar===1?0:t<8?0:8
  end=bar===1?16:first+8
@@ -118,7 +118,7 @@ function rhythmUI(ns){
  b.onclick=()=>{
  if(e&&steps.length===1){$('pulseHelp').textContent='Keep one attack. Add another before removing this one.';return}
  custom=e?steps.filter(x=>x!==t):[...steps,t].sort((a,b)=>a-b)
- $('rhythm').selectedIndex=CUSTOM;restart(()=>{})
+ $('rhythm').selectedIndex=CUSTOM;restart(()=>{if(quickCadence()||walking())cursor=0})
  $('pulseGrid').querySelector('[data-t="'+t+'"]')?.focus({preventScroll:true})
  }
  grid.append(b)
@@ -131,7 +131,7 @@ function setPreset(){
  $('sustain').checked=![7,8].includes(r)
  if(r===CUSTOM)$('pulseEditor').hidden=false
  $('editPulse').setAttribute('aria-expanded',!$('pulseEditor').hidden)
- restart(()=>{})
+ restart(()=>{if(quickCadence()||walking())cursor=0})
 }
 rhythms.forEach(([label])=>$('rhythm').add(new Option(label)))
 $('rhythm').onchange=setPreset
@@ -144,9 +144,10 @@ $('division').onchange=()=>{
  if(stepSize()===2&&hits().some(x=>x%2)){
  custom=[...new Set(hits().map(x=>x-x%2))];$('rhythm').selectedIndex=CUSTOM
  }
- restart(()=>{})
+ restart(()=>{if(quickCadence()||walking())cursor=0})
 }
 for(const id of ['carry','sustain'])$(id).onchange=()=>restart(()=>{
+ if(quickCadence()||walking())cursor=0
  if(!rhythmic()||id==='sustain'&&idx('rhythm')!==5){custom=[...hits()];$('rhythm').selectedIndex=CUSTOM}
 })
 function rhythmScaleTick(sec){
@@ -177,7 +178,7 @@ function scheduleRhythm(sec){
  if(e.t<from||e.t>=from+4||scales&&stage==='turn')continue
  const duration=at(e.t+e.length)-at(e.t)
  if(!e.n){
- if(!studying&&!scales&&!ns.length)for(const n of intervals(qual()))tone(48+pitch(pos,qual())+n,'piano',duration*.98,'piano',now+at(e.t))
+ if(!scales&&!ns.length)for(const n of studying?chart[cursor].tones:intervals(qual()))tone(48+(studying?chart[cursor].pc:pitch(pos,qual()))+n,'piano',duration*.98,'piano',now+at(e.t))
  continue
  }
  tone(e.n.m,'bass',duration*.98,'bass',now+at(e.t),idx('rhythm')===9&&e.t%4?.66:1,true)

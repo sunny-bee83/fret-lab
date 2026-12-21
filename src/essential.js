@@ -1,17 +1,18 @@
 let studying=false,chart=[],cursor=0,edits=[],resolved=[],endTime=0
-const figureNames={Roots:'Roots',Octaves:'Root + octave',Fifths:'Root + fifth',Triad:'Triads','First inversion':'First inversion','Second inversion':'Second inversion',Sevenths:'Seventh arpeggios','Guide tones':'Guide tones','Voice leading':'Voice leading',Walk:'Walking · from below','Walk from above':'Walking · from above'}
-const cadence=()=>studying&&idx('song')<2&&chart.length===3
+const figureNames={'Walk scale':'Diatonic approach',Roots:'Roots',Octaves:'Root + octave',Fifths:'Root + fifth',Triad:'Triads','First inversion':'First inversion','Second inversion':'Second inversion',Sevenths:'Seventh arpeggios','Guide tones':'Guide tones','Voice leading':'Voice leading',Walk:'Walking · from below','Walk from above':'Walking · from above'}
+for(const [j,k] of patternKeys.entries())figureNames[k]??=patterns[j][0]
+const cadence=()=>studying&&idx('song')<2&&chart.length===4
 const quickCadence=()=>cadence()&&idx('timing')===0
 const walking=()=>cadence()&&idx('timing')===2
-const walkStarts=[0,2,4]
+const walkStarts=[0,2,4,6]
 function cadenceRoots(){
  const notes=chart.map((c,i)=>lessonBar(chart,i,'Roots',idx('area')).notes[0])
- return notes.map((n,i)=>({...n,held:i===2}))
+ return notes
 }
 const item=()=>walking()?{
  notes:walkingPhrase(chart,idx('walkStyle'),idx('area')),pattern:'Two bars',
  reason:['Keep a steady pulse. Land on each root as the chord changes.','Alternate the root and fifth. Listen for the lowered fifth on half-diminished chords.','Outline each chord with its third. Notice how the third changes on the final chord in minor.','Lead into each root from one fret below. The last note leads back to ii.','Lead into each root from one fret above. The last note leads back to ii.'][idx('walkStyle')]
-}:quickCadence()?{notes:cadenceRoots(),pattern:'Roots',reason:'Play the roots on beats 1, 2 and 3. Hold the last note through beat 4.'}:lessonBar(chart,cursor,edits[cursor]||$('figure').value,idx('area'))
+}:quickCadence()?{notes:cadenceRoots(),pattern:'Roots',reason:'Play one root per beat. Strike the tonic again on beat 4.'}:fullBar()
 const symbols=()=>chart.map(c=>c.symbol).join(' ')
 const lineData=()=>({chords:symbols(),figure:$('figure').value,edits:JSON.parse(JSON.stringify(edits))})
 const basePath=location.pathname.replace(/index\.html$/,'')
@@ -37,6 +38,8 @@ function savePrefs(){
  const p=pref()
  p.values=Object.fromEntries(['quality','exercise','direction','drill','mode','order','cycle','backing','groove','zone','area','song','keyOf','bars','comparison','timing','walkStyle'].map(id=>[id,idx(id)]))
  Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:views.map(pressed),demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'harmony':scales?'scales':'circle'})
+ p.timingVersion=1
+ if(!scales){p.progressionOn=studying;p.extraCircle=circleExtra}
  saveRhythm(p)
  prefs.last=guitar?'guitar':'bass'
  save()
@@ -50,14 +53,23 @@ function restore(){
  $('mode').selectedIndex=p.values?.mode||0
  lesson=p.lesson??2;setLesson(lesson)
  for(const [id,v] of Object.entries(p.values||{}))if($(id)?.options?.[v])$(id).selectedIndex=v
+ // Earlier builds persisted a fast cadence even if the player never chose it.
+ if(p.timingVersion!==1||idx('song')>1)$('timing').selectedIndex=1
  if(validLine(p.line)){chart=parseChart(p.line.chords);edits=JSON.parse(JSON.stringify(p.line.edits));$('figure').value=p.line.figure}
  else{chart=parseChart(songs[0][1]);edits=[]}
+ if(p.values?.song===5&&p.progressionOn===undefined)$('song').selectedIndex=songs.length-1
+ circleExtra=p.extraCircle||''
+ // Upgrade only the old built-in cadence, leaving saved custom charts alone.
+ if(idx('song')<2&&chart.length===3){
+ chart.push({...chart[2]})
+ if(edits[2])edits[3]=Array.isArray(edits[2])?[...edits[2]]:edits[2]
+ }
  cursor=0;restoreRhythm(p)
  views.forEach((b,i)=>b.setAttribute('aria-pressed',p.views?.[i]??(i!==3&&i!==4)))
  $('demo').setAttribute('aria-pressed',p.demo??true)
  $('shapeView').setAttribute('aria-pressed',p.shape??true);$('allView').setAttribute('aria-pressed',p.shape===false)
 }
-function studyChange(fn){carryOffset=0;pause();beat=-1;bar=0;fn();render()}
+function studyChange(fn){shape=0;carryOffset=0;pause();beat=-1;bar=0;fn();render()}
 function displayMusic(){
  let why=''
  resolved=[]
@@ -73,20 +85,21 @@ function displayMusic(){
  $('write').textContent=quick||walk?'Edit as full bars':'Edit chords'
  $('qualities').hidden=scales||studying||!four()
  if(studying){
- const c=chart[cursor],next=chart[(cursor+1)%chart.length],line=item()
+ const c=chart[cursor],next=chart[chartNext()],line=item()
  $('barName').textContent=c.symbol
  $('barInfo').textContent='Next · '+next.symbol
  $('changes').replaceChildren(...chart.map((ch,i)=>{
  const b=document.createElement('button'),n=document.createElement('small')
- n.textContent=walk?['1–2','3–4','1–4'][i]:quick&&i===2?'3–4':i+1;b.append(n,ch.symbol);b.setAttribute('aria-pressed',i===cursor)
- b.onclick=()=>restart(()=>cursor=i)
+ n.textContent=walk?['1–2','3–4'][i%2]:i+1;b.append(n,ch.symbol);b.setAttribute('aria-pressed',i===cursor)
+ decorateStep(b,ch,i)
+ b.onclick=()=>pickStep(i)
  return b
  }))
  $('figure').parentNode.firstChild.textContent=edits.some(Boolean)?'Default exercise':'Exercise'
  why=songs[idx('song')][2]+' '+line.reason
  if(!quick&&!walk&&edits[cursor])why='This bar uses '+line.pattern+'. '+why
  if(walk){
- const end=[1,3,7][cursor]
+ const end=[1,3,5,7][cursor]
  resolved=[line.notes[end].m,line.notes[(end+1)%8].m]
  }else if(line.pattern.startsWith('Walk'))resolved=[line.notes[3].m,chordNotes(next,[1])[0].m]
  else{
@@ -112,6 +125,13 @@ function displayMusic(){
  if(ex()===10||ex()===11||ex()===12)why+=' An inversion changes the lowest note while keeping the same chord tones.'
  if(ex()===6||ex()===4)why+=' The fifth is '+steps[2]+' semitones from the root.'
  resolved=steps.map(v=>start+v)
+ if(circleExtra){
+ const line=current()
+ if(circleExtra.startsWith('Walk')){
+ why=line[3].name+' leads into '+symbol(circleNext())+(circleExtra==='Walk scale'?' from the scale step below.':' by a half step.')
+ resolved=[line[3].m,music(circleNext(),qual(),3,0)[0].m]
+ }
+ }
  }
  $('why').textContent=why;$('hearWhy').hidden=!resolved.length
  $('hearWhy').textContent=studying?'Hear the movement':scales?'Hear the scale':'Hear the chord tones'
@@ -121,10 +141,10 @@ function studyTick(sec){
  if(walking()){
  const step=beat<0?walkStarts[cursor]:(bar*4+beat+1)%8
  bar=Math.floor(step/4);beat=step%4
- const i=step<2?0:step<4?1:2
+ const i=Math.floor(step/2)
  if(i!==cursor){cursor=i;render()}
  const c=chart[i]
- if(step===walkStarts[i])c.tones.forEach(n=>tone(48+c.pc+n,'piano',sec*(i===2?4:2)))
+ if(step===walkStarts[i])c.tones.forEach(n=>tone(48+c.pc+n,'piano',sec*2))
  tone(item().notes[step].m,'bass',sec*.99)
  tone(beat?84:91,'click',.07);highlight()
  return true
@@ -132,24 +152,25 @@ function studyTick(sec){
  if(quickCadence()){
  // Cue a tapped chord at its actual position in the measure.
  beat=beat<0?cursor:(beat+1)%4
- const i=Math.min(beat,2)
+ const i=beat
  if(i!==cursor){cursor=i;render()}
- if(beat<3){
- const c=chart[i],duration=sec*(i===2?2:1)
- c.tones.forEach(n=>tone(48+c.pc+n,'piano',duration))
- tone(item().notes[i].m,'bass',duration*.99)
- }
+ const c=chart[i]
+ c.tones.forEach(n=>tone(48+c.pc+n,'piano',sec))
+ tone(item().notes[i].m,'bass',sec*.99)
  tone(beat?84:91,'click',.07);highlight()
  return true
  }
  if(++beat===4){
  beat=0
- if(++bar>=+$('bars').value){bar=0;if(!$('loop').checked)cursor=(cursor+1)%chart.length}
+ if(++bar>=+$('bars').value){bar=0;if(!$('loop').checked){
+ if($('figure').value==='Cycle inversions')shape=(shape+1)%3
+ if($('figure').value!=='Cycle inversions'||shape===0)cursor=chartNext()
+ }}
  render()
  }
  const c=chart[cursor]
- if(!beat)c.tones.forEach(n=>tone(48+c.pc+n,'piano',sec*4))
- tone(item().notes[beat].m,'bass',sec*.99)
+ if(!beat&&(!rhythmic()||item().notes.length))c.tones.forEach(n=>tone(48+c.pc+n,'piano',sec*4))
+ const note=item().notes[beat];if(note)tone(note.m,'bass',sec*.99)
  tone(beat?84:91,'click',.07);highlight()
  return true
 }
@@ -176,7 +197,7 @@ function useChart(){
  const bars=parseChart($('chartInput').value)
  if(cadence())$('timing').selectedIndex=1
  if(bars.map(c=>c.symbol).join(' ')!==symbols()){
- chart=bars;cursor=0;edits=[];$('keyOf').selectedIndex=0;$('song').selectedIndex=songs.length-1
+ clearRange();chart=bars;cursor=0;edits=[];$('keyOf').selectedIndex=0;$('song').selectedIndex=songs.length-1
  }
  fillEditor();render();savePrefs()
 }
@@ -202,7 +223,6 @@ function initEssential(){
  }
  $('keyOf').onchange=()=>restart(()=>{chart=transposeChart(chart,idx('keyOf')-(pref().values?.keyOf||0),scaleKeys[pref().values?.keyOf||0],scaleKeys[idx('keyOf')]);cursor=0})
  $('walkStyle').onchange=()=>restart(()=>{cursor=0})
- $('timing').onchange=()=>restart(()=>{cursor=0})
  $('area').onchange=()=>restart(()=>{})
  $('figure').onchange=()=>restart(()=>{})
  $('barEdit').onchange=editBar
@@ -222,7 +242,7 @@ function initEssential(){
  pause();$('lineList').replaceChildren(...pref().lines.map(l=>{
  const b=document.createElement('button');b.textContent=l.chords+' · '+figureNames[l.figure]
  b.onclick=()=>{studyChange(()=>{
- chart=parseChart(l.chords);edits=JSON.parse(JSON.stringify(l.edits));$('figure').value=l.figure
+ clearRange();chart=parseChart(l.chords);edits=JSON.parse(JSON.stringify(l.edits));$('figure').value=l.figure
  $('song').selectedIndex=songs.length-1;$('keyOf').selectedIndex=cursor=0
  });$('lines').close();savePrefs()}
  return b
@@ -251,6 +271,7 @@ function initEssential(){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineInfo').textContent='Offline copy ready in this browser.'}).catch(()=>{})
  }
  if(!location.hash&&prefs.last)history.replaceState(null,'','#'+prefs.last+'/'+prefs[prefs.last].tab)
+ initProgressions()
  window.onhashchange=route;route()
  document.addEventListener('change',savePrefs)
  document.addEventListener('click',savePrefs)

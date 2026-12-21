@@ -4,14 +4,19 @@ const chordsDB={
  maj7:[0,4,7,11],m7:[0,3,7,10],'7':[0,4,7,10],m7b5:[0,3,6,10],dim7:[0,3,6,9]
 };
 const songs=[
- ['Jazz ii–V–I','Dm7 G7 Cmaj7','The minor ii prepares the dominant V. Hear the tension release as V lands on I.'],
- ['Minor ii–V–i','Dm7b5 G7 Cm','The half-diminished ii prepares the dominant. The minor third gives the final chord its darker sound.'],
+ ['Jazz ii–V–I','Dm7 G7 Cmaj7 Cmaj7','The minor ii prepares the dominant V. Hear the tension release as V lands on I.'],
+ ['Minor ii–V–i','Dm7b5 G7 Cm Cm','The half-diminished ii prepares the dominant. The minor third gives the final chord its darker sound.'],
  ['Turnaround','Cmaj7 Am7 Dm7 G7','I–vi–ii–V brings the last chord back to the first.'],
  ['Circle progression','Em7 Am7 Dm7 G7 Cmaj7','Each root falls a fifth or rises a fourth.'],
  ['Jazz blues','C7 F7 C7 C7 F7 Fdim7 C7 A7 Dm7 G7 C7 G7','Listen for the quick change to IV in bar two and the ii–V in bars nine and ten.'],
+ ['I–IV–V','C F G','Listen for the fifth chord pulling the line back home.'],
+ ['Autumn Leaves · first 8','Dm7 G7 Cmaj7 Fmaj7 Bm7b5 E7 Am Am','Four descending fifths lead into a minor ii–V–i.'],
  ['Custom','Dm7 G7 Cmaj7 Cmaj7','One chord per bar. Listen for common tones between chords.']
 ]
 const figures={Roots:[1,1,1,1],'Octaves':[1,8,1,8],'Fifths':[1,5,1,5],Triad:[1,3,5,8],'First inversion':[3,5,8,10],'Second inversion':[5,8,10,12],Sevenths:[1,3,5,7],'Guide tones':[3,7,3,7],'Voice leading':[3,7,3,7],Walk:[1,3,5,8],'Walk from above':[1,3,5,8]};
+figures['Walk scale']=[1,3,5,8]
+const patternKeys=['Triad','Triad down','Up and down','Roots','Fifth only','Third only','Fifths','Root + third','Octaves','Root position','First inversion','Second inversion','Cycle inversions','Root, third, seventh','Sevenths','Seventh down','Guide tones','Jazz 1–2–3–5','Root return','Broken triad','Alternate','Chords only']
+patternKeys.forEach((k,j)=>{if(!figures[k]&&j!==21)figures[k]=patterns[j===12?9:j][1]})
 const flats='C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ');
 const sharps='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ');
 const naturalPC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -44,16 +49,19 @@ function chordNotes(c,pattern){
  return {...n,degree:(alter<0?'♭':'♯').repeat(Math.abs(alter))+n.d}
  })
 }
-function lessonBar(chart,i,figure,area=0){
+function lessonBar(chart,i,figure,area=0,key=0,minorKey=false){
  const c=chart[i],next=chart[(i+1)%chart.length],tones=chordNotes(c,c.tones.length===4?[1,3,5,7]:[1,3,5])
- const fallback=c.tones.length===3&&['Sevenths','Guide tones'].includes(figure)
- const pattern=fallback?(figure==='Sevenths'?'Triad':'Fifths'):figure
+ const fallback=c.tones.length===3&&['Sevenths','Seventh down','Root, third, seventh','Guide tones'].includes(figure)
+ const pattern=fallback?(figure==='Guide tones'?'Fifths':'Triad'):figure
  let notes=chordNotes(c,Array.isArray(pattern)?pattern:figures[pattern])
  let reason=''
  if(String(pattern).startsWith('Walk')){
- const below=pattern==='Walk',pc=(next.pc+(below?11:1))%12;
- const name=(below?sharps:flats)[pc]
- const approach=sequence(pc,name,major,[1])[0],goal=chordNotes(next,[1])[0]
+ const scaleWalk=pattern==='Walk scale',below=pattern!=='Walk from above'
+ const steps=minorKey?[0,2,3,5,7,8,10]:major
+ const distance=scaleWalk?[1,2,3].find(d=>steps.includes((next.pc-key-d+24)%12)):1
+ const pc=(next.pc+(below?-distance:distance)+12)%12
+ const approach=scaleWalk?sequence(key,scaleKeys[key],steps,[steps.indexOf((pc-key+12)%12)+1])[0]:sequence(pc,(below?sharps:flats)[pc],major,[1])[0]
+ const goal=chordNotes(next,[1])[0]
  const intervals=[0,-12,12].filter(k=>approach.m+k>=tuning.at(-1)&&approach.m+k<=tuning[0]+15)
  const offset=intervals.sort((a,b)=>Math.abs(approach.m+a-goal.m)-Math.abs(approach.m+b-goal.m))[0]
  notes[3]={...approach,m:approach.m+offset,y:approach.y-offset*3.5,degree:below?'↗':'↘'}
@@ -62,7 +70,7 @@ function lessonBar(chart,i,figure,area=0){
  const paths=variants(notes[1]).flatMap(a=>variants(notes[2]).map(b=>[notes[0],a,b,notes[3]]))
  const cost=line=>line.slice(1).reduce((sum,n,k)=>sum+(n.m-line[k].m)**2,0)
  notes=paths.sort((a,b)=>cost(a)-cost(b))[0]
- reason=approach.name+' leads into '+next.root+' from a semitone '+(below?'below':'above')+'.'+(Math.abs(notes[3].m-goal.m)>1?' The next root shifts octave to stay in range.':'')
+ reason=approach.name+' leads into '+next.root+(scaleWalk?' from the scale step below.':' from a semitone '+(below?'below':'above')+'.')+(Math.abs(notes[3].m-goal.m)>distance?' The next root shifts octave to stay in range.':'')
  }else if(c.tones.length===4&&next.tones.length===4){
  const dest=chordNotes(next,[3,7]),source=[tones[1],tones[3]]
  const pairs=source.flatMap(a=>dest.map(b=>[a,b,(b.m-a.m+54)%12-6])).filter(x=>Math.abs(x[2])<=1)
@@ -105,9 +113,9 @@ function grooveAt(style,b){
 }
 function validLine(l){
  try{
- if(!l||typeof l.chords!=='string'||l.chords.length>160||typeof l.figure!=='string'||!Object.hasOwn(figures,l.figure))return false
+ if(!l||typeof l.chords!=='string'||l.chords.length>160||typeof l.figure!=='string'||(!Object.hasOwn(figures,l.figure)&&l.figure!=='Chords only'))return false
  const bars=parseChart(l.chords)
- return Array.isArray(l.edits)&&l.edits.length<=bars.length&&l.edits.every((a,j)=>a===null||a===''||typeof a==='string'&&Object.hasOwn(figures,a)||Array.isArray(a)&&a.length===4&&a.every(n=>[1,3,5,8].includes(n)||n===7&&bars[j].tones.length===4))
+ return Array.isArray(l.edits)&&l.edits.length<=bars.length&&l.edits.every((a,j)=>a===null||a===''||typeof a==='string'&&(Object.hasOwn(figures,a)||a==='Chords only')||Array.isArray(a)&&a.length===4&&a.every(n=>[1,3,5,8].includes(n)||n===7&&bars[j].tones.length===4))
  }catch{return false}
 }
 

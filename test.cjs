@@ -188,15 +188,13 @@ for(const g of [true,false]){
  for(const i of [0,1,2,3,0]){
  events=[];studyTick(.5)
  assert.equal(beat,i)
- assert.equal(cursor,Math.min(i,2))
+ assert.equal(cursor,i)
  const bass=events.filter(e=>e.id==='bass'),piano=events.filter(e=>e.id==='piano')
  assert.equal(events.filter(e=>e.id==='click').length,1)
- assert.equal(piano.length,i===3?0:chart[cursor].tones.length)
- assert.equal(bass.length,i===3?0:1)
- if(i!==3){
+ assert.equal(piano.length,chart[cursor].tones.length)
+ assert.equal(bass.length,1)
  assert.equal(bass[0].m%12,chart[cursor].pc)
- assert.equal(piano[0].duration,i===2?1:.5)
- }
+ assert.equal(piano[0].duration,.5)
  }
  }
 }
@@ -232,13 +230,13 @@ for(const g of [true,false]){
  for(let j=0;j<=8;j++){
  events=[];studyTick(.5)
  assert.equal(bar*4+beat,j%8)
- assert.equal(cursor,[0,0,1,1,2,2,2,2][j%8])
+ assert.equal(cursor,[0,0,1,1,2,2,3,3][j%8])
  assert.deepEqual(events.filter(e=>e.id==='bass').map(e=>e.m),[notes[j%8].m])
  const keys=events.filter(e=>e.id==='piano')
- assert.equal(keys.length,[0,2,4].includes(j%8)?chart[cursor].tones.length:0)
+ assert.equal(keys.length,[0,2,4,6].includes(j%8)?chart[cursor].tones.length:0)
  if(keys.length){
- assert.equal(keys[0].duration,cursor===2?2:1)
- assert.equal(notes[j%8].m%12,chart[cursor].pc)
+ assert.equal(keys[0].duration,1)
+ if(j!==6)assert.equal(notes[j%8].m%12,chart[cursor].pc)
  }
  }
  }
@@ -287,3 +285,42 @@ for(const ext of ['png','ico','svg']){
 }
 assert.equal(html.split('aria-hidden="true" focusable="false" xmlns=').length-1,2)
 console.log('Logo and three linked icons verified.')
+assert(!html.includes('id="studyLink"'))
+assert(html.includes('id="progression"'))
+const mergedSource=fs.readFileSync('src/progression.js','utf8')
+new Function('assert',mergedSource.slice(0,mergedSource.indexOf('function fullBar'))+`
+const chart=[0,1,2,3]
+let cursor=2
+range=[1,2]
+assert.equal(chartNext(),1)
+cursor=1
+assert.equal(chartNext(-1),2)
+clearRange()
+assert.equal(chartNext(-1),0)
+`)(assert)
+console.log('Combined navigation and timeline loop passed.')
+new Function('assert',lib+roots+tick+`
+const settings={song:0,timing:1,area:0}
+const $=id=>id==='bars'?{value:'1'}:id==='figure'?{value:'Triad'}:{selectedIndex:settings[id]}
+const rhythmic=()=>false,render=()=>{},highlight=()=>{},chartNext=()=>(cursor+1)%chart.length
+const fullBar=()=>lessonBar(chart,cursor,'Triad')
+let attacks=[]
+function tone(n,id,duration){if(id==='piano')attacks.push(duration)}
+studying=true
+for(const song of [0,1,2]){
+ settings.song=song
+ chart=parseChart(songs[song][1])
+ assert.equal(chart.length,4)
+ if(song<2)assert.equal(chart[2].symbol,chart[3].symbol)
+ for(const bpm of [60,80,140]){
+ cursor=0;beat=-1;bar=0
+ for(let j=0;j<24;j++){
+ attacks=[];studyTick(60/bpm)
+ assert.equal(cursor,Math.floor(j/4)%chart.length)
+ assert.equal(attacks.length,j%4?0:chart[cursor].tones.length)
+ if(attacks.length)assert.equal(attacks[0],240/bpm)
+ }
+ }
+}
+`)(assert)
+console.log('Full-bar jazz cadences and turnaround match at 60, 80 and 140 BPM.')
