@@ -135,11 +135,11 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 <div id="scaleNav" hidden><div id="lessons" class="mid"><button>Explore</button><button>Compare</button></div><select id="comparison" aria-label="Compare modes"><option>Relative modes</option><option>Parallel modes</option></select><span id="lessonHint"></span></div>
 <div class="grid"><section id="coach" hidden>
 <div class="pair"><label>Progression<select id="song"></select></label><label>Key<select id="keyOf"></select></label></div>
-<label id="timingLabel" hidden>Timing<select id="timing"><option>One bar · 1 + 1 + 2</option><option>One bar per chord</option></select></label><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
-</section><section class="wheel"><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+<label id="timingLabel" hidden>Timing<select id="timing"><option>One bar · 1 + 1 + 2</option><option>One bar per chord</option><option>Two bars · walking bass</option></select></label><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
+</section><section class="wheel"><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button><button id="arcClear" hidden>Clear ×</button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
 <section class="panel">
 <div id="now" class="row"><h2 id="barName"></h2><span id="barInfo"></span></div>
-<div class="fields" id="study" hidden><label>Exercise<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
+<div class="fields" id="study" hidden><label hidden id="walkLabel">Walking bass<select id="walkStyle"><option>Roots</option><option>Root + fifth</option><option>Chord tones</option><option selected>From below</option><option>From above</option></select></label><label>Exercise<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
 <div class="fields" id="scaleFields" hidden>
 <label><span id="rootTitle">Parent key</span><select id="scaleKey"></select></label>
 <label id="modeLabel">Scale / mode<select id="mode"></select></label>
@@ -154,7 +154,7 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 <label>Chord quality<select id="quality"><option>Major</option><option>Minor</option><option>Major 7</option><option>Minor 7</option><option>Dominant 7</option><option>Diminished</option><option>Half-dim 7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
 
 <label>Exercise<select id="exercise"></select></label></div>
-<div id="qualities" hidden></div><div id="phrase"><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div></div>
+<!-- RHYTHM --><div id="qualities" hidden></div><div id="phrase"><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div><div id="walkHint" hidden aria-live="polite"></div></div>
 <div class="row player"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button></div>
 <div class="mid"><button id="prev" class="flat" aria-label="Previous chord" data-icon="prev"></button><button id="play" aria-label="Play"></button><button id="next" class="flat" aria-label="Next chord" data-icon="next"></button></div>
 <button class="switch" id="demo" aria-pressed="true">Bass demo</button></div><details id="insight"><summary>Why?</summary><p id="why"></p><button id="hearWhy">Hear the change</button></details></section></div>
@@ -172,7 +172,7 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 <label class="toggle"><input type="checkbox" id="count"> Four-beat count-in</label><label class="toggle"><input type="checkbox" id="loop"> Repeat current chord</label></dialog>
 <dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
 <p>Tap a chord on the circle, a mode in Compare or a bar in Harmony. Press Space to play. Switch the demo off to play along. Press F for Focus and Escape to return.</p>
-<p>Open Sound for backing, loop, count-in and direction. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
+<p>Choose Loop, then tap the first and last chords or drag between them. Change direction to reverse a loop. Edit rhythm lets you toggle attacks. Hold to next sustains notes until the next attack or bar line. As written restores original timing.</p><p>Open Sound for backing, loop, count-in and direction. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
 <div class="legend" id="legend"></div><p>Harmony → Edit chords lets you write and save your own lines. Your lines and preferences stay in this browser.</p>
 <details><summary>Transfer saved lines</summary><p>Import adds lines from this or an earlier version. It leaves existing lines and older practice records untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p></details>
 <p id="offlineInfo">Download one file to practise offline. Export lines separately before changing sites.</p><button id="download">Save offline HTML</button></dialog>
@@ -336,7 +336,7 @@ function displayScale(){
 /* HARMONY */
 function wheel(){
  const xy=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].join(' ');let html='';
- const active=ring(qual()),next=(pos+dir()+12)%12;
+ const active=ring(qual()),next=circleNext();
 
  for(let row=0;row<3;row++){
  const q=active===row?(four()?0:qual()):[0,1,5][row],outer=[198,151,108][row],inner=[152,109,68][row];
@@ -353,16 +353,16 @@ function wheel(){
  $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text><text y="36" font-size="14" fill="#121210">Next · '+(four()?symbol(pos,triads[(triadIndex+1)%4]):symbol(next))+'</text></g>';
 }
 function notation(ns,staff,offset){
- const seen=new Set();
+ const seen=new Map();
  staff.innerHTML=ns.map(({name,y},i)=>{if(i===4)seen.clear();
- const acc=seen.has(y)?'':name.slice(1);seen.add(y);
+ const sign=name.slice(1),acc=(seen.get(y)||'')===sign?'':sign||'♮';seen.set(y,sign);
  let ink='';
  for(let line=112;line<=y;line+=12)ink+='<path d="M-13 '+line+'h26"/>';
  for(let line=40;line>=y;line-=12)ink+='<path d="M-13 '+line+'h26"/>';
  const down=y<=76,x=down?-6.6:6.6;
  ink+='<path stroke-width="1.6" d="M'+x+' '+y+'v'+(down?35:-35)+'"/><ellipse rx="7.5" ry="5" transform="translate(0 '+y+') rotate(-22)" fill="'+paint(name,!show(5))[0]+'" stroke="#131310" stroke-width="1.35"/>';
  if(ns[i].held)ink+='<ellipse rx="5.5" ry="2.8" transform="translate(0 '+y+') rotate(-22)" fill="var(--paper)" stroke="none"/>';
- [...acc].forEach((a,k)=>{ink+='<g transform="translate('+(-18-10*k)+' '+y+')">'+(a==='♯'?'<path fill="none" stroke-width="1.4" d="M-3 -11V12M3 -13V10"/><path stroke-width="3" d="M-6 -3l12 -4M-6 6l12 -4"/>':'<path d="M-3 -16V6Q9 -1 2 -4Q0 -5 -3 -2V0Q5 -6 -3 6Z"/>')+'</g>'});
+ [...acc].forEach((a,k)=>{ink+='<g transform="translate('+(-18-10*k)+' '+y+')">'+(a==='♮'?'<path stroke-width="1.6" fill="none" d="M-3 -11V6L3 4V-6L-3 -4M3 4V11"/>':a==='♯'?'<path fill="none" stroke-width="1.4" d="M-3 -11V12M3 -13V10"/><path stroke-width="3" d="M-6 -3l12 -4M-6 6l12 -4"/>':'<path d="M-3 -16V6Q9 -1 2 -4Q0 -5 -3 -2V0Q5 -6 -3 6Z"/>')+'</g>'});
  return '<svg class="'+(i===4?'break':'')+'" role="img" aria-label="Beat '+(offset+i+1)+' '+name+(ns[i].held?' half note':'')+'" data-beats="'+(offset+i)+'" viewBox="-13 0 26 166" fill="currentColor" stroke="currentColor">'+ink+'</svg>'
  }).join('')
 }
@@ -446,12 +446,12 @@ function render(){
  $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i];
  const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+n.name+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
  $('fret').hidden=!show(2);
- renderNeck(ns);scores(ns)
+ loopUI();rhythmUI(ns);renderNeck(ns);if(rhythmic()&&ns.length)rhythmScore(ns);else scores(ns)
  updateFocusTitle();highlight()
 }
 function highlight(){
- const step=beat<0?-1:quickCadence()?cursor:(scales?bar*4:0)+beat;
- $('status').textContent=countdown?'Count in · '+countdown:quickCadence()?(beat<0?'4/4':'Beat '+(beat+1)+' of 4'):scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
+ rhythmHighlight();const step=beat<0?-1:rhythmic()?noteIndex:walking()?bar*4+beat:quickCadence()?cursor:(scales?bar*4:0)+beat;
+ $('status').textContent=countdown?'Count in · '+countdown:walking()?(beat<0?'2 bars':'Bar '+(bar+1)+' · Beat '+(beat+1)):quickCadence()?(beat<0?'4/4':'Beat '+(beat+1)+' of 4'):scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
  [...$('notes').children].forEach((c,i)=>c.classList.toggle('on',i===step));
  document.querySelectorAll('.hit').forEach(c=>c.classList.remove('hit'));if(step>=0)document.querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
  $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':studying?'Start playback':'Play')
@@ -462,7 +462,8 @@ function audio(){
  if(ctx.state==='suspended')ctx.resume()
 }
 function mix(){if(ctx)for(let id of Object.keys(buses))buses[id].gain.setTargetAtTime(id==='manual'?.65:id==='bass'&&!pressed($('demo'))?0:+$(id).value/100,ctx.currentTime,.01)}
-function tone(m,id,duration,kind=id,t=ctx.currentTime,strength=1){
+function tone(m,id,duration,kind=id,t=ctx.currentTime,strength=1,scheduled=false){
+ if(id==='bass'&&rhythmic()&&!scheduled)return;
  const f=440*2**((m-69)/12),parts=kind==='piano'?[.105,.054,.027,.012,.009]:kind==='bass'&&guitar?[.23,.095,.066,.043,.025,.016]:kind==='bass'?[.29,.13,.059,.025]:[.24];
  parts.forEach((amp,j)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*(j+1)*(1+j*j*.00009);o.connect(g);g.connect(buses[id]);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp*strength,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.04,duration/(1+j*.45)));o.start(t);o.stop(t+duration+.02)})
 }
@@ -479,7 +480,10 @@ function move(n,automatic=false){
  if(lesson===0)parentKey=(parentKey+step)%12;else tonic=(tonic+step)%12
  }
  }
- }else if(four())triadIndex=(triadIndex+n+4)%4;else pos=(pos+n*dir()+12)%12;
+ }else if(four()){
+ triadIndex=(triadIndex+n+4)%4
+ if(arc.length&&triadIndex===(n>0?0:3))pos=circleNext(n)
+ }else pos=circleNext(n);
  shape=bar=0;beat=-1
 }
 let drone=null;
@@ -519,19 +523,22 @@ function scaleTick(sec){
 function tick(){
  if(!running)return;
  const sec=60/tempo();
+ if(!remaining&&beat===3&&rhythmic()&&!scales&&!quickCadence()&&!walking()){
+ carryOffset=(carryOffset+hits().length)%4
+ }
  if(remaining){countdown=remaining--;tone(countdown===4?91:84,'manual',.08,'click');highlight()}
- else if(studying){if(!studyTick(sec))return}else if(scales){countdown=0;scaleTick(sec)}else{
+ else if(studying){if(!studyTick(sec))return}else if(scales){countdown=0;if(rhythmic())rhythmScaleTick(sec);else scaleTick(sec)}else{
  countdown=0;
  if(++beat===4){beat=0;if(++bar>=+$('bars').value){bar=0;if(ex()!==12||++shape===3){shape=0;if(!$('loop').checked){move(1);beat=0}}}render()}
- if(beat===0){let root=48+pitch(pos,qual());intervals(qual()).forEach(v=>tone(root+v,'piano',sec*4))}
+ if(beat===0&&(!rhythmic()||ex()!==patterns.length-1)){let root=48+pitch(pos,qual());intervals(qual()).forEach(v=>tone(root+v,'piano',sec*4))}
  let n=current()[beat];if(n)tone(n.m,'bass',sec*1.22);tone(beat?84:91,'click',.07);highlight()
  }
- if(!countdown&&beat>=0){playBand(beat,sec)}
+ if(!countdown&&beat>=0){playBand(beat,sec);if(rhythmic())scheduleRhythm(sec);else{pulse=beat*4;rhythmHighlight()}}
  due+=sec*1000;if(due<performance.now())due=performance.now()+sec*1000;timer=setTimeout(tick,Math.max(0,due-performance.now()))
 }
-function pause(){clearTimeout(timer);running=false;countdown=0;silence();highlight()}
-function start(){audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;remaining=beat===-1&&$('count').checked?4:0;due=performance.now();tick()}
-function restart(fn){if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
+function pause(){resetClock();clearTimeout(timer);running=false;countdown=0;silence();highlight()}
+function start(){if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;remaining=beat===-1&&$('count').checked?4:0;due=performance.now();tick()}
+function restart(fn){carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
 $('play').onclick=()=>running?pause():start()
 function skip(n){restart(()=>{if(studying)cursor=(cursor+n+chart.length)%chart.length;else move(n)})}
@@ -544,10 +551,15 @@ $('showViews').onclick=()=>{const b=$('showViews');b.setAttribute('aria-expanded
 views.forEach(b=>b.onclick=()=>{toggle(b);render()})
 for(let id of ['direction','exercise','quality','bars'])$(id).onchange=()=>restart(()=>{
 
+ if(id==='direction'&&arc.length){arc.reverse();pos=arc[0]}
  if(id==='quality')triadIndex=0;
  if(ex()>=13&&ex()<=16&&!seventh(qual())){if(id==='quality')$('exercise').selectedIndex=0;else $('quality').selectedIndex=qual()===5?6:qual()===1?3:2}
 })
-function choose(e){let g=e.target.closest('[data-i]');if(g){pos=+g.dataset.i;if(!four()||+g.dataset.q!==0)$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
+function choose(e){let g=e.target.closest('[data-i]');if(g){
+ if(ignoreClick&&e.type==='click'&&e.detail){ignoreClick=false;return}
+ if(picking){selectArc(g);return}
+ if(!arc.includes(+g.dataset.i))arc=[]
+ pos=+g.dataset.i;if(!four()||+g.dataset.q!==0)$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
 $('circle').onclick=choose;$('circle').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e)}}
 $('neck').onclick=e=>{let b=e.target.closest('[data-m]');if(b){audio();tone(+b.dataset.m,'manual',1,'bass')}}
 for(let id of ['piano','bass','click'])$(id).oninput=mix
@@ -581,6 +593,7 @@ function setFocus(on,restore=true){
 focusButton.onclick=()=>setFocus(!focused());
 document.onkeydown=e=>{
  if(!$('home').hidden||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Escape'&&picking){$('arcPick').click();return}
  if(e.key==='Escape'&&focused()){e.preventDefault();setFocus(false);return}
  if(e.target.matches('input,select,textarea,[contenteditable]'))return;
  if(e.key.toLowerCase()==='f'){e.preventDefault();if(!e.repeat)setFocus(!focused());return}
@@ -607,7 +620,12 @@ for(const id of ['shapeView','allView'])$(id).onclick=()=>{
  for(const other of ['shapeView','allView'])$(other).setAttribute('aria-pressed',other===id);
  render();$('fret').scrollLeft=0
 }
-$('notes').onclick=e=>{const b=e.target.closest('[data-note]');if(b){audio();tone(+b.dataset.note,'manual',1,'bass')}}
+$('notes').onclick=e=>{const b=e.target.closest('[data-note]');if(b){audio();if(walking()){
+ const n=item().notes[[...$('notes').children].indexOf(b)]
+ $('walkHint').textContent=n.name+' · '+n.role+(n.goal?' → '+n.goal.name:'')
+ tone(n.m,'manual',.45,'bass')
+ if(n.goal)tone(n.goal.m,'manual',.55,'bass',ctx.currentTime+.45)
+ }else tone(+b.dataset.note,'manual',1,'bass')}}
 function route(){
  setFocus(false,false);
  pause();bar=shape=0;beat=-1;stage='demo';leadBeat=0;

@@ -79,3 +79,43 @@ body:not(.training) #now{display:none}
 #credit a:hover{text-decoration-color:var(--gold);text-decoration-thickness:3px}
 .focused #credit{display:none}
 @media(max-width:700px){body:has(#home:not([hidden])) #credit{width:min(87%,390px)}}
+#changes.walking{grid-template-columns:1fr 1fr 2fr}
+#changes.walking button{padding-inline:1px;font-size:clamp(13px,1.5vw,18px)}
+#changes.walking button:last-child,#notes.walking .tile:nth-child(5){border-left:3px solid var(--ink)}
+#walkHint{font-size:14px;line-height:1.4;margin:10px 0 0;color:var(--ink)}
+.focused #walkHint{display:none}
+@media(max-width:540px){#notes.walking{grid-template-columns:repeat(4,minmax(0,1fr))}#notes.walking .tile:nth-child(5){border-left:1px solid var(--ink)}}
+#arcTools{width:100%;align-self:start}
+#arcTools>div,.rhythmRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+#arcTools button,.rhythmRow button,.rhythmRow select{font:600 14px "DM Sans",sans-serif;height:36px;padding:0 10px;color:var(--ink)}
+#arcTools button[aria-pressed=true],#editPulse[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+#arcDir,#arcClear,#resetPulse{background:transparent;border:none}
+#arcHint:not(:empty){display:block;margin-top:8px;font-weight:600}
+#circle.selecting{touch-action:none;cursor:crosshair}
+#rhythmPanel{margin:12px 0}
+.rhythmRow label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.rhythmRow select{background:var(--paper);border:1px solid var(--line)}
+#pulseEditor{padding:12px 0 0;margin-top:10px;border-top:1px solid var(--line)}
+#pulseGrid{display:grid;grid-template-columns:repeat(var(--steps),1fr);margin:10px 0;gap:2px}
+#pulseGrid button{flex-direction:column;display:flex;align-items:center;justify-content:center;gap:6px;height:54px;min-width:0;padding:0;border:0;border-bottom:3px solid transparent;background:#efede6;color:var(--ink)}
+#pulseGrid button:nth-child(4n+1){border-left:1px solid var(--ink)}
+#pulseGrid i{background:#87867f;border-radius:50%;width:4px;height:4px}
+#pulseGrid [aria-pressed=true] i{width:15px;height:15px;background:var(--dot);border:1px solid var(--ink)}
+#pulseGrid button.playing{border-bottom-color:var(--ink);background:#f9dc9c}
+#pulseHelp{display:block;margin:8px 0;color:#504d47}
+#systems{overflow-x:auto}
+#systems .pulseScore .staff{display:grid;margin:0;padding:0;position:absolute;left:38px;right:0;top:0;height:166px}
+.pulseScore .staff>div{position:relative}
+#systems .pulseScore .staff svg{position:absolute;left:1px;top:0;width:40px;height:166px;overflow:visible;transform:none}
+.pulseScore em{position:absolute;left:24px;width:calc(100% - 9px);height:9px;border-bottom:2px solid;border-radius:50%}
+#systems .pulseScore .tab{display:grid;min-width:0}
+#systems .pulseScore .tab .cell{justify-content:flex-start;padding-left:8px}
+.focused #rhythmPanel{display:none}
+@media(max-width:540px){.rhythmRow button,.rhythmRow select,#arcTools button{font-size:13px;padding:0 6px}.rhythmRow label{font-size:13px;gap:4px}#pulseGrid[style*="16"]{grid-template-columns:repeat(8,1fr)}}
+#rhythmPanel select{margin:0;width:auto;padding-right:32px}
+#systems .pulseScore .tab .cell{display:flex;align-items:center;justify-content:flex-start;padding-left:6px}
+#pulseGrid button{display:grid;grid-template-rows:14px 16px;justify-items:center;align-content:center}
+#pulseGrid button:nth-child(4n+1){border-left:none}
+#pulseGrid button.down{border-left:1px solid var(--ink)}
+#systems .pulseScore .staff svg{max-width:none}
+@media(max-width:540px){#rhythmPanel select{padding-right:24px}.rhythmRow{row-gap:8px}}

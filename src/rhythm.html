@@ -1,0 +1,11 @@
+<div id="rhythmPanel">
+ <div class="rhythmRow"><label>Rhythm <select id="rhythm"></select></label>
+ <button id="editPulse" aria-expanded="false" aria-controls="pulseEditor">Edit rhythm</button></div>
+ <div id="pulseEditor" hidden>
+  <div class="rhythmRow"><label>Grid <select id="division"><option value="2">8ths</option><option value="4">16ths</option></select></label>
+  <label><input id="sustain" type="checkbox"> Hold to next</label></div>
+  <div id="pulseGrid" aria-label="Rhythm steps"></div>
+  <div class="rhythmRow"><label id="carryLabel"><select id="carry" aria-label="Note order"><option>Restart each bar</option><option>Continue pattern</option></select></label><button id="resetPulse">Reset</button></div>
+  <small id="pulseHelp" role="status"></small>
+ </div>
+</div>

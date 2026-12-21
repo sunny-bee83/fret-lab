@@ -31,3 +31,19 @@ Unzip and upload the contents to the top level of your repository. Keep index.ht
 Edit `src/footer.json` to set the public name, build year and optional full HTTPS profile link in `coffeeUrl`. Leave it empty to hide the link. The link opens the support page in a new tab. No payment details are collected by Fret Lab.
 
 Run `node build.cjs && node test.cjs` after changes and commit both the source and rebuilt index.html and sw.js.
+
+## Phase 6 preview · Walk through a ii–V–I
+
+In Harmony choose Jazz ii–V–I or Minor ii–V–i. Set Timing to Two bars · walking bass. The first two chords each last two beats and the tonic lasts four. One bar · 1 + 1 + 2 remains available for a faster change of harmony.
+
+Start at 65 BPM in C. Play Roots, then Root + fifth, then Chord tones. Switch to From below. Tap F♯ to hear it lead into G. Try From above and listen for A♭ moving to the same G. Mute the demonstration and choose your own approach on beat 2. Keep the pulse going over the repeat.
+
+Walking patterns are fixed examples for these two presets. The app remembers the timing and pattern per instrument. Editing and saving custom lines uses full bars.
+
+## Circle loops and rhythm
+
+In Arpeggios choose ascending or descending, press Loop, then tap the first and last chords. You can also drag between them after pressing Loop. Both ends are included. Tap the same chord twice to repeat just one. Reverse direction to play the same section backwards. Clear restores the whole circle. In Four triad sounds the player cycles through all four qualities before advancing through the selected arc.
+
+Rhythm is saved separately for each instrument and practice view. As written keeps the original timing. The other choices repeat a one-bar pattern in 4/4. Exercise notes advance on attacks. The piano keeps its chord changes, except in Chords only where the rhythm plays on the piano. Swing eighths are written straight and played long-short (2:1). Bossa nova uses the syncopated rhythm with quieter offbeats.
+
+Open Edit rhythm and toggle steps. Hold to next sustains until the next attack or the bar line. Turn it off for a short note per active cell. Switching a custom grid to eighths moves odd sixteenth steps to the preceding eighth. Scales continue across bars and rest after their last note. In the short ii–V–I and two-bar walk the chord changes determine which notes are available. For other exercises choose whether to restart each bar or continue through the pattern. Tab and notation show the current bar when a rhythm is selected. Reset returns to As written.

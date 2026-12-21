@@ -110,3 +110,33 @@ function validLine(l){
  return Array.isArray(l.edits)&&l.edits.length<=bars.length&&l.edits.every((a,j)=>a===null||a===''||typeof a==='string'&&Object.hasOwn(figures,a)||Array.isArray(a)&&a.length===4&&a.every(n=>[1,3,5,8].includes(n)||n===7&&bars[j].tones.length===4))
  }catch{return false}
 }
+
+// Two measures of 4/4. The final approach resolves into the first note on repeat.
+function walkingPhrase(chart,style,area=0){
+ const [ii,v,i]=chart
+ const base=tuning.at(-1),tonic=base+(i.pc-base%12+12)%12
+ const at=(c,d,offset)=>{
+ const note=chordNotes(c,[d])[0]
+ const m=tonic+offset
+ return {...note,m,y:note.y-(m-note.m)*3.5,role:({1:'root',3:'third',5:c.tones[2]===6?'flat fifth':'fifth'})[d]+' of '+c.symbol}
+ }
+ const d=at(ii,1,2),g=at(v,1,7),c=at(i,1,12)
+ const third=at(i,3,i.tones[1]),fifth=at(i,5,7)
+ const approach=target=>{
+ const dir=style===3?-1:1,m=target.m+dir,pc=m%12
+ const name=(dir<0?sharps:flats)[pc]
+ const n=sequence(pc,name,major,[1])[0]
+ return {...n,m,y:n.y-(m-n.m)*3.5,degree:dir<0?'↗':'↘',role:'a half step '+(dir<0?'below ':'above ')+target.name,goal:target}
+ }
+ let notes
+ if(style===0)notes=[d,d,g,g,c,c,c,c]
+ else if(style===1)notes=[d,at(ii,5,2+ii.tones[2]),g,at(v,5,14),c,fifth,c,fifth]
+ else if(style===2)notes=[d,at(ii,3,5),g,at(v,3,11),c,fifth,third,fifth]
+ else notes=[d,approach(g),g,approach(c),c,fifth,third,approach(d)]
+ if(!area)return compactShape(notes)
+ const target=area===1?3:9
+ return notes.map(n=>{
+ const pick=tuning.map((t,string)=>({string,f:n.m-t})).filter(a=>a.f>=0&&a.f<=15).sort((a,b)=>Math.abs(a.f-target)-Math.abs(b.f-target))[0]
+ return {...n,...pick}
+ })
+}

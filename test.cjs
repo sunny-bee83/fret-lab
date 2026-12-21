@@ -202,3 +202,82 @@ for(const g of [true,false]){
 }
 `)(assert)
 console.log('One-bar major and minor ii–V–I playback passed on both instruments in 12 keys.')
+new Function('assert',lib+roots+tick+`
+const settings={song:0,timing:2,area:0,walkStyle:0}
+const $=id=>({selectedIndex:settings[id]})
+const render=()=>{},highlight=()=>{}
+let events=[]
+const tone=(m,id,duration)=>events.push({m,id,duration})
+studying=true
+for(const g of [true,false]){
+ guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+ for(const song of [0,1])for(const [k,key] of scaleKeys.entries()){
+ settings.song=song
+ chart=transposeChart(parseChart(songs[song][1]),k,'C',key)
+ for(const style of [0,1,2,3,4])for(const area of [0,1,2]){
+ settings.walkStyle=style;settings.area=area
+ const notes=item().notes
+ assert.equal(notes.length,8)
+ for(const [j,n] of notes.entries()){
+ assert.equal(n.m,tuning[n.string]+n.f)
+ assert.ok(n.f>=0&&n.f<=15)
+ const acc=n.name.includes('♯')?1:-1
+ assert.equal(n.m%12,(naturalPC[n.name[0]]+acc*(n.name.length-1)+12)%12)
+ if(style>=3&&[1,3,7].includes(j)){
+ assert.equal(notes[(j+1)%8].m-n.m,style===3?1:-1)
+ assert.equal(n.goal.m,notes[(j+1)%8].m)
+ }
+ }
+ cursor=0;beat=-1
+ for(let j=0;j<=8;j++){
+ events=[];studyTick(.5)
+ assert.equal(bar*4+beat,j%8)
+ assert.equal(cursor,[0,0,1,1,2,2,2,2][j%8])
+ assert.deepEqual(events.filter(e=>e.id==='bass').map(e=>e.m),[notes[j%8].m])
+ const keys=events.filter(e=>e.id==='piano')
+ assert.equal(keys.length,[0,2,4].includes(j%8)?chart[cursor].tones.length:0)
+ if(keys.length){
+ assert.equal(keys[0].duration,cursor===2?2:1)
+ assert.equal(notes[j%8].m%12,chart[cursor].pc)
+ }
+ }
+ }
+ }
+}
+`)(assert)
+console.log('720 walking combinations checked across both instruments, including the loop boundary.')
+const rhythm=fs.readFileSync('src/rhythm.js','utf8')
+const extract=(a,b)=>rhythm.slice(rhythm.indexOf(a),b?rhythm.indexOf(b,rhythm.indexOf(a)):undefined)
+new Function('assert',extract('function arcRange','function circleNext')+
+ extract('const rhythms=', 'function resetClock')+
+ extract('function rhythmPlan','function phraseNotes')+
+ extract('function writtenBar','function rhythmScore')+`
+ const settings={rhythm:0,carry:0}
+ const idx=id=>settings[id],$=id=>({checked:true,value:'4'})
+ let scales=false,bar=0
+ const quickCadence=()=>false,walking=()=>false
+ const ns=[1,2,3,4]
+ for(const d of [-1,1])for(let a=0;a<12;a++)for(let b=0;b<12;b++){
+ const path=arcRange(a,b,d)
+ assert.equal(path[0],a);assert.equal(path.at(-1),b)
+ assert.equal(path.length,new Set(path).size)
+ assert.deepEqual(path.slice().reverse(),arcRange(b,a,-d))
+ }
+ assert.deepEqual(arcRange(10,1,1),[10,11,0,1])
+ for(let r=1;r<=CUSTOM;r++){
+ settings.rhythm=r
+ const plan=rhythmPlan(ns),parts=writtenBar(plan)
+ assert.equal(parts.reduce((n,f)=>n+f.len,0),16)
+ assert.equal(parts.filter(f=>f.n&&!f.tied).length,plan.length)
+ assert(plan.every(e=>e.t+e.length<=16&&e.length>0))
+ }
+ settings.rhythm=5;assert.equal(swung(2)/4,2/3);assert.equal(swung(4),4)
+ settings.rhythm=6;assert.deepEqual(rhythmPlan(ns).map(e=>e.t),[0,6,8,14])
+ assert.equal(writtenBar(rhythmPlan(ns)).filter(f=>f.tied).length,2)
+ settings.rhythm=7;assert.equal(writtenBar(rhythmPlan(ns))[0].n,undefined)
+ settings.rhythm=CUSTOM;custom=[0,3,5,8,10,14];carryOffset=2
+ assert.equal(rhythmPlan(ns)[0].i,0)
+ settings.carry=1;assert.equal(rhythmPlan(ns)[0].i,2)
+ scales=true;bar=1;assert.deepEqual(rhythmPlan([...ns,...ns]).map(e=>e.i),[6,7,-1,-1,-1,-1])
+`)(assert)
+console.log('Circle ranges, rhythm presets, swing, ties, rests and pattern continuation passed.')
