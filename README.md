@@ -47,3 +47,7 @@ In Arpeggios choose ascending or descending, press Loop, then tap the first and 
 Rhythm is saved separately for each instrument and practice view. As written keeps the original timing. The other choices repeat a one-bar pattern in 4/4. Exercise notes advance on attacks. The piano keeps its chord changes, except in Chords only where the rhythm plays on the piano. Swing eighths are written straight and played long-short (2:1). Bossa nova uses the syncopated rhythm with quieter offbeats.
 
 Open Edit rhythm and toggle steps. Hold to next sustains until the next attack or the bar line. Turn it off for a short note per active cell. Switching a custom grid to eighths moves odd sixteenth steps to the preceding eighth. Scales continue across bars and rest after their last note. In the short ii–V–I and two-bar walk the chord changes determine which notes are available. For other exercises choose whether to restart each bar or continue through the pattern. Tab and notation show the current bar when a rhythm is selected. Reset returns to As written.
+
+## Fret Lab logo
+
+The homepage and header use the same vector mark from src/fret-lab.svg. The build embeds it in the HTML along with the 64 × 64 src/favicon.png fallback, so the browser icon works in the standalone download and on GitHub Pages.

@@ -281,3 +281,10 @@ new Function('assert',extract('function arcRange','function circleNext')+
  scales=true;bar=1;assert.deepEqual(rhythmPlan([...ns,...ns]).map(e=>e.i),[6,7,-1,-1,-1,-1])
 `)(assert)
 console.log('Circle ranges, rhythm presets, swing, ties, rests and pattern continuation passed.')
+for(const [type,file] of [['image/svg+xml','fret-lab.svg'],['image/png','favicon.png']]){
+ const bytes=fs.readFileSync('src/'+file)
+ const data=type==='image/png'?bytes:Buffer.from(bytes.toString().trim())
+ assert(html.includes('href="data:'+type+';base64,'+data.toString('base64')+'"'))
+}
+assert.equal(html.split('aria-hidden="true" focusable="false" xmlns=').length-1,2)
+console.log('Home and header marks plus both browser icons verified.')

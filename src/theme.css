@@ -100,3 +100,7 @@ body.mono .brand svg circle{fill:#bbb}
 .focused .player{box-shadow:none}
 .focused #play{width:58px;height:58px}
 @media(max-width:760px){.focused #play{width:46px;height:46px}}
+#home h1{display:flex;align-items:center;gap:.16em;margin-left:-.05em;white-space:nowrap}
+#home h1 svg{flex:none;width:.91em;height:.91em}
+.brand svg{flex:none}
+@media(max-width:700px){#home h1{font-size:min(18vw,80px)}}
