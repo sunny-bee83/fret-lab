@@ -67,3 +67,15 @@ body:not(.training) #now{display:none}
 #scaleNav[hidden],#views[hidden]{display:none!important}
 @media(max-width:760px){.training .grid{display:flex;flex-direction:column}.training .panel,.training #coach{width:100%}#changes button{font-size:clamp(14px,4vw,18px)}}
 @media(max-width:520px){#practice a{padding:6px 0}.heading{margin-bottom:8px}#timer{font-size:12px;min-height:30px;height:30px}#changes{grid-template-columns:repeat(3,1fr)}#changes:has(button:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
+#timingLabel:not([hidden]){display:grid;gap:5px;margin-top:12px;font-size:14px}
+#timing{width:100%;font-size:15px}
+#changes.cadence{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
+#changes.cadence button{font-size:clamp(13px,1.55vw,19px);padding-inline:1px}
+@media(max-width:760px){#changes.cadence button{font-size:clamp(12px,3.7vw,18px)}}
+#credit{width:min(1090px,88%);margin:32px auto 0;border-top:1px solid var(--ink);padding:16px 0 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+#credit span,#credit a{display:inline-flex;align-items:center;gap:9px}
+#credit>span:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold)}
+#credit a{min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#credit a:hover{text-decoration-color:var(--gold);text-decoration-thickness:3px}
+.focused #credit{display:none}
+@media(max-width:700px){body:has(#home:not([hidden])) #credit{width:min(87%,390px)}}

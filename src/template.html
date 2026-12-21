@@ -135,7 +135,7 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 <div id="scaleNav" hidden><div id="lessons" class="mid"><button>Explore</button><button>Compare</button></div><select id="comparison" aria-label="Compare modes"><option>Relative modes</option><option>Parallel modes</option></select><span id="lessonHint"></span></div>
 <div class="grid"><section id="coach" hidden>
 <div class="pair"><label>Progression<select id="song"></select></label><label>Key<select id="keyOf"></select></label></div>
-<div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
+<label id="timingLabel" hidden>Timing<select id="timing"><option>One bar · 1 + 1 + 2</option><option>One bar per chord</option></select></label><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
 </section><section class="wheel"><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
 <section class="panel">
 <div id="now" class="row"><h2 id="barName"></h2><span id="barInfo"></span></div>
@@ -164,6 +164,7 @@ a{color:inherit;text-decoration:none}.brand{cursor:pointer}
 <div id="systems"></div><template id="musicTemplate"><div class="notation"><h2 style="margin-top:15px" class="clefName">Bass clef</h2>
 <div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
 <div class="tabs"><h2 style="margin-top:15px">Tablature</h2><div class="scroll"><div class="neck tab"></div></div></div></template></section></main>
+<!-- FOOTER -->
 <!-- OPTIONS -->
 <dialog id="sound"><div class="row"><h2>Sound & playback</h2><button class="flat" aria-label="Close">✕</button></div>
 <label class="item">Backing<select id="groove"><option>Piano</option><option>Jazz swing</option><option>Straight 8ths</option></select></label><label class="item">Next up<select id="cycle"></select></label><label class="item">Scale sound<select id="backing"><option>Scale only</option><option>Chord first</option><option>Root drone</option><option>Chords throughout</option></select></label><label class="item">Circle direction<select id="direction"><option>Descending fifths</option><option>Ascending fifths</option></select></label><label class="toggle"><input type="checkbox" id="echo">Listen and repeat</label><label class="item">Drums<input type="range" id="drums" value="50"></label><label class="item">Piano<input type="range" id="piano" value="65"></label><label class="item"><span id="demoLabel">Bass demo</span><input type="range" id="bass" value="70"></label><label class="item">Metronome<input type="range" id="click" value="0"></label>
@@ -360,8 +361,9 @@ function notation(ns,staff,offset){
  for(let line=40;line>=y;line-=12)ink+='<path d="M-13 '+line+'h26"/>';
  const down=y<=76,x=down?-6.6:6.6;
  ink+='<path stroke-width="1.6" d="M'+x+' '+y+'v'+(down?35:-35)+'"/><ellipse rx="7.5" ry="5" transform="translate(0 '+y+') rotate(-22)" fill="'+paint(name,!show(5))[0]+'" stroke="#131310" stroke-width="1.35"/>';
+ if(ns[i].held)ink+='<ellipse rx="5.5" ry="2.8" transform="translate(0 '+y+') rotate(-22)" fill="var(--paper)" stroke="none"/>';
  [...acc].forEach((a,k)=>{ink+='<g transform="translate('+(-18-10*k)+' '+y+')">'+(a==='♯'?'<path fill="none" stroke-width="1.4" d="M-3 -11V12M3 -13V10"/><path stroke-width="3" d="M-6 -3l12 -4M-6 6l12 -4"/>':'<path d="M-3 -16V6Q9 -1 2 -4Q0 -5 -3 -2V0Q5 -6 -3 6Z"/>')+'</g>'});
- return '<svg class="'+(i===4?'break':'')+'" role="img" aria-label="Beat '+(offset+i+1)+' '+name+'" data-beats="'+(offset+i)+'" viewBox="-13 0 26 166" fill="currentColor" stroke="currentColor">'+ink+'</svg>'
+ return '<svg class="'+(i===4?'break':'')+'" role="img" aria-label="Beat '+(offset+i+1)+' '+name+(ns[i].held?' half note':'')+'" data-beats="'+(offset+i)+'" viewBox="-13 0 26 166" fill="currentColor" stroke="currentColor">'+ink+'</svg>'
  }).join('')
 }
 function style(n){
@@ -448,8 +450,8 @@ function render(){
  updateFocusTitle();highlight()
 }
 function highlight(){
- const step=beat<0?-1:(scales?bar*4:0)+beat;
- $('status').textContent=countdown?'Count in · '+countdown:scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
+ const step=beat<0?-1:quickCadence()?cursor:(scales?bar*4:0)+beat;
+ $('status').textContent=countdown?'Count in · '+countdown:quickCadence()?(beat<0?'4/4':'Beat '+(beat+1)+' of 4'):scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
  [...$('notes').children].forEach((c,i)=>c.classList.toggle('on',i===step));
  document.querySelectorAll('.hit').forEach(c=>c.classList.remove('hit'));if(step>=0)document.querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
  $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':studying?'Start playback':'Play')

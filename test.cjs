@@ -169,3 +169,36 @@ for(const [name,symbols] of songs)for(const [k,key] of scaleKeys.entries()){
 `)(assert)
 assert(!/getUserMedia|Plan practice|Ear training|Check answer/.test(html))
 console.log('All progressions and keys passed. No planner, quiz or microphone code in the build.')
+const ui=fs.readFileSync('src/essential.js','utf8')
+const roots=ui.slice(ui.indexOf('let studying'),ui.indexOf('const symbols='))
+const tick=ui.slice(ui.indexOf('function studyTick'),ui.indexOf('function editBar'))
+new Function('assert',lib+roots+tick+`
+const settings={song:0,timing:0,area:0}
+const $=id=>({selectedIndex:settings[id]})
+const render=()=>{},highlight=()=>{}
+let events=[]
+const tone=(m,id,duration)=>events.push({m,id,duration})
+studying=true
+for(const g of [true,false]){
+ guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+ for(const song of [0,1])for(const [k,key] of scaleKeys.entries()){
+ settings.song=song
+ chart=transposeChart(parseChart(songs[song][1]),k,'C',key)
+ beat=-1;cursor=0
+ for(const i of [0,1,2,3,0]){
+ events=[];studyTick(.5)
+ assert.equal(beat,i)
+ assert.equal(cursor,Math.min(i,2))
+ const bass=events.filter(e=>e.id==='bass'),piano=events.filter(e=>e.id==='piano')
+ assert.equal(events.filter(e=>e.id==='click').length,1)
+ assert.equal(piano.length,i===3?0:chart[cursor].tones.length)
+ assert.equal(bass.length,i===3?0:1)
+ if(i!==3){
+ assert.equal(bass[0].m%12,chart[cursor].pc)
+ assert.equal(piano[0].duration,i===2?1:.5)
+ }
+ }
+ }
+}
+`)(assert)
+console.log('One-bar major and minor ii–V–I playback passed on both instruments in 12 keys.')
