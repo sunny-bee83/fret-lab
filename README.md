@@ -1,60 +1,104 @@
-# Fret Lab · Essential edition
+# TriadLoop
 
-A static practice tool for four-string bass and six-string guitar. Standard tuning. Open index.html in your browser. No installation, account, database or paid API is needed.
+[Open TriadLoop](https://www.triadloop.com) · [Scales & Modes](https://www.triadloop.com/#scales) · [Chords & Progressions](https://www.triadloop.com/#circle)
+
+TriadLoop is a browser-based practice tool for musicians. Pick a key, loop a musical phrase and play along at your own tempo. Follow the notes on a bass or guitar fretboard, read tablature or use standard notation.
+
+You can hear the same exercise in different ways. For example, follow a bass fingering while a piano plays the notes, then mute the demonstration and play the line yourself. No account or installation is required.
 
 ## Start playing
 
-Choose an instrument. Next time the main address opens your last section. Use the instrument name in the header to switch. The site remembers exercise choices, tempo and display settings per instrument in this browser.
+1. Choose **Scales & Modes** to explore a scale or **Chords & Progressions** to practise chord changes.
+2. Pick a **View** and an **Exercise**. Try **Full scale** for scales or **Triad up** for chords.
+3. Set a comfortable tempo in beats per minute (BPM). Press **Play** and follow the highlighted notes.
+4. Open **Loop** beside Play to choose what repeats. Switch off the **demo** when you're ready to take over.
 
-- Scales & Modes opens in Explore. Compare shows related modes of a parent major key or parallel modes on one root. The comparison table covers the seven diatonic modes. When entering Compare from a pentatonic, blues or other scale, the app uses a related major or natural minor mode.
-- Chords & Progressions opens with the circle of fifths. Pick a chord and press Play. For a fixed-root comparison, select Four triad sounds as the chord quality. The plus sign means augmented.
-- Use Progression to select a chart. Try Jazz ii–V–I at 65 BPM. Every progression starts with the same four beats per chord, multiplied by Bars per shape. Rhythm changes the notes within each bar. Select a bar to start there. Why? explains the sound. Edit chords accepts one symbol per bar, up to 16. Examples include Dm7, G7, Cmaj7, Cm, Fdim, Caug, Bdim7 and Bm7b5. Apply chord changes before writing individual bars. Replacing a chart resets bar overrides.
+## Three exercises to try
 
-Use Sound to change backing, direction, count-in and loop settings. Display opens note labels, tab and notation. Space starts or pauses playback and F toggles Focus. Timer is a separate countdown that pauses playback at zero. Switching browser tabs pauses audio. Synthesized playback can drift under heavy load.
+### Hear the modes of C major
 
-## Saved lines
+In **Scales & Modes**, choose **Relative modes** and set **Parent key** to **C major**. Choose **Full scale** and **Loop all**. Each mode uses the same seven notes, starting on a different one.
 
-Guide → Transfer saved lines exports both instruments or imports saved lines from earlier JSON backups. Opening the new build in the same browser at the same site path copies valid Phase 3 or 4 saved lines and preferred tempos once. The older data stays in its previous storage key. Practice history and ratings are no longer displayed. Export your lines before moving hosts or clearing browser data.
+| Mode | Starting note | Seventh chord |
+| --- | --- | --- |
+| Ionian | C | Cmaj7 |
+| Dorian | D | Dm7 |
+| Phrygian | E | Em7 |
+| Lydian | F | Fmaj7 |
+| Mixolydian | G | G7 |
+| Aeolian | A | Am7 |
+| Locrian | B | Bm7♭5 |
 
-## Development
+To hear what changes when the starting note stays the same, switch to **Parallel modes**. Try **C Ionian** and **C Mixolydian** with **Sound → Scale sound → Root drone**. Listen for B becoming B♭.
 
-Edit src/progression.js, src/template.html, src/essential.js, src/harmony.js and the styles. Run node build.cjs followed by node test.cjs with Node 22 or newer. Publish index.html and sw.js together. The service worker supports offline reopening on standard GitHub Pages domains and localhost after the first successful visit. Guide also offers a standalone HTML download.
+### Connect modes to a jazz ii–V–I
 
-DM Sans and Poppins are embedded with their OFL licences in src/fonts.css.
+1. Return to **Relative modes** in **C major** and open **Loop**.
+2. Select **Clear**, leave **Natural order** unchecked and pick **D Dorian → G Mixolydian → C Ionian**.
+3. Choose **Apply loop**, then set **Exercise** to **Seventh arpeggio**.
 
-## GitHub Pages
+The three arpeggios outline Dm7, G7 and Cmaj7. Listen for the F in G7 resolving to E in Cmaj7. Switch to **Full scale** to hear the notes around each chord.
 
-Unzip and upload the contents to the top level of your repository. Keep index.html and sw.js at the top level. Under Settings → Pages, choose Deploy from a branch, main, / (root) and Save. For an existing site, replace the previous files and src folder. Your old ZIP remains a separate backup.
+To play the chord changes in a single bar, open **Chords & Progressions**, choose **Jazz ii–V–I** in C and set **Timing** to **1 beat each · roots** with **Rhythm** set to **As written**.
 
-## Footer
+| Beat | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Chord | Dm7 | G7 | Cmaj7 | Cmaj7 |
+| Root | D | G | C | C |
 
-Edit `src/footer.json` to set the public name, build year and optional full HTTPS profile link in `coffeeUrl`. Leave it empty to hide the link. The link opens the support page in a new tab. No payment details are collected by Fret Lab.
+Play C again on beat four. For a walking bass exercise, choose **2 beats each · walk** and try approaching each new root from below.
 
-Run `node build.cjs && node test.cjs` after changes and commit both the source and rebuilt index.html and sw.js.
+### Practise inversions around the circle of fifths
 
-## Phase 6 preview · Walk through a ii–V–I
+In **Chords & Progressions**, choose **Circle of fifths**, **Major** and **All inversions**. Set the direction to ascending. Open **Loop → Select on the circle** and choose C and D as the endpoints. You'll play through C, G and D before returning to C.
 
-In Chords & Progressions choose Jazz ii–V–I or Minor ii–V–i. Set Timing to 2 beats each · walk. The ii–V–I loop has four slots in 4/4. The tonic starts again in the fourth slot. Choose four beats per slot (default), two for walking, or one for a single bar of roots.
+Notice how the same three chord tones sound when the root, third or fifth is the lowest note.
 
-Start at 65 BPM in C. Play Roots, then Root + fifth, then Chord tones. Switch to From below. Tap F♯ to hear it lead into G. Try From above and listen for A♭ moving to the same G. Mute the demonstration and choose your own approach on beat 2. Keep the pulse going over the repeat.
+## Shape your practice
 
-Walking patterns are fixed examples for these two presets. The app remembers the timing and pattern per instrument. Editing and saving custom lines uses full bars.
+| Control | What it does |
+| --- | --- |
+| **Loop** | Play once, repeat everything or repeat a selection. Pick modes in any order. For circle keys and full-bar progressions, choose the first and last items. |
+| **Rhythm tools** | Preview a rhythm or build a pattern on an eighth-note or sixteenth-note grid. |
+| **Sound** | Choose a bass, guitar or piano demo. Adjust the backing, metronome, count-in and practice timer. |
+| **View** | Choose a four-string bass fretboard, six-string guitar fretboard or concert-pitch treble notation. |
+| **Display** | Show note names, scale degrees, colours, notation and, in fretboard views, tablature. |
+| **Focus** | Hide setup controls and keep the music and player in view. |
 
-## Circle loops and rhythm
+### Keyboard shortcuts
 
-In Circle of fifths choose ascending or descending, press Loop, then tap the first and last chords. You can also drag between them after pressing Loop. Both ends are included. Tap the same chord twice to repeat just one. Reverse direction to play the same section backwards. Clear restores the whole circle. In Four triad sounds the player cycles through all four qualities before advancing through the selected arc.
+| Key | Action |
+| --- | --- |
+| Space | Play or pause |
+| L | Open loop settings |
+| F | Toggle Focus |
+| Esc | Close a dialog, cancel a selection or leave Focus |
 
-Rhythm is saved separately for each instrument and practice view. As written keeps the original timing. The other choices repeat a one-bar pattern in 4/4. Exercise notes advance on attacks. The piano keeps its chord changes, except in Chords only where the rhythm plays on the piano. Swing eighths are written straight and played long-short (2:1). Bossa nova uses the syncopated rhythm with quieter offbeats.
+## Save your own progressions
 
-Open Edit rhythm and toggle steps. Hold to next sustains until the next attack or the bar line. Turn it off for a short note per active cell. Switching a custom grid to eighths moves odd sixteenth steps to the preceding eighth. Scales continue across bars and rest after their last note. In the short ii–V–I and two-bar walk the chord changes determine which notes are available. For other exercises choose whether to restart each bar or continue through the pattern. Tab and notation show the current bar when a rhythm is selected. Reset returns to As written.
+Open **Chords & Progressions**, choose **Custom** and enter one chord symbol per bar. Try this four-bar turnaround.
 
-## Fret Lab logo
+```text
+Cmaj7 Am7 Dm7 G7
+```
 
-Keep favicon.ico, favicon.svg and favicon.png beside index.html. Run `node build.cjs` to copy them from src and refresh the offline cache version. The standalone HTML download embeds its icons.
+Choose **Use chords** to practise it. Use **Edit chords → Save line** to keep it, then reopen it from **Saved lines**.
 
+TriadLoop stores preferences and saved lines in your browser. Use **Guide → Transfer saved lines** to export a backup before clearing browser data or moving to another device. To practise offline, choose **Guide → Save offline HTML**. Saved lines are transferred separately.
 
-## Chords & Progressions
+## Run locally
 
-Choose a chart above the circle. Tap any root on a ring to transpose, or tap a timeline cell to cue that chord. Numbered dots show the order. On charts longer than five chords the gold path follows just the current transition. Repeated visits to one chord share a position. The complete sequence stays in the timeline.
+Open `index.html` in a browser. The app runs entirely on the client and needs no backend or API keys.
 
-Choose Loop above a full-bar timeline and tap two endpoints. Choose Clear to restore the whole chart. Choose the full-bar timing to unlock all exercises. Compact timing is optional and never changes automatically when selecting an exercise. The Autumn Leaves exercise covers the opening eight bars in the relative major key. Older harmony URLs still open the combined view.
+To change the app, edit the files in `src/` and run these commands from the project root with Node.js.
+
+```sh
+node build.cjs
+node test.cjs
+```
+
+The build generates `index.html`, `sw.js` and the favicon files. Keep them together when publishing the site. The tests cover note spelling, fingerings, mode sequences, chord progressions, rhythm and playback.
+
+---
+
+Created by **Sana Ben Driss**.
