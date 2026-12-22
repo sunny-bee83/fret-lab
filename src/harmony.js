@@ -9,7 +9,7 @@ const songs=[
  ['Turnaround','Cmaj7 Am7 Dm7 G7','I–vi–ii–V brings the last chord back to the first.'],
  ['Circle progression','Em7 Am7 Dm7 G7 Cmaj7','Each root falls a fifth or rises a fourth.'],
  ['Jazz blues','C7 F7 C7 C7 F7 Fdim7 C7 A7 Dm7 G7 C7 G7','Listen for the quick change to IV in bar two and the ii–V in bars nine and ten.'],
- ['I–IV–V','C F G','Listen for the fifth chord pulling the line back home.'],
+ ['I–IV–V','C F G G','Play V again in bar four, then return to I.'],
  ['Autumn Leaves · first 8','Dm7 G7 Cmaj7 Fmaj7 Bm7b5 E7 Am Am','Four descending fifths lead into a minor ii–V–i.'],
  ['Custom','Dm7 G7 Cmaj7 Cmaj7','One chord per bar. Listen for common tones between chords.']
 ]

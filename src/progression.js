@@ -25,7 +25,7 @@ function pickStep(i){
  selectRange=false;rangeStart=null;cursor=a;$('loop').checked=false
  })
 }
-const degreesBySong=[['ii','V','I','I'],['iiø','V','i','i'],['I','vi','ii','V'],['iii','vi','ii','V','I'],['I','IV','I','I','IV','♯iv°','I','VI','ii','V','I','V'],['I','IV','V'],['ii','V','I','IV','viiø','III','vi','vi']]
+const degreesBySong=[['ii','V','I','I'],['iiø','V','i','i'],['I','vi','ii','V'],['iii','vi','ii','V','I'],['I','IV','I','I','IV','♯iv°','I','VI','ii','V','I','V'],['I','IV','V','V'],['ii','V','I','IV','viiø','III','vi','vi']]
 function decorateStep(b,c,i){
  const degree=degreesBySong[idx('song')]?.[i]
  if(degree){const el=document.createElement('em');el.textContent=degree;b.append(el)}
@@ -79,7 +79,7 @@ function syncControls(){
  $('timingHelp').textContent=quickCadence()?'Roots only. Choose '+perChord+' beats per chord for all exercises.':'Two beats each · ii, V, I, I. Choose '+perChord+' beats per chord for all exercises.'
  $('playPattern').parentNode.firstChild.textContent=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default exercise':'Exercise'
  $('quality').parentNode.hidden=studying
- $('area').parentNode.hidden=!studying
+ $('area').parentNode.hidden=!studying||notationOnly
  $('study').hidden=!studying
  $('coach').hidden=!studying
  $('chordFields').hidden=scales||studying
@@ -159,7 +159,7 @@ function progressionWheel(){
  const split=title.length>3
  const content=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="11">'+suffix+'</tspan>':title
  const path='M'+xy(o,b)+' A'+o+' '+o+' 0 0 1 '+xy(o,d)+' L'+xy(r,d)+' A'+r+' '+r+' 0 0 0 '+xy(r,b)+'Z'
- cells+='<g role="button" tabindex="0" data-i="'+i+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/><text transform="translate('+xy((o+r)/2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(row===2?13:hit?17:15)+'" font-weight="'+(hit?700:500)+'" fill="'+(active?ink:hit?'#121210':'#908e88')+'">'+content+'</text></g>'
+ cells+='<g role="button" tabindex="0" data-i="'+i+'" data-row="'+row+'" data-order="'+seq.filter(x=>x.row===row&&x.i===i).map(x=>x.j).join(' ')+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/><text transform="translate('+xy((o+r)/2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(row===2?13:hit?17:15)+'" font-weight="'+(hit?700:500)+'" fill="'+(active?ink:hit?'#121210':'#908e88')+'">'+content+'</text></g>'
  }
  const points=visible.map(x=>({...x,p:xy(x.r,x.a+(x.row===1?.16:-.159))}))
  for(const [j,x] of points.entries()){

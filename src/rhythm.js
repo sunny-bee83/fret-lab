@@ -171,7 +171,7 @@ function rhythmScaleTick(sec){
  tone(beat?84:91,stage==='turn'&&+$('click').value===0?'manual':'click',.07,'click')
 }
 function scheduleRhythm(sec){
- const ns=phraseNotes(),plan=rhythmPlan(ns),from=beat*4,now=ctx.currentTime
+ const ns=phraseNotes(),plan=rhythmPlan(ns),from=beat*4,now=beatAt
  subTimers.forEach(clearTimeout);subTimers=[]
  const at=t=>(swung(t)-from)*sec/4
  for(const e of plan){
@@ -189,7 +189,7 @@ function scheduleRhythm(sec){
  highlight()
  }
  if(t===from)update()
- else subTimers.push(setTimeout(update,at(t)*1000))
+ else subTimers.push(setTimeout(()=>onAudioTime(now+at(t),update),Math.max(0,(now+at(t)-ctx.currentTime-.016)*1000)))
  }
 }
 function rhythmHighlight(){
@@ -234,8 +234,8 @@ function rhythmScore(ns){
  frame.style.minWidth=42+16/unit*36+'px'
  frame.innerHTML=$('musicTemplate').innerHTML
  frame.querySelector('.notation').hidden=!show(4);frame.querySelector('.tabs').hidden=!show(3)
- frame.querySelector('.clef').hidden=guitar;frame.querySelector('.treble').hidden=!guitar
- frame.querySelector('.clefName').textContent=(guitar?'Treble':'Bass')+' clef'+(idx('rhythm')===5?' · Swing 2:1':'')
+ frame.querySelector('.clef').toggleAttribute('hidden',guitar);frame.querySelector('.treble').toggleAttribute('hidden',!guitar)
+ frame.querySelector('.clefName').textContent=(guitar?'Treble':'Bass')+' clef'+(notationOnly?' · Concert pitch':'')+(idx('rhythm')===5?' · Swing 2:1':'')
  const score=frame.querySelector('.staff'),tab=frame.querySelector('.tab')
  const cols=fragments.map(f=>f.len+'fr').join(' ')
  score.style.gridTemplateColumns=cols;tab.style.gridTemplateColumns='38px '+cols
@@ -259,6 +259,7 @@ function rhythmScore(ns){
  else ink='<path stroke-width="2" d="M5 67L-2 87M5 67Q-5 76-5 66"/><circle cx="-5" cy="66" r="3"/>'+(len===1?'<path d="M2 76Q-7 85-7 75"/><circle cx="-7" cy="75" r="3"/>':'')
  return '<div '+data(f)+'><svg role="img" aria-label="'+(n?n.name:'Rest')+' · '+len+'/16" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+(f.toNext?'<em style="top:'+(n.y+6)+'px"></em>':'')+'</div>'
  }).join('')
- tab.innerHTML=tuning.map((_,s)=>'<b>'+(guitar?'eBGDAE':'GDAE')[s]+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
+ if(notationOnly)frame.querySelector('.tabs').remove()
+ else tab.innerHTML=tuning.map((_,s)=>'<b>'+(guitar?'eBGDAE':'GDAE')[s]+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
  area.append(frame)
 }

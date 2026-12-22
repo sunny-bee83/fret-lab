@@ -2,7 +2,7 @@ function playBand(b,sec){
  const events=grooveAt(idx('groove'),b)
  if(!events.length)return
  for(const [name,offset,accent] of events){
- const at=ctx.currentTime+offset*sec
+ const at=beatAt+offset*sec
  if(name==='keys'){
  if(scales&&idx('backing')!==3)continue
  const tones=studying?chart[cursor].tones:scales?[0,2,4,6].map(i=>idx('mode')===9&&i===6?9:modeSteps[idx('mode')][i]):intervals(qual())

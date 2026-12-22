@@ -19,7 +19,11 @@ const basePath=location.pathname.replace(/index\.html$/,'')
 const storageKey='fretlab.essential:'+basePath
 const readLocal=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const prefs=readLocal(storageKey)||{bass:{lines:[]},guitar:{lines:[]}}
-const pref=()=>guitar?prefs.guitar:prefs.bass
+const initialView=location.hash.slice(1).split('/')[0]
+const legacyView=['bass','guitar'].includes(initialView)?initialView:prefs.last==='guitar'?'guitar':'bass'
+const pref=()=>prefs.practice
+const savedLines=()=>[...new Map([...prefs.bass.lines,...prefs.guitar.lines].map(l=>[JSON.stringify(l),l])).values()]
+const lineBank=()=>prefs[$('visual').value==='guitar'?'guitar':'bass'].lines
 const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{$('notice').textContent='Storage unavailable. Export your lines before leaving.'}}
 function addLines(data){
  let count=0
@@ -34,24 +38,28 @@ function addLines(data){
  return count
 }
 function savePrefs(){
- if(!$('home').hidden)return
+ if(!prefs.practice)return
  const p=pref()
- p.values=Object.fromEntries(['quality','exercise','direction','drill','mode','order','cycle','backing','groove','zone','area','song','keyOf','bars','comparison','timing','walkStyle'].map(id=>[id,idx(id)]))
+ p.values=Object.fromEntries(['quality','exercise','direction','drill','mode','order','cycle','backing','groove','zone','area','song','keyOf','bars','timing','walkStyle'].map(id=>[id,$(id).selectedIndex]))
  Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:views.map(pressed),demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'harmony':scales?'scales':'circle'})
  p.timingVersion=1
  if(!scales){p.progressionOn=studying;p.extraCircle=circleExtra}
  saveRhythm(p)
- prefs.last=guitar?'guitar':'bass'
+ prefs.countIn=$('count').checked
+ prefs.echo=$('echo').checked
+ prefs.visual=$('visual').value
+ prefs.voice=$('voice').value
+ prefs.levels=Object.fromEntries(['bass','piano','click','drums'].map(id=>[id,$(id).value]))
  save()
 }
 function restore(){
  const p=pref()
- for(const id of ['quality','exercise','direction','drill','mode','order','backing','groove','zone','area','song','keyOf','bars','comparison','timing','walkStyle'])$(id).selectedIndex=0
+ for(const id of ['quality','exercise','direction','drill','mode','order','backing','groove','zone','area','song','keyOf','bars','timing','walkStyle'])$(id).selectedIndex=0
  $('walkStyle').selectedIndex=3; $('figure').value='Sevenths'
  $('bpm').value=p.bpm||80
  pos=p.pos||0;parentKey=p.parentKey||0;tonic=p.tonic||0;triadIndex=p.triadIndex||0
  $('mode').selectedIndex=p.values?.mode||0
- lesson=p.lesson??2;setLesson(lesson)
+ lesson=p.lesson??0;setLesson(lesson)
  for(const [id,v] of Object.entries(p.values||{}))if($(id)?.options?.[v])$(id).selectedIndex=v
  // Earlier builds persisted a fast cadence even if the player never chose it.
  if(p.timingVersion!==1||idx('song')>1)$('timing').selectedIndex=1
@@ -59,13 +67,20 @@ function restore(){
  else{chart=parseChart(songs[0][1]);edits=[]}
  if(p.values?.song===5&&p.progressionOn===undefined)$('song').selectedIndex=songs.length-1
  circleExtra=p.extraCircle||''
- // Upgrade only the old built-in cadence, leaving saved custom charts alone.
+ // Expand only the built-in three-slot I–IV–V, preserving custom charts.
+ if(idx('song')===5&&chart.length===3){
+ const source=2
+ chart.push({...chart[source]})
+ if(edits[source])edits[3]=Array.isArray(edits[source])?[...edits[source]]:edits[source]
+ }
  if(idx('song')<2&&chart.length===3){
  chart.push({...chart[2]})
  if(edits[2])edits[3]=Array.isArray(edits[2])?[...edits[2]]:edits[2]
  }
  cursor=0;restoreRhythm(p)
  views.forEach((b,i)=>b.setAttribute('aria-pressed',p.views?.[i]??(i!==3&&i!==4)))
+ $('count').checked=!!prefs.countIn
+ $('echo').checked=!!prefs.echo
  $('demo').setAttribute('aria-pressed',p.demo??true)
  $('shapeView').setAttribute('aria-pressed',p.shape??true);$('allView').setAttribute('aria-pressed',p.shape===false)
 }
@@ -233,13 +248,13 @@ function initEssential(){
  $('saveLine').onclick=()=>{
  try{
  useChart();const l=lineData()
- if(pref().lines.length>=500)throw Error("Line storage full. Export a backup first.")
- if(!pref().lines.some(x=>JSON.stringify(l)===JSON.stringify(x)))pref().lines.push(l)
+ if(lineBank().length>=500)throw Error("Line storage full. Export a backup first.")
+ if(!savedLines().some(x=>JSON.stringify(l)===JSON.stringify(x)))lineBank().push(l)
  save();$('chartError').textContent='Saved. Open Saved lines to play it again.'
  }catch(error){$('chartError').textContent=error.message}
  }
  $('saved').onclick=()=>{
- pause();$('lineList').replaceChildren(...pref().lines.map(l=>{
+ pause();$('lineList').replaceChildren(...savedLines().map(l=>{
  const b=document.createElement('button');b.textContent=l.chords+' · '+figureNames[l.figure]
  b.onclick=()=>{studyChange(()=>{
  clearRange();chart=parseChart(l.chords);edits=JSON.parse(JSON.stringify(l.edits));$('figure').value=l.figure
@@ -247,12 +262,12 @@ function initEssential(){
  });$('lines').close();savePrefs()}
  return b
  }))
- if(!pref().lines.length)$('lineList').textContent='Use Edit chords → Save line to keep a progression here.'
+ if(!savedLines().length)$('lineList').textContent='Use Edit chords → Save line to keep a progression here.'
  $('lines').showModal()
  }
  $('exportLines').onclick=()=>{
  const a=document.createElement('a'),data={bass:{lines:prefs.bass.lines},guitar:{lines:prefs.guitar.lines}}
- a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='fret-lab-lines.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='triadloop-lines.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
  }
  $('importLines').onclick=()=>$('backupFile').click()
  $('backupFile').onchange=async()=>{
@@ -270,7 +285,10 @@ function initEssential(){
  if('serviceWorker' in navigator&&(location.hostname.endsWith('.github.io')||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineInfo').textContent='Offline copy ready in this browser.'}).catch(()=>{})
  }
- if(!location.hash&&prefs.last)history.replaceState(null,'','#'+prefs.last+'/'+prefs[prefs.last].tab)
+ if(!prefs.practice){
+ const {lines,...settings}=prefs[legacyView]
+ prefs.practice=JSON.parse(JSON.stringify(settings))
+ }
  initProgressions()
  window.onhashchange=route;route()
  document.addEventListener('change',savePrefs)

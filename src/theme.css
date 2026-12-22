@@ -1,31 +1,13 @@
 body{--ink:#121210;--paper:#fbfaf7;--gold:#e9a72a;--line:#cdcbc3;--green:var(--ink);background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
 header{background:var(--paper);border-color:var(--ink)}
-.brand,#home h1,#home h2,.print strong,h2,#focusName,#notes .tile b{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:-.055em}
+.brand,h2,#focusName,#notes .tile b{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:-.055em}
 .brand svg{width:32px;height:32px}
-body:has(#home:not([hidden])) header{display:none}
-#home{width:min(1090px,88%);margin:clamp(42px,9vh,126px) auto 54px;text-align:left}
-#home h1{font-size:clamp(74px,11vw,155px);letter-spacing:-.054em;line-height:1.03;margin-left:-.045em}
-#home h2{font-size:clamp(22px,2.6vw,36px);margin:16px 0 clamp(55px,10vh,110px);letter-spacing:-.05em}
-#home .choices{display:grid;grid-template-columns:1fr 1fr;gap:7%}
-.print{position:relative;display:block;aspect-ratio:1.68;isolation:isolate;container-type:inline-size;outline-offset:10px}
-.print strong{position:absolute;top:15%;left:0;font-size:12cqw;line-height:1.12;z-index:2;letter-spacing:-.065em}
-.print .strings{position:absolute;top:43%;height:52%;width:100%;display:flex;flex-direction:column;justify-content:space-between;z-index:3}
-.strings i{width:100%;display:block;height:1cqw;background:var(--ink);transition:transform .35s ease}
-.bass .strings{height:32%}
-.print .disc{position:absolute;width:53%;aspect-ratio:1;right:3%;top:-5%;border-radius:50%;background:var(--gold)}
-.print .disc:after,.guitar .block:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.85' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
-.guitar .disc{width:28%;top:-1%;right:27%;aspect-ratio:1/2;background:var(--ink);border-radius:100% 0 0 100% / 50% 0 0 50%}
-.guitar .block{position:absolute;right:0;top:49%;width:27%;height:46%;background:var(--gold)}
-.guitar .strings i{background:linear-gradient(90deg,var(--ink) 45%,var(--paper) 45% 73%,var(--ink) 73%)}
-.guitar .strings i:first-child,.guitar .strings i:last-child{background:var(--ink)}
-@media(hover:hover){.print:hover .strings i:nth-child(odd){transform:translateY(-.9cqw)}.print:hover .strings i:nth-child(even){transform:translateY(.9cqw)}.print:hover strong{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.6cqw;text-underline-offset:1cqw}}
-@media(max-width:700px){#home{margin:clamp(28px,6vh,60px) auto;width:min(87%,390px)}#home .choices{grid-template-columns:1fr;gap:clamp(28px,6vh,60px)}#home h1{font-size:min(21vw,94px)}#home h2{font-size:min(6.2vw,27px);margin:12px 0 46px}}
 section,dialog,.wheel,.board,.panel{border:none;border-radius:0;background:transparent;box-shadow:none}
 dialog{background:var(--paper);border:2px solid var(--ink)}
-#switcher,#focusToggle,button:not(.cell),select,#views button,#neckTools button,.tempo,#lessons,#lessons button,#practice,#practice a,.series span,#scaleRows button{border-radius:2px;box-shadow:none}
-#switcher,#focusToggle,#lessons,.tempo,.tempo input,button:not(.cell),#practice{background:transparent;color:var(--ink)}
+#focusToggle,button:not(.cell),select,#views button,#neckTools button,.tempo,#lessons,#lessons button,#practice,#practice a,.series span,#scaleRows button{border-radius:2px;box-shadow:none}
+#focusToggle,#lessons,.tempo,.tempo input,button:not(.cell),#practice{background:transparent;color:var(--ink)}
 #focusToggle{border:1px solid var(--ink)}
-#focusToggle:hover,#switcher:hover,.flat:hover,#reset:hover{background:#f4dfb7}
+#focusToggle:hover,.flat:hover,#reset:hover{background:#f4dfb7}
 #play{border-radius:50%;background:var(--ink);color:white}
 #play:hover{background:var(--gold);color:#111}
 #practice{padding:0;gap:26px}
@@ -88,7 +70,6 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #111
 body.mono{--gold:#353531}
 body.mono .brand svg circle{fill:#bbb}
 #systems .tab .cell i{display:inline-block;text-align:center}
-#home{--gold:#e9a72a}
 #guide details{border-top:1px solid var(--line);margin:18px 0;padding-top:12px}
 #guide summary{cursor:pointer;font-weight:700}
 #guide a{text-decoration:underline;text-underline-offset:3px}
@@ -100,7 +81,4 @@ body.mono .brand svg circle{fill:#bbb}
 .focused .player{box-shadow:none}
 .focused #play{width:58px;height:58px}
 @media(max-width:760px){.focused #play{width:46px;height:46px}}
-#home h1{display:flex;align-items:center;gap:.16em;margin-left:-.05em;white-space:nowrap}
-#home h1 svg{flex:none;width:.91em;height:.91em}
 .brand svg{flex:none}
-@media(max-width:700px){#home h1{font-size:min(18vw,80px)}}

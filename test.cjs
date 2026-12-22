@@ -69,7 +69,7 @@ for(const g of [false,true]){
 console.log(count,'mode, direction, exercise, instrument and fret area combinations passed')
 `)
 verify(assert)
-const player=script.slice(script.indexOf('function move('),script.indexOf('function tick()'))
+const player=script.slice(script.indexOf('function nextMode('),script.indexOf('function tick()'))
 const simulate=new Function('assert',lib+player+`
 const inputs={backing:{selectedIndex:1},echo:{checked:true},cycle:{selectedIndex:1},zone:{selectedIndex:0},drill:{selectedIndex:0},mode:{selectedIndex:0},order:{selectedIndex:0},click:{value:'0'}}
 const $=id=>inputs[id];let sound=[]
@@ -88,6 +88,24 @@ inputs.backing.selectedIndex=0;inputs.echo.checked=false;beginScale()
 assert.deepEqual(playN(8),Array(8).fill('bass'))
 inputs.backing.selectedIndex=3;beginScale()
 assert.equal(playN(8).filter(id=>id==='piano').length,8)
+inputs.backing.selectedIndex=0
+for(let key=0;key<12;key++){
+ lesson=0;parentKey=key;inputs.mode.selectedIndex=0;inputs.cycle.selectedIndex=1;beginScale();render()
+ for(let m=0;m<=7;m++){
+ assert.deepEqual(playN(8),Array(8).fill('bass'))
+ assert.equal(inputs.mode.selectedIndex,m%7)
+ assert.equal(tonic,(key+major[m%7])%12)
+ assert.equal(parentKey,key)
+ }
+ inputs.cycle.selectedIndex=0
+ playN(16)
+ assert.equal(inputs.mode.selectedIndex,0)
+}
+lesson=1;tonic=0;inputs.mode.selectedIndex=3;inputs.cycle.selectedIndex=1;beginScale()
+for(const m of [...bright,bright[0]]){
+ playN(8);assert.equal(inputs.mode.selectedIndex,m);assert.equal(tonic,0)
+}
+console.log('Seven-mode loops, all twelve major keys, repeat and parallel modes passed')
 console.log('Chord cue, demonstration, answer, progression and accompaniment sequences passed')
 `)
 simulate(assert)
@@ -158,6 +176,7 @@ assert(!validLine({chords:'C',figure:'Walk',edits:[[1,3,5,7]]}))
 console.log('Progressions, inversions, blues, parallel triads and saved lines passed.')
 new Function('assert',lib+`
 assert.deepEqual(transposeChart(parseChart('Dm7 G7 Cmaj7'),4,'C','E').map(c=>c.symbol),['F♯m7','B7','Emaj7'])
+assert.equal(songs[5][1],'C F G G')
 for(const [name,symbols] of songs)for(const [k,key] of scaleKeys.entries()){
  const chart=transposeChart(parseChart(symbols),k,'C',key)
  for(let j=0;j<chart.length;j++)for(const figure in figures){
@@ -280,10 +299,10 @@ new Function('assert',extract('function arcRange','function circleNext')+
 `)(assert)
 console.log('Circle ranges, rhythm presets, swing, ties, rests and pattern continuation passed.')
 for(const ext of ['png','ico','svg']){
- assert(html.includes('href="./favicon.'+ext+'?v=621"'))
+ assert(html.includes('href="./favicon.'+ext+'?v=900"'))
  assert(fs.statSync('favicon.'+ext).size>0)
 }
-assert.equal(html.split('aria-hidden="true" focusable="false" xmlns=').length-1,2)
+assert.equal(html.split('aria-hidden="true" focusable="false" xmlns=').length-1,1)
 console.log('Logo and three linked icons verified.')
 assert(!html.includes('id="studyLink"'))
 assert(html.includes('id="progression"'))
@@ -324,3 +343,39 @@ for(const song of [0,1,2]){
 }
 `)(assert)
 console.log('Full-bar jazz cadences and turnaround match at 60, 80 and 140 BPM.')
+
+const motionSource=fs.readFileSync('src/motion.js','utf8')
+const previewCue=new Function('cursor','beat','quick','countdown',`
+const scales=false,studying=true,quickCadence=()=>quick,walking=()=>false,bar=0,
+ $=id=>({checked:false,value:id==='bars'?1:'Roots'}),
+ chart=['Dm7','G7','Cmaj7','Cmaj7'].map(symbol=>({symbol})),chartNext=()=>(cursor+1)%4
+ ${motionSource.slice(motionSource.indexOf('function meterBeat'),motionSource.indexOf('function noteAhead'))}
+ return [meterBeat(),cueInfo()]
+`)
+for(let i=0;i<4;i++){
+ const [position,cue]=previewCue(i,i,true,0)
+ assert.equal(position,i)
+ assert.equal(cue.next,['G7','Cmaj7','Cmaj7','Dm7'][i])
+ assert.equal(cue.ready,true)
+ assert.equal(previewCue(0,i,false,0)[1].ready,i===3)
+ assert.equal(previewCue(0,-1,false,4-i)[0],i)
+}
+console.log('Beat and chord cues passed')
+
+assert(!html.includes('id="home"'))
+assert(html.includes('id="visual"')&&html.includes('id="voice"'))
+const voices=new Function('assert',script.slice(script.indexOf('function tone('),script.indexOf('function silence('))+`
+let notationOnly=false,running=false,voice='bass',freq,levels
+const $=id=>({value:voice}),buses={},rhythmic=()=>false
+const ctx={currentTime:0,createOscillator(){return {frequency:{set value(v){freq??=v}},connect(){},start(){},stop(){}}},
+createGain(){return {gain:{setValueAtTime(){},linearRampToValueAtTime(a){levels.push(a)},exponentialRampToValueAtTime(){}},connect(){}}}}
+for(notationOnly of [false,true])for(voice of ['bass','guitar','piano']){
+ levels=[];freq=undefined;tone(57,'bass',.5)
+ assert.equal(freq,notationOnly?440:220)
+ assert.equal(levels.length,{bass:4,guitar:6,piano:5}[voice])
+ levels=[];freq=undefined;tone(57,'piano',1)
+ assert.equal(freq,220);assert.equal(levels.length,5)
+}
+`)
+voices(assert)
+console.log('Demo sound, notation pitch and backing independence passed')

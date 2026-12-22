@@ -5,7 +5,7 @@
 #lessons{padding:0;border:1px solid var(--ink);gap:0}
 #lessons button{height:36px;padding:0 16px}
 #lessons button[aria-pressed=true],#changes button[aria-pressed=true],#qualities button[aria-pressed=true],#startTimer,#chartForm button:first-child{background:var(--ink);color:var(--paper)}
-#comparison{width:auto;height:38px;margin:0}
+
 #lessonHint{font-size:14px}
 #coach{padding:24px 26px 24px 0;border-right:1px solid var(--line)}
 .training .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)}
@@ -78,7 +78,7 @@ body:not(.training) #now{display:none}
 #credit a{min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #credit a:hover{text-decoration-color:var(--gold);text-decoration-thickness:3px}
 .focused #credit{display:none}
-@media(max-width:700px){body:has(#home:not([hidden])) #credit{width:min(87%,390px)}}
+
 #changes.walking{grid-template-columns:repeat(4,minmax(0,1fr))}
 #changes.walking button{padding-inline:1px;font-size:clamp(13px,1.5vw,18px)}
 #changes.walking button:nth-child(3),#notes.walking .tile:nth-child(5){border-left:3px solid var(--ink)}
@@ -156,3 +156,88 @@ body:not(.training) #now{display:none}
 #timingHelp{grid-column:1/-1;color:#504d47;line-height:1.4}
 #playPattern:disabled{opacity:.72;cursor:default}
 @media(max-width:440px){#unified:has(#timingLabel:not([hidden])){grid-template-columns:1fr}}
+
+/* A fixed four-beat reference keeps the page still between attacks. */
+#meter{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border-block:1px solid var(--line);min-height:60px;margin:8px 0 10px;font-size:19px;letter-spacing:-.035em}
+#meter strong{overflow-wrap:anywhere;line-height:1.15}
+#cueNext{text-align:right;color:#625e57;font-size:16px}
+#meter.prepare #cueNext{color:var(--ink);text-decoration:underline 4px var(--gold);text-underline-offset:5px}
+#beats,.sampleButtons{display:flex;gap:6px;align-items:center}
+#beats span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #908f87;font-weight:600;font-size:14px;letter-spacing:0;font-variant-numeric:tabular-nums}
+#beats span:first-child{border:2px solid var(--ink)}
+#beats .past{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#beats .now{background:var(--gold);color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+#beats .now:first-child{border-radius:1px}
+#notes .tile.ahead,#changes button.coming{outline:2px dashed var(--ink);outline-offset:-5px}
+#notes .played{opacity:.72}
+#notes .tile{transition:opacity .09s,transform .09s ease-out}
+#notes .tile.on{opacity:1;transition:none;transform:translateY(-2px)}
+#circle g.coming path:first-child{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
+#cuePath{pointer-events:none;fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;animation:traceCue linear both}
+@keyframes traceCue{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#systems .pulseScore .staff .hit{background:#e9a72a26;box-shadow:inset 0 -4px var(--ink)}
+#systems .pulseScore .tab .hit{background-color:#e9a72a16}
+#unified,#progressionLabel,#rhythmPanel,#chordFields,#scaleFields,#arcTools,#coach .tools{transition:opacity .17s}
+.performing :is(#unified,#progressionLabel,#rhythmPanel:not(:has(#pulseEditor:not([hidden]))),#scaleFields,#arcTools,#coach .tools):not(:hover):not(:focus-within){opacity:.72}
+button:not(.cell,.tile){transition:background-color .09s,border-color .09s}
+#listenRhythm{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#sampleGrid{display:grid;grid-template-columns:repeat(var(--units),1fr);gap:2px;margin:18px 0 12px}
+#sampleGrid span{display:grid;place-items:center;padding:6px 0;gap:5px;font-size:12px;background:#eeece6;border-bottom:3px solid transparent}
+#sampleGrid span:after{content:'';width:11px;height:11px;border-radius:50%;background:#a19f99;transform:scale(.32)}
+#sampleGrid .attack:after{transform:none;background:var(--ink)}
+#sampleGrid .current{border-color:var(--ink);background:var(--gold)}
+#applySample{background:var(--ink);color:var(--paper)}
+#audition p{margin:10px 0}
+#phrase>.row:has(#pattern:empty):has(#status:empty){display:none}
+.focused #meter{margin-top:0}
+@media(max-width:540px){#meter{min-height:54px;font-size:16px;gap:5px}#beats{gap:5px}#beats span{width:23px;height:23px;font-size:12px}#cueNext{font-size:14px}.sampleButtons{gap:2px}#sampleGrid[style*="16"]{grid-template-columns:repeat(8,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+ #pulseEditor:not([hidden]),dialog[open],.focused #phrase{animation:showTools .15s ease-out}
+ @keyframes showTools{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#notes .tile.on,.print:hover .strings i{transform:none!important}#cuePath{display:none}}
+
+#scaleSetup{display:flex;gap:12px;align-items:center}
+#scaleSetup label{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+#scaleSetup select{margin:0;height:38px;font-size:14px;width:126px}
+#scaleSetup #cycle{width:202px}
+#scaleNav #lessonHint{font-size:13px}
+#lessons button{white-space:nowrap}
+.grid.solo #scaleFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){
+ #scaleNav #lessonHint{width:100%}
+ #scaleSetup label{flex-direction:column;align-items:start;gap:3px}
+}
+@media(max-width:760px){
+ #scaleNav #lessons{width:100%;display:grid;grid-template-columns:1fr 1.2fr 1.2fr}
+ #scaleNav #lessons button{padding:0 2px;font-size:clamp(11px,3.45vw,15px);height:40px}
+ #scaleSetup{width:100%;display:grid;grid-template-columns:2fr 3fr;gap:9px}
+ #scaleSetup label{min-width:0;font-size:13px}
+ #scaleSetup select,#scaleSetup #cycle{width:100%;font-size:13px;padding-left:6px}
+ .grid.solo #scaleFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .solo #modeLabel{grid-column:1/-1}
+ .learning #meter{font-size:15px;min-height:60px}
+ .learning #cueNext{font-size:13px;line-height:1.15}
+}
+@media(max-width:760px){
+ .grid.learning .panel{order:-1}
+ .learning .wheel{border-top:1px solid var(--line);border-bottom:none}
+ .learning .panel #rhythmPanel{margin:0}
+}
+
+#visualLabel{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+#visual{height:36px;width:170px;font-size:14px;margin:0}
+#voice{font-weight:700}
+@media(max-width:760px){
+ .heading{flex-wrap:wrap;row-gap:10px}
+ #practice{width:100%;justify-content:space-between}
+ #visualLabel{margin-left:0}
+ #visual{width:154px;font-size:13px}
+ .heading #timer{margin-left:auto}
+}
+@media(max-width:380px){
+ #visualLabel{font-size:13px;gap:4px}
+ .brand{font-size:16px}
+}
+
+@media(max-width:360px){#audioSettings{font-size:0;gap:0}}
