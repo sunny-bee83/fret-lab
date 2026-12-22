@@ -13,6 +13,8 @@ You can hear the same exercise in different ways. For example, follow a bass fin
 3. Set a comfortable tempo in beats per minute (BPM). Press **Play** and follow the highlighted notes.
 4. Open **Loop** beside Play to choose what repeats. Switch off the **demo** when you're ready to take over.
 
+**On a phone**, tap the exercise summary below the tabs to change the scale settings, exercise, rhythm, view or sound. Tap **Modes** or **Circle** to open or close the reference. Use **Display** for fretboard and notation options. Tap the BPM number to edit the tempo.
+
 ## Three exercises to try
 
 ### Hear the modes of C major

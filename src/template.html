@@ -130,11 +130,13 @@ a{color:inherit;text-decoration:none}
 <header><nav><span class="brand mid"><!-- MARK --></span><div class="mid" id="navTools"><button id="clockReadout" hidden aria-label="Adjust timer"></button><button id="focusToggle" title="Focus mode (F)" aria-keyshortcuts="f" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Focus</span></button><button class="flat" id="help" data-icon="help" aria-label="Practice guide"><span class="hideMobile">Guide</span></button></div></nav></header>
 <main><div class="row heading"><div id="practice"><a id="scaleLink">Scales &amp; Modes</a><a id="circleLink">Chords &amp; Progressions</a></div><label id="visualLabel">View<select id="visual"><option value="bass">Bass fretboard</option><option value="guitar">Guitar fretboard</option><option value="notation">Notation only</option></select></label></div>
 <div id="notice" role="status"></div>
+<div id="mobileBar"><button id="configure" aria-haspopup="dialog" aria-controls="setupSheet"><span></span>⌄</button><button id="reference" aria-controls="referencePanel" aria-expanded="false"></button></div>
+<dialog id="setupSheet" aria-labelledby="setupTitle"><div class="row"><h2 id="setupTitle">Practice settings</h2><button data-close>Done</button></div><div id="setupItems"></div></dialog>
 <div id="scaleNav" hidden>
 <div id="lessons" class="mid" role="group" aria-label="Scale practice"><button data-lesson="2">Single scale</button><button data-lesson="0">Relative modes</button><button data-lesson="1">Parallel modes</button></div>
 <div id="scaleSetup"><label><span id="rootTitle">Parent key</span><select id="scaleKey"></select></label><label hidden><select id="cycle"></select></label></div>
 <span id="lessonHint"></span></div>
-<div class="grid"><section class="wheel"><label id="progressionLabel">Progression<select id="progression"></select></label><small id="keyHint" hidden>Tap a root to transpose</small><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+<div class="grid"><section class="wheel" id="referencePanel"><label id="progressionLabel">Progression<select id="progression"></select></label><small id="keyHint" hidden>Tap a root to transpose</small><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
 <section class="panel"><section id="coach" hidden>
 <div hidden><select id="song"></select><select id="keyOf"></select></div>
 <div class="row" id="timelineHead"><small id="timelineInfo"></small></div><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
@@ -157,7 +159,7 @@ a{color:inherit;text-decoration:none}
 <label>Exercise<select id="exercise"></select></label></div>
 <!-- RHYTHM --><div id="qualities" hidden></div><div id="phrase"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div id="meter"><strong id="cueNow"></strong><div id="beats" aria-label="Four beats"><span>1</span><span>2</span><span>3</span><span>4</span></div><strong id="cueNext"></strong></div><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div><div id="walkHint" hidden aria-live="polite"></div></div>
 <details id="insight"><summary>Why?</summary><p id="why"></p><button id="hearWhy">Hear the change</button></details></section></div>
-<section class="board"><div class="row"><h2 id="boardHeading">Fretboard</h2><button id="showViews" aria-controls="views" aria-expanded="false">Display</button><div class="tools" id="views"><button aria-pressed="true">Degrees</button><button aria-pressed="true">Notes</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">Tab</button><button aria-pressed="true">Notation</button><button aria-pressed="true" id="colours">Colour</button></div></div>
+<section class="board"><div class="row"><h2 id="boardHeading">Fretboard</h2><button id="showViews" aria-controls="views neckTools" aria-expanded="false">Display</button><div class="tools" id="views"><button aria-pressed="true">Degrees</button><button aria-pressed="true">Notes</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">Tab</button><button aria-pressed="true">Notation</button><button aria-pressed="true" id="colours">Colour</button></div></div>
 <div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="true">Shape</button><button id="allView" aria-pressed="false">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option></select></label>
 </div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
 <div id="systems"></div><template id="musicTemplate"><div class="notation"><h2 style="margin-top:15px" class="clefName">Bass clef</h2>
@@ -181,7 +183,7 @@ a{color:inherit;text-decoration:none}
 <label class="item">Bars per shape<select style="width:90px" id="bars"><option>1</option><option>2</option><option>4</option></select></label>
 <label class="toggle"><input type="checkbox" id="count"> Four-beat count-in</label><button id="timer">Timer</button></dialog>
 <dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
-<p>In Scales &amp; Modes, choose Relative modes and a parent key. Press Play to loop through all seven. Select a row to start there. Choose Pick modes on the table or press L. Tap modes in playback order, then Apply loop. Tap again to remove a mode. Natural order sorts by scale degree. Escape cancels edits. Parallel modes keeps one root and changes the notes.</p>
+<p class="phoneTip">Tap the exercise summary to change your settings, view or sound. Tap Modes or Circle to open the reference. Tap the tempo to type a new value.</p><p>In Scales &amp; Modes, choose Relative modes and a parent key. Press Play to loop through all seven. Select a row to start there. Choose Pick modes on the table or press L. Tap modes in playback order, then Apply loop. Tap again to remove a mode. Natural order sorts by scale degree. Escape cancels edits. Parallel modes keeps one root and changes the notes.</p>
 <p>Pick a progression. Tap the circle to change key and a chord on the timeline to start there. Choose a full-bar exercise to loop part of a progression. A solid border marks the current note. A dashed border previews the next note or chord. Preview lets you compare rhythms before applying one. Press Space to play. Switch the demo off to play along. Press F for Focus and Escape to return.</p>
 <p>Open Loop (L) to play once, repeat everything, or choose two endpoints for chords and circle keys. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Select on the circle lets you drag between keys. Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores original timing.</p><p>Choose a View above the practice area. Notation only uses concert-pitch treble clef. Open Sound to choose the demo voice, volume, count-in and timer. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
 <div class="legend" id="legend"></div><p>Chords &amp; Progressions → Edit chords lets you write and save your own lines. Your lines and preferences stay in this browser.</p>
@@ -385,7 +387,7 @@ function notation(ns,staff,offset){
 }
 function style(n){
  const [fill,ink]=paint(n.name,!show(5));
- return 'background:'+fill+';color:'+ink
+ return "--pitch:"+fill+";background:"+fill+';color:'+ink
 }
 $('legend').innerHTML=Object.keys(palette).map(name=>'<b style="'+style({name})+'">'+name+'</b>').join('')
 
@@ -419,7 +421,7 @@ function renderNeck(ns){
  if(shaped){
  const path=[...new Map(ns.map(n=>[n.m,n])).values()].sort((a,b)=>a.m-b.m);
  const pts=path.map(n=>(n.f-first+.5)+','+(n.string+.5)).join(' ');
- el.insertAdjacentHTML('beforeend','<svg class="trace" aria-hidden="true" style="left:30px;width:calc(100% - 30px);height:'+(36*tuning.length)+'px" viewBox="0 0 '+cols+' '+tuning.length+'" preserveAspectRatio="none"><polyline points="'+pts+'" vector-effect="non-scaling-stroke" fill="none" stroke="#252521" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ el.insertAdjacentHTML('beforeend','<svg class="trace" aria-hidden="true" style="left:30px;width:calc(100% - 30px);height:calc(var(--string-height,36px) * '+tuning.length+')" viewBox="0 0 '+cols+' '+tuning.length+'" preserveAspectRatio="none"><polyline points="'+pts+'" vector-effect="non-scaling-stroke" fill="none" stroke="#252521" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  }
 }
 function scores(ns){
@@ -472,7 +474,7 @@ function render(){
  if(notationOnly){$('neckTools').hidden=$('zoneHint').hidden=true;$('neck').replaceChildren()}
  else renderNeck(ns);
  if(rhythmic()&&ns.length)rhythmScore(ns);else scores(ns)
- syncLoop();updateFocusTitle();highlight()
+ syncLoop();updateFocusTitle();highlight();mobileSummary()
 }
 function highlight(){
  rhythmHighlight();const step=beat<0?-1:rhythmic()?noteIndex:walking()?bar*4+beat:quickCadence()?cursor:(scales?bar*4:0)+beat;

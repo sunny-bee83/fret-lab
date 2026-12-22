@@ -1,0 +1,100 @@
+#mobileBar,.phoneTip{display:none}
+#notes .tile[data-note]:not(.on){
+ background:linear-gradient(var(--pitch),var(--pitch)) bottom/100% 4px no-repeat, color-mix(in srgb,var(--pitch) 9%,var(--paper))!important;
+ color:var(--ink)!important;border-color:transparent;opacity:1
+}
+#notes .tile.ahead:not(:focus-visible){outline:2px dashed var(--pitch);outline-offset:-2px}
+#notes .tile.on{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:760px){
+ :root{--dock:68px}
+ .phoneTip{display:block}
+ main>#scaleNav,.heading #visualLabel,.panel>.fields,.panel>#rhythmPanel,#coach .tools,
+ #referencePanel:not(.expanded),#referencePanel #progressionLabel,body:not(.focused) #dock #audioSettings{display:none!important}
+ body:not(.focused) #mobileBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
+ #mobileBar button{font-size:14px;min-height:44px;height:auto;padding:6px 10px;line-height:1.35}
+ #mobileBar #configure{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;background:#efeee9;border:0}
+ #reference[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+ main .heading{margin:8px 0}
+ main .grid .wheel{order:-2;width:100%;padding:0 0 12px}
+ main .grid .panel{width:100%;padding:0;gap:6px}
+ main .grid{gap:0;border:0}
+ main .board{margin:10px 0}
+ #coach{margin-bottom:0}
+ #insight{order:10;margin:0}
+ #setupSheet{margin:auto auto 0;width:100%;max-width:100%;max-height:90dvh;padding:0 18px calc(22px + env(safe-area-inset-bottom));border:none;border-top:2px solid var(--ink);overscroll-behavior:contain}
+ #setupSheet::backdrop{background:#14120d66}
+ #setupSheet>.row{position:sticky;top:0;z-index:3;background:var(--paper);padding:14px 0;border-bottom:1px solid var(--line)}
+ #setupSheet h2{font-size:20px}
+ #setupSheet [data-close]{background:var(--ink);color:white;padding:0 18px;min-height:42px}
+ #setupItems{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-top:14px}
+ #setupItems>*{margin:0;opacity:1;width:100%;min-width:0}
+ #setupItems #visualLabel,#setupItems #audioSettings{justify-content:space-between;font-size:15px}
+ #setupItems #audioSettings{justify-content:center;height:44px}
+ #setupItems select{height:42px;max-width:100%;font-size:16px}
+ #setupItems #scaleNav{align-items:stretch}
+ #setupItems #lessons button{min-height:42px;font-size:12px;white-space:normal;padding:4px}
+ #setupItems .tools{display:flex;gap:10px}
+ body:not(.focused) #dock .player{display:flex;gap:2px;padding:10px 0;justify-content:space-between}
+ body:not(.focused) #dock .tempo{display:flex;gap:0;flex-direction:column;border:none}
+ body:not(.focused) #dock .tempo button{display:none}
+ body:not(.focused) #dock .tempo input{width:48px;height:30px;font-size:18px;padding:0;text-align:center}
+ body:not(.focused) #dock .tempo span{display:block;font-size:10px;line-height:12px}
+ body:not(.focused) #dock .transport{gap:2px}
+ body:not(.focused) #dock .transport .flat{width:40px;padding:0}
+ body:not(.focused) #dock #loopButton{width:48px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:0;border:0;padding:0}
+ body:not(.focused) #loopLabel{font-size:0}
+ body:not(.focused) #loopLabel:after{content:'Loop';font-size:11px}
+ body:not(.focused) #dock #demo{font-size:0;gap:0;width:50px;min-height:44px;border:0;padding:0;display:grid;place-content:center;background:transparent;color:var(--ink)}
+ body:not(.focused) #dock #demo:before{content:'Demo';background:none;border:none;width:auto;height:auto;display:block;font-size:11px;transform:none}
+ body:not(.focused) #dock #demo:after{content:'Off';font-size:14px;position:static;background:none;height:auto;width:auto;transform:none}
+ body:not(.focused) #dock #demo[aria-pressed=true]:after{content:'On'}
+}
+@media(max-width:760px){
+ #setupSheet [data-close]{font-size:15px}
+ .board:has(#showViews[aria-expanded=false]) #neckTools{display:none}
+ #dock #loopButton.once #loopLabel:after{content:'Once'}
+ #dock #loopButton.part:not(.once) #loopLabel:after{content:'Custom'}
+ #dock #loopButton.part #loopLabel:after{font-size:10px}
+ #mobileBar #configure span{overflow-wrap:anywhere}
+ #setupItems #scaleNav #lessonHint{width:100%}
+ #setupItems #lessons{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ #setupItems #lessons button{height:auto}
+ #setupItems select,#setupItems label{min-width:0}
+ #setupItems #visualLabel select{width:auto}
+ #setupItems .fields{padding:0}
+ #setupItems #audioSettings{gap:8px}
+ #mobileBar #reference[hidden]{display:none}
+ body:not(.focused) #fret{padding-top:7px}
+}
+@media(max-width:760px) and (max-height:740px){
+ nav{height:44px}
+ main .heading{margin:3px 0}
+ body:not(.focused) #mobileBar{margin:3px 0 5px}
+ #meter{min-height:40px;padding:4px 0;height:42px}
+ #notes .tile{min-height:46px;height:48px}
+ #changes button{min-height:48px;height:48px}
+ #notes{margin-top:3px}
+ #insight{margin:0;font-size:13px}
+ main .board{margin:3px 0}
+ #nowScale{margin:0}
+ #mobileBar button{font-size:13px}
+}
+@media(max-width:760px){
+ main #insight{margin:12px 0}
+ #neck .cell{height:var(--string-height,36px)}
+}
+@media(max-width:760px) and (max-height:740px){
+ #neck{--string-height:28px}
+ #neck .cell i{line-height:21px;min-width:21px;font-size:12px}
+ #neck .num{margin:0;padding:2px}
+ #phrase #meter{margin:0}
+ #coach #timelineHead{margin:0}
+ .board>.row{margin:0}
+}
+@media(max-width:760px) and (max-height:600px){
+ #neck{--string-height:25px}
+ .board>.row:not(:has(#showViews[aria-expanded=true])) h2{display:none}
+ .board:has(#showViews[aria-expanded=false]){display:flex;flex-direction:column}
+ .board:has(#showViews[aria-expanded=false])>.row{position:static;order:2}
+ #coach #timelineHead{display:none}
+}
