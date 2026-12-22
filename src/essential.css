@@ -241,3 +241,190 @@ button:not(.cell,.tile){transition:background-color .09s,border-color .09s}
 }
 
 @media(max-width:360px){#audioSettings{font-size:0;gap:0}}
+/* Shared practice controls */
+:root{--dock:86px}
+html{scroll-padding-bottom:calc(var(--dock) + 16px)}
+body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
+#dock{position:fixed;bottom:0;left:0;right:0;z-index:15;background:var(--paper);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+#dock .player{display:flex;position:static;width:min(1120px,94%);min-height:var(--dock);margin:0 auto;align-items:center;justify-content:space-between;gap:14px;border:0;padding:10px 0;flex-wrap:nowrap;background:var(--paper)}
+#dock .transport{order:2;gap:10px}
+#dock .tempo{order:1}
+#dock #loopButton{order:3}
+#dock #demo{order:4;white-space:nowrap}
+#dock #audioSettings{order:5}
+#dock #focusToggle{order:6;white-space:nowrap}
+#dock #focusTitle{display:none}
+#dock #play{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper)}
+#dock #play:hover{background:#38362e}
+#dock #loopButton{height:44px;padding:0 12px;border:1px solid var(--line);background:#f1eee6;display:flex;gap:8px;font-size:14px;line-height:1.1}
+#loopButton svg{flex-shrink:0}
+#dock #loopButton.part{background:var(--gold);border-color:var(--ink)}
+#dock #loopButton.once{background:transparent}
+#loopButton.once svg{opacity:.5}
+#loops{width:min(474px,94vw);max-height:90dvh;padding:22px}
+#loops h3{font-size:16px;margin:0}
+#loops p{font-size:14px;margin:5px 0 14px}
+#loops #pickArea{padding:18px 0 0;margin-top:18px;border-top:1px solid var(--line)}
+.loopActions,#pickList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.loopActions{margin-top:16px}
+#loops #loopOne,#circleSelect{grid-column:1/-1;width:100%}
+#loops button{min-height:41px;height:auto;line-height:1.25;padding:6px;font-size:14px}
+#loops .loopActions button[aria-pressed=true],#directionGroup button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+#loops #pickList{grid-template-columns:repeat(4,minmax(0,1fr))}
+#loops #pickList.modePick{grid-template-columns:repeat(2,minmax(0,1fr))}
+#loops #pickList button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+#circleSelect{margin-top:12px}
+#keyShift{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+#keyShift select{margin:0;width:55%;font-size:14px}
+#scaleRows button.inLoop{border-left:5px solid var(--gold)}
+#scaleRows button.inLoop[aria-pressed=true]{background:#f8e9c8}
+#changes button.inLoop{border-top:5px solid var(--gold)}
+#scaleRows button.mutedStep{opacity:.62}
+#directionGroup{font-size:14px;color:#504d47;font-weight:600}
+#directionGroup>div{display:flex;gap:0;margin-top:4px}
+#directionGroup button{font-size:21px;flex:1;height:40px;border-radius:0;padding:0 7px}
+#directionGroup button+button{border-left:0}
+#scaleSetup{display:flex;width:auto}
+#scaleSetup label{flex-direction:row;align-items:center;gap:8px}
+#scaleNav #lessonHint{width:auto}
+#scaleSetup #scaleKey{width:128px}
+#scaleHeading{display:none}
+#rhythmPanel .rhythmRow{gap:10px;justify-content:flex-start}
+#rhythmPanel .rhythmRow label{min-width:0}
+#editPulse,#listenRhythm{font-size:13px;padding:4px 6px;border:none;text-decoration:underline;text-underline-offset:3px;background:none}
+#rhythmPanel{margin:0}
+#pulseEditor #listenRhythm{float:right}
+#now,#nowScale{margin-bottom:8px}
+#arcHint:empty{display:none}
+#arcTools #arcDir{padding:0}
+#sound label:has(#direction),#sound label:has(#loop){display:none!important}
+#timer{margin-top:14px}
+#loops button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1b61a4;outline-offset:2px}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:950px){
+ #dock .player{gap:6px}
+ #dock #audioSettings{font-size:0;gap:0;padding:0 6px}
+ #dock .transport{gap:2px}
+ #dock #loopButton{font-size:13px;padding:0 8px}
+ #dock #focusToggle{padding:0 6px}
+ #dock .tempo button{padding:0 6px}
+}
+@media(max-width:760px){
+ :root{--dock:110px}
+ #dock .player{display:grid;grid-template-columns:auto 1fr auto;gap:6px 4px;padding:7px 0;min-height:0}
+ #dock .tempo{grid-area:1 / 1;justify-self:start}
+ #dock .transport{grid-area:1 / 2 / 2 / 4;justify-self:end;gap:8px}
+ #dock #play{width:44px;height:44px}
+ #dock #loopButton{grid-area:2 / 1;max-width:43vw;min-height:40px;height:auto;gap:4px;font-size:12px;padding:4px 6px}
+ #dock #demo{grid-area:2 / 2;justify-self:end;font-size:12px;padding:0 3px;gap:4px}
+ #dock #audioSettings{grid-area:2 / 3;min-width:32px}
+ .focused #dock .transport{grid-area:1 / 2;justify-self:center;gap:1px}
+ .focused #dock #focusToggle{grid-area:1 / 3;justify-self:end;font-size:12px}
+ .focused #dock #demo:before{display:none}
+ .focused #dock .tempo span{display:none}
+ #dock .tempo button{min-width:26px}
+ #scaleNav #lessonHint{font-size:12px}
+ #directionGroup{font-size:13px}
+ #rhythmPanel .rhythmRow{gap:4px}
+ #rhythmPanel .rhythmRow label{flex:1;gap:5px}
+ #rhythmPanel #rhythm{width:100%;min-width:0;max-width:180px}
+ #loops{padding:16px}
+}
+@media(max-width:390px){
+ #dock .transport button.flat{padding:0 4px}
+ #dock .tempo input{width:34px}
+ #dock #demo{font-size:0}
+ #dock #demo:before,.focused #dock #demo:before{content:'Demo';font-size:12px;display:inline}
+ #dock .tempo span{display:none}
+ #dock #focusToggle{font-size:11px}
+ #scaleNav #lessonHint{display:none}
+ #loops #pickList:not(.modePick){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#clockReadout{font-variant-numeric:tabular-nums;font-size:13px;padding:4px;border:none}
+.focused #focusTitle{display:flex;flex-flow:row wrap;align-items:baseline;justify-content:space-between;gap:6px;margin:10px 0 14px}
+.focused #focusTitle strong{font-size:18px}
+.focused #focusTitle small{font-size:14px}
+#now{display:none}
+#loopButton #loopLabel{overflow-wrap:anywhere}
+#loopButton:focus-visible{outline-offset:2px}
+#arcHint:not(:empty){max-height:72px;overflow-y:auto}
+#scaleRows .mutedStep:focus-visible,#scaleRows .mutedStep:hover{opacity:1}
+@media(min-width:961px){
+ #dock .player{display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;gap:20px}
+ #dock .tempo{grid-area:1/1;justify-self:start}
+ #dock #loopButton{grid-area:1/2;justify-self:end}
+ #dock .transport{grid-area:1/3}
+ #dock #demo{grid-area:1/4;justify-self:start}
+ #dock #audioSettings{grid-area:1/5;justify-self:end}
+ .focused #dock .player{display:flex}
+}
+@media(max-width:760px){
+ #dock #audioSettings{height:40px}
+ #dock #demo{height:40px}
+ #dock .transport button.flat{min-height:40px}
+ .focused #focusTitle strong{font-size:16px}
+ #scaleNav{margin-top:10px}
+ #clockReadout{font-size:11px}
+}
+@media(max-width:370px){#navTools:has(#clockReadout:not([hidden])) #help{display:none}}
+
+/* The table and loop dialog share one selection editor. */
+#modeHead,#modeTools,#modeResult{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#modeHead{justify-content:space-between;color:#55514a;font-size:14px;font-weight:600;padding:0 4px 6px}
+#modeHead button,#modeTools button,#loops #modeTools button{font-size:14px;border:none;background:none;min-height:36px;height:auto;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+#modeTools{margin:2px 0 7px;gap:12px}
+#modeTools label{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;min-height:36px}
+#modeTools input{accent-color:var(--ink);width:17px;height:17px;margin:0}
+#modeResult{margin:10px 0;justify-content:space-between}
+#modeResult #modePreview{font-size:14px;line-height:1.5;font-weight:600;color:var(--ink);margin:0;flex:1;min-width:155px}
+#modeResult #applyModes{height:42px;background:var(--ink);color:var(--paper);padding:0 15px;font-size:14px}
+#applyModes:disabled{opacity:.45;cursor:default}
+.pickNumber{display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--ink);width:22px;height:22px;font-size:13px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+#scaleRows button{position:relative}
+#scaleRows .pickNumber{position:absolute;left:6px;top:50%;transform:translateY(-50%)}
+#scaleRows:has(.numbered) button,#scaleRows.editingModes button{padding-left:34px}
+#scaleRows.editingModes button[aria-pressed=true]{border-left:5px solid var(--gold);background:#fbefd4}
+#scaleRows.editingModes button:not(.numbered):before{content:'';position:absolute;left:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;border:1px solid #837e73;border-radius:50%}
+#loops.modeDialog{width:min(500px,95vw);padding:18px}
+#loops.modeDialog #pickArea{padding-top:12px;margin-top:12px}
+#loops.modeDialog #pickHelp{margin-bottom:0}
+#loops.modeDialog #pickList button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:5px;text-align:left;min-height:45px;font-size:14px}
+#loops.modeDialog #pickList button>span:nth-child(2){grid-column:2}
+#loops.modeDialog #pickList small{font-size:12px;font-weight:500}
+#loops.modeDialog #pickList button[aria-pressed=true]{background:#fbefd4}
+#loops.modeDialog #pickList button[aria-pressed=false]:before{content:'';display:block;width:18px;height:18px;border:1px solid #837e73;border-radius:50%;justify-self:center}
+#loops.modeDialog #loopOne{grid-column:auto}
+#loops.modeDialog .loopActions{grid-template-columns:1fr 1fr 1.5fr}
+@media(max-width:760px){
+ #scaleRows:has(.numbered) button,#scaleRows.editingModes button{grid-template-columns:116px minmax(0,1fr);min-height:44px}
+ #scaleRows:has(.numbered) em,#scaleRows.editingModes em{display:none}
+ #modeTools label,#modeHead button,#modeTools button,#loops #modeTools button{font-size:13px;min-height:40px}
+}
+@media(max-width:470px){
+ #loops.modeDialog{padding:13px}
+ #loops.modeDialog #pickList button{grid-template-columns:22px minmax(0,1fr);gap:1px 5px;font-size:13px;padding:4px}
+ #loops.modeDialog #pickList button:before,#loops.modeDialog .pickNumber{grid-row:1/3}
+ #loops.modeDialog #pickList small{grid-column:2;font-size:11px}
+ #loops.modeDialog .loopActions button{font-size:12px;padding:3px}
+ #modeTools{gap:8px}
+ #modeResult #modePreview{font-size:13px}
+ #scaleRows:has(.numbered) button,#scaleRows.editingModes button{grid-template-columns:100px minmax(0,1fr);gap:1px;padding-left:29px}
+ #scaleRows .pickNumber{left:3px;width:20px;height:20px}
+ #scaleRows .series{min-width:0}
+}
+#scaleRows.editingModes button:not(.numbered):before{left:6px}
+#modePreview span{white-space:nowrap}
+#loops.modeDialog #pickList button{overflow-wrap:anywhere}
+@media(max-width:470px){
+ #scaleRows.editingModes button:not(.numbered):before{left:4px;width:16px;height:16px}
+ #scaleRows.editingModes button,#scaleRows:has(.numbered) button{padding-left:31px}
+ #scaleRows strong{line-height:1.1}
+}
+@media(max-width:355px){
+ #modeTools{gap:7px}
+ #modeTools label,#modeTools button,#loops #modeTools button{font-size:12px}
+ #loops.modeDialog #pickList button{font-size:12px}
+ #scaleRows:has(.numbered) button,#scaleRows.editingModes button{grid-template-columns:90px minmax(0,1fr)}
+ #scaleRows:has(.numbered) .series span,#scaleRows.editingModes .series span{font-size:11px}
+}
+.brand img{display:block;width:clamp(126px,18vw,184px);height:auto} @media(max-width:760px){.brand img{width:clamp(118px,39vw,155px)}}

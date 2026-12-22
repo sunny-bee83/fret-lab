@@ -44,6 +44,11 @@ function savePrefs(){
  Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:views.map(pressed),demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'harmony':scales?'scales':'circle'})
  p.timingVersion=1
  if(!scales){p.progressionOn=studying;p.extraCircle=circleExtra}
+ if(scales&&lesson!==2){
+ p.modeLoops??={}
+ p.modeLoops[lesson]={items:modeClicks.slice(),natural:naturalOrder}
+ }
+ if(studying)p.chartLoop={chart:symbols(),items:range}
  saveRhythm(p)
  prefs.countIn=$('count').checked
  prefs.echo=$('echo').checked
@@ -78,13 +83,18 @@ function restore(){
  if(edits[2])edits[3]=Array.isArray(edits[2])?[...edits[2]]:edits[2]
  }
  cursor=0;restoreRhythm(p)
+ restoreModes(p)
+ if(studying&&!shortChart()&&p.chartLoop?.chart===symbols()){
+ const a=p.chartLoop.items
+ if(Array.isArray(a)&&a.length&&a.every((v,i)=>Number.isInteger(v)&&v>=0&&v<chart.length&&(!i||v===a[i-1]+1))){range=a.slice();cursor=a[0]}
+ }
  views.forEach((b,i)=>b.setAttribute('aria-pressed',p.views?.[i]??(i!==3&&i!==4)))
  $('count').checked=!!prefs.countIn
  $('echo').checked=!!prefs.echo
  $('demo').setAttribute('aria-pressed',p.demo??true)
  $('shapeView').setAttribute('aria-pressed',p.shape??true);$('allView').setAttribute('aria-pressed',p.shape===false)
 }
-function studyChange(fn){shape=0;carryOffset=0;pause();beat=-1;bar=0;fn();render()}
+function studyChange(fn){resetPass();shape=0;carryOffset=0;pause();beat=-1;bar=0;fn();render()}
 function displayMusic(){
  let why=''
  resolved=[]
@@ -95,7 +105,7 @@ function displayMusic(){
  if(walk&&beat<0)$('walkHint').textContent=idx('walkStyle')>=3?'Tap an arrow to hear how the note leads into the next root.':'Tap a note to hear it and see its role.'
  $('timingLabel').hidden=!cadence()
  $('figure').parentNode.hidden=quick||walk
- $('loop').parentNode.hidden=$('bars').parentNode.hidden=scales||quick||walk
+ $('bars').parentNode.hidden=scales||quick||walk
  $('changes').classList.toggle('cadence',quick)
  $('write').textContent=quick||walk?'Edit as full bars':'Edit chords'
  $('qualities').hidden=scales||studying||!four()
@@ -177,10 +187,10 @@ function studyTick(sec){
  }
  if(++beat===4){
  beat=0
- if(++bar>=+$('bars').value){bar=0;if(!$('loop').checked){
+ if(++bar>=+$('bars').value){bar=0
  if($('figure').value==='Cycle inversions')shape=(shape+1)%3
  if($('figure').value!=='Cycle inversions'||shape===0)cursor=chartNext()
- }}
+ }
  render()
  }
  const c=chart[cursor]
@@ -220,6 +230,8 @@ function countdownTimer(){
  const s=Math.max(0,Math.ceil((endTime-Date.now())/1000))
  $('timer').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Timer'
  $('timer').classList.toggle('running',!!s)
+ $('clockReadout').hidden=!s
+ $('clockReadout').textContent=s?$('timer').textContent:''
  if(!s&&endTime){endTime=0;pause();setFocus(false);$('notice').textContent='Time’s up. Playback paused.'}
 }
 function initEssential(){
@@ -277,7 +289,8 @@ function initEssential(){
  $('backupFile').value=''
  }
  $('hearWhy').onclick=()=>{pause();audio();const now=ctx.currentTime;resolved.forEach((m,i)=>tone(m,'manual',.52,'bass',now+i*.55))}
- $('timer').onclick=()=>{$('startTimer').textContent=endTime?'Restart':'Start';$('timerBox').showModal()}
+ $('clockReadout').onclick=()=>$('timer').click()
+ $('timer').onclick=()=>{$('sound').close();$('startTimer').textContent=endTime?'Restart':'Start';$('timerBox').showModal()}
  $('startTimer').onclick=()=>{endTime=Date.now()+Math.round(Math.min(120,Math.max(1,+$('minutes').value||5)))*60000;$('timerBox').close();$('notice').textContent='';countdownTimer()}
  $('stopTimer').onclick=()=>{endTime=0;countdownTimer();$('timerBox').close();$('notice').textContent=''}
  setInterval(()=>{if(endTime)countdownTimer()},500)

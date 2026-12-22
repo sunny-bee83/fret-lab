@@ -11,14 +11,12 @@ function circleNext(n=1){
 }
 function loopUI(){
  $('arcTools').hidden=scales||studying
+ $('arcPick').hidden=!picking
  $('arcPick').setAttribute('aria-pressed',picking)
  $('arcPick').textContent=picking?'Cancel':arc.length?'Edit loop':'↻ Loop'
- $('arcClear').hidden=!arc.length||picking
  $('arcDir').textContent=dir()>0?'↻ Ascending':'↺ Descending'
  $('arcHint').textContent=picking?(anchor===null?'Choose the first chord':'From '+symbol(anchor)+' · choose the last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
  $('circle').classList.toggle('selecting',picking)
- if(!studying&&!scales&&arc.length)$('loop').checked=false
- $('loop').parentNode.hidden=scales||quickCadence()||walking()||(!studying&&!!arc.length)
  if(scales||studying)return
  const active=ring(qual()),selected=picking?(anchor===null?[]:[anchor]):arc
  if(!selected.length)return
@@ -45,11 +43,10 @@ function selectArc(g,end){
  }
  if(end==null){render();$('circle').querySelector('[data-i="'+i+'"][data-q="'+(four()?0:qual())+'"]')?.focus({preventScroll:true});return}
  }
- arc=arcRange(anchor,end??i,dir());pos=anchor;anchor=null;picking=false
- $('loop').checked=false;triadIndex=0;restart(()=>{if(quickCadence()||walking())cursor=0});savePrefs()
+ once=false;arc=arcRange(anchor,end??i,dir());pos=anchor;anchor=null;picking=false
+ triadIndex=0;restart(()=>{if(quickCadence()||walking())cursor=0});savePrefs()
 }
 $('arcPick').onclick=()=>{pause();anchor=null;picking=!picking;render()}
-$('arcClear').onclick=()=>restart(()=>{arc=[];anchor=null;picking=false})
 $('arcDir').onclick=()=>{$('direction').selectedIndex=1-idx('direction');$('direction').onchange()}
 $('circle').addEventListener('pointerdown',e=>{
  const g=e.target.closest('[data-i]');ignoreClick=false
@@ -197,7 +194,7 @@ function rhythmHighlight(){
  for(const b of document.querySelectorAll('[data-time]'))b.classList.toggle('hit',running&&pulse>=+b.dataset.time&&pulse<+b.dataset.until)
 }
 function saveRhythm(p){
- p.arc=arc
+ if(!studying&&!scales)p.arc=arc
  p.rhythms??={}
  p.rhythms[studying?'harmony':scales?'scales':'circle']={preset:idx('rhythm'),custom,size:stepSize(),hold:$('sustain').checked,carry:idx('carry')}
 }

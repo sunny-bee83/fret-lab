@@ -19,14 +19,14 @@ function cueInfo(){
  if(scales){
  const title=rootFor(idx('mode')).label+' '+modes[idx('mode')]
  if(lesson===2)return {title,next:''}
- if(!idx('cycle'))return {title,next:'↻ Repeat'}
+ if(!idx('cycle')||modeRange.length===1)return {title,next:'↻ Repeat'}
  const {mode,key}=nextMode(1,true)
  const root=lesson===0?relative(key,mode).label:scaleKeys[key]
- const position=lesson===0?idx('mode'):bright.indexOf(idx('mode'))
- return {title:focused()?title:'Mode '+(1+position)+' / 7',next:'→ '+root+' '+modes[mode]}
+ const list=modeRange.length?modeRange:modeList(),position=list.indexOf(idx('mode'))
+ return {title:focused()?title:'Mode '+(1+position)+' / '+list.length,next:'→ '+root+' '+modes[mode]}
  }
  const quick=quickCadence(),walk=walking()
- const stay=!walk&&!quick&&($('loop').checked||bar+1<+$('bars').value||
+ const stay=!walk&&!quick&&(bar+1<+$('bars').value||
   (studying?$('figure').value==='Cycle inversions':ex()===12)&&shape<2)
  const ready=quick||walk?quick||beat%2===1:beat===3
  if(studying){
@@ -47,7 +47,7 @@ function noteAhead(step){
  if(walking())return bar?0:4
  if(quickCadence())return Math.floor(list[0]/4)
  if(scales)return (bar+1)*list.length<count?(bar+1)*list.length:-1
- if(idx('carry')&&($('loop').checked||bar+1<+$('bars').value))return (carryOffset+list.length)%count
+ if(idx('carry')&&(bar+1<+$('bars').value))return (carryOffset+list.length)%count
  return -1
  }
  if(step+1<count)return step+1
@@ -62,6 +62,7 @@ function drawGuidance(step){
  $('cueNow').textContent=countdown?'Count in':cue.title
  $('cueNext').textContent=scales?(stage==='intro'?'Chord':stage==='turn'?'Your turn':$('echo').checked?'Listen':cue.next||'Scale'):
   (cue.next===cue.title?'↻ ':'→ ')+cue.next
+ if(once&&lastItem()&&!countdown)$('cueNext').textContent='End'
  for(const [i,dot] of [...$('beats').children].entries()){
  dot.classList.toggle('now',live&&b===i)
  dot.classList.toggle('past',live&&i<b)
@@ -75,7 +76,7 @@ function drawGuidance(step){
  const key=[cursor,pos,cue.index,b].join('/')
  const prior=$('cuePath')
  if(!prepare||scales||motionPref.matches||focused()||prior?.dataset.key!==key)prior?.remove()
- if(!prepare||scales)return
+ if(!prepare||scales||once&&lastItem())return
  if(studying)$('changes').children[cue.index]?.classList.add('coming')
  const selector=studying?'[data-order~="'+cue.index+'"]':'[data-i="'+cue.index+'"][data-q="'+(four()?0:cue.q)+'"]'
  const next=$('circle').querySelector(selector)

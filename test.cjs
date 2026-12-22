@@ -299,10 +299,11 @@ new Function('assert',extract('function arcRange','function circleNext')+
 `)(assert)
 console.log('Circle ranges, rhythm presets, swing, ties, rests and pattern continuation passed.')
 for(const ext of ['png','ico','svg']){
- assert(html.includes('href="./favicon.'+ext+'?v=900"'))
+ assert(html.includes('href="./favicon.'+ext+'?v=1020"'))
  assert(fs.statSync('favicon.'+ext).size>0)
 }
-assert.equal(html.split('aria-hidden="true" focusable="false" xmlns=').length-1,1)
+assert(html.includes('<img alt="TriadLoop"')&&html.includes(fs.readFileSync("src/wordmark.png").toString("base64")))
+assert.equal((fs.readFileSync("favicon.svg","utf8").match(/<circle /g)||[]).length,4)
 console.log('Logo and three linked icons verified.')
 assert(!html.includes('id="studyLink"'))
 assert(html.includes('id="progression"'))
@@ -379,3 +380,63 @@ for(notationOnly of [false,true])for(voice of ['bass','guitar','piano']){
 `)
 voices(assert)
 console.log('Demo sound, notation pitch and backing independence passed')
+
+new Function('assert',lib+player+`
+const inputs={mode:{selectedIndex:1},cycle:{selectedIndex:1}}
+const $=id=>inputs[id]
+scales=true
+for(const group of [0,1]){
+ lesson=group
+ const list=lesson===0?[0,1,2,3,4,5,6]:bright
+ for(let start=0;start<7;start++)for(let end=start;end<7;end++){
+ modeRange=list.slice(start,end+1)
+ inputs.mode.selectedIndex=modeRange[0]
+ for(const m of [...modeRange,...modeRange]){
+ assert.equal(idx('mode'),m)
+ move(1,true)
+ }
+ move(-1)
+ assert.equal(idx('mode'),modeRange.at(-1))
+ }
+}
+`)(assert)
+console.log('All 56 relative and parallel ranges wrap correctly')
+const loopSrc=fs.readFileSync('src/loops.js','utf8')
+new Function('assert',loopSrc.slice(0,loopSrc.indexOf('function finishPass'))+`
+const remaining=0,countdown=0,beat=3,bar=1,scales=true,lesson=0,stage='demo'
+const idx=()=>6,run=()=>Array(8),rhythmic=()=>false,$=()=>({checked:false})
+assert.equal(atPassEnd(),false)
+once=true
+assert.equal(atPassEnd(),true)
+`)(assert)
+console.log('Loop and play-once boundaries passed')
+
+const picker=fs.readFileSync('src/mode-picker.js','utf8')
+const helpers=picker.slice(picker.indexOf('function orderedModes'),picker.indexOf('function restoreModes'))
+new Function('assert',lib+player+helpers+`
+const inputs={mode:{selectedIndex:0},cycle:{selectedIndex:1}}
+const $=id=>inputs[id]
+scales=true
+assert(!validModes([1,1]))
+assert(!validModes([7]))
+assert(!validModes([0.5]))
+const jazz=[1,4,0]
+assert.deepEqual(orderedModes(jazz,true),[0,1,4])
+assert.deepEqual(orderedModes(jazz,false),[1,4,0])
+let checked=0
+function checkOrder(items){
+ if(items.length){
+ assert(validModes(items))
+ modeRange=orderedModes(items,false)
+ inputs.mode.selectedIndex=items[0]
+ for(const i of items){assert.equal(idx('mode'),i);move(1,true)}
+ assert.equal(idx('mode'),items[0])
+ move(-1);assert.equal(idx('mode'),items.at(-1))
+ checked++
+ }
+ for(let m=0;m<7;m++)if(!items.includes(m))checkOrder([...items,m])
+}
+for(const group of [0,1]){lesson=group;checkOrder([])}
+assert.equal(checked,27398)
+console.log('All 13,699 unique mode sequences passed in each mode group')
+`)(assert)

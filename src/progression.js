@@ -1,6 +1,6 @@
 // The timeline controls position. Every ring transposes the complete chart.
-let range=[],selectRange=false,rangeStart=null,circleExtra=''
-function clearRange(){range=[];selectRange=false;rangeStart=null}
+let range=[],circleExtra=''
+function clearRange(){range=[]}
 function chartNext(n=1){
  if(range.length)return range[(range.indexOf(cursor)+n+range.length)%range.length]
  return (cursor+n+chart.length)%chart.length
@@ -17,20 +17,13 @@ function circleNotes(){
  return lessonBar(list,0,circleExtra,idx('area'),pitch(pos,qual()),ring(qual())===1).notes
 }
 function pickStep(i){
- restart(()=>{
- if(!selectRange){if(!range.includes(i))clearRange();cursor=i;return}
- if(rangeStart===null){rangeStart=i;return}
- const a=Math.min(rangeStart,i),b=Math.max(rangeStart,i)
- range=Array.from({length:b-a+1},(_,j)=>a+j)
- selectRange=false;rangeStart=null;cursor=a;$('loop').checked=false
- })
+ restart(()=>{if(!range.includes(i))clearRange();cursor=i})
 }
 const degreesBySong=[['ii','V','I','I'],['iiø','V','i','i'],['I','vi','ii','V'],['iii','vi','ii','V','I'],['I','IV','I','I','IV','♯iv°','I','VI','ii','V','I','V'],['I','IV','V','V'],['ii','V','I','IV','viiø','III','vi','vi']]
 function decorateStep(b,c,i){
  const degree=degreesBySong[idx('song')]?.[i]
  if(degree){const el=document.createElement('em');el.textContent=degree;b.append(el)}
  b.classList.toggle('outside',!!range.length&&!range.includes(i))
- b.classList.toggle('marked',rangeStart===i)
  b.title='Step '+(i+1)+' · '+c.symbol
 }
 function transposeTo(key){
@@ -86,12 +79,8 @@ function syncControls(){
  $('direction').parentNode.hidden=scales||studying
  document.body.classList.toggle('training',studying)
  if(!studying)return
- if(range.length)$('loop').checked=false
  const short=quickCadence()||walking()
- $('rangePick').hidden=short
- $('rangeClear').hidden=!range.length||selectRange
- $('rangePick').textContent=selectRange?'Cancel':range.length?'Edit loop':'↻ Loop'
- $('timelineInfo').textContent=selectRange?(rangeStart===null?'Pick first chord':'Pick last chord'):short?(walking()?'4/4 · 2 bars':'4/4 · 1 bar'):range.length?'Loop · '+(range[0]+1)+'–'+(range.at(-1)+1):'4/4 · '+perChord+' beats per chord'+($('figure').value==='Cycle inversions'?' · per inversion':'')
+ $('timelineInfo').textContent=short?(walking()?'4/4 · 2 bars':'4/4 · 1 bar'):range.length?'Loop · '+(range[0]+1)+'–'+(range.at(-1)+1):'4/4 · '+perChord+' beats per chord'+($('figure').value==='Cycle inversions'?' · per inversion':'')
 }
 function initProgressions(){
  const menu=$('progression')
@@ -112,6 +101,7 @@ function initProgressions(){
  }
  $('playPattern').onchange=()=>choosePattern($('playPattern').value)
  menu.onchange=()=>{
+ resetPass();once=false
  const j=menu.selectedIndex-1,k=patternValue(),was=studying
  pause();beat=-1;bar=shape=carryOffset=0;picking=false;anchor=null;clearRange()
  studying=j>=0
@@ -134,8 +124,6 @@ function initProgressions(){
  $('walkStyle').selectedIndex=style<0?3:style
  }
  })
- $('rangePick').onclick=()=>{pause();selectRange=!selectRange;rangeStart=null;render()}
- $('rangeClear').onclick=()=>restart(clearRange)
 }
 function progressionWheel(){
  const xy=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].join(' ')
