@@ -41,15 +41,13 @@ select:hover{border-color:var(--ink)}
 #demo.switch[aria-pressed=true]{color:var(--ink)}
 #notes .tile{border:2px solid transparent;transition:transform .1s ease}
 #notes .tile span{font-weight:600}
-#notes .tile.on,#neck .hit i,#systems .tab .hit i{outline:2.5px solid var(--ink);outline-offset:2px}
-#notes .tile.on{transform:translateY(-3px)}
-#neck .cell.anchor i{box-shadow:0 0 0 1.4px var(--ink)}
+#systems .tab .hit i{outline:2.5px solid var(--ink);outline-offset:2px}
 #neck .cell.hit i{outline:3px solid var(--ink);outline-offset:2px}
 #neck .cell.inZone{background-color:#f1eee7}
 #neck .cell:hover{background-color:#eae5db}
 #neck .cell i,.tab .cell i{font-family:"DM Sans",sans-serif;font-weight:700}
-#neck .cell i.altered,#notes .altered{border-radius:1px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
-#notes .altered{border-bottom:4px solid var(--ink)}
+body:not(.performing) #neck .cell i.altered,body:not(.performing) #notes .altered{border-radius:1px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+body:not(.performing) #notes .altered{border-bottom:4px solid var(--ink)}
 #systems .staff .hit{background:#1515100e;border-radius:0;color:#121210;box-shadow:inset 0 -4px #121210}
 #systems .tab i{border-radius:50%}
 #circle g:hover text{fill:inherit}
@@ -64,7 +62,6 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #111
 #circle g:focus-visible path:first-child{stroke:#121210;stroke-width:3}
 #circle g:hover text{fill:inherit}
 #notes .tile:focus-visible{outline-offset:1px}
-#neck .cell.anchor:not(.hit) i{border-radius:4px}
 #focusName{font-size:26px}
 .focused .player{box-shadow:0 -2px 0 var(--paper)}
 body.mono{--gold:#353531}

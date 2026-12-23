@@ -7,7 +7,7 @@ function mobileSummary(){
  const title=scales?$('modeName').textContent:studying?cueInfo().title:symbol(pos)+' · '+label('playPattern')
  $('configure').firstElementChild.textContent=title
  $('configure').classList.toggle('longTitle',title.length>17)
- reference.textContent=scales?'Choose · '+loopLabel():'Choose key on circle'
+ reference.textContent=scales?loopLabel():'Circle of fifths'
  reference.hidden=scales&&lesson===2
  $('learnContext').hidden=!compactScreen.matches||!scales
  $('learnContext').textContent=scales?$('modeChord').textContent:''
@@ -39,15 +39,13 @@ reference.onclick=()=>scales?showLoopOptions():revealReference(reference.getAttr
 function restoreSettings(){
  for(const [el,slot] of homes)slot.replaceWith(el)
  homes.clear()
- $('traceOption').hidden=true
  revealReference(false)
 }
 function openSettings(menu=false){
  restoreSettings()
- $('setupTitle').textContent=menu?'Settings':'Choose exercise'
- const items=menu?['visualLabel','views','neckTools','traceOption','audioSettings','help','credit']:
+ $('setupTitle').textContent=menu?'Settings':'Exercise'
+ const items=menu?['visualLabel','views','neckTools','audioSettings','help','credit']:
  ['practice',scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'rhythmPanel']
- $('traceOption').hidden=!menu
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')
@@ -60,10 +58,6 @@ function openSettings(menu=false){
 }
 $('mobileMenu').onclick=()=>openSettings(true)
 $('configure').onclick=()=>openSettings()
-$('traceCheck').checked=!!prefs.trace
-function tracePreference(){document.body.classList.toggle('showTrace',$('traceCheck').checked)}
-tracePreference()
-$('traceCheck').onchange=()=>{prefs.trace=$('traceCheck').checked;tracePreference();save()}
 sheet.addEventListener('close',()=>{if(!sheet.open)restoreSettings()})
 sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()})
 window.addEventListener('hashchange',()=>{

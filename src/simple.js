@@ -65,7 +65,6 @@ function syncPatternUI(){
 glyph($('editPulse'),'M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3','Edit rhythm')
 glyph($('resetPulse'),icons.reset,'Reset rhythm')
 glyph($('listenRhythm'),'M6 4l13 8-13 8z','Preview rhythm')
-$('insight').querySelector('summary').innerHTML=svgPath('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14')+' Learn'
 $('demoLabel').closest('label').before($('demo'))
 $('demo').title='Play or mute the demonstration'
 $('audioSettings').title='Sound and demo'

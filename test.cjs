@@ -350,7 +350,7 @@ const previewCue=new Function('cursor','beat','quick','countdown',`
 const scales=false,studying=true,quickCadence=()=>quick,walking=()=>false,bar=0,
  $=id=>({checked:false,value:id==='bars'?1:'Roots'}),
  chart=['Dm7','G7','Cmaj7','Cmaj7'].map(symbol=>({symbol})),chartNext=()=>(cursor+1)%4
- ${motionSource.slice(motionSource.indexOf('function meterBeat'),motionSource.indexOf('function noteAhead'))}
+ ${motionSource.slice(motionSource.indexOf('function meterBeat'),motionSource.indexOf('function drawGuidance'))}
  return [meterBeat(),cueInfo()]
 `)
 for(let i=0;i<4;i++){
@@ -471,3 +471,11 @@ for(const l of [3,4,5]){
 }
 `)(assert)
 console.log('Inversion direction, minor, pentatonic and blues playback order passed.')
+
+for(const marker of ['class="trace"','id="traceOption"','cuePath','noteAhead(', 'traceCheck', 'Connect notes on fretboard']){
+ assert(!html.includes(marker),marker)
+}
+assert(html.includes('class="strip" id="notes"'))
+assert(html.includes('id="cueNext"'))
+assert(html.includes('id="credit"'))
+console.log('Clean playback, note strip, next cue and credit verified.')

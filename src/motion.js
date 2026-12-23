@@ -1,6 +1,5 @@
 // A shared audio clock keeps subdivisions and their visual cues together.
 let beatAt=0,frameId=0,previewFrame=0,previewing=false
-const motionPref=window.matchMedia('(prefers-reduced-motion: reduce)')
 function onAudioTime(time,fn){
  const owner=ctx
  function wait(){
@@ -37,28 +36,10 @@ function cueInfo(){
  const index=stay||four()&&(!arc.length||triadIndex!==3)?pos:circleNext()
  return {title:symbol(pos),next:symbol(index,q),index,q,ready}
 }
-function noteAhead(step){
- const count=$('notes').children.length
- if(!count||!$('notes').firstElementChild.hasAttribute('data-note'))return -1
- if(beat<0)return 0
- if(rhythmic()){
- const list=hits(),k=list.findIndex(t=>t>pulse)
- if(k>=0)return rhythmPlan(phraseNotes())[k].i
- if(walking())return bar?0:4
- if(quickCadence())return Math.floor(list[0]/4)
- if(scales)return (bar+1)*list.length<count?(bar+1)*list.length:-1
- if(idx('carry')&&(bar+1<+$('bars').value))return (carryOffset+list.length)%count
- return -1
- }
- if(step+1<count)return step+1
- return walking()||quickCadence()?0:-1
-}
 function drawGuidance(step){
  const live=running
  document.body.classList.toggle('performing',live)
- const b=meterBeat(),cue=cueInfo(),prepare=live&&!countdown&&beat>=0&&cue.ready
- const meter=$('meter')
- meter.classList.toggle('prepare',!!prepare)
+ const b=meterBeat(),cue=cueInfo()
  $('cueNow').textContent=countdown?'Count in':cue.title
  $('cueNext').textContent=scales?(stage==='intro'?'Chord':stage==='turn'?'Your turn':$('echo').checked?'Listen':cue.next||'Scale'):
   (cue.next===cue.title?'↻ ':'→ ')+cue.next
@@ -72,42 +53,7 @@ function drawGuidance(step){
  }
  for(const [i,dot] of [...$('beats').children].entries()){
  dot.classList.toggle('now',live&&b===i)
- dot.classList.toggle('past',live&&i<b)
  }
- const ahead=live&&!countdown?noteAhead(step):-1
- for(const [i,tile] of [...$('notes').children].entries()){
- tile.classList.toggle('ahead',i===ahead&&i!==step)
- tile.classList.toggle('played',live&&!rhythmic()&&step>i)
- }
- for(const el of document.querySelectorAll('.coming'))el.classList.remove('coming')
- const key=[cursor,pos,cue.index,b].join('/')
- const prior=$('cuePath')
- if(!prepare||scales||motionPref.matches||focused()||prior?.dataset.key!==key)prior?.remove()
- if(!prepare||scales||once&&lastItem())return
- if(studying)$('changes').children[cue.index]?.classList.add('coming')
- const selector=studying?'[data-order~="'+cue.index+'"]':'[data-i="'+cue.index+'"][data-q="'+(four()?0:cue.q)+'"]'
- const next=$('circle').querySelector(selector)
- const currentCell=$('circle').querySelector('[aria-pressed="true"]')
- if(!next||!currentCell||currentCell===next)return
- next.classList.add('coming')
- if(motionPref.matches||focused()||$('cuePath'))return
- const svg=$('circle')
- const point=g=>{
- const a=+g.dataset.i*Math.PI/6,r=[198,151,108][+g.dataset.row]-3
- return [Math.sin(a)*r,-Math.cos(a)*r]
- }
- const [x,y]=point(currentCell),[u,v]=point(next)
- const path=document.createElementNS('http://www.w3.org/2000/svg','path')
- path.id='cuePath';path.setAttribute('pathLength',1)
- const delta=Math.atan2(x*v-y*u,x*u+y*v)
- const theta=Math.atan2(y,x)+delta/2
- const radius=Math.min(197,(Math.hypot(x,y)+Math.hypot(u,v))/2)
- const m=radius*Math.cos(theta),n=radius*Math.sin(theta)
- path.setAttribute('d','M'+x+' '+y+' Q'+m+' '+n+' '+u+' '+v)
- path.style.animationDuration=(60/tempo())+'s'
- path.style.animationDelay=-Math.max(0,ctx.currentTime-beatAt)+'s'
- path.dataset.key=key
- svg.append(path)
 }
 function stopPreview(){
  cancelAnimationFrame(previewFrame)
