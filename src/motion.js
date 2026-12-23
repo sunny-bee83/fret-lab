@@ -19,11 +19,11 @@ function cueInfo(){
  if(scales){
  const title=rootFor(idx('mode')).label+' '+modes[idx('mode')]
  if(lesson===2)return {title,next:''}
- if(!idx('cycle')||modeRange.length===1)return {title,next:'↻ Repeat'}
+ if(!idx('cycle')||idx('cycle')===1&&(modeRange.length===1||lesson===5))return {title,next:'↻ Repeat'}
  const {mode,key}=nextMode(1,true)
  const root=lesson===0?relative(key,mode).label:scaleKeys[key]
  const list=modeRange.length?modeRange:modeList(),position=list.indexOf(idx('mode'))
- return {title:focused()?title:'Mode '+(1+position)+' / '+list.length,next:'→ '+root+' '+modes[mode]}
+ return {title:focused()?title:(lesson>2?'Scale ':'Mode ')+(1+position)+' / '+list.length,next:'→ '+root+' '+modes[mode]}
  }
  const quick=quickCadence(),walk=walking()
  const stay=!walk&&!quick&&(bar+1<+$('bars').value||
@@ -63,6 +63,13 @@ function drawGuidance(step){
  $('cueNext').textContent=scales?(stage==='intro'?'Chord':stage==='turn'?'Your turn':$('echo').checked?'Listen':cue.next||'Scale'):
   (cue.next===cue.title?'↻ ':'→ ')+cue.next
  if(once&&lastItem()&&!countdown)$('cueNext').textContent='End'
+ if(compactScreen.matches){
+  const next=$('cueNext')
+  if(countdown)next.textContent='Count in · '+countdown
+  else if(next.textContent.startsWith('→ '))next.textContent='Next  '+next.textContent.slice(2)
+  else if(next.textContent==='Scale')next.textContent=$('drill').selectedOptions[0].text
+  if(studying)$('configure').firstElementChild.textContent=cue.title
+ }
  for(const [i,dot] of [...$('beats').children].entries()){
  dot.classList.toggle('now',live&&b===i)
  dot.classList.toggle('past',live&&i<b)

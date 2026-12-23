@@ -403,7 +403,7 @@ for(const group of [0,1]){
 console.log('All 56 relative and parallel ranges wrap correctly')
 const loopSrc=fs.readFileSync('src/loops.js','utf8')
 new Function('assert',loopSrc.slice(0,loopSrc.indexOf('function finishPass'))+`
-const remaining=0,countdown=0,beat=3,bar=1,scales=true,lesson=0,stage='demo'
+const modeRange=[],remaining=0,countdown=0,beat=3,bar=1,scales=true,lesson=0,stage='demo'
 const idx=()=>6,run=()=>Array(8),rhythmic=()=>false,$=()=>({checked:false})
 assert.equal(atPassEnd(),false)
 once=true
@@ -440,3 +440,34 @@ for(const group of [0,1]){lesson=group;checkOrder([])}
 assert.equal(checked,27398)
 console.log('All 13,699 unique mode sequences passed in each mode group')
 `)(assert)
+
+// The controls reuse the original chord patterns and apply direction after voicing.
+const simple=fs.readFileSync('src/simple.js','utf8')
+new Function('assert',simple.slice(simple.indexOf('const triadKeys'),simple.indexOf('function selectTriad'))+`
+const prefs={inversionDirection:0},values=[3,5,8,10]
+for(const k of inversionKeys.slice(1)){
+ for(const [direction,expected] of [[0,values],[1,[10,8,5,3]],[2,[3,5,8,5]]]){
+ prefs.inversionDirection=direction
+ assert.deepEqual(orientInversion(values,k),expected)
+ }
+}
+assert.equal(basePattern('Seventh down'),'Sevenths')
+assert.equal(basePattern('Second inversion'),'Triad')
+assert.deepEqual(values,[3,5,8,10])
+`)(assert)
+new Function('assert',lib+player+helpers+`
+const inputs={mode:{selectedIndex:0},cycle:{selectedIndex:1}},$=id=>inputs[id]
+scales=true
+for(const l of [3,4,5]){
+ lesson=l
+ for(const sequence of [families[l], [...families[l]].reverse(), [families[l][0]]]){
+ modeRange=sequence
+ assert(validModes(sequence,families[l]))
+ inputs.mode.selectedIndex=sequence[0]
+ tonic=0
+ for(const m of sequence){assert.equal(idx('mode'),m);move(1,true)}
+ assert.equal(idx('mode'),sequence[0])
+ }
+}
+`)(assert)
+console.log('Inversion direction, minor, pentatonic and blues playback order passed.')

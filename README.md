@@ -1,6 +1,6 @@
 # TriadLoop
 
-[Open TriadLoop](https://www.triadloop.com) · [Scales & Modes](https://www.triadloop.com/#scales) · [Chords & Progressions](https://www.triadloop.com/#circle)
+[Open TriadLoop](https://www.triadloop.com) · [Scales](https://www.triadloop.com/#scales) · [Chords](https://www.triadloop.com/#circle)
 
 TriadLoop is a browser-based practice tool for musicians. Pick a key, loop a musical phrase and play along at your own tempo. Follow the notes on a bass or guitar fretboard, read tablature or use standard notation.
 
@@ -8,18 +8,26 @@ You can hear the same exercise in different ways. For example, follow a bass fin
 
 ## Start playing
 
-1. Choose **Scales & Modes** to explore a scale or **Chords & Progressions** to practise chord changes.
-2. Pick a **View** and an **Exercise**. Try **Full scale** for scales or **Triad up** for chords.
+1. Choose **Scales** to explore a scale or **Chords** to practise chord changes.
+2. Pick a **View** and an **Pattern**. Try **Full scale** for scales or **Triad** and **↑** for chords.
 3. Set a comfortable tempo in beats per minute (BPM). Press **Play** and follow the highlighted notes.
-4. Open **Loop** beside Play to choose what repeats. Switch off the **demo** when you're ready to take over.
+4. Open **Loop** beside Play to choose what repeats. Switch off the demo in **Sound** when you're ready to take over.
 
-**On a phone**, tap the exercise summary below the tabs to change the scale settings, exercise, rhythm, view or sound. Tap **Modes** or **Circle** to open or close the reference. Use **Display** for fretboard and notation options. Tap the BPM number to edit the tempo.
+**On a phone**, tap the title to switch between scales and chords or choose a pattern. Open the top-right menu for instrument, display, demo and sound. Tap the tempo to edit it. During playback, the beat lights and current note guide you. Pause to bring back **Learn**.
+
+## Choose one scale or a sequence
+
+Pick a family and key in **Scales**. Tap the loop control, then tap one scale to repeat it or several to hear them in order. Use **Clear** to start a new list. Under **Playback** choose **Repeat**, **Play once** or a shift by fifths. Tap **Apply loop**. With one scale selected the previous and next buttons change roots by fifths.
+
+For a C blues scale, choose **Blues** and set the root to C. For D Dorian alone, choose **Relative modes** in C major, then select only D Dorian. Use **Parallel modes** to compare scales on the same root.
+
+In **Chords**, choose a triad, then use ↑, ↓ or ↕ for direction. Choose **Root**, **1st**, **2nd** or **All** for inversion. The circle accepts individual taps in order or a drag between endpoints. The pencil opens the rhythm editor.
 
 ## Three exercises to try
 
 ### Hear the modes of C major
 
-In **Scales & Modes**, choose **Relative modes** and set **Parent key** to **C major**. Choose **Full scale** and **Loop all**. Each mode uses the same seven notes, starting on a different one.
+In **Scales**, choose **Relative modes** and set **Parent key** to **C major**. Choose **Full scale** and **Select all → Apply loop**. Each mode uses the same seven notes, starting on a different one.
 
 | Mode | Starting note | Seventh chord |
 | --- | --- | --- |
@@ -37,11 +45,11 @@ To hear what changes when the starting note stays the same, switch to **Parallel
 
 1. Return to **Relative modes** in **C major** and open **Loop**.
 2. Select **Clear**, leave **Natural order** unchecked and pick **D Dorian → G Mixolydian → C Ionian**.
-3. Choose **Apply loop**, then set **Exercise** to **Seventh arpeggio**.
+3. Choose **Apply loop**, then set **Pattern** to **Seventh arpeggio**.
 
 The three arpeggios outline Dm7, G7 and Cmaj7. Listen for the F in G7 resolving to E in Cmaj7. Switch to **Full scale** to hear the notes around each chord.
 
-To play the chord changes in a single bar, open **Chords & Progressions**, choose **Jazz ii–V–I** in C and set **Timing** to **1 beat each · roots** with **Rhythm** set to **As written**.
+To play the chord changes in a single bar, open **Chords**, choose **Jazz ii–V–I** in C and set **Timing** to **1 beat each · roots** with **Rhythm** set to **As written**.
 
 | Beat | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -52,7 +60,7 @@ Play C again on beat four. For a walking bass exercise, choose **2 beats each ·
 
 ### Practise inversions around the circle of fifths
 
-In **Chords & Progressions**, choose **Circle of fifths**, **Major** and **All inversions**. Set the direction to ascending. Open **Loop → Select on the circle** and choose C and D as the endpoints. You'll play through C, G and D before returning to C.
+In **Chords**, choose **Circle of fifths**, **Major** and **Triad → All**. Use the clockwise arrow on the circle for ascending fifths. Open **Loop → Select a continuous range** and choose C and D as the endpoints. You'll play through C, G and D before returning to C.
 
 Notice how the same three chord tones sound when the root, third or fifth is the lowest note.
 
@@ -60,12 +68,12 @@ Notice how the same three chord tones sound when the root, third or fifth is the
 
 | Control | What it does |
 | --- | --- |
-| **Loop** | Play once, repeat everything or repeat a selection. Pick modes in any order. For circle keys and full-bar progressions, choose the first and last items. |
+| **Loop** | Play once, repeat everything or repeat a selection. Tap keys or modes in any order, then choose **Apply loop**. For a continuous range or full-bar progression, choose the first and last items. |
 | **Rhythm tools** | Preview a rhythm or build a pattern on an eighth-note or sixteenth-note grid. |
 | **Sound** | Choose a bass, guitar or piano demo. Adjust the backing, metronome, count-in and practice timer. |
 | **View** | Choose a four-string bass fretboard, six-string guitar fretboard or concert-pitch treble notation. |
 | **Display** | Show note names, scale degrees, colours, notation and, in fretboard views, tablature. |
-| **Focus** | Hide setup controls and keep the music and player in view. |
+| **Focus** (desktop) | Hide setup controls and keep the music and player in view. |
 
 ### Keyboard shortcuts
 
@@ -78,7 +86,7 @@ Notice how the same three chord tones sound when the root, third or fifth is the
 
 ## Save your own progressions
 
-Open **Chords & Progressions**, choose **Custom** and enter one chord symbol per bar. Try this four-bar turnaround.
+Open **Chords**, choose **Custom** and enter one chord symbol per bar. Try this four-bar turnaround.
 
 ```text
 Cmaj7 Am7 Dm7 G7

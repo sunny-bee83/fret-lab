@@ -1,6 +1,6 @@
 // The transport owns repetition. Existing chord and circle lists stay in musical order.
 let once=false,passRoot=null,firstPick=null,passStart=null
-const modeList=()=>lesson===0?[0,1,2,3,4,5,6]:bright
+const modeList=()=>lesson===0?[0,1,2,3,4,5,6]:families[lesson]||bright
 const shortChart=()=>studying&&(quickCadence()||walking())
 const singleScale=()=>scales&&lesson===2
 const selection=()=>scales?modeRange:studying?range:arc
@@ -16,8 +16,8 @@ function beginPass(){
  passRoot=pos
 }
 function lastItem(){
- if(scales)return singleScale()||idx('mode')===modeList().at(-1)
- if(studying)return cursor===chart.length-1
+ if(scales)return singleScale()||idx('mode')===(modeRange.length?modeRange:modeList()).at(-1)
+ if(studying)return cursor===(range.length?range.at(-1):chart.length-1)
  return four()?triadIndex===3:circleNext()===passRoot
 }
 function atPassEnd(){
@@ -46,13 +46,14 @@ function loopLabel(){
  if(once)return 'Play once'
  if(singleScale())return ['Loop scale','Up a fifth','Down a fifth'][idx('cycle')]
  if(a.length){
- if(scales)return a.length===1?itemLabel(a[0]):a.length+' modes'
+ if(scales)return a.length===1?itemLabel(a[0]):a.length+(lesson>2?' scales':' modes')
  if(studying)return a.length===1?'Step '+(a[0]+1):'Steps '+(a[0]+1)+'–'+(a.at(-1)+1)
  const label=itemLabel
- return label(a[0])+(a.length>1?' – '+label(a.at(-1)):'')
+ return a.length===1?label(a[0]):a.length+' keys'
  }
- if(scales&&idx('cycle')>=2)return idx('cycle')===2?'All 7 · ↑5th':'All 7 · ↓5th'
- return scales?'Loop all 7':'Loop all'
+ if(scales&&idx('cycle')>=2)return idx('cycle')===2?'↑ 5th':'↓ 5th'
+ if(scales&&lesson>2)return lesson===5?'Blues':'2 scales'
+ return scales?'7 modes':studying?'Loop all':four()?'4 triads':'12 keys'
 }
 function syncLoop(){
  const a=selection()
@@ -81,7 +82,7 @@ function chooseLoop(action,items=[],clicks=items,natural=false){
  once=action==='once'
  if(scales){
  modeRange=items;modeClicks=clicks.slice();naturalOrder=natural
- $('cycle').selectedIndex=singleScale()?0:1
+ $('cycle').selectedIndex=action==='once'?1:1+idx('shift')
  if(items.length){
  if(idx('mode')!==items[0])previous=idx('mode')
  $('mode').selectedIndex=items[0]
@@ -103,8 +104,8 @@ function showLoopOptions(){
  const single=singleScale(),short=shortChart(),allow=!single&&!short
  const ids=scales?modeList():studying?chart.map((_,i)=>i):Array.from({length:12},(_,i)=>(pos+i*dir()+12)%12)
  const current=scales?idx('mode'):studying?cursor:pos
- $('loopAll').textContent=single?'Repeat scale':'Loop all'
- $('loopOne').hidden=!allow
+ $('loopAll').textContent='Loop all'
+ $('loopOne').hidden=!studying||!allow
  $('loopOne').textContent='Repeat '+itemLabel(current)
  $('loopOne').onclick=()=>chooseLoop('part',[current])
  $('loopOnce').setAttribute('aria-pressed',once)
@@ -112,10 +113,14 @@ function showLoopOptions(){
  $('loopOne').setAttribute('aria-pressed',selection().length===1&&selection()[0]===current)
  $('pickArea').hidden=!allow
  $('shortNote').hidden=!short
- $('circleSelect').hidden=scales||studying
- $('keyShift').hidden=!scales||once||!!modeRange.length
+ const keysOnly=!scales&&!studying
+ $('keyPicker').hidden=!keysOnly
+ $('circleSelect').hidden=!keysOnly
+ $('pickList').hidden=keysOnly
+ if(keysOnly)buildKeyWheel()
+ $('keyShift').hidden=!scales
  $('shift').selectedIndex=!scales?0:Math.max(0,idx('cycle')-(single?0:1))
- $('pickHelp').textContent=scales?'Tap modes in playback order. Tap again to remove.':'Choose the first and last '+(studying?'step':'key')+'.'
+ $('pickHelp').textContent=scales?'Tap in playback order. One choice repeats.':studying?'Choose the first and last step.':'Tap keys in order or drag between two keys.'
  const grid=$('pickList')
  grid.replaceChildren()
  grid.classList.toggle('modePick',scales)
@@ -125,13 +130,14 @@ function showLoopOptions(){
  for(const i of ids){
  const button=document.createElement('button')
  button.dataset.pick=i
- button.innerHTML='<span class="pickNumber" hidden aria-hidden="true"></span><span>'+itemLabel(i)+'</span><small>'+rootFor(i).label+qualityName[i]+'</small>'
+ const alias=i===0?' · Major':i===5?' · Minor':''
+ button.innerHTML='<span class="pickNumber" hidden aria-hidden="true"></span><span>'+itemLabel(i)+alias+'</span><small>'+rootFor(i).label+qualityName[i]+'</small>'
  button.onclick=()=>toggleMode(i)
  grid.append(button)
  }
  openDraft(false)
  if(prior){draft.items=prior.items;draft.natural=prior.natural;updateDraft();paintRows()}
- }else if(allow)for(const i of ids){
+ }else if(allow&&studying)for(const i of ids){
  const button=document.createElement('button')
  button.textContent=(studying?(i+1)+' · ':'')+itemLabel(i)
  button.setAttribute('aria-pressed',selection().includes(i))
@@ -147,26 +153,75 @@ function showLoopOptions(){
  }
  grid.append(button)
  }
- $('loops').showModal()
+ $('loopTitle').textContent=scales?$('family').selectedOptions[0].text:studying?'Loop':'Loop keys'
+ $('naturalOrder').parentNode.hidden=lesson>1
+ if(scales){
+ $('modeTools').after($('pickList'))
+ $('pickList').after($('keyShift'))
+ $('shift').selectedIndex=once?3:Math.max(0,idx('cycle')-1)
+ }else $('loops').append($('keyShift'))
+ $('loops').showModal();$('loops').scrollTop=0
 }
 $('loopButton').onclick=showLoopOptions
 $('loopAll').onclick=()=>chooseLoop('all')
-$('loopOnce').onclick=()=>chooseLoop('once')
+$('loopOnce').onclick=()=>chooseLoop('once',studying?range.slice():selection().slice())
 $('circleSelect').onclick=()=>{
  $('loops').close()
  if(focused())setFocus(false)
+ if(compactScreen.matches){openSettings();revealReference(true)}
  $('arcPick').click()
  $('circle').scrollIntoView({block:'center'})
 }
-$('shift').onchange=()=>{
- endDraft()
- const shift=idx('shift')
- clearSelection();once=false
- $('cycle').selectedIndex=shift+(singleScale()?0:1)
- $('loops').close();restart(()=>{if(!singleScale())$('mode').selectedIndex=modeList()[0]})
- savePrefs()
-}
+$('shift').onchange=()=>{if(scales&&!draft?.items.length)$('selectModes').click();else if(draft)updateDraft()}
 document.querySelectorAll('#directionGroup button').forEach((button,i)=>button.onclick=()=>{
  $('order').selectedIndex=i
  $('order').dispatchEvent(new Event('change',{bubbles:true}))
 })
+
+function buildKeyWheel(){
+ const chosen=arc.slice(),wheel=$('keyWheel')
+ $('loopOnce').onclick=()=>{if(!studying&&!scales)chooseLoop('once',chosen.slice());else chooseLoop('once',selection().slice())}
+ let origin=null,dragged=false
+ wheel.onpointerdown=e=>{
+ const b=e.target.closest('button')
+ origin=b?Array.from(wheel.children).indexOf(b):null;dragged=false
+ }
+ wheel.onpointercancel=()=>{origin=null;dragged=false}
+ wheel.onpointerup=e=>{
+ if(origin===null)return
+ const end=Array.from(wheel.children).indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))
+ if(end>=0&&origin!==end){
+ dragged=true
+ chosen.splice(0,chosen.length,...arcRange(origin,end,dir()))
+ refresh()
+ }
+ origin=null
+ }
+ wheel.replaceChildren()
+ function refresh(){
+  for(const [i,b] of [...wheel.children].entries()){
+   const place=chosen.indexOf(i)+1
+   b.setAttribute('aria-pressed',!!place)
+   b.dataset.place=place||''
+   b.setAttribute('aria-label',itemLabel(i)+(place?', loop position '+place:''))
+  }
+  $('keyPreview').textContent=chosen.length?chosen.map(itemLabel).join(' → '):'Select one or more keys'
+  $('applyKeys').disabled=!chosen.length
+ }
+ for(let i=0;i<12;i++){
+  const b=document.createElement('button'),angle=i*Math.PI/6
+  b.textContent=itemLabel(i)
+  b.style.left=(50+41*Math.sin(angle))+'%'
+  b.style.top=(50-41*Math.cos(angle))+'%'
+  b.onclick=e=>{
+   if(dragged&&e.detail){dragged=false;return}
+   const j=chosen.indexOf(i)
+   if(j<0)chosen.push(i);else chosen.splice(j,1)
+   refresh()
+  }
+  wheel.append(b)
+ }
+ $('clearKeys').onclick=()=>{chosen.length=0;refresh()}
+ $('applyKeys').onclick=()=>chooseLoop('part',chosen.slice())
+ refresh()
+}

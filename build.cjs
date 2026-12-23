@@ -20,7 +20,7 @@ const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+re
  .replace('/* PORTABLE_ICONS */', JSON.stringify(embeddedIcons))
  .replace('/* PROGRESSION */',read('progression.js'))
  .replace('<!-- LOOPS -->',read('loops.html')).replace('/* LOOPS */',()=>read('loops.js')+'\n'+read('mode-picker.js'))
- .replace('/* MOTION */',()=>read('motion.js')+'\n'+read('mobile.js'))
+ .replace('/* SIMPLE */',()=>read('simple.js')).replace('/* MOTION */',()=>read('motion.js')+'\n'+read('mobile.js'))
  .replace('<!-- FOOTER -->',()=>footer)
 fs.writeFileSync('index.html',html)
 const revision=require('node:crypto').createHash('sha256').update(html).digest('hex').slice(0,16)

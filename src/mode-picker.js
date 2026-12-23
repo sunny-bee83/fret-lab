@@ -3,21 +3,22 @@ let modeClicks=[],naturalOrder=false,draft=null
 function orderedModes(ids,natural){
  return natural?[...ids].sort((a,b)=>a-b):[...ids]
 }
-function validModes(ids){
- return Array.isArray(ids)&&new Set(ids).size===ids.length&&ids.every(i=>Number.isInteger(i)&&i>=0&&i<7)
+function validModes(ids,allowed=[0,1,2,3,4,5,6]){
+ return Array.isArray(ids)&&new Set(ids).size===ids.length&&ids.every(i=>Number.isInteger(i)&&allowed.includes(i))
 }
 function restoreModes(p,entering=false){
  modeRange=[];modeClicks=[];naturalOrder=false
  if(lesson===2)return
  const saved=p.modeLoops?.[lesson]??(p.modeLoop?.lesson===lesson?p.modeLoop:null)
- if(validModes(saved?.items)){
+ if(validModes(saved?.items,modeList())){
  modeClicks=saved.items.slice()
  naturalOrder=!!saved.natural
  modeRange=orderedModes(modeClicks,naturalOrder)
  }
  if(!entering&&!idx('cycle')&&!modeRange.length)modeRange=modeClicks=[idx('mode')]
+ if(entering)$('cycle').selectedIndex=saved?.cycle||1
  if(modeRange.length){
- $('cycle').selectedIndex=1
+ if(!idx('cycle'))$('cycle').selectedIndex=1
  if(entering||!modeRange.includes(idx('mode')))$('mode').selectedIndex=modeRange[0]
  }
 }
@@ -33,9 +34,9 @@ function paintRows(){
  const editing=draft?.inline
  const ids=editing?draftOrder():modeRange
  $('scaleRows').classList.toggle('editingModes',!!editing)
- $('editModes').textContent=editing?'Cancel':modeRange.length?'Edit loop':'Pick modes'
+ $('editModes').textContent='Loop'
  $('editModes').setAttribute('aria-expanded',String(!!editing))
- $('editTitle').textContent=editing?'Tap modes in any order':modeRange.length?'Loop · '+modeRange.length+' of 7':'Seven modes'
+ $('editTitle').textContent=modeRange.length?'Loop · '+modeRange.length+' of '+modeList().length:'Tap to start here'
  for(const b of $('scaleRows').children){
  const i=+b.dataset.mode,n=ids.indexOf(i)+1
  paintPick(b,n)
@@ -61,10 +62,11 @@ function updateDraft(){
  ids.forEach((m,i)=>{
  const label=document.createElement('span')
  label.textContent=itemLabel(m)
- preview.append(label,i===ids.length-1?' ↻':' → ')
+ if(i===ids.length-1&&idx('shift')===0)label.textContent+=' ↻'
+ preview.append(label,i===ids.length-1?'':' → ')
  })
- if(!ids.length)preview.textContent='Choose at least one mode.'
- if(!draft.inline)$('keyShift').hidden=!!ids.length||once||!!modeRange.length
+ if(!ids.length)preview.textContent='Choose at least one.'
+ if(!draft.inline)$('keyShift').hidden=false
  $('applyModes').disabled=!ids.length
 }
 function toggleMode(i){
@@ -85,10 +87,7 @@ function openDraft(inline){
  $('modeTools').hidden=$('modeResult').hidden=false
  updateDraft()
 }
-$('editModes').onclick=()=>{
- if(draft?.inline){endDraft();paintRows()}
- else openDraft(true)
-}
+$('editModes').onclick=showLoopOptions
 $('selectModes').onclick=()=>{draft.items=modeList().slice();updateDraft()}
 $('clearModes').onclick=()=>{draft.items=[];updateDraft()}
 $('naturalOrder').onchange=()=>{draft.natural=$('naturalOrder').checked;updateDraft()}
@@ -97,7 +96,7 @@ $('applyModes').onclick=()=>{
  const {items,inline,natural}=draft
  const ordered=draftOrder()
  endDraft()
- chooseLoop('part',ordered,items,natural)
+ chooseLoop(idx('shift')===3?'once':'part',ordered,items,natural)
  if(inline)$('editModes').focus({preventScroll:true})
 }
 $('loops').addEventListener('close',()=>{if(draft&&!draft.inline)endDraft()})

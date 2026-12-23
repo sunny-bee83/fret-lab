@@ -46,7 +46,7 @@ function savePrefs(){
  if(!scales){p.progressionOn=studying;p.extraCircle=circleExtra}
  if(scales&&lesson!==2){
  p.modeLoops??={}
- p.modeLoops[lesson]={items:modeClicks.slice(),natural:naturalOrder}
+ p.modeLoops[lesson]={items:modeClicks.slice(),natural:naturalOrder,cycle:idx("cycle")}
  }
  if(studying)p.chartLoop={chart:symbols(),items:range}
  saveRhythm(p)
@@ -64,7 +64,9 @@ function restore(){
  $('bpm').value=p.bpm||80
  pos=p.pos||0;parentKey=p.parentKey||0;tonic=p.tonic||0;triadIndex=p.triadIndex||0
  $('mode').selectedIndex=p.values?.mode||0
- lesson=p.lesson??0;setLesson(lesson)
+ const oldSingle=p.lesson===2,legacyMode=idx('mode')
+ lesson=oldSingle?(legacyMode<7?1:legacyMode<9?3:legacyMode<11?4:5):p.lesson??0
+ setLesson(lesson)
  for(const [id,v] of Object.entries(p.values||{}))if($(id)?.options?.[v])$(id).selectedIndex=v
  // Earlier builds persisted a fast cadence even if the player never chose it.
  if(p.timingVersion!==1||idx('song')>1)$('timing').selectedIndex=1
@@ -84,11 +86,16 @@ function restore(){
  }
  cursor=0;restoreRhythm(p)
  restoreModes(p)
+ if(oldSingle){
+  $('mode').selectedIndex=legacyMode
+  modeRange=modeClicks=[legacyMode];naturalOrder=false
+  $('cycle').selectedIndex=1+(p.values?.cycle||0)
+ }
  if(studying&&!shortChart()&&p.chartLoop?.chart===symbols()){
  const a=p.chartLoop.items
  if(Array.isArray(a)&&a.length&&a.every((v,i)=>Number.isInteger(v)&&v>=0&&v<chart.length&&(!i||v===a[i-1]+1))){range=a.slice();cursor=a[0]}
  }
- views.forEach((b,i)=>b.setAttribute('aria-pressed',p.views?.[i]??(i!==3&&i!==4)))
+ views.forEach((b,i)=>b.setAttribute('aria-pressed',p.views?.[i]??(i!==3&&i!==4&&(i!==0||!compactScreen.matches))))
  $('count').checked=!!prefs.countIn
  $('echo').checked=!!prefs.echo
  $('demo').setAttribute('aria-pressed',p.demo??true)

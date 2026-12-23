@@ -9,10 +9,12 @@ function fullBar(){
  const k=edits[cursor]||$('figure').value
  if(k==='Chords only')return {notes:[],pattern:k,reason:'Listen to the piano or play your own line.'}
  const list=range.length?range.map(j=>chart[j]):chart
- return lessonBar(list,range.length?range.indexOf(cursor):cursor,k==='Cycle inversions'?patternKeys[9+shape]:k,idx('area'),idx('keyOf'),idx('song')===1)
+ const result=lessonBar(list,range.length?range.indexOf(cursor):cursor,k==='Cycle inversions'?patternKeys[9+shape]:k,idx('area'),idx('keyOf'),idx('song')===1)
+ if(!edits[cursor])result.notes=orientInversion(result.notes,k)
+ return result
 }
 function circleNotes(){
- if(!circleExtra)return music(pos,qual(),ex(),shape)
+ if(!circleExtra)return orientInversion(music(pos,qual(),ex(),shape),patternKeys[ex()])
  const list=[pos,circleNext()].map(i=>parseChart(symbol(i).replace('ø7','m7b5'))[0])
  return lessonBar(list,0,circleExtra,idx('area'),pitch(pos,qual()),ring(qual())===1).notes
 }
@@ -65,18 +67,18 @@ function syncControls(){
  option.disabled=quickCadence()?option.value!=='Roots':walking()&&!twoBarExercises.includes(option.value)
  }
  $('playPattern').disabled=quickCadence()
- $('playPattern').value=patternValue()
+ $('playPattern').value=basePattern(patternValue())
  const perChord=+$('bars').value*4
  $('timing').options[1].text=perChord+' beats per chord'
  $('timingHelp').hidden=!quickCadence()&&!walking()
  $('timingHelp').textContent=quickCadence()?'Roots only. Choose '+perChord+' beats per chord for all exercises.':'Two beats each · ii, V, I, I. Choose '+perChord+' beats per chord for all exercises.'
- $('playPattern').parentNode.firstChild.textContent=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default exercise':'Exercise'
+ $('playPattern').parentNode.firstChild.textContent=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default pattern':'Pattern'
  $('quality').parentNode.hidden=studying
  $('area').parentNode.hidden=!studying||notationOnly
  $('study').hidden=!studying
  $('coach').hidden=!studying
  $('chordFields').hidden=scales||studying
- $('direction').parentNode.hidden=scales||studying
+ $('direction').parentNode.hidden=true
  document.body.classList.toggle('training',studying)
  if(!studying)return
  const short=quickCadence()||walking()
@@ -93,10 +95,10 @@ function initProgressions(){
  ['Arpeggios',['Triad','Triad down','Up and down','Root position','First inversion','Second inversion','Cycle inversions','Sevenths','Seventh down','Root, third, seventh','Jazz 1–2–3–5','Root return','Broken triad','Alternate']],
  ['Voice leading',['Guide tones','Voice leading']],
  ['Walking bass',['Walk scale','Walk','Walk from above']]]
- const names={Triad:'Triad up',Roots:'Root only',Sevenths:'Seventh up','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
+ const names={Triad:'Triad',Roots:'Root',Sevenths:'7th',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
  for(const [label,values] of groups){
  const group=document.createElement('optgroup');group.label=label
- for(const k of values)group.append(new Option(names[k]||figureNames[k],k))
+ for(const k of values)if(basePattern(k)===k)group.append(new Option(names[k]||figureNames[k],k))
  $('playPattern').append(group)
  }
  $('playPattern').onchange=()=>choosePattern($('playPattern').value)

@@ -14,7 +14,7 @@ function loopUI(){
  $('arcPick').hidden=!picking
  $('arcPick').setAttribute('aria-pressed',picking)
  $('arcPick').textContent=picking?'Cancel':arc.length?'Edit loop':'↻ Loop'
- $('arcDir').textContent=dir()>0?'↻ Ascending':'↺ Descending'
+ glyph($('arcDir'),dir()>0?'M20 10a8 8 0 1 0-1 7M20 4v6h-6':'M4 10a8 8 0 1 1 1 7M4 4v6h6',dir()>0?'Ascending fifths · switch to descending':'Descending fifths · switch to ascending')
  $('arcHint').textContent=picking?(anchor===null?'Choose the first chord':'From '+symbol(anchor)+' · choose the last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
  $('circle').classList.toggle('selecting',picking)
  if(scales||studying)return
@@ -28,6 +28,8 @@ function loopUI(){
  if(+g.dataset.i!==pos)path.setAttribute('fill',paint(rings[active][+g.dataset.i],!show(5))[0]+'44')
  }
  }
+ // Only draw a continuous arc when adjacent fifths were selected.
+ if(selected.some((key,i)=>i&&key!==(selected[i-1]+dir()+12)%12))return
  const r=[195,148,105][active],a=(selected[0]-dir()*.48)*Math.PI/6
  const span=(selected.length-.04)*Math.PI/6,b=a+span*dir()
  const xy=t=>r*Math.sin(t)+' '+(-r*Math.cos(t))
@@ -126,7 +128,7 @@ function setPreset(){
  const r=idx('rhythm')
  $('division').value=hits().some(x=>x%2)?'4':'2'
  $('sustain').checked=![7,8].includes(r)
- if(r===CUSTOM)$('pulseEditor').hidden=false
+ $('pulseEditor').hidden=r!==CUSTOM
  $('editPulse').setAttribute('aria-expanded',!$('pulseEditor').hidden)
  restart(()=>{if(quickCadence()||walking())cursor=0})
 }
@@ -136,6 +138,7 @@ $('resetPulse').onclick=()=>{$('rhythm').selectedIndex=0;custom=[0,4,8,12];$('ca
 $('editPulse').onclick=()=>{
  $('pulseEditor').hidden=!$('pulseEditor').hidden
  $('editPulse').setAttribute('aria-expanded',!$('pulseEditor').hidden)
+ syncPatternUI()
 }
 $('division').onchange=()=>{
  if(stepSize()===2&&hits().some(x=>x%2)){
