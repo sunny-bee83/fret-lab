@@ -234,8 +234,8 @@ function rhythmScore(ns){
  frame.style.minWidth=42+16/unit*36+'px'
  frame.innerHTML=$('musicTemplate').innerHTML
  frame.querySelector('.notation').hidden=!show(4);frame.querySelector('.tabs').hidden=!show(3)
- frame.querySelector('.clef').toggleAttribute('hidden',guitar);frame.querySelector('.treble').toggleAttribute('hidden',!guitar)
- frame.querySelector('.clefName').textContent=(guitar?'Treble':'Bass')+' clef'+(notationOnly?' · Concert pitch':'')+(idx('rhythm')===5?' · Swing 2:1':'')
+ for(const f of fragments)if(f.n)f.n=staffNote(f.n)
+ setScoreClef(frame,fragments.map(f=>f.n).filter(Boolean),idx('rhythm')===5?' · Swing 2:1':'')
  const score=frame.querySelector('.staff'),tab=frame.querySelector('.tab')
  const cols=fragments.map(f=>f.len+'fr').join(' ')
  score.style.gridTemplateColumns=cols;tab.style.gridTemplateColumns='38px '+cols

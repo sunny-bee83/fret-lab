@@ -68,7 +68,7 @@ glyph($('listenRhythm'),'M6 4l13 8-13 8z','Preview rhythm')
 $('demoLabel').closest('label').before($('demo'))
 $('demo').title='Play or mute the demonstration'
 $('audioSettings').title='Sound and demo'
-$('visualLabel').firstChild.textContent='View'
+
 $('order').parentNode.hidden=true
 // An adaptive player keeps controls in place on desktop as well.
 $('play').title='Play or pause'

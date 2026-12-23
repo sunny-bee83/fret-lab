@@ -14,13 +14,13 @@ const favicon=`<link rel="icon" href="./favicon.ico?v=1020" sizes="16x16 32x32 4
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=1020">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=1020">`
 const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+read('theme.css')).replace('/* PALETTE */',read('palette.js'))
- .replace('/* HARMONY */',read('harmony.js')).replace('/* UI */',read('rhythm.js')+'\n'+read('groove.js')+'\n'+read('essential.js')).replace('<!-- OPTIONS -->',read('options.html')).replace('/* ESSENTIAL */',read('essential.css')+'\n'+read('mobile.css'))
+ .replace('/* HARMONY */',read('harmony.js')).replace('/* UI */',read('rhythm.js')+'\n'+read('groove.js')+'\n'+read('essential.js')).replace('<!-- OPTIONS -->',read('options.html')).replace('/* ESSENTIAL */',read('essential.css')+'\n'+read('mobile.css')+'\n'+read('display.css'))
  .replace('<!-- RHYTHM -->',read('rhythm.html'))
  .replaceAll('<!-- MARK -->',mark).replace('<!-- ICON -->',favicon)
  .replace('/* PORTABLE_ICONS */', JSON.stringify(embeddedIcons))
  .replace('/* PROGRESSION */',read('progression.js'))
  .replace('<!-- LOOPS -->',read('loops.html')).replace('/* LOOPS */',()=>read('loops.js')+'\n'+read('mode-picker.js'))
- .replace('/* SIMPLE */',()=>read('simple.js')).replace('/* MOTION */',()=>read('motion.js')+'\n'+read('mobile.js'))
+ .replace('/* DISPLAY */',()=>read('display.js')).replace('/* SIMPLE */',()=>read('simple.js')).replace('/* MOTION */',()=>read('motion.js')+'\n'+read('mobile.js'))
  .replace('<!-- FOOTER -->',()=>footer)
 fs.writeFileSync('index.html',html)
 const revision=require('node:crypto').createHash('sha256').update(html).digest('hex').slice(0,16)

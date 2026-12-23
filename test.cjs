@@ -479,3 +479,12 @@ assert(html.includes('class="strip" id="notes"'))
 assert(html.includes('id="cueNext"'))
 assert(html.includes('id="credit"'))
 console.log('Clean playback, note strip, next cue and credit verified.')
+
+const displayCode=fs.readFileSync('src/display.js','utf8')
+const staffPosition=new Function('guitar','staffClef','n',displayCode.slice(displayCode.indexOf('function staffNote('),displayCode.indexOf('function setScoreClef('))+'return staffNote(n)')
+for(const [guitar,original] of [[false,40],[true,112]]){
+ const middleC=Object.freeze({m:48,y:original,name:'C'})
+ for(const clef of ['bass','treble']){
+  assert.deepEqual(staffPosition(guitar,clef,middleC),{...middleC,y:clef==='bass'?40:112})
+ }
+}

@@ -9,7 +9,7 @@ You can hear the same exercise in different ways. For example, follow a bass fin
 ## Start playing
 
 1. Choose **Scales** to explore a scale or **Chords** to practise chord changes.
-2. Pick a **View** and an **Pattern**. Try **Full scale** for scales or **Triad** and **↑** for chords.
+2. Open **Display** to choose an instrument, then pick a **Pattern**. Try **Full scale** for scales or **Triad** and **↑** for chords.
 3. Set a comfortable tempo in beats per minute (BPM). Press **Play** and follow the highlighted notes.
 4. Open **Loop** beside Play to choose what repeats. Switch off the demo in **Sound** when you're ready to take over.
 
@@ -71,8 +71,8 @@ Notice how the same three chord tones sound when the root, third or fifth is the
 | **Loop** | Play once, repeat everything or repeat a selection. Tap keys or modes in any order, then choose **Apply loop**. For a continuous range or full-bar progression, choose the first and last items. |
 | **Rhythm tools** | Preview a rhythm or build a pattern on an eighth-note or sixteenth-note grid. |
 | **Sound** | Choose a bass, guitar or piano demo. Adjust the backing, metronome, count-in and practice timer. |
-| **View** | Choose a four-string bass fretboard, six-string guitar fretboard or concert-pitch treble notation. |
-| **Display** | Show note names, scale degrees, colours, notation and, in fretboard views, tablature. |
+| **Instrument** | Bass starts in bass clef and guitar in treble. Both sound one octave below the written notes. Other uses concert pitch and starts in treble. |
+| **Display** | Combine fretboard, TAB and sheet music for bass or guitar. Other shows sheet music. Tap the clef to switch without changing pitch. Choose letters or fixed Do, degrees and colours. The browser remembers each instrument’s display. |
 | **Focus** (desktop) | During playback the circle of fifths or scale table stays beside the notes and fretboard. Pause to return, or press F to switch views while playing. |
 
 ### Keyboard shortcuts

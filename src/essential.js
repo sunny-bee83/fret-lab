@@ -52,6 +52,7 @@ function savePrefs(){
  saveRhythm(p)
  prefs.countIn=$('count').checked
  prefs.echo=$('echo').checked
+ saveDisplay()
  prefs.visual=$('visual').value
  prefs.voice=$('voice').value
  prefs.levels=Object.fromEntries(['bass','piano','click','drums'].map(id=>[id,$(id).value]))
@@ -95,7 +96,7 @@ function restore(){
  const a=p.chartLoop.items
  if(Array.isArray(a)&&a.length&&a.every((v,i)=>Number.isInteger(v)&&v>=0&&v<chart.length&&(!i||v===a[i-1]+1))){range=a.slice();cursor=a[0]}
  }
- views.forEach((b,i)=>b.setAttribute('aria-pressed',p.views?.[i]??(i!==3&&i!==4&&(i!==0||!compactScreen.matches))))
+ restoreDisplay(p.views)
  $('count').checked=!!prefs.countIn
  $('echo').checked=!!prefs.echo
  $('demo').setAttribute('aria-pressed',p.demo??true)

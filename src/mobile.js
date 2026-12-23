@@ -36,8 +36,8 @@ function restoreSettings(){
 }
 function openSettings(menu=false){
  restoreSettings()
- $('setupTitle').textContent=menu?'Settings':'Exercise'
- const items=menu?['visualLabel','views','neckTools','audioSettings','help','credit']:
+ $('setupTitle').textContent=menu?'Display':'Exercise'
+ const items=menu?['displayBody',...(compactScreen.matches?['audioSettings','help','credit']:[])]:
  ['practice',scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'rhythmPanel']
  for(const id of items){
   const el=typeof id==='string'?$(id):id

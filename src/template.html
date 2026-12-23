@@ -126,7 +126,7 @@ a{color:inherit;text-decoration:none}
 /* ESSENTIAL */
 </style>
 <header><nav><span class="brand mid"><!-- MARK --></span><div class="mid" id="navTools"><button id="mobileMenu" aria-label="Display, sound and help" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button><button id="clockReadout" hidden aria-label="Adjust timer"></button><button id="focusToggle" title="Focus mode (F)" aria-keyshortcuts="f" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Focus</span></button><button class="flat" id="help" data-icon="help" aria-label="Practice guide"><span class="hideMobile">Guide</span></button></div></nav></header>
-<main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><label id="visualLabel">View<select id="visual"><option value="bass">Bass fretboard</option><option value="guitar">Guitar fretboard</option><option value="notation">Notation only</option></select></label></div>
+<main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><button id="openDisplay" aria-haspopup="dialog">Display</button></div>
 <div id="notice" role="status"></div>
 <div id="mobileBar"><button id="configure" aria-haspopup="dialog" aria-controls="setupSheet"><span></span><i aria-hidden="true"></i></button><button id="reference" aria-controls="referencePanel" aria-expanded="false"></button></div>
 <dialog id="setupSheet" aria-labelledby="setupTitle"><div class="row"><h2 id="setupTitle">Exercise</h2><button data-close>Done</button></div><div id="setupItems"></div></dialog>
@@ -157,10 +157,17 @@ a{color:inherit;text-decoration:none}
 <label>Exercise<select id="exercise"></select></label></div>
 <!-- RHYTHM --><div id="qualities" hidden></div><div id="phrase"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div id="meter"><strong id="cueNow"></strong><div id="beats" aria-label="Four beats"><span>1</span><span>2</span><span>3</span><span>4</span></div><strong id="cueNext"></strong></div><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div><div id="walkHint" hidden aria-live="polite"></div></div>
 <details id="insight"><summary>Learn</summary><p id="learnContext" hidden></p><div id="learnNotes" hidden></div><p id="why"></p><button id="hearWhy">Hear the change</button></details></section></div>
-<section class="board"><div class="row"><h2 id="boardHeading">Fretboard</h2><button id="showViews" aria-controls="views neckTools" aria-expanded="false">Display</button><div class="tools" id="views"><button aria-pressed="true">Degrees</button><button aria-pressed="true">Notes</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">Tab</button><button aria-pressed="true">Notation</button><button aria-pressed="true" id="colours">Colour</button></div></div>
+<section class="board">
+<div id="viewBar"><div id="quickViews" role="group" aria-label="Show together"></div><button id="quickDisplay" aria-label="Display settings" title="Display settings" aria-haspopup="dialog" data-icon="sound"></button></div>
+<div hidden id="displayHome"><div id="displayBody">
+<label id="visualLabel">Instrument<select id="visual"><option value="bass">Bass</option><option value="guitar">Guitar</option><option value="notation">Other · concert pitch</option></select></label>
+<div id="formatBlock"><h3>Show</h3><div class="choices" id="formats" role="group" aria-label="Show together"></div></div>
+<div id="clefBlock"><h3>Clef</h3><div class="choices" id="clefOptions" role="group" aria-label="Clef"><button data-clef="bass">Bass</button><button data-clef="treble">Treble</button></div><small id="pitchHint"></small></div>
+<div><h3>Note labels</h3><div class="choices" id="labels" role="group" aria-label="Note labels"><button id="solfege" aria-pressed="false" aria-label="Do Re Mi, fixed Do">Do Re Mi</button></div></div>
+<div id="views"><button aria-pressed="true" aria-label="1 2 3 scale degrees">1 2 3</button><button aria-pressed="true" aria-label="A B C note names">A B C</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">TAB</button><button aria-pressed="true">Sheet music</button><button aria-pressed="true" id="colours">Colour</button></div>
 <div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="true">Shape</button><button id="allView" aria-pressed="false">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option></select></label>
-</div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
-<div id="systems"></div><template id="musicTemplate"><div class="notation"><h2 style="margin-top:15px" class="clefName">Bass clef</h2>
+</div></div></div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
+<div id="systems"></div><dialog id="clefDialog" aria-labelledby="clefTitle"><div class="row"><h2 id="clefTitle">Choose clef</h2><button data-close aria-label="Close">×</button></div><div class="choices" id="clefShortcuts"></div></dialog><template id="musicTemplate"><div class="notation"><button type="button" class="clefName" aria-haspopup="dialog">Bass clef</button>
 <div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
 <div class="tabs"><h2 style="margin-top:15px">Tablature</h2><div class="scroll"><div class="neck tab"></div></div></div></template></section></main>
 <div id="dock"><div class="row player" role="region" aria-label="Playback"><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button></div>
@@ -183,7 +190,7 @@ a{color:inherit;text-decoration:none}
 <dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
 <p class="phoneTip">Tap the title to change exercises. Use the menu for display and sound. Tap BPM to edit tempo. Tap the loop icon to select individual keys or modes in playback order.</p><p>In Scales, choose Relative modes and a parent key. Press Play to loop through all seven. Select a row to start there. Tap the loop icon or press L. Tap modes in playback order, then Apply loop. Tap again to remove a mode. Natural order sorts by scale degree. Escape cancels edits. Parallel modes keeps one root and changes the notes.</p>
 <p>Pick a progression. Tap the circle to change key and a chord on the timeline to start there. Choose a full-bar exercise to loop part of a progression. A black ring marks the current note on the fretboard. Preview lets you compare rhythms before applying one. Press Space to play. Switch the demo off to play along. The circle shows your current chord. In Scales the highlighted row follows the current mode. Press F to toggle the full view or Escape to leave focus.</p>
-<p>Open Loop (L) to play once, repeat everything, or tap individual keys in order and choose Apply loop. For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range or use the range button. Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores original timing.</p><p>Find the demo switch and volume together under Sound. Choose a View in the phone menu or above the desktop practice area. Notation only uses concert-pitch treble clef. Open Sound to choose the demo voice, volume, count-in and timer. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
+<p>Open Loop (L) to play once, repeat everything, or tap individual keys in order and choose Apply loop. For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range or use the range button. Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores original timing.</p><p>Find the demo switch and volume together under Sound. Open Display to choose an instrument. Combine fretboard, TAB and sheet music. Tap a clef to change it without changing pitch. Other uses concert pitch. Open Sound to choose the demo voice, volume, count-in and timer. Use the buttons above the music to toggle views. Do Re Mi uses fixed Do. Tap any note or fret to hear it.</p>
 <div class="legend" id="legend"></div><p>Chords → Edit chords lets you write and save your own lines. Your lines and preferences stay in this browser.</p>
 <details><summary>Transfer saved lines</summary><p>Import adds lines from this or an earlier version. It leaves existing lines and older practice records untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p></details>
 <p id="offlineInfo">Download one file to practise offline. Export lines separately before changing sites.</p><button id="download">Save offline HTML</button></dialog>
@@ -196,7 +203,7 @@ document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterb
 const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),patterns=[
 ['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Hear the fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Roots & octaves',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
 patterns.forEach(([n])=>$('exercise').add(new Option(n)))
-const idx=id=>notationOnly&&(id==='area'||id==='zone')?0:$(id).selectedIndex,pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>notationOnly&&i>=2&&i<=4?i===4:pressed(views[i]),tuning=[43,38,33,28];
+const idx=id=>notationOnly&&(id==='area'||id==='zone')?0:$(id).selectedIndex,pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>notationOnly&&i>=2&&i<=4?i===4:(i===1&&fixedDo)||pressed(views[i]),tuning=[43,38,33,28];
 /* PALETTE */
 let pos=0,shape=0,bar=0,beat=-1,running=false,countdown=0;
 let triadIndex=0;const four=()=>idx('quality')===8,triads=[0,9,8,7];
@@ -411,7 +418,7 @@ function renderNeck(ns){
  const n=shaped?ns.find(here):tones.find(x=>(x.m-t-f)%12===0);
  const active=ns.map((x,i)=>here(x)?i:'').join(' ');
  const inside=z&&f>=lo&&f<=lo+7;
- neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+'" style="--th:'+(1+r*.65)+'px" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?n.name:show(0)?n.degree:'•')+'</i>':'')+'</button>'
+ neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+'" style="--th:'+(1+r*.65)+'px" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?noteLabel(n.name):show(0)?n.degree:'•')+'</i>':'')+'</button>'
  }
  })
  const el=$('neck');
@@ -428,11 +435,10 @@ function scores(ns){
  block.className='system';block.style.setProperty('--beats',group.length);
  block.style.setProperty('--systemMin',35+Math.min(8,ns.length)*(show(4)?28:24)+'px');
  block.innerHTML=$('musicTemplate').innerHTML;
- const treble=block.querySelector('.treble');
- block.querySelector('.clef').toggleAttribute('hidden',guitar);treble.toggleAttribute('hidden',!guitar)
- block.querySelector('.clefName').textContent=notationOnly?'Treble clef · Concert pitch':guitar?'Treble clef':'Bass clef';
+ const written=group.map(staffNote);
+ setScoreClef(block,written)
  block.querySelector('.lines').classList.toggle('divided',group.length>4);block.querySelector('.notation').hidden=!show(4);block.querySelector('.tabs').hidden=!show(3);
- notation(group,block.querySelector('.staff'),offset);
+ notation(written,block.querySelector('.staff'),offset);
  if(notationOnly){block.querySelector('.tabs').remove();area.append(block);continue}
  let tab='';
  tuning.forEach((t,r)=>{
@@ -462,10 +468,9 @@ function render(){
  const count=ns.length||4;
  $('notes').style.setProperty('--count',Math.min(count,8));
  $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i];
- const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+n.name+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
+ const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+noteLabel(n.name)+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
  $('fret').hidden=!show(2)
- $('boardHeading').textContent=notationOnly?'Notation':guitar?'Guitar':'Bass'
- for(const i of [2,3,4])views[i].hidden=notationOnly
+ syncDisplay()
  loopUI();rhythmUI(ns);
  if(notationOnly){$('neckTools').hidden=$('zoneHint').hidden=true;$('neck').replaceChildren()}
  else renderNeck(ns);
@@ -598,8 +603,6 @@ $('bpm').onchange=()=>$('bpm').value=tempo()
 for(let [id,n] of [['minus',-5],['plus',5]])$(id).onclick=()=>$('bpm').value=Math.max(30,Math.min(200,tempo()+n))
 function toggle(b){b.setAttribute('aria-pressed',!pressed(b))}
 $('demo').onclick=()=>{toggle($('demo'));mix()}
-$('showViews').onclick=()=>{const b=$('showViews');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}
-views.forEach(b=>b.onclick=()=>{toggle(b);render()})
 for(let id of ['direction','exercise','quality','bars'])$(id).onchange=()=>restart(()=>{
 
  if(id==='direction'&&arc.length){arc.reverse();pos=arc[0]}
@@ -700,11 +703,6 @@ function demoName(){
  $('demo').textContent=$('voice').selectedOptions[0].text+' demo'
 }
 $('voice').onchange=demoName
-$('visual').onchange=()=>{
- applyView()
- if(!notationOnly)views[2].setAttribute('aria-pressed','true')
- render()
-}
 function route(){
  restoreSettings()
  endDraft();resetPass();once=false;modeRange=[]
@@ -745,5 +743,6 @@ function route(){
 /* LOOPS */
 /* MOTION */
 /* SIMPLE */
+/* DISPLAY */
 initEssential()
 </script></html>
