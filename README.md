@@ -13,7 +13,7 @@ You can hear the same exercise in different ways. For example, follow a bass fin
 3. Set a comfortable tempo in beats per minute (BPM). Press **Play** and follow the highlighted notes.
 4. Open **Loop** beside Play to choose what repeats. Switch off the demo in **Sound** when you're ready to take over.
 
-**On a phone**, tap the title to switch between scales and chords or choose a pattern. Open the top-right menu for instrument, display, demo and sound. Tap the tempo to edit it. Four short bars mark the beat. A black ring marks the current fret. Read the note strip from left to right for the playing order. Pause to bring back **Learn**.
+**On a phone**, tap the title to switch between scales and chords or choose a pattern. Open the top-right menu for instrument, display, demo and sound. Tap the tempo to edit it. The circle of fifths or full scale table stays above the notes as you play. The highlight moves with each change. Four short bars mark the beat. A black ring marks the current fret. Read the note strip from left to right for the playing order. Pause to bring back **Learn**.
 
 ## Choose one scale or a sequence
 
@@ -73,7 +73,7 @@ Notice how the same three chord tones sound when the root, third or fifth is the
 | **Sound** | Choose a bass, guitar or piano demo. Adjust the backing, metronome, count-in and practice timer. |
 | **View** | Choose a four-string bass fretboard, six-string guitar fretboard or concert-pitch treble notation. |
 | **Display** | Show note names, scale degrees, colours, notation and, in fretboard views, tablature. |
-| **Focus** (desktop) | Playback automatically brings the notes and fretboard forward. Pause to return, or press F to switch views while playing. |
+| **Focus** (desktop) | During playback the circle of fifths or scale table stays beside the notes and fretboard. Pause to return, or press F to switch views while playing. |
 
 ### Keyboard shortcuts
 

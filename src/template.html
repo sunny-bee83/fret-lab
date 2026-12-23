@@ -182,7 +182,7 @@ a{color:inherit;text-decoration:none}
 <label class="toggle"><input type="checkbox" id="count"> Count-in · 4 beats</label><button id="timer">Timer</button></dialog>
 <dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
 <p class="phoneTip">Tap the title to change exercises. Use the menu for display and sound. Tap BPM to edit tempo. Tap the loop icon to select individual keys or modes in playback order.</p><p>In Scales, choose Relative modes and a parent key. Press Play to loop through all seven. Select a row to start there. Tap the loop icon or press L. Tap modes in playback order, then Apply loop. Tap again to remove a mode. Natural order sorts by scale degree. Escape cancels edits. Parallel modes keeps one root and changes the notes.</p>
-<p>Pick a progression. Tap the circle to change key and a chord on the timeline to start there. Choose a full-bar exercise to loop part of a progression. A black ring marks the current note on the fretboard. Preview lets you compare rhythms before applying one. Press Space to play. Switch the demo off to play along. Desktop playback focuses on the music automatically. Press F to toggle the full view or Escape to leave focus.</p>
+<p>Pick a progression. Tap the circle to change key and a chord on the timeline to start there. Choose a full-bar exercise to loop part of a progression. A black ring marks the current note on the fretboard. Preview lets you compare rhythms before applying one. Press Space to play. Switch the demo off to play along. The circle shows your current chord. In Scales the highlighted row follows the current mode. Press F to toggle the full view or Escape to leave focus.</p>
 <p>Open Loop (L) to play once, repeat everything, or tap individual keys in order and choose Apply loop. For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range or use the range button. Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores original timing.</p><p>Find the demo switch and volume together under Sound. Choose a View in the phone menu or above the desktop practice area. Notation only uses concert-pitch treble clef. Open Sound to choose the demo voice, volume, count-in and timer. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
 <div class="legend" id="legend"></div><p>Chords → Edit chords lets you write and save your own lines. Your lines and preferences stay in this browser.</p>
 <details><summary>Transfer saved lines</summary><p>Import adds lines from this or an earlier version. It leaves existing lines and older practice records untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p></details>
@@ -579,7 +579,12 @@ function pause(){document.body.classList.remove('fullPlayback');cancelAnimationF
 function start(){$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
 function restart(fn){resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
-$('play').onclick=()=>running?pause():start()
+$('play').onclick=()=>{
+ if(running){pause();return}
+ start()
+ // A player can start from the bottom of a long fretboard or notation view.
+ if(!focused()&&$('referencePanel').getBoundingClientRect().top<0)window.scrollTo(0,0)
+}
 function skip(n){restart(()=>{
  if(studying)cursor=chartNext(n)
  else if(scales&&(modeRange.length===1||lesson===5)){

@@ -20,13 +20,6 @@ function mobileSummary(){
  $('next').ariaLabel=root?'Next root':'Next scale'
  if(compactScreen.matches){
  learn.replaceChildren()
- for(const b of $('scaleRows').children){
- const line=document.createElement('p')
- const name=document.createElement('strong')
- name.textContent=b.querySelector('strong').textContent
- line.append(name,Array.from(b.querySelectorAll('.series span'),v=>v.textContent).join(' '))
- learn.append(line)
- }
  if($('formula').textContent)learn.append($('formula').textContent)
  }
  }

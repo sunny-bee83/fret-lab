@@ -1143,7 +1143,7 @@ body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
  #neck .cell{height:clamp(36px,5.7vh,52px)}
  #neck .cell i{min-width:30px;line-height:30px}
  body.performing:not(.focused,.fullPlayback) main{max-width:980px}
- body.performing:not(.focused,.fullPlayback) main :is(.heading,#scaleNav,.wheel,#rhythmPanel,#scaleFields,#unified,#study,#chordFields,#insight,#neckTools,.board>.row,#coach .tools,#qualities,#zoneHint){display:none!important}
+ body.performing:not(.focused,.fullPlayback) main :is(.heading,#scaleNav,#rhythmPanel,#scaleFields,#unified,#study,#chordFields,#insight,#neckTools,.board>.row,#coach .tools,#qualities,#zoneHint){display:none!important}
  body.performing:not(.focused,.fullPlayback) main .grid{display:block;margin:0}
  body.performing:not(.focused,.fullPlayback) main .grid .panel{border:0;padding:0;gap:0;width:100%;display:flex;flex-direction:column}
  body.performing:not(.focused,.fullPlayback) #coach{width:100%;border:0;padding:0}
@@ -1164,6 +1164,91 @@ body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
  body.performing:not(.focused,.fullPlayback) .grid:not(.learning) #cueNow{font-size:clamp(28px,3.5vw,45px);letter-spacing:-.045em}
  body.performing:not(.focused,.fullPlayback) .grid:not(.learning) #meter{margin:20px 0 14px}
  body.performing:not(.focused,.fullPlayback) #credit{border-top:0}
+}
+
+/* Keep the live wheel or scale table in the practice view. */
+main .grid>#referencePanel #scaleRows button[aria-pressed=true]{
+ background:#fae9bd;border-left:4px solid #c08208;color:#121210
+}
+main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
+@media(min-width:761px){
+ body.performing:not(.focused,.fullPlayback) main{
+  max-width:1240px;display:grid;grid-template-columns:minmax(320px,43fr) minmax(0,57fr);
+  grid-template-rows:auto auto 1fr;align-items:start;column-gap:clamp(18px,3vw,48px);padding-top:2vh
+ }
+ body.performing:not(.focused,.fullPlayback) main .grid{display:contents}
+ body.performing:not(.focused,.fullPlayback) main #notice{grid-column:1/-1;grid-row:1}
+ body.performing:not(.focused,.fullPlayback) main #referencePanel{
+  grid-column:1;grid-row:2/4;display:block;padding:0;border:none;min-width:0;width:100%
+ }
+ body.performing:not(.focused,.fullPlayback) main .grid .panel{grid-column:2;grid-row:2;min-width:0}
+ body.performing:not(.focused,.fullPlayback) main .board{grid-column:2;grid-row:3;min-width:0;margin:16px 0}
+ body.performing:not(.focused,.fullPlayback) #referencePanel :is(#progressionLabel,#keyHint,#arcTools,#modeHead,#formula){display:none!important}
+ body.performing:not(.focused,.fullPlayback) #referencePanel #circle:not([hidden]){
+  display:block;width:min(100%,max(310px,65vh));height:auto;margin:0 auto
+ }
+ body.performing:not(.focused,.fullPlayback) #referencePanel #scaleHeading{
+  display:block;font-size:18px;text-align:left;letter-spacing:-.03em
+ }
+ body.performing:not(.focused,.fullPlayback) #scaleRows button{min-height:46px;padding-block:clamp(3px,.7vh,9px)}
+ body.performing:not(.focused,.fullPlayback) #scaleRows .series span{font-size:clamp(13px,1.2vw,17px)}
+ body.performing:not(.focused,.fullPlayback) #notes .tile b{font-size:clamp(15px,1.9vw,26px)}
+ body.performing:not(.focused,.fullPlayback) #nowScale{flex-wrap:wrap}
+ body.performing:not(.focused,.fullPlayback) #modeName{font-size:clamp(27px,3vw,44px)}
+}
+@media(max-width:760px){
+ body:not(.focused) main .grid{display:flex;flex-direction:column}
+ body:not(.focused) main .grid>#referencePanel:not(.expanded),body:not(.focused) main .grid>#referencePanel.expanded{
+  display:block!important;width:100%;border:0;padding:0;margin:6px auto;order:-3
+ }
+ main .grid>#referencePanel :is(#progressionLabel,#keyHint,#arcTools,#modeHead,#formula){display:none!important}
+ main .grid>#referencePanel #circle:not([hidden]){
+  display:block;margin:0 auto;width:min(100%,clamp(270px,41dvh,390px));height:auto
+ }
+ main .grid>#referencePanel #scaleCard{padding:0;width:100%}
+ main .grid>#referencePanel #scaleRows{display:grid;gap:0;width:100%}
+ main .grid>#referencePanel #scaleRows button{
+  display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center;justify-content:initial;
+  min-height:clamp(33px,5.1dvh,46px);padding:3px 4px;gap:2px;border-left:4px solid transparent;text-align:left;
+  height:auto;background:transparent
+ }
+ main .grid>#referencePanel #scaleRows button strong{font-size:clamp(12px,3.5vw,15px);line-height:1.14;letter-spacing:-.025em;white-space:normal}
+ main .grid>#referencePanel #scaleRows button .series{display:flex;grid-column:2;min-width:0;gap:0}
+ main .grid>#referencePanel #scaleRows button .series span{font-size:clamp(11px,3.2vw,15px);letter-spacing:-.05em}
+ main .grid>#referencePanel #scaleRows button .series span:after{height:2px}
+ main .grid>#referencePanel #scaleRows button em{display:none}
+ main .grid>#referencePanel #scaleRows:has(.numbered) button{padding-left:24px}
+ main .grid>#referencePanel #scaleRows button .pickNumber{width:17px;height:17px;left:2px;font-size:11px}
+ body:not(.focused) header nav{height:48px}
+ body:not(.focused) header .brand img{width:116px}
+ body:not(.focused) #mobileBar{margin:0}
+ body:not(.focused) #mobileBar #configure{min-height:40px;font-size:clamp(24px,7.5vw,34px)}
+ body:not(.focused) #phrase #meter{height:28px;flex-direction:row;justify-content:space-between;align-items:center;margin:0 0 4px}
+ #meter #beats span{width:clamp(17px,6vw,30px)}
+ body:not(.focused) #meter #cueNext{font-size:15px}
+ body:not(.focused) main .board{margin:10px 0 0}
+ body:not(.focused) #neck{--string-height:clamp(28px,4.8dvh,42px)}
+ body:not(.focused) #phrase #notes .tile{height:44px}
+ body:not(.focused) main #insight{margin:6px 0 12px}
+}
+@media(max-width:760px) and (max-height:740px){
+ body:not(.focused) #neck{--string-height:28px}
+ body:not(.focused) #neck .cell i{line-height:22px;min-width:22px;font-size:12px}
+ body:not(.focused) main .board{margin:0}
+ body:not(.focused) main .grid>#referencePanel{margin-block:2px}
+ body:not(.focused) main .grid>#referencePanel #circle:not([hidden]){width:min(100%,clamp(248px,39dvh,290px))}
+}
+@media(max-width:760px) and (max-height:660px){
+ body.performing:not(.focused) header{display:none}
+ body.performing:not(.focused) main #mobileBar #configure{min-height:36px;font-size:22px}
+ body.performing:not(.focused) #phrase #meter{height:24px;margin:0}
+ body.performing:not(.focused) #phrase #notes .tile{min-height:36px;height:36px}
+ body.performing:not(.focused) main .grid>#referencePanel #circle:not([hidden]){width:min(100%,clamp(226px,41dvh,260px))}
+ body.performing:not(.focused) main .grid>#referencePanel #scaleRows button{min-height:31px}
+ body.performing:not(.focused) #fret{padding-top:5px}
+ body.performing:not(.focused) #neck .cell{height:26px}
+ body.performing:not(.focused) #neck .num{font-size:11px}
+ body.performing:not(.focused) #dock .player{padding-block:8px}
 }
 
 </style>
@@ -1258,7 +1343,7 @@ body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
 <label class="toggle"><input type="checkbox" id="count"> Count-in · 4 beats</label><button id="timer">Timer</button></dialog>
 <dialog id="guide"><div class="row"><h2>Practice guide</h2><button class="flat" aria-label="Close">✕</button></div>
 <p class="phoneTip">Tap the title to change exercises. Use the menu for display and sound. Tap BPM to edit tempo. Tap the loop icon to select individual keys or modes in playback order.</p><p>In Scales, choose Relative modes and a parent key. Press Play to loop through all seven. Select a row to start there. Tap the loop icon or press L. Tap modes in playback order, then Apply loop. Tap again to remove a mode. Natural order sorts by scale degree. Escape cancels edits. Parallel modes keeps one root and changes the notes.</p>
-<p>Pick a progression. Tap the circle to change key and a chord on the timeline to start there. Choose a full-bar exercise to loop part of a progression. A black ring marks the current note on the fretboard. Preview lets you compare rhythms before applying one. Press Space to play. Switch the demo off to play along. Desktop playback focuses on the music automatically. Press F to toggle the full view or Escape to leave focus.</p>
+<p>Pick a progression. Tap the circle to change key and a chord on the timeline to start there. Choose a full-bar exercise to loop part of a progression. A black ring marks the current note on the fretboard. Preview lets you compare rhythms before applying one. Press Space to play. Switch the demo off to play along. The circle shows your current chord. In Scales the highlighted row follows the current mode. Press F to toggle the full view or Escape to leave focus.</p>
 <p>Open Loop (L) to play once, repeat everything, or tap individual keys in order and choose Apply loop. For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range or use the range button. Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores original timing.</p><p>Find the demo switch and volume together under Sound. Choose a View in the phone menu or above the desktop practice area. Notation only uses concert-pitch treble clef. Open Sound to choose the demo voice, volume, count-in and timer. Display controls the fretboard, staff, tab and colours. Tap any note or fret to hear it.</p>
 <div class="legend" id="legend"></div><p>Chords → Edit chords lets you write and save your own lines. Your lines and preferences stay in this browser.</p>
 <details><summary>Transfer saved lines</summary><p>Import adds lines from this or an earlier version. It leaves existing lines and older practice records untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p></details>
@@ -2439,7 +2524,12 @@ function pause(){document.body.classList.remove('fullPlayback');cancelAnimationF
 function start(){$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
 function restart(fn){resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
-$('play').onclick=()=>running?pause():start()
+$('play').onclick=()=>{
+ if(running){pause();return}
+ start()
+ // A player can start from the bottom of a long fretboard or notation view.
+ if(!focused()&&$('referencePanel').getBoundingClientRect().top<0)window.scrollTo(0,0)
+}
 function skip(n){restart(()=>{
  if(studying)cursor=chartNext(n)
  else if(scales&&(modeRange.length===1||lesson===5)){
@@ -3231,13 +3321,6 @@ function mobileSummary(){
  $('next').ariaLabel=root?'Next root':'Next scale'
  if(compactScreen.matches){
  learn.replaceChildren()
- for(const b of $('scaleRows').children){
- const line=document.createElement('p')
- const name=document.createElement('strong')
- name.textContent=b.querySelector('strong').textContent
- line.append(name,Array.from(b.querySelectorAll('.series span'),v=>v.textContent).join(' '))
- learn.append(line)
- }
  if($('formula').textContent)learn.append($('formula').textContent)
  }
  }
