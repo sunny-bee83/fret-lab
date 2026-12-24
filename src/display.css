@@ -75,3 +75,13 @@
  body.performing:not(.focused) #mobileBar{padding-right:42px}
  body.performing:not(.focused) #systems .score{zoom:.8;margin-bottom:-10px}
 }
+
+/* Bird's-eye neck on phones: small round markers so every fret fits. */
+@media(max-width:599px){
+ #neck .cell i{display:block;margin:auto;width:18px!important;min-width:0!important;height:18px;line-height:18px!important;font-size:10px!important;padding:0!important}
+ #neck .num{font-size:10px!important}
+}
+/* All six guitar strings must stay above the play bar on a phone. */
+@media(max-width:599px){
+ body #neck#neck:not(.bass) .cell{height:clamp(22px,3.3dvh,32px)}
+}

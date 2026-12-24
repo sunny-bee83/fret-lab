@@ -293,7 +293,7 @@
 
 /* The note strip carries sequence. The neck only shows position. */
 #neck .cell{border-right-color:#d6d5cf;background-image:linear-gradient(#bbbdb7,#bbbdb7)}
-#neck .cell.open{border-right-color:#92958c}
+#neck .cell.open{border-right:5px solid #55534d}
 #neck .cell.hit i{box-shadow:none;outline:3px solid var(--ink);outline-offset:1px;border-radius:50%;text-decoration:none}
 #notes .tile,#notes .tile.on{transition:none;transform:none}
 #notes .tile.on{outline:none;background:var(--ink)!important;color:white!important;border-radius:4px}

@@ -51,6 +51,8 @@ a{color:inherit;text-decoration:none}
 #neck{position:relative;min-width:0}
 #neck .cell i{z-index:2;position:relative}
 #neck .cell{position:relative}
+#neck .cell.inlay::after{content:"";position:absolute;left:50%;bottom:0;width:10px;height:10px;border-radius:50%;background:#c9c6bc;transform:translate(-50%,50%);z-index:1;pointer-events:none}
+#neck.bass .cell{box-sizing:content-box;padding:4px 0}
 #neck .cell i{font-size:14px}
 #fret{padding-top:8px}
 #neckTools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 4px}
@@ -165,7 +167,7 @@ a{color:inherit;text-decoration:none}
 <div id="clefBlock"><h3>Clef</h3><div class="choices" id="clefOptions" role="group" aria-label="Clef"><button data-clef="bass">Bass</button><button data-clef="treble">Treble</button></div><small id="pitchHint"></small></div>
 <div><h3>Note labels</h3><div class="choices" id="labels" role="group" aria-label="Note labels"><button id="solfege" aria-pressed="false" aria-label="Do Re Mi, fixed Do">Do Re Mi</button></div></div>
 <div id="views"><button aria-pressed="true" aria-label="1 2 3 scale degrees">1 2 3</button><button aria-pressed="true" aria-label="A B C note names">A B C</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">TAB</button><button aria-pressed="true">Sheet music</button><button aria-pressed="true" id="colours">Colour</button></div>
-<div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="true">Shape</button><button id="allView" aria-pressed="false">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option></select></label>
+<div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="false">Shape</button><button id="allView" aria-pressed="true">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option></select></label>
 </div></div></div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
 <div id="systems"></div><dialog id="clefDialog" aria-labelledby="clefTitle"><div class="row"><h2 id="clefTitle">Choose clef</h2><button data-close aria-label="Close">×</button></div><div class="choices" id="clefShortcuts"></div></dialog><template id="musicTemplate"><div class="notation"><button type="button" class="clefName" aria-haspopup="dialog">Bass clef</button>
 <div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
@@ -398,6 +400,12 @@ function style(n){
 }
 $('legend').innerHTML=Object.keys(palette).map(name=>'<b style="'+style({name})+'">'+name+'</b>').join('')
 
+// Position markers sit between two strings: one dot, or two at the 12th fret.
+function inlay(f,r){
+ const rows=f===12?(guitar?[1,3]:[0,2]):[3,5,7,9,15].includes(f)?[guitar?2:1]:[];
+ return rows.includes(r)?' inlay':'';
+}
+
 function renderNeck(ns){
  const shaped=pressed($('shapeView'))&&ns.length>0;
  $('shapeView').parentNode.hidden=!ns.length;
@@ -406,8 +414,8 @@ function renderNeck(ns){
  const z=scales?idx('zone'):0,lo=(z-1)*4;
  $('zoneHint').hidden=!show(2)||!z||!ns.some(n=>n.f<lo||n.f>lo+7);
  const frets=ns.map(n=>n.f);
- const first=shaped?Math.max(0,Math.min(...frets)-1):0;
- const last=shaped?Math.min(15,Math.max(first+5,Math.max(...frets)+1)):Math.max(z===3?15:12,...frets);
+ // The neck stays still: always nut to 12th fret, longer only if a note sits higher.
+ const first=0,last=Math.max(12,...frets);
  const cols=last-first+1;
  const tones=scales?buildLine(patternFor(idx('mode'),0,0)):!ns.length?music(pos,qual(),seventh(qual())?14:0,0):ns;
  let neck='';
@@ -418,12 +426,19 @@ function renderNeck(ns){
  const n=shaped?ns.find(here):tones.find(x=>(x.m-t-f)%12===0);
  const active=ns.map((x,i)=>here(x)?i:'').join(' ');
  const inside=z&&f>=lo&&f<=lo+7;
- neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+'" style="--th:'+(1+r*.65)+'px" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?noteLabel(n.name):show(0)?n.degree:'•')+'</i>':'')+'</button>'
+ neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+inlay(f,r)+'" style="--th:'+(guitar?1+r*.65:2+r*.8)+'px" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?noteLabel(n.name):show(0)?n.degree:'•')+'</i>':'')+'</button>'
  }
  })
  const el=$('neck');
- el.style.gridTemplateColumns='30px repeat('+cols+',minmax(0,1fr))';
- el.style.minWidth=(30+cols*(shaped?31:40))+'px';
+ // Real fret spacing (equal temperament): each fret is 2^(-1/12) as wide as the one before.
+ // The open-string column sits behind the nut, so it has a fixed width.
+ const openCol=first===0,widths=Array.from({length:cols-openCol},(_,i)=>2**(-(first+openCol+i)/12));
+ el.classList.toggle('bass',!guitar);
+ // Phones get tighter columns so the whole neck fits without scrolling.
+ const narrow=window.innerWidth<600,label=narrow?18:30,nut=narrow?22:34,marker=narrow?18:26;
+ el.style.gridTemplateColumns=label+'px '+(openCol?nut+'px ':'')+widths.map(w=>'minmax(0,'+w.toFixed(4)+'fr)').join(' ');
+ // Keep the narrowest (highest) fret wide enough for its note marker.
+ el.style.minWidth=Math.ceil(label+(openCol?nut:0)+widths.reduce((a,w)=>a+w,0)*marker/Math.min(...widths))+'px';
  el.innerHTML=neck+'<b></b>'+Array.from({length:cols},(_,i)=>'<div class="num">'+(first+i)+'</div>').join('');
 
 }
@@ -718,7 +733,7 @@ function route(){
  demoName()
  scales=practice==='scales'
  studying=!scales&&(['lessons','harmony'].includes(practice)||!!pref().progressionOn)
- history.replaceState(null,'',scales?'#scales':'#circle')
+ try{history.replaceState(null,'',scales?'#scales':'#circle')}catch{} // sandboxed previews (about:srcdoc) block URL changes
  clearRange()
  cursor=0;restore()
  document.body.classList.toggle('training',studying)

@@ -100,7 +100,7 @@ function restore(){
  $('count').checked=!!prefs.countIn
  $('echo').checked=!!prefs.echo
  $('demo').setAttribute('aria-pressed',p.demo??true)
- $('shapeView').setAttribute('aria-pressed',p.shape??true);$('allView').setAttribute('aria-pressed',p.shape===false)
+ $('shapeView').setAttribute('aria-pressed',p.shape??false);$('allView').setAttribute('aria-pressed',!p.shape)
 }
 function studyChange(fn){resetPass();shape=0;carryOffset=0;pause();beat=-1;bar=0;fn();render()}
 function displayMusic(){
