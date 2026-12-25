@@ -99,3 +99,6 @@ $('solfege').onclick=()=>{
 }
 $('clefShortcuts').innerHTML=$('clefOptions').innerHTML
 for(const b of document.querySelectorAll('[data-clef]'))b.onclick=()=>chooseClef(b.dataset.clef)
+{const r=document.documentElement,b=document.getElementById('themeToggle')
+const show=()=>{const d=r.dataset.theme==='dark';b.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
+b.onclick=()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch{};show()};show()}

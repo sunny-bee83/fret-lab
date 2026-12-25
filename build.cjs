@@ -13,8 +13,21 @@ fs.writeFileSync('favicon.svg',icon)
 const favicon=`<link rel="icon" href="./favicon.ico?v=1020" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=1020">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=1020">`
+// Dark theme is derived from the light CSS: neutrals and pale tints flip lightness, accents stay.
+const flip=c=>{let h=c==='white'?'fff':c.slice(1),a=''
+ if(h.length<6){a=h.slice(3);h=h.slice(0,3).replace(/./g,'$&$&')}else{a=h.slice(6);h=h.slice(0,6)}
+ const v=h.match(/../g).map(x=>parseInt(x,16)),hi=Math.max(...v),lo=Math.min(...v),l=(hi+lo)/510
+ if(hi-lo>80&&l<.75)return c
+ const shift=(1-l)*.86+.07-l
+ return '#'+v.map(x=>Math.max(0,Math.min(255,Math.round(x+shift*255))).toString(16).padStart(2,'0')).join('')+(a.length===1?a+a:a)}
+const darken=css=>[...css.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([,sel,body])=>{
+ const out=body.split(';').filter(d=>/^\s*(--[\w-]+|color|background(-color)?|border[\w-]*|fill|stroke|outline[\w-]*)\s*:/.test(d)&&/#[0-9a-f]{3,8}\b|\bwhite\b|var\(|transparent|:\s*(none|inherit|currentColor)/i.test(d)).map(d=>d.replace(/#[0-9a-f]{3,8}\b|\bwhite\b(?!-)/gi,flip))
+ if(!out.length||sel.includes('@'))return ''
+ return sel.split(/,(?![^(]*\))/).map(s=>{s=s.trim();return s===':root'?'html[data-theme=dark]':'html[data-theme=dark] '+s}).join(',')+'{'+out.join(';')+'}'}).join('\n')
+const light=[read('template.html').match(/<style>([\s\S]*?)<\/style>/)[1],...['theme.css','essential.css','mobile.css','display.css'].map(read)].join('\n')
+const dark='@media screen{html[data-theme=dark]{color-scheme:dark}\n'+darken(light)+'html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}\n#clockReadout,#themeToggle{font-size:13px;width:auto;padding:0 8px}'
 const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+read('theme.css')).replace('/* PALETTE */',read('palette.js'))
- .replace('/* HARMONY */',read('harmony.js')).replace('/* UI */',read('rhythm.js')+'\n'+read('groove.js')+'\n'+read('essential.js')).replace('<!-- OPTIONS -->',read('options.html')).replace('/* ESSENTIAL */',read('essential.css')+'\n'+read('mobile.css')+'\n'+read('display.css'))
+ .replace('/* HARMONY */',read('harmony.js')).replace('/* UI */',read('rhythm.js')+'\n'+read('groove.js')+'\n'+read('essential.js')).replace('<!-- OPTIONS -->',read('options.html')).replace('/* ESSENTIAL */',read('essential.css')+'\n'+read('mobile.css')+'\n'+read('display.css')+'\n'+dark)
  .replace('<!-- RHYTHM -->',read('rhythm.html'))
  .replaceAll('<!-- MARK -->',mark).replace('<!-- ICON -->',favicon)
  .replace('/* PORTABLE_ICONS */', JSON.stringify(embeddedIcons))

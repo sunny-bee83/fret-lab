@@ -238,8 +238,7 @@ function countdownTimer(){
  const s=Math.max(0,Math.ceil((endTime-Date.now())/1000))
  $('timer').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Timer'
  $('timer').classList.toggle('running',!!s)
- $('clockReadout').hidden=!s
- $('clockReadout').textContent=s?$('timer').textContent:''
+ $('clockReadout').textContent=$('timer').textContent
  if(!s&&endTime){endTime=0;pause();setFocus(false);$('notice').textContent='Time’s up. Playback paused.'}
 }
 function initEssential(){
