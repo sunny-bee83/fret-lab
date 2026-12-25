@@ -99,6 +99,16 @@ $('solfege').onclick=()=>{
 }
 $('clefShortcuts').innerHTML=$('clefOptions').innerHTML
 for(const b of document.querySelectorAll('[data-clef]'))b.onclick=()=>chooseClef(b.dataset.clef)
-{const r=document.documentElement,b=document.getElementById('themeToggle')
-const show=()=>{const d=r.dataset.theme==='dark';b.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
-b.onclick=()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch{};show()};show()}
+{const r=document.documentElement,b=$('themeToggle'),pick=$('appearance'),system=matchMedia('(prefers-color-scheme: dark)')
+const icon=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'+(d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>':'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/>')+'</svg>'
+let choice='system'
+try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')choice=t}catch{}
+const apply=()=>{const d=choice==='dark'||choice==='system'&&system.matches
+ r.dataset.theme=d?'dark':'light';pick.value=choice;b.innerHTML=icon(d)
+ b.title=d?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',b.title)}
+const set=v=>{choice=v;try{v==='system'?localStorage.removeItem('theme'):localStorage.setItem('theme',v)}catch{}
+ r.classList.add('theming');apply();setTimeout(()=>r.classList.remove('theming'),250)}
+b.onclick=()=>set(r.dataset.theme==='dark'?'light':'dark')
+pick.onchange=()=>set(pick.value)
+system.addEventListener?.('change',apply)
+apply()}
