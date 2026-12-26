@@ -599,7 +599,6 @@ function scaleTick(sec){
 }
 function tick(){
  if(!running)return;
- if(endTime&&Date.now()>=endTime){finishPracticeTimer();return}
  if(atPassEnd()){finishPass();return}
  const sec=60/tempo();
  beatAt=Math.max(due,ctx.currentTime)

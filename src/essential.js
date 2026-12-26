@@ -242,7 +242,7 @@ function useChart(){
 }
 // Practice timer: wall-clock deadline, foreground wake lock, and completion feedback.
 const practiceMessages=['Time well spent.','Every note counts.','A moment for music.','Showing up is what matters.','One loop closer.','Enjoy the progress.','Small steps. Stronger musicianship.']
-let practiceMinutes=5,practiceMessageIndex=0,practiceWasPlaying=false
+let practiceMinutes=5,practiceMessageIndex=0
 let practiceWakeLock=null,practiceWakeRequest=false,practicePageHidden=false,wakeFailed=false
 let practiceBell=null
 function wakeWanted(){
@@ -351,8 +351,7 @@ function clearPracticeTimer(){
 }
 function finishPracticeTimer(){
  if(!endTime)return
- practiceWasPlaying=running
- endTime=0;pause();setFocus(false);updatePracticeClock(0);syncPracticeWakeLock()
+ endTime=0;updatePracticeClock(0);syncPracticeWakeLock()
  if($('timerBox').open)$('timerBox').close()
  $('practiceDuration').textContent=practiceMinutes+' '+(practiceMinutes===1?'minute':'minutes')+' of practice'
  $('practiceComplete').hidden=false
@@ -362,13 +361,7 @@ function finishPracticeTimer(){
 function countdownTimer(){
  const remainingMs=Math.max(0,endTime-Date.now())
  const s=Math.ceil(remainingMs/1000)
- if(endTime&&!s){
-  // Playback stops at the next beat. If the tab is suspended, stop on return;
-  // the grace limit prevents a stalled player leaving the timer at zero forever.
-  if(!running||document.visibilityState!=='visible'||Date.now()-endTime>=2500)finishPracticeTimer()
-  else updatePracticeClock(0)
-  return
- }
+ if(endTime&&!s){finishPracticeTimer();return}
  updatePracticeClock(s,remainingMs)
 }
 function initPracticeTimer(){
@@ -381,7 +374,7 @@ function initPracticeTimer(){
  $('timerKeepAwake').onchange=()=>{prefs.timerKeepAwake=$('timerKeepAwake').checked;save();syncPracticeWakeLock()}
  $('timerChime').onchange=()=>{prefs.timerChime=$('timerChime').checked;save();if(endTime){if(prefs.timerChime)preparePracticeBell();else closePracticeBell()}}
  $('practiceDone').onclick=()=>{hidePracticeComplete();$('clockReadout').focus()}
- $('practiceAgain').onclick=()=>{const resume=practiceWasPlaying;startPracticeTimer(practiceMinutes);if(resume&&!running)start();$('clockReadout').focus()}
+ $('practiceAgain').onclick=()=>{startPracticeTimer(practiceMinutes);$('clockReadout').focus()}
  setInterval(()=>{if(endTime)countdownTimer()},250)
  document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&endTime&&Date.now()>=endTime)finishPracticeTimer()
