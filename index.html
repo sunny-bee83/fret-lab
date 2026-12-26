@@ -1454,6 +1454,19 @@ body:not(.focused) #quickDisplay{display:none}
 }
 .focused #focusTitle #clockReadout{margin-left:auto;flex:none;min-height:44px}
 
+/* Optional analytics: equal choices, no modal blocking first practice. */
+#analyticsBanner{width:min(1120px,91%);margin:10px auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+#analyticsBanner p{font-size:13px;line-height:1.45;margin:0;color:var(--ink)}
+.analyticsActions{display:flex;gap:8px;flex:none}
+.analyticsActions button{min-height:44px;height:auto;padding:8px 14px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:600;flex:1}
+.analyticsActions button:hover{background:var(--line)}
+#analyticsSettings{height:44px;border:0;background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:0;font-weight:600}
+#analyticsDialog a{text-decoration:underline}
+#analyticsDialog [data-close]{width:44px;min-height:44px}
+@media(max-width:760px){#analyticsBanner{flex-direction:column;align-items:stretch;gap:8px;padding:8px 0}#analyticsBanner .analyticsActions{width:100%}}
+
+#analyticsDetails{display:inline;vertical-align:baseline;border:0;background:transparent;color:var(--ink);padding:0 4px;min-height:44px;height:auto;font:inherit;text-decoration:underline;text-underline-offset:3px}
+
 @media screen{html[data-theme=dark]{color-scheme:dark}
 
 html[data-theme=dark] body{background:#16181a;color:#bccbdc;--green:#007d72;--line:#22282e}
@@ -2799,7 +2812,18 @@ html[data-theme=dark] body:not(.focused) header{background:var(--paper)}
 
 
 
-html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
+
+html[data-theme=dark] #analyticsBanner{border-bottom:1px solid var(--line)}
+html[data-theme=dark] #analyticsBanner p{color:var(--ink)}
+
+html[data-theme=dark] .analyticsActions button{border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+html[data-theme=dark] .analyticsActions button:hover{background:var(--line)}
+html[data-theme=dark] #analyticsSettings{background:transparent;color:var(--ink)}
+
+
+
+
+html[data-theme=dark] #analyticsDetails{background:transparent;color:var(--ink)}html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 #clockReadout,#themeToggle{font-size:13px;width:auto;padding:0 8px}
 #themeToggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 @media(prefers-reduced-motion:no-preference){.theming *{transition:background-color .2s,color .2s,border-color .2s!important}}
@@ -2813,6 +2837,10 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
   <div class="practiceProgressLabels" aria-hidden="true"><span id="practiceElapsed">0:00 practised</span><span id="practiceRemaining">5:00 left</span></div>
  </div>
 </div>
+<aside id="analyticsBanner" hidden aria-label="Optional analytics">
+ <p><strong>Help improve TriadLoop.</strong> Optional Google Analytics uses cookies to measure visits and practice features. You can practise without it. <button type="button" id="analyticsDetails">Privacy details</button></p>
+ <div class="analyticsActions"><button type="button" id="analyticsDecline">Decline</button><button type="button" id="analyticsAllow">Allow analytics</button></div>
+</aside>
 <main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
 <div id="sharedExerciseStatus" hidden><span id="temporaryExerciseLabel">Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
@@ -2885,7 +2913,14 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <div id="dock"><div class="row player" role="region" aria-label="Playback"><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button><button type="button" id="metronomeToggle" aria-label="Metronome" aria-pressed="false" title="Metronome on/off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l5 18H4L9 3zM8 17h8M12 15l5-10"/><circle cx="12" cy="15" r="1"/></svg></button></div>
 <div class="mid transport"><button id="prev" class="flat" aria-label="Previous chord" data-icon="prev"></button><button id="play" aria-label="Play"></button><button id="next" class="flat" aria-label="Next chord" data-icon="next"></button></div>
 <button id="loopButton" aria-keyshortcuts="l" aria-haspopup="dialog" aria-controls="loops"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 11V9q0-4 4-4h13m-4-4 4 4-4 4M21 13v2q0 4-4 4H4m4 4-4-4 4-4"/></svg><span id="loopLabel">Loop all</span></button><span class="srOnly" id="transportStatus" role="status"></span><button class="switch" id="demo" aria-pressed="true">Bass demo</button><button class="flat" id="audioSettings" aria-label="Sound settings" data-icon="sound">Sound</button></div></div>
-<footer id="credit"><span>© 2026 Sana Ben Driss</span><a href="mailto:support@triadloop.com">support@triadloop.com</a></footer>
+<footer id="credit"><span>© 2026 Sana Ben Driss</span><a href="mailto:support@triadloop.com">support@triadloop.com</a><button id="analyticsSettings" type="button" hidden>Privacy &amp; analytics</button></footer>
+<dialog id="analyticsDialog" aria-labelledby="analyticsTitle">
+ <div class="row"><h2 id="analyticsTitle">Privacy &amp; analytics</h2><button type="button" data-close aria-label="Close">×</button></div>
+ <p>Optional Google Analytics helps Sana understand visits, device types, approximate regions, and which practice features are used. It uses cookies and sends usage information to Google only when enabled. Advertising features are disabled in this integration.</p>
+ <p>TriadLoop sends coarse practice categories, playback time, timer use and sharing events, not saved chord text or exact shared exercise links as custom event parameters. Your choice is remembered in this browser.</p>
+ <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy information</a> · <a href="mailto:support@triadloop.com">Contact</a></p>
+ <p id="analyticsStatus" role="status"></p><div class="analyticsActions"><button type="button" id="analyticsDialogDecline">Decline</button><button type="button" id="analyticsDialogAllow">Allow analytics</button></div>
+</dialog>
 <dialog id="loops" aria-labelledby="loopTitle">
 <div class="row"><h2 id="loopTitle">Loop</h2><button data-close aria-label="Close loop settings">×</button></div>
 <div class="loopActions"><button id="loopOnce">Play once</button><button id="loopAll">Loop all</button><button id="loopOne">Repeat current</button></div>
@@ -4029,6 +4064,7 @@ function startPracticeTimer(minutes){
  preparePracticeBell()
  $('notice').textContent=''
  countdownTimer();syncPracticeWakeLock()
+ if(typeof analyticsTrack==="function")analyticsTrack("timer_start",{timer_minutes:practiceMinutes})
 }
 function clearPracticeTimer(){
  endTime=0;closePracticeBell();updatePracticeClock(0);syncPracticeWakeLock();hidePracticeComplete()
@@ -4041,6 +4077,7 @@ function finishPracticeTimer(){
  $('practiceComplete').hidden=false
  $('practiceEncouragement').textContent=practiceMessages[practiceMessageIndex++%practiceMessages.length]
  playPracticeBell()
+ if(typeof analyticsTrack==="function")analyticsTrack("timer_complete",{timer_minutes:practiceMinutes})
 }
 function countdownTimer(){
  const remainingMs=Math.max(0,endTime-Date.now())
@@ -4278,13 +4315,14 @@ function tick(){
  if(due<=ctx.currentTime)due=ctx.currentTime+sec
  timer=setTimeout(tick,Math.max(0,(due-ctx.currentTime-.012)*1000))
 }
-function pause(){document.body.classList.remove('fullPlayback');cancelAnimationFrame(frameId);resetClock();clearTimeout(timer);running=false;countdown=0;silence();highlight();syncPracticeWakeLock()}
-function start(){markQuickStartSeen();rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
+function pause(){if(typeof analyticsPlayback==="function")analyticsPlayback(false);document.body.classList.remove('fullPlayback');cancelAnimationFrame(frameId);resetClock();clearTimeout(timer);running=false;countdown=0;silence();highlight();syncPracticeWakeLock()}
+function start(){markQuickStartSeen();rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;if(typeof analyticsPlayback==="function")analyticsPlayback(true);syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
 function restart(fn){resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
 $('play').onclick=()=>{
  if(running){pause();return}
  start()
+ if(running&&typeof analyticsTrack==="function")analyticsTrack("practice_start")
  // A player can start from the bottom of a long fretboard or notation view.
  if(!focused()&&$('referencePanel').getBoundingClientRect().top<0)window.scrollTo(0,0)
 }
@@ -4451,7 +4489,7 @@ function route(){
  $('scaleNav').hidden=$('nowScale').hidden=!scales;document.querySelector('.grid').classList.toggle('learning',scales);document.querySelector('.grid').classList.toggle('solo',scales&&lesson===2);
  if(scales){$('prev').ariaLabel=lesson===2?'Previous root':'Previous mode';$('next').ariaLabel=lesson===2?'Next root':'Next mode'}
  document.body.classList.toggle('mono',!show(5));document.title=(scales?'Scales & Modes':'Chords & Progressions')+' · TriadLoop';
- render();savePrefs();window.scrollTo(0,0)
+ render();savePrefs();window.scrollTo(0,0);if(typeof analyticsPage==="function")analyticsPage()
 }
 // The timeline controls position. Every ring transposes the complete chart.
 let range=[],circleExtra=''
@@ -5538,6 +5576,7 @@ function launchQuickStart(){
  render();savePrefs()
  // Called synchronously from the user's tap, including on mobile Safari.
  start();$('play').focus({preventScroll:true})
+ if(running&&typeof analyticsTrack==='function'){analyticsTrack('quick_start');analyticsTrack('practice_start')}
 }
 function initSharing(){
  const dialog=$('shareDialog'),input=$('shareURL'),status=$('shareStatus')
@@ -5563,12 +5602,12 @@ function initSharing(){
  function manualCopy(){input.focus();input.select();status.textContent='Select and copy the link.'}
  $('copyExercise').onclick=async()=>{
   if(!payload)return
-  if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(input.value);status.textContent='Exercise link copied.';return}catch{}}
+  if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(input.value);status.textContent='Exercise link copied.';if(typeof analyticsTrack==='function')analyticsTrack('share_exercise',{method:'copy'});return}catch{}}
   manualCopy()
  }
  $('nativeShareExercise').onclick=async()=>{
   if(!payload||typeof navigator.share!=='function')return
-  try{if(navigator.canShare&&!navigator.canShare(payload)){manualCopy();return}await navigator.share(payload)}
+  try{if(navigator.canShare&&!navigator.canShare(payload)){manualCopy();return}await navigator.share(payload);if(typeof analyticsTrack==='function')analyticsTrack('share_exercise',{method:'native'})}
   catch(e){if(e?.name!=='AbortError')manualCopy()}
  }
  $('exitSharedExercise').onclick=()=>{
@@ -5583,5 +5622,127 @@ function initSharing(){
  }
 }
 
+// Optional, production-only analytics. No Google request before opt-in.
+function createAnalytics(win,doc,context,now=()=>Date.now()){
+ const id='G-5RTH9BEZ3C',key='triadloop.analytics.v1',disable='ga-disable-'+id
+ const eligible=win.location.protocol==='https:'&&['triadloop.com','www.triadloop.com'].includes(win.location.hostname)
+ let choice=null,loaded=false,active=false,lastPage='',started=null,segmentContext=null
+ const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}
+ const permitted={...denied,analytics_storage:'granted'}
+ try{const v=win.localStorage.getItem(key);if(v==='allow'||v==='deny')choice=v}catch{}
+ win[disable]=true
+ function gtag(){try{win.dataLayer.push(arguments)}catch{}}
+ function safeContext(){
+  const c=context()
+  return {practice_mode:['scales','circle','progression'].includes(c.mode)?c.mode:'scales',
+   instrument:['bass','bass5','guitar','notation'].includes(c.instrument)?c.instrument:'bass'}
+ }
+ function pageInfo(c=safeContext()){
+  return {page_location:win.location.origin+'/'+(c.practice_mode==='scales'?'#scales':'#circle'),
+   page_title:c.practice_mode==='scales'?'Scales & Modes · TriadLoop':'Chords & Progressions · TriadLoop'}
+ }
+ function referrer(){
+  try{const u=new URL(doc.referrer);return ['https:','http:'].includes(u.protocol)?u.origin+'/':''}catch{return ''}
+ }
+ function track(name,params={},c=safeContext()){
+  if(!active)return
+  if(!['practice_start','practice_duration','quick_start','timer_start','timer_complete','share_exercise'].includes(name))return
+  const extra={}
+  if(name==='practice_duration'&&Number.isFinite(params.duration_seconds))extra.duration_seconds=Math.max(0,Math.round(params.duration_seconds))
+  if((name==='timer_start'||name==='timer_complete')&&Number.isFinite(params.timer_minutes))extra.timer_minutes=Math.min(120,Math.max(1,Math.round(params.timer_minutes)))
+  if(name==='share_exercise'&&['copy','native'].includes(params.method))extra.method=params.method
+  gtag('event',name,{...c,...pageInfo(c),...extra,send_to:id})
+ }
+ function page(){
+  if(!active)return
+  const c=safeContext(),p=pageInfo(c)
+  // Deduplicate route calls caused by editing or reloading a temporary exercise.
+  const title=c.practice_mode==='progression'?'Jazz & Chord Progressions · TriadLoop':p.page_title
+  if(lastPage===c.practice_mode)return
+  const previous=lastPage?win.location.origin+'/'+(lastPage==='scales'?'#scales':'#circle'):referrer()
+  lastPage=c.practice_mode
+  gtag('set',{...p,page_title:title,page_referrer:previous})
+  gtag('event','page_view',{...p,page_title:title,page_referrer:previous,...c,send_to:id})
+ }
+ function playback(on){
+  if(!active)return
+  if(on){if(started===null){started=now();segmentContext=safeContext()};return}
+  if(started===null)return
+  const seconds=Math.round((now()-started)/1000),c=segmentContext
+  started=null;segmentContext=null
+  if(seconds>=1)track('practice_duration',{duration_seconds:seconds},c)
+ }
+ function enable(){
+  if(!eligible||active)return
+  active=true; win[disable]=false
+  if(!loaded){
+   win.dataLayer=win.dataLayer||[]
+   win.gtag=gtag
+   gtag('consent','default',denied)
+   gtag('consent','update',permitted)
+   gtag('js',new Date())
+   gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,...pageInfo(),page_referrer:referrer()})
+   const tag=doc.createElement('script')
+   tag.async=true;tag.referrerPolicy='no-referrer'
+   tag.src='https://www.googletagmanager.com/gtag/js?id='+id
+   doc.head.append(tag);loaded=true
+  }else gtag('consent','update',permitted)
+  page()
+ }
+ function eraseCookies(){
+  try{
+   for(const part of doc.cookie.split(';')){
+    const name=part.trim().split('=')[0]
+    if(!/^_ga(?:_[A-Za-z0-9]+)?$/.test(name))continue
+    for(const domain of ['', '; domain='+win.location.hostname,'; domain=triadloop.com']){
+     doc.cookie=name+'=; Max-Age=0; path=/; SameSite=Lax; Secure'+domain
+    }
+   }
+  }catch{}
+ }
+ function setChoice(value){
+  if(!eligible||!['allow','deny'].includes(value))return
+  choice=value
+  try{win.localStorage.setItem(key,value)}catch{}
+  if(value==='allow')enable()
+  else{
+   active=false;win[disable]=true;started=null;segmentContext=null;lastPage=''
+   if(loaded)gtag('consent','update',denied)
+   eraseCookies()
+  }
+ }
+ return {eligible,get choice(){return choice},get active(){return active},enable,setChoice,page,track,playback}
+}
+const analytics=createAnalytics(window,document,()=>({mode:scales?'scales':studying?'progression':'circle',instrument:$('visual').value}))
+function analyticsPage(){analytics.page()}
+function analyticsTrack(name,params){analytics.track(name,params)}
+function analyticsPlayback(on){analytics.playback(on)}
+function initAnalytics(){
+ const banner=$('analyticsBanner'),settings=$('analyticsSettings'),dialog=$('analyticsDialog')
+ if(!analytics.eligible)return
+ settings.hidden=false
+ function refresh(){
+  banner.hidden=analytics.choice!==null
+  $('analyticsStatus').textContent=analytics.choice==='allow'?'Analytics is on.':analytics.choice==='deny'?'Analytics is off.':'Analytics is off until you allow it.'
+ }
+ function choose(value){
+  analytics.setChoice(value)
+  if(analytics.active&&running)analytics.playback(true)
+  refresh()
+  if(dialog.open)dialog.close()
+ }
+ $('analyticsAllow').onclick=$('analyticsDialogAllow').onclick=()=>choose('allow')
+ $('analyticsDecline').onclick=$('analyticsDialogDecline').onclick=()=>choose('deny')
+ settings.onclick=$('analyticsDetails').onclick=()=>{refresh();dialog.showModal()}
+ if(analytics.choice==='allow')analytics.enable()
+ refresh()
+ window.addEventListener('pagehide',()=>analytics.playback(false))
+ window.addEventListener('pageshow',()=>{if(running)analytics.playback(true)})
+ window.addEventListener('storage',e=>{
+  if(e.key==='triadloop.analytics.v1'&&['allow','deny'].includes(e.newValue)){analytics.setChoice(e.newValue);refresh()}
+ })
+}
+
 initEssential()
+initAnalytics()
 </script></html>

@@ -4,7 +4,7 @@ const {name,year,coffeeUrl}=JSON.parse(read('footer.json'))
 const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 if(coffeeUrl && new URL(coffeeUrl).protocol!=='https:')throw Error('Use an HTTPS support link')
 const support=coffeeUrl?`<a href="${escapeHtml(coffeeUrl)}" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true" class="arrow">↗</span></a>`:''
-const footer=`<footer id="credit"><span>© ${escapeHtml(year)} ${escapeHtml(name)}</span><a href="mailto:support@triadloop.com">support@triadloop.com</a>${support}</footer>`
+const footer=`<footer id="credit"><span>© ${escapeHtml(year)} ${escapeHtml(name)}</span><a href="mailto:support@triadloop.com">support@triadloop.com</a>${support}<button id="analyticsSettings" type="button" hidden>Privacy &amp; analytics</button></footer>`
 const icon=read('triadloop.svg').trim()
 const mark='<img alt="TriadLoop" width="720" height="165" src="data:image/png;base64,'+fs.readFileSync("src/wordmark.png").toString("base64")+'">'
 const embeddedIcons='<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,'+fs.readFileSync('src/favicon.png').toString('base64')+'">\n'+'<link rel="icon" sizes="any" type="image/svg+xml" href="data:image/svg+xml;base64,'+Buffer.from(icon).toString('base64')+'">'
@@ -34,7 +34,7 @@ const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+re
  .replace('/* PROGRESSION */',read('progression.js'))
  .replace('<!-- LOOPS -->',read('loops.html')).replace('/* LOOPS */',()=>read('loops.js')+'\n'+read('mode-picker.js'))
  .replace('/* DISPLAY */',()=>read('display.js')).replace('/* SHARE */',()=>read('share.js')).replace('/* SIMPLE */',()=>read('simple.js')).replace('/* MOTION */',()=>read('motion.js')+'\n'+read('mobile.js'))
- .replace('<!-- FOOTER -->',()=>footer)
+ .replace('<!-- FOOTER -->',()=>footer).replace('/* ANALYTICS */',()=>read('analytics.js'))
 fs.writeFileSync('index.html',html)
 const revision=require('node:crypto').createHash('sha256').update(html).digest('hex').slice(0,16)
 fs.writeFileSync('sw.js',read('sw.js').replace('BUILD_ID',revision))

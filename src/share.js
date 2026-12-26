@@ -205,6 +205,7 @@ function launchQuickStart(){
  render();savePrefs()
  // Called synchronously from the user's tap, including on mobile Safari.
  start();$('play').focus({preventScroll:true})
+ if(running&&typeof analyticsTrack==='function'){analyticsTrack('quick_start');analyticsTrack('practice_start')}
 }
 function initSharing(){
  const dialog=$('shareDialog'),input=$('shareURL'),status=$('shareStatus')
@@ -230,12 +231,12 @@ function initSharing(){
  function manualCopy(){input.focus();input.select();status.textContent='Select and copy the link.'}
  $('copyExercise').onclick=async()=>{
   if(!payload)return
-  if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(input.value);status.textContent='Exercise link copied.';return}catch{}}
+  if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(input.value);status.textContent='Exercise link copied.';if(typeof analyticsTrack==='function')analyticsTrack('share_exercise',{method:'copy'});return}catch{}}
   manualCopy()
  }
  $('nativeShareExercise').onclick=async()=>{
   if(!payload||typeof navigator.share!=='function')return
-  try{if(navigator.canShare&&!navigator.canShare(payload)){manualCopy();return}await navigator.share(payload)}
+  try{if(navigator.canShare&&!navigator.canShare(payload)){manualCopy();return}await navigator.share(payload);if(typeof analyticsTrack==='function')analyticsTrack('share_exercise',{method:'native'})}
   catch(e){if(e?.name!=='AbortError')manualCopy()}
  }
  $('exitSharedExercise').onclick=()=>{

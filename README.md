@@ -116,3 +116,9 @@ The build generates `index.html`, `sw.js` and the favicon files. Keep them toget
 ---
 
 Created by **Sana Ben Driss**. Questions or feedback: [support@triadloop.com](mailto:support@triadloop.com).
+
+## Optional analytics
+
+GA4 (G-5RTH9BEZ3C) runs only on the HTTPS TriadLoop domain after an explicit Allow choice. Local previews and offline HTML never load Google Analytics. The footer (Settings on mobile) lets visitors change their choice. Events include virtual page views, practice starts and measured playback segments, Quick Start, timer starts/completions and successful share actions. No user ID or custom chord text is sent as a custom parameter.
+
+In Google Analytics, open **Admin → Data streams → www.triadloop.com** and turn **Enhanced measurement off** to avoid duplicate automatic page views and automatic collection that is not needed. Disable Google signals/ads personalization in property settings. Use Realtime to verify consented events after deployment. For reporting, register event-scoped custom dimensions `practice_mode`, `instrument`, `method` and custom metrics `duration_seconds`, `timer_minutes`. Playback seconds estimate the time the player was running, not proof of actual instrument practice. The implementation strips exercise query strings from manually sent page locations and reduces referrers to their origins. Review the site's privacy information and property configuration before production use.

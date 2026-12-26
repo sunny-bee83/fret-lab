@@ -345,6 +345,7 @@ function startPracticeTimer(minutes){
  preparePracticeBell()
  $('notice').textContent=''
  countdownTimer();syncPracticeWakeLock()
+ if(typeof analyticsTrack==="function")analyticsTrack("timer_start",{timer_minutes:practiceMinutes})
 }
 function clearPracticeTimer(){
  endTime=0;closePracticeBell();updatePracticeClock(0);syncPracticeWakeLock();hidePracticeComplete()
@@ -357,6 +358,7 @@ function finishPracticeTimer(){
  $('practiceComplete').hidden=false
  $('practiceEncouragement').textContent=practiceMessages[practiceMessageIndex++%practiceMessages.length]
  playPracticeBell()
+ if(typeof analyticsTrack==="function")analyticsTrack("timer_complete",{timer_minutes:practiceMinutes})
 }
 function countdownTimer(){
  const remainingMs=Math.max(0,endTime-Date.now())
