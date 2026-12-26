@@ -24,7 +24,7 @@ function atPassEnd(){
  if(!once||beat<0||remaining||countdown||!lastItem())return false
  if(scales){
  if(stage==='intro'||stage==='demo'&&$('echo').checked)return false
- return rhythmic()?beat===3&&(bar+1)*hits().length>=run().length:bar*4+beat+1>=run().length
+ return beat===3&&(bar+1)*(rhythmic()?hits().length:4)>=run().length
  }
  if(beat!==3)return false
  if(shortChart())return true

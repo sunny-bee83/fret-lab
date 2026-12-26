@@ -80,18 +80,18 @@ function resetClock(){
  subTimers.forEach(clearTimeout);subTimers=[];pulse=noteIndex=-1
  if(beat<0)carryOffset=0
 }
-function rhythmPlan(ns){
+function rhythmPlan(ns,measure=bar){
  const list=hits(),hold=$('sustain').checked
- const offset=scales?bar*list.length:idx('carry')?carryOffset:0
+ const offset=scales?measure*list.length:idx('carry')?carryOffset:0
  return list.map((t,k)=>{
  const limit=list[k+1]??16
  let i=ns.length?(offset+k)%ns.length:-1,end=16
  if(scales)i=offset+k<ns.length?offset+k:-1
  if(quickCadence()){i=Math.floor(t/4);end=(i+1)*4}
  if(walking()){
- const first=bar===1?0:t<8?0:8
- end=bar===1?16:first+8
- i=bar*4+first/4+(k-list.findIndex(v=>v>=first))%((end-first)/4)
+ const first=measure===1?0:t<8?0:8
+ end=measure===1?16:first+8
+ i=measure*4+first/4+(k-list.findIndex(v=>v>=first))%((end-first)/4)
  }
  const length=Math.min(limit,end,hold?16:t+stepSize())-t
  return {t,i,length,n:ns[i]}
@@ -102,7 +102,7 @@ function rhythmUI(ns){
  const active=rhythmic(),steps=hits(),size=stepSize()
  $('rhythmSummary').textContent=rhythms[idx('rhythm')][0]
  $('carryLabel').hidden=scales||walking()||quickCadence()
- $('pulseHelp').textContent=(active?steps.length+(steps.length===1?' attack · ':' attacks · '):'')+(idx('rhythm')===5?'Swing 2:1 · editing switches to straight time.':scales?'The scale continues across bars.':walking()||quickCadence()?'Notes follow the current chord.':'Tap a dot to add or remove a note.')
+ $('pulseHelp').textContent=(active?steps.length+(steps.length===1?' attack · ':' attacks · '):'')+(idx('rhythm')===5?'Swing 2:1 · editing switches to straight time.':scales?'The scale continues across bars.':walking()||quickCadence()?'Notes stop at chord changes.':'Tap a dot to add or remove a note.')
  const grid=$('pulseGrid')
  grid.style.setProperty('--steps',16/size)
  const plan=rhythmPlan(ns)
@@ -195,7 +195,12 @@ function scheduleRhythm(sec){
 }
 function rhythmHighlight(){
  for(const b of $('pulseGrid').children)b.classList.toggle('playing',running&&+b.dataset.t===pulse)
- for(const b of document.querySelectorAll('[data-time]'))b.classList.toggle('hit',running&&pulse>=+b.dataset.time&&pulse<+b.dataset.until)
+ for(const frame of $('systems').querySelectorAll('.measureFrame')){
+ const active=running&&!countdown&&beat>=0&&+frame.dataset.measure===bar
+ frame.classList.toggle('activeMeasure',active)
+ for(const b of frame.querySelectorAll('[data-time]'))b.classList.toggle('hit',active&&pulse>=+b.dataset.time&&pulse<+b.dataset.until)
+ }
+ followWrittenRhythm()
 }
 function saveRhythm(p){
  if(!studying&&!scales)p.arc=arc
@@ -213,54 +218,121 @@ function restoreRhythm(p){
  $('sustain').checked=r.hold??true;$('carry').selectedIndex=r.carry||0
  $('pulseEditor').hidden=true;$('editPulse').setAttribute('aria-expanded','false')
 }
-// Split off-beat sustains at beat boundaries so ties show the pulse.
+// Written measures use the same sixteenth-slot event plans as playback.
+// Complete every 4/4 bar. Use dots when grouping is clear; split offbeat sustains with ties.
+const durationName={16:'whole',12:'dotted half',8:'half',6:'dotted quarter',4:'quarter',3:'dotted eighth',2:'eighth',1:'sixteenth'}
 function writtenBar(plan){
  const parts=[]
  for(let t=0;t<16;){
- const event=plan.find(x=>x.n&&t>=x.t&&t<x.t+x.length)
- const end=event?event.t+event.length:plan.find(x=>x.n&&x.t>t)?.t??16
- const len=[16,8,4,2,1].find(d=>t%d===0&&t+d<=end)
- parts.push({t,len,n:event?.n,tied:event&&event.t<t,toNext:event&&t+len<end})
- t+=len
+  const event=plan.find(x=>x.n&&t>=x.t&&t<x.t+x.length)
+  const end=event?event.t+event.length:plan.find(x=>x.n&&x.t>t)?.t??16
+  const len=[16,12,8,6,4,3,2,1].find(d=>t+d<=end&&(
+   d===12?!!event&&t===0:d===6?!!event&&t%8===0:d===3?!!event&&t%4===0:t%d===0))
+  parts.push({t,len,n:event?.n,i:event?.i,tied:!!event&&event.t<t,toNext:!!event&&t+len<end})
+  t+=len
  }
  return parts
 }
-function rhythmScore(ns){
- const area=$('systems')
- area.hidden=!show(3)&&!show(4);area.replaceChildren()
- if(area.hidden)return
- const fragments=writtenBar(rhythmPlan(ns)),frame=document.createElement('div')
- frame.className='pulseScore'
- const unit=fragments.some(f=>f.len===1)?1:fragments.some(f=>f.len===2)?2:4
- frame.style.minWidth=42+16/unit*36+'px'
- frame.innerHTML=$('musicTemplate').innerHTML
- frame.querySelector('.notation').hidden=!show(4);frame.querySelector('.tabs').hidden=!show(3)
- for(const f of fragments)if(f.n)f.n=staffNote(f.n)
- setScoreClef(frame,fragments.map(f=>f.n).filter(Boolean),idx('rhythm')===5?' · Swing 2:1':'')
- const score=frame.querySelector('.staff'),tab=frame.querySelector('.tab')
- const cols=fragments.map(f=>f.len+'fr').join(' ')
- score.style.gridTemplateColumns=cols;tab.style.gridTemplateColumns='38px '+cols
- const seen=new Map()
- const data=f=>'data-time="'+f.t+'" data-until="'+(f.t+f.len)+'"'
- score.innerHTML=fragments.map(f=>{
- const {n,len}=f
+// Eighths and sixteenths are beamed only within a beat, without bridging rests.
+function beamGroups(parts){
+ const result=parts.map(()=>null)
+ for(let i=0;i<parts.length;){
+  const f=parts[i]
+  if(!f.n||f.len>3){i++;continue}
+  const beat=Math.floor(f.t/4);let j=i+1
+  while(j<parts.length&&parts[j].n&&parts[j].len<=3&&Math.floor(parts[j].t/4)===beat&&parts[j].t+parts[j].len<=beat*4+4)j++
+  if(j-i>=2){
+   const group=parts.slice(i,j),ys=group.map(x=>x.n.y)
+   const down=ys.reduce((a,b)=>a+b,0)/ys.length<=76
+   const y=down?Math.max(...ys)+33:Math.min(...ys)-33
+   for(let k=i;k<j;k++){
+    const second=parts[k].len===1,next=k+1<j&&parts[k+1].len===1,prev=k>i&&parts[k-1].len===1
+    result[k]={down,y,next:k+1<j,second:second&&next,hook:second&&!next&&!prev?(k+1<j?'right':'left'):''}
+   }
+  }
+  i=j
+ }
+ return result
+}
+function scoreNote(f,seen,beam){
+ const {n,len}=f,base=len===12?8:len===6?4:len===3?2:len,dotted=base!==len
  let ink=''
  if(n){
- const down=n.y<=76,x=down?-6:6,sign=n.name.slice(1),acc=(seen.get(n.y)||'')===sign?'':sign||'♮'
- seen.set(n.y,sign)
- for(let y=112;y<=n.y;y+=12)ink+='<path d="M-12 '+y+'h24"/>'
- for(let y=40;y>=n.y;y-=12)ink+='<path d="M-12 '+y+'h24"/>'
- if(acc)ink+='<text x="-10" y="'+(n.y+6)+'" text-anchor="end" font-size="18" stroke="none">'+acc+'</text>'
- ink+='<ellipse rx="7" ry="5" transform="translate(0 '+n.y+') rotate(-20)" fill="'+paint(n.name,!show(5))[0]+'"/>'
- if(len>=8)ink+='<ellipse rx="4.6" ry="2.5" transform="translate(0 '+n.y+') rotate(-20)" fill="var(--paper)" stroke="none"/>'
- if(len<16)ink+='<path d="M'+x+' '+n.y+'v'+(down?33:-33)+'"/>'
- for(let j=0;j<(len===1?2:len===2?1:0);j++)ink+='<path fill="none" stroke-width="3" d="M'+x+' '+(n.y+(down?1:-1)*(33-j*7))+'q13 '+(down?-11:11)+' 8 '+(down?-19:19)+'"/>'
- }else if(len>=8)ink='<rect x="-6" y="'+(len===16?64:70)+'" width="12" height="6"/>'
- else if(len===4)ink='<path stroke-width="3" fill="none" d="M-3 59l7 10-7 8 7 8q-13-7-6 8"/>'
- else ink='<path stroke-width="2" d="M5 67L-2 87M5 67Q-5 76-5 66"/><circle cx="-5" cy="66" r="3"/>'+(len===1?'<path d="M2 76Q-7 85-7 75"/><circle cx="-7" cy="75" r="3"/>':'')
- return '<div '+data(f)+'><svg role="img" aria-label="'+(n?n.name:'Rest')+' · '+len+'/16" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+(f.toNext?'<em style="top:'+(n.y+6)+'px"></em>':'')+'</div>'
- }).join('')
- if(notationOnly)frame.querySelector('.tabs').remove()
- else tab.innerHTML=tuning.map((_,s)=>'<b>'+stringLabel(s)+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
- area.append(frame)
+  const down=beam?beam.down:n.y<=76,x=down?-6:6,sign=n.name.slice(1),acc=(seen.get(n.y)||'')===sign?'':sign||'♮'
+  seen.set(n.y,sign)
+  for(let y=112;y<=n.y;y+=12)ink+='<path d="M-12 '+y+'h24"/>'
+  for(let y=40;y>=n.y;y-=12)ink+='<path d="M-12 '+y+'h24"/>'
+  if(acc)ink+='<text x="-10" y="'+(n.y+6)+'" text-anchor="end" font-size="18" stroke="none">'+acc+'</text>'
+  // Filled/open noteheads and stems reflect the notated duration, not pitch colour.
+  ink+='<ellipse rx="7" ry="5" transform="translate(0 '+n.y+') rotate(-20)" fill="'+(base>=8?'var(--paper)':paint(n.name,!show(5))[0])+'"/>'
+  if(base<16){
+   const stem=beam?beam.y:n.y+(down?33:-33)
+   ink+='<path d="M'+x+' '+n.y+'V'+stem+'"/>'
+   if(!beam)for(let j=0;j<(base===1?2:base===2?1:0);j++)ink+='<path fill="none" stroke-width="3" d="M'+x+' '+(stem+(down?-1:1)*j*7)+'q13 '+(down?-11:11)+' 8 '+(down?-19:19)+'"/>'
+  }
+  if(dotted)ink+='<circle cx="11" cy="'+(n.y%12===4?n.y-6:n.y)+'" r="2.2" stroke="none"/>'
+ }else if(base>=8)ink='<rect x="-6" y="'+(base===16?64:70)+'" width="12" height="6"/>'
+ else if(base===4)ink='<path stroke-width="3" fill="none" d="M-3 59l7 10-7 8 7 8q-13-7-6 8"/>'
+ else ink='<path stroke-width="2" d="M5 67L-2 87M5 67Q-5 76-5 66"/><circle cx="-5" cy="66" r="3"/>'+(base===1?'<path d="M2 76Q-7 85-7 75"/><circle cx="-7" cy="75" r="3"/>':'')
+ return ink
+}
+function rhythmScore(ns){
+ const area=$('systems')
+ area.hidden=!ns.length||(!show(3)&&!show(4));area.replaceChildren()
+ if(area.hidden)return
+ const activeRhythm=rhythmic(),sequential=scales||walking()
+ const count=sequential?Math.ceil(ns.length/(activeRhythm&&scales?hits().length:4)):1
+ const pages=document.createElement('div')
+ pages.className='measureSet'+(activeRhythm?' subdivided':'')
+ const activeBar=Math.max(0,bar)
+ const first=activeRhythm&&count>4?Math.floor(activeBar/4)*4:0
+ const end=activeRhythm&&count>4?Math.min(count,first+4):count
+ for(let measure=first;measure<end;measure++){
+  const index=sequential?measure:activeBar
+  const plan=activeRhythm?rhythmPlan(ns,index):quarterPlan(ns,sequential?measure:0)
+  const frame=document.createElement('div'),fragments=writtenBar(plan)
+  frame.className='pulseScore measureFrame'
+  frame.dataset.measure=index
+  frame.style.minWidth=Math.max(220,62+Math.max(...fragments.map(f=>16/f.len*34)))+'px'
+  frame.innerHTML=$('musicTemplate').innerHTML
+  frame.querySelector('.notation').hidden=!show(4);frame.querySelector('.tabs').hidden=!show(3)
+  for(const f of fragments)if(f.n)f.n=staffNote(f.n)
+  const context=' · 4/4 · Bar '+(index+1)+(activeRhythm&&idx('rhythm')===5?' · Swing 2:1':'')
+  setScoreClef(frame,fragments.map(f=>f.n).filter(Boolean),context)
+  const score=frame.querySelector('.staff'),tab=frame.querySelector('.tab')
+  // Meter is outside the note grid. Each frame is one full measure, never a midpoint guess.
+  frame.querySelector('.score').insertAdjacentHTML('beforeend','<span class="meter44" aria-label="Four four time"><b>4</b><b>4</b></span>')
+  const cols=fragments.map(f=>'minmax(0,'+f.len+'fr)').join(' ')
+  score.style.gridTemplateColumns=cols;tab.style.gridTemplateColumns='62px '+cols
+  const seen=new Map(),beams=beamGroups(fragments)
+  const data=f=>'data-time="'+f.t+'" data-until="'+(f.t+f.len)+'"'
+  score.innerHTML=fragments.map((f,i)=>{
+   const {n,len}=f,b=beams[i],ink=scoreNote(f,seen,b)
+   // All noteheads are 21px from their cell start. Link stems across cell widths.
+   const stemLeft=b?.down?15:27
+   const line=(y,cls='')=>'<span aria-hidden="true" class="beamLink '+cls+'" style="left:'+stemLeft+'px;top:'+y+'px"></span>'
+   const secondary=b?b.y+(b.down?-7:7):0
+   const tieAbove=n&&(b?b.down:n.y<=76)
+   const links=b?(b.next?line(b.y):'')+(b.second?line(secondary):'')+(b.hook?line(secondary,'hook '+b.hook):''):''
+   return '<div '+data(f)+' class="writtenSlot"><svg role="img" aria-label="Bar '+(index+1)+', '+(n?n.name:'Rest')+', '+durationName[len]+(f.tied?', tied from previous note':'')+(f.toNext?', tied to next note':'')+'" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+links+(f.toNext?'<span aria-hidden="true" class="writtenTie'+(tieAbove?' above':'')+'" style="top:'+(n.y+(tieAbove?-15:6))+'px"></span>':'')+'</div>'
+  }).join('')
+  if(notationOnly)frame.querySelector('.tabs').remove()
+  else tab.innerHTML=tuning.map((_,s)=>'<b>'+stringLabel(s)+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
+  pages.append(frame)
+ }
+ area.append(pages)
+}
+// Follow the horizontal playhead only, without pulling the page away from the player.
+let lastWrittenPosition=''
+function followWrittenRhythm(){
+ const area=$('systems')
+ if(!running||area.hidden){lastWrittenPosition='';return}
+ const note=area.querySelector(show(4)?'.activeMeasure .staff .hit':'.activeMeasure .tab .hit')
+ if(!note)return
+ const key=bar+':'+pulse
+ if(lastWrittenPosition===key)return
+ lastWrittenPosition=key
+ const bounds=area.getBoundingClientRect(),n=note.getBoundingClientRect()
+ if(n.right>bounds.right-12)area.scrollLeft+=n.right-bounds.right+12
+ else if(n.left<bounds.left+12)area.scrollLeft-=bounds.left+12-n.left
 }

@@ -71,7 +71,7 @@ Notice how the same three chord tones sound when the root, third or fifth is the
 | Control | What it does |
 | --- | --- |
 | **Loop** | Play once, repeat everything or repeat a selection. Tap keys or modes in any order, then choose **Apply loop**. For a continuous range or full-bar progression, choose the first and last items. |
-| **Rhythm tools** | Preview a rhythm or build a pattern on an eighth-note or sixteenth-note grid. |
+| **Rhythm tools** | Preview a rhythm or build a pattern on an eighth-note or sixteenth-note grid. Sheet music and TAB show full 4/4 bars with rests, ties, dotted notes and beat-grouped beams. Short scale phrases rest until the end of the bar before repeating. Long subdivided phrases display four measures at a time as playback advances. |
 | **Sound** | Choose a bass, guitar or piano demo. Adjust the backing, metronome and count-in. Tap **Timer** to set a practice session; playback continues when the timer ends. |
 | **Instrument** | Bass supports four or five strings (low B) and starts in bass clef and guitar in treble. Both sound one octave below the written notes. Other uses concert pitch and starts in treble. |
 | **Display** | Combine fretboard, TAB and sheet music for bass or guitar. Other shows sheet music. **Played shape** displays the active fingering; **All frets** shows the full scale or chord. On five-string bass, use the **Low B practice** hand position for alternative fingerings. Tap the clef to switch without changing pitch. Choose letters or fixed Do, degrees and colours. The browser remembers each instrument’s display. |

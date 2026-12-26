@@ -177,3 +177,24 @@ body:not(.focused) #quickDisplay{display:none}
 @media(max-width:760px){#analyticsBanner{flex-direction:column;align-items:stretch;gap:8px;padding:8px 0}#analyticsBanner .analyticsActions{width:100%} .analyticsActions button{padding:8px 10px}}
 
 #analyticsDetails{display:inline;vertical-align:baseline;border:0;background:transparent;color:var(--ink);padding:0 4px;min-height:44px;height:auto;font:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* One explicit 4/4 measure per frame. Staff, TAB and playhead share the slot grid. */
+#systems .measureSet{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){#systems .measureSet:not(.subdivided){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#systems .measureFrame{min-width:0}
+#systems .measureFrame .score{height:166px}
+#systems .measureFrame .staff{left:62px}
+#systems .measureFrame .meter44{position:absolute;left:36px;top:51px;width:22px;display:grid;grid-template-rows:24px 24px;text-align:center;line-height:24px;font-family:Georgia,serif;font-size:28px;color:var(--ink);pointer-events:none}
+#systems .measureFrame .meter44 b{font-weight:700}
+#systems .measureFrame .staff svg{z-index:1}
+#systems .measureFrame .writtenSlot{min-width:0}
+#systems .measureFrame .beamLink{position:absolute;width:100%;height:4px;background:currentColor;z-index:2;pointer-events:none}
+#systems .measureFrame .beamLink.hook{width:12px}
+#systems .measureFrame .beamLink.hook.left{transform:translateX(-12px)}
+#systems .measureFrame .writtenTie{position:absolute;left:21px;width:100%;height:9px;border-bottom:2px solid currentColor;border-radius:50%;z-index:2;pointer-events:none}
+#systems .measureFrame.activeMeasure .clefName{color:var(--ink)}
+@media(max-width:760px){body.performing:not(.focused) #systems .measureFrame .score{height:166px;zoom:1;margin-bottom:0}}
+
+#systems .measureSet:not(.subdivided):has(> .measureFrame:only-child){grid-template-columns:minmax(0,1fr)}
+
+#systems .measureFrame .writtenTie.above{border-bottom:0;border-top:2px solid currentColor}
