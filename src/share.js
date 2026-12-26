@@ -186,6 +186,26 @@ function sharedExerciseSummary(s){
  if(s.type==='circle')return shareRing(s.quality)[s.key]+' · '+shareIds.quality[s.quality]+' · '+(figureNames[s.pattern]||s.pattern)
  return songs[s.song][0]+' · '+s.chords
 }
+// Quick Start is a temporary exercise, just like a shared snapshot.
+let quickStartActive=false
+const beginnerExercise=()=>({type:'scale',bpm:60,family:0,key:0,mode:0,pattern:0,direction:2,cycle:1,loop:[0],natural:false,backing:0,echo:false,rhythm:0,grid:2,hits:[0,4,8,12],hold:true,carry:false,groove:0,count:true,once:false})
+function launchQuickStart(){
+ if(running||sharedOriginalPrefs)return
+ savePrefs()
+ sharedOriginalPrefs=prefs;prefs=JSON.parse(JSON.stringify(prefs));quickStartActive=true
+ $('temporaryExerciseLabel').textContent='Quick Start'
+ $('sharedExerciseStatus').hidden=false
+ // Use the current route and existing snapshot restore, rather than a second player.
+ history.replaceState(null,'','#scales')
+ route()
+ applySharedExercise(beginnerExercise())
+ $('click').value=String(Math.max(35,+$('click').value||45))
+ $('demo').setAttribute('aria-pressed','true')
+ if(!+$('bass').value)$('bass').value='70'
+ render();savePrefs()
+ // Called synchronously from the user's tap, including on mobile Safari.
+ start();$('play').focus({preventScroll:true})
+}
 function initSharing(){
  const dialog=$('shareDialog'),input=$('shareURL'),status=$('shareStatus')
  let payload=null
@@ -206,6 +226,7 @@ function initSharing(){
   if(!dialog.open)dialog.showModal()
  }
  $('shareExercise').onclick=open
+ $('startBeginner').onclick=launchQuickStart
  function manualCopy(){input.focus();input.select();status.textContent='Select and copy the link.'}
  $('copyExercise').onclick=async()=>{
   if(!payload)return
@@ -219,7 +240,8 @@ function initSharing(){
  }
  $('exitSharedExercise').onclick=()=>{
   if(!sharedOriginalPrefs)return
-  pause();clearPracticeTimer();prefs=sharedOriginalPrefs;sharedOriginalPrefs=null
+  pause();if(!quickStartActive)clearPracticeTimer();quickStartActive=false;prefs=sharedOriginalPrefs;sharedOriginalPrefs=null
+  $('temporaryExerciseLabel').textContent='Shared exercise'
   $('sharedExerciseStatus').hidden=true
   $('timerKeepAwake').checked=prefs.timerKeepAwake!==false;$('timerChime').checked=prefs.timerChime!==false
   const url=new URL(location.href);for(const k of shareFields)url.searchParams.delete(k)

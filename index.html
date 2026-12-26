@@ -1393,9 +1393,38 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
 /* How to use: short start, details on demand, one-time hint. */
 #gotIt{background:var(--ink);color:var(--paper);min-height:44px;padding:0 20px;margin:4px 0 8px}
 #guide summary{min-height:32px}
-#firstHint{position:fixed;z-index:14;left:50%;transform:translateX(-50%);bottom:calc(var(--dock) + 8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;width:max-content;max-width:94vw;padding:0 4px 0 14px;background:var(--paper);border:1px solid var(--ink);font-size:14px}
-#firstHint button{border:0!important;min-height:44px;min-width:44px;padding:0 8px;color:var(--ink)}
 #hintGuide{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+/* A single preset entry; reuse the usual transport once practice begins. */
+#quickStart{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+#quickStart #startBeginner{min-height:44px;height:auto;min-width:132px;padding:8px 15px;gap:6px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-weight:700}
+#quickStartDetails{font-size:13px;line-height:1.3}
+#quickStart.returning{justify-content:flex-end;margin-bottom:4px}
+#quickStart.returning #startBeginner{background:transparent;color:var(--ink);border-color:transparent;font-size:13px;font-weight:500;padding:4px 8px;min-width:0}
+#quickStart.returning #quickStartDetails{display:none}
+body.performing #quickStart,body.focused #quickStart,#sharedExerciseStatus:not([hidden])~#quickStart{display:none}
+#dock .tempo #metronomeToggle{display:flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;height:44px;padding:0;border:1px solid transparent;background:transparent;color:inherit;border-radius:2px}
+#dock .tempo #metronomeToggle[aria-pressed=true]{background:var(--gold);color:rgb(18,18,16);border-color:var(--ink)}
+#metronomeToggle svg{width:22px;height:22px}
+#metronomeToggle:focus-visible,#startBeginner:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){
+ body:not(.focused) #dock .player{width:94%;grid-template-columns:auto 1fr auto}
+ body:not(.focused) #dock .tempo{display:grid;grid-template-columns:48px 44px;grid-template-rows:30px 14px;align-items:center;gap:0}
+ body:not(.focused) #dock .tempo input{grid-area:1/1;width:48px;min-width:0;height:30px}
+ body:not(.focused) #dock .tempo span{grid-area:2/1;width:48px;margin:0;text-align:center}
+ body:not(.focused) #dock .tempo #metronomeToggle{grid-area:1/2/3/3}
+ #quickStart{gap:8px;margin-bottom:6px}
+ #quickStart #startBeginner{min-width:120px;padding:8px 10px}
+ #quickStartDetails{font-size:12px}
+ #quickStart.returning #startBeginner{min-width:0}
+}
+@media(min-width:761px) and (max-width:1000px){
+ body:not(.focused) #dock .player{gap:10px}
+}
+
+@media(max-width:360px){
+ body:not(.focused) #dock #loopButton{width:52px;min-width:52px}
+}
 
 @media screen{html[data-theme=dark]{color-scheme:dark}
 
@@ -2704,8 +2733,28 @@ html[data-theme=dark] body.performing:not(.focused) #quickDisplay{background:var
 
 html[data-theme=dark] #gotIt{background:var(--ink);color:var(--paper)}
 
-html[data-theme=dark] #firstHint{background:var(--paper);border:1px solid var(--ink)}
-html[data-theme=dark] #firstHint button{color:var(--ink)}
+
+
+html[data-theme=dark] #quickStart #startBeginner{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+
+
+html[data-theme=dark] #quickStart.returning #startBeginner{background:transparent;color:var(--ink);border-color:transparent}
+
+
+html[data-theme=dark] #dock .tempo #metronomeToggle{border:1px solid transparent;background:transparent;color:inherit}
+html[data-theme=dark] #dock .tempo #metronomeToggle[aria-pressed=true]{background:var(--gold);border-color:var(--ink)}
+
+html[data-theme=dark] #metronomeToggle:focus-visible,html[data-theme=dark] #startBeginner:focus-visible{outline:2px solid var(--gold)}
+
+
+
+
+
+
+
+
+
+
 html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 #clockReadout,#themeToggle{font-size:13px;width:auto;padding:0 8px}
 #themeToggle{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px}
@@ -2722,7 +2771,8 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 </div>
 <main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
-<div id="sharedExerciseStatus" hidden><span>Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
+<div id="sharedExerciseStatus" hidden><span id="temporaryExerciseLabel">Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
+<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Quick Start</button><span id="quickStartDetails">C Major · 60 BPM · Metronome</span></div>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">Share exercise</h2><button data-close aria-label="Close share dialog">×</button></div>
  <p id="shareSummary"></p><p id="shareTempo"></p><label for="shareURL" class="shareLabel">Exercise link</label><input id="shareURL" type="text" readonly spellcheck="false" autocomplete="off">
  <div class="tools"><button id="copyExercise">Copy link</button><button id="nativeShareExercise" hidden>Share…</button></div><p id="shareStatus" role="status"></p>
@@ -2786,7 +2836,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <div id="systems"></div><dialog id="clefDialog" aria-labelledby="clefTitle"><div class="row"><h2 id="clefTitle">Choose clef</h2><button data-close aria-label="Close">×</button></div><div class="choices" id="clefShortcuts"></div></dialog><template id="musicTemplate"><div class="notation"><button type="button" class="clefName" aria-haspopup="dialog">Bass clef</button>
 <div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
 <div class="tabs"><h2 style="margin-top:15px">Tablature</h2><div class="scroll"><div class="neck tab"></div></div></div></template></section></main>
-<div id="dock"><div class="row player" role="region" aria-label="Playback"><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button></div>
+<div id="dock"><div class="row player" role="region" aria-label="Playback"><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button><button type="button" id="metronomeToggle" aria-label="Metronome" aria-pressed="false" title="Metronome on/off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l5 18H4L9 3zM8 17h8M12 15l5-10"/><circle cx="12" cy="15" r="1"/></svg></button></div>
 <div class="mid transport"><button id="prev" class="flat" aria-label="Previous chord" data-icon="prev"></button><button id="play" aria-label="Play"></button><button id="next" class="flat" aria-label="Next chord" data-icon="next"></button></div>
 <button id="loopButton" aria-keyshortcuts="l" aria-haspopup="dialog" aria-controls="loops"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 11V9q0-4 4-4h13m-4-4 4 4-4 4M21 13v2q0 4-4 4H4m4 4-4-4 4-4"/></svg><span id="loopLabel">Loop all</span></button><span class="srOnly" id="transportStatus" role="status"></span><button class="switch" id="demo" aria-pressed="true">Bass demo</button><button class="flat" id="audioSettings" aria-label="Sound settings" data-icon="sound">Sound</button></div></div>
 <footer id="credit"><span>© 2026 Sana Ben Driss</span></footer>
@@ -2837,10 +2887,10 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <details><summary>Scales and modes</summary><p>Choose Relative modes and a parent key, then press Play to loop through all seven. Select a row to start there. Parallel modes keeps one root and changes the notes.</p><p>All frets shows every note of the scale. Shape shows only the current fingering. The neck stays still in both.</p></details>
 <details><summary>Chord progressions</summary><p>Pick a progression. Tap the circle to change key, or a chord on the timeline to start there. The circle shows your current chord. Choose a full-bar exercise to loop part of a progression.</p><p>Chords → Edit chords lets you write and save your own lines.</p></details>
 <details><summary>Loops and rhythm</summary><p>Tap the loop icon to play once or repeat everything. To pick keys or modes, tap them in playback order, then Apply loop. Tap one again to remove it. Natural order sorts by scale degree.</p><p>For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range, or use the range button.</p><p>Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores the original timing.</p></details>
-<details><summary>Display and sound</summary><p>Open Display to choose an instrument and combine fretboard, TAB and sheet music. Tap a clef to change it without changing pitch. Other uses concert pitch. Do Re Mi uses fixed Do.</p><p>Open Sound for the demo switch, volume, voice, count-in and timer. Switch the demo off to play along. Tap any note or fret to hear it.</p><p>On a phone, find Display and Sound in the menu.</p><div class="legend" id="legend"></div></details>
+<details><summary>Display and sound</summary><p>Open Display to choose an instrument and combine fretboard, TAB and sheet music. Tap a clef to change it without changing pitch. Other uses concert pitch. Do Re Mi uses fixed Do.</p><p>Tap the metronome beside BPM to turn it on or off. Open Sound for its volume, the demo switch, voice, count-in and timer. Switch the demo off to play along. Tap any note or fret to hear it.</p><p>On a phone, find Display and Sound in the menu.</p><div class="legend" id="legend"></div></details>
 <details><summary>Keyboard shortcuts</summary><ul><li>Space: play or pause</li><li>L: open Loop</li><li>F: full view</li><li>Escape: leave full view or cancel loop edits</li></ul></details>
 <details><summary>Save and offline</summary><p>Your lines and preferences stay in this browser. Import adds lines from this or an earlier version and leaves existing ones untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p><p id="offlineInfo">Download one file to practise offline. Export lines separately before changing sites.</p><button id="download">Save offline HTML</button></details></dialog>
-<div id="firstHint" hidden><span>Press Play to hear the scale.</span><button type="button" id="hintGuide">How to use</button><button type="button" id="hintClose" aria-label="Dismiss hint">✕</button></div>
+
 <script>
 const portableIcons="<link rel=\"icon\" type=\"image/png\" sizes=\"64x64\" href=\"data:image/png;base64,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\">\n<link rel=\"icon\" sizes=\"any\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI2ZiZmFmNyIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzUiIHI9IjIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjEyMTAiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGcgZmlsbD0iI2NlOGMwMCI+CiAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjEyIiByPSI4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMi4wOCIgY3k9IjQ2LjUiIHI9IjgiLz4KICAgIDxjaXJjbGUgY3g9IjUxLjkyIiBjeT0iNDYuNSIgcj0iOCIvPgogIDwvZz4KPC9zdmc+\">"
 const source='<!doctype html>'+document.documentElement.outerHTML.split('<script>')[0].replace(/<link rel="icon"[^>]*>/g,'').replace('</head>',portableIcons+'</head>');
@@ -3447,7 +3497,7 @@ function rhythmScaleTick(sec){
  }
  if(idx('backing')===2)startDrone()
  if(idx('backing')===3&&!beat)[0,2,4,6].forEach(j=>tone(48+tonic+(idx('mode')===9&&j===6?9:modeSteps[idx('mode')][j]),'piano',sec*3.9))
- tone(beat?84:91,stage==='turn'&&+$('click').value===0?'manual':'click',.07,'click')
+ tone(beat?84:91,'click',.07,'click')
 }
 function scheduleRhythm(sec){
  const ns=phraseNotes(),plan=rhythmPlan(ns),from=beat*4,now=beatAt
@@ -4058,7 +4108,7 @@ function render(){
  if(notationOnly){$('neckTools').hidden=$('zoneHint').hidden=true;$('neck').replaceChildren()}
  else renderNeck(ns);
  if(rhythmic()&&ns.length)rhythmScore(ns);else scores(ns)
- syncLoop();updateFocusTitle();highlight();mobileSummary();syncPatternUI()
+ syncLoop();updateFocusTitle();highlight();mobileSummary();syncPatternUI();syncMetronome()
 }
 function highlight(){
  rhythmHighlight();const step=beat<0?-1:rhythmic()?noteIndex:walking()?bar*4+beat:quickCadence()?cursor:(scales?bar*4:0)+beat;
@@ -4139,7 +4189,7 @@ function scaleTick(sec){
  beat++;
  if(beat===0&&sound===3)chord()
  if(stage==='demo')tone(current()[beat].m,'bass',sec*.98)
- tone(beat?84:91,stage==='turn'&&+$('click').value===0?'manual':'click',.07,'click')
+ tone(beat?84:91,'click',.07,'click')
  highlight()
 }
 function tick(){
@@ -4164,7 +4214,7 @@ function tick(){
  timer=setTimeout(tick,Math.max(0,(due-ctx.currentTime-.012)*1000))
 }
 function pause(){document.body.classList.remove('fullPlayback');cancelAnimationFrame(frameId);resetClock();clearTimeout(timer);running=false;countdown=0;silence();highlight();syncPracticeWakeLock()}
-function start(){rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
+function start(){markQuickStartSeen();rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
 function restart(fn){resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
 $('play').onclick=()=>{
@@ -4208,13 +4258,19 @@ $('neck').onclick=e=>{let b=e.target.closest('[data-m]');if(b){audio();tone(+b.d
 for(let id of ['piano','bass','click'])$(id).oninput=mix
 for(let [id,d] of [['audioSettings','sound'],['help','guide']]){$(id).onclick=()=>$(d).showModal();$(d).querySelector('button').onclick=()=>$(d).close()}
 $('gotIt').onclick=()=>$('guide').close();
-// A one-time hint for first visitors. It goes away on Play, ✕ or opening the guide.
-{const key='fretlab.hintSeen';let seen=false;try{seen=!!localStorage.getItem(key)}catch{}
- const done=()=>{$('firstHint').hidden=true;try{localStorage.setItem(key,'1')}catch{}};
- $('firstHint').hidden=seen;
- for(const id of ['play','help','hintClose'])$(id).addEventListener('click',done);
- $('hintGuide').onclick=()=>{done();$('guide').showModal()};
- document.addEventListener('keydown',e=>{if(e.code==='Space')done()})}
+// The one-tap preset is prominent only before a visitor has saved a practice.
+$('quickStart').classList.toggle('returning',!!readLocal(storageKey)?.practice)
+function markQuickStartSeen(){$('quickStart').classList.add('returning')}
+function syncMetronome(){
+ const level=+$('click').value
+ if(level>0)prefs.metronomeLevel=level
+ $('metronomeToggle').setAttribute('aria-pressed',String(level>0))
+}
+$('metronomeToggle').onclick=()=>{
+ $('click').value=+$('click').value>0?0:Math.max(1,Math.min(100,+prefs.metronomeLevel||45))
+ syncMetronome();mix()
+}
+$('click').oninput=()=>{syncMetronome();mix()}
 const focusButton=$('focusToggle'),focusHome=focusButton.parentNode;
 const focused=()=>document.body.classList.contains('focused');
 function updateFocusTitle(){
@@ -5391,6 +5447,26 @@ function sharedExerciseSummary(s){
  if(s.type==='circle')return shareRing(s.quality)[s.key]+' · '+shareIds.quality[s.quality]+' · '+(figureNames[s.pattern]||s.pattern)
  return songs[s.song][0]+' · '+s.chords
 }
+// Quick Start is a temporary exercise, just like a shared snapshot.
+let quickStartActive=false
+const beginnerExercise=()=>({type:'scale',bpm:60,family:0,key:0,mode:0,pattern:0,direction:2,cycle:1,loop:[0],natural:false,backing:0,echo:false,rhythm:0,grid:2,hits:[0,4,8,12],hold:true,carry:false,groove:0,count:true,once:false})
+function launchQuickStart(){
+ if(running||sharedOriginalPrefs)return
+ savePrefs()
+ sharedOriginalPrefs=prefs;prefs=JSON.parse(JSON.stringify(prefs));quickStartActive=true
+ $('temporaryExerciseLabel').textContent='Quick Start'
+ $('sharedExerciseStatus').hidden=false
+ // Use the current route and existing snapshot restore, rather than a second player.
+ history.replaceState(null,'','#scales')
+ route()
+ applySharedExercise(beginnerExercise())
+ $('click').value=String(Math.max(35,+$('click').value||45))
+ $('demo').setAttribute('aria-pressed','true')
+ if(!+$('bass').value)$('bass').value='70'
+ render();savePrefs()
+ // Called synchronously from the user's tap, including on mobile Safari.
+ start();$('play').focus({preventScroll:true})
+}
 function initSharing(){
  const dialog=$('shareDialog'),input=$('shareURL'),status=$('shareStatus')
  let payload=null
@@ -5411,6 +5487,7 @@ function initSharing(){
   if(!dialog.open)dialog.showModal()
  }
  $('shareExercise').onclick=open
+ $('startBeginner').onclick=launchQuickStart
  function manualCopy(){input.focus();input.select();status.textContent='Select and copy the link.'}
  $('copyExercise').onclick=async()=>{
   if(!payload)return
@@ -5424,7 +5501,8 @@ function initSharing(){
  }
  $('exitSharedExercise').onclick=()=>{
   if(!sharedOriginalPrefs)return
-  pause();clearPracticeTimer();prefs=sharedOriginalPrefs;sharedOriginalPrefs=null
+  pause();if(!quickStartActive)clearPracticeTimer();quickStartActive=false;prefs=sharedOriginalPrefs;sharedOriginalPrefs=null
+  $('temporaryExerciseLabel').textContent='Shared exercise'
   $('sharedExerciseStatus').hidden=true
   $('timerKeepAwake').checked=prefs.timerKeepAwake!==false;$('timerChime').checked=prefs.timerChime!==false
   const url=new URL(location.href);for(const k of shareFields)url.searchParams.delete(k)

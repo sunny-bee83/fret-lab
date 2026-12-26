@@ -89,6 +89,35 @@
 /* How to use: short start, details on demand, one-time hint. */
 #gotIt{background:var(--ink);color:var(--paper);min-height:44px;padding:0 20px;margin:4px 0 8px}
 #guide summary{min-height:32px}
-#firstHint{position:fixed;z-index:14;left:50%;transform:translateX(-50%);bottom:calc(var(--dock) + 8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;width:max-content;max-width:94vw;padding:0 4px 0 14px;background:var(--paper);border:1px solid var(--ink);font-size:14px}
-#firstHint button{border:0!important;min-height:44px;min-width:44px;padding:0 8px;color:var(--ink)}
 #hintGuide{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+/* A single preset entry; reuse the usual transport once practice begins. */
+#quickStart{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+#quickStart #startBeginner{min-height:44px;height:auto;min-width:132px;padding:8px 15px;gap:6px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-weight:700}
+#quickStartDetails{font-size:13px;line-height:1.3}
+#quickStart.returning{justify-content:flex-end;margin-bottom:4px}
+#quickStart.returning #startBeginner{background:transparent;color:var(--ink);border-color:transparent;font-size:13px;font-weight:500;padding:4px 8px;min-width:0}
+#quickStart.returning #quickStartDetails{display:none}
+body.performing #quickStart,body.focused #quickStart,#sharedExerciseStatus:not([hidden])~#quickStart{display:none}
+#dock .tempo #metronomeToggle{display:flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;height:44px;padding:0;border:1px solid transparent;background:transparent;color:inherit;border-radius:2px}
+#dock .tempo #metronomeToggle[aria-pressed=true]{background:var(--gold);color:rgb(18,18,16);border-color:var(--ink)}
+#metronomeToggle svg{width:22px;height:22px}
+#metronomeToggle:focus-visible,#startBeginner:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){
+ body:not(.focused) #dock .player{width:94%;grid-template-columns:auto 1fr auto}
+ body:not(.focused) #dock .tempo{display:grid;grid-template-columns:48px 44px;grid-template-rows:30px 14px;align-items:center;gap:0}
+ body:not(.focused) #dock .tempo input{grid-area:1/1;width:48px;min-width:0;height:30px}
+ body:not(.focused) #dock .tempo span{grid-area:2/1;width:48px;margin:0;text-align:center}
+ body:not(.focused) #dock .tempo #metronomeToggle{grid-area:1/2/3/3}
+ #quickStart{gap:8px;margin-bottom:6px}
+ #quickStart #startBeginner{min-width:120px;padding:8px 10px}
+ #quickStartDetails{font-size:12px}
+ #quickStart.returning #startBeginner{min-width:0}
+}
+@media(min-width:761px) and (max-width:1000px){
+ body:not(.focused) #dock .player{gap:10px}
+}
+
+@media(max-width:360px){
+ body:not(.focused) #dock #loopButton{width:52px;min-width:52px}
+}

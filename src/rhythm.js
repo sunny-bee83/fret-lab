@@ -168,7 +168,7 @@ function rhythmScaleTick(sec){
  }
  if(idx('backing')===2)startDrone()
  if(idx('backing')===3&&!beat)[0,2,4,6].forEach(j=>tone(48+tonic+(idx('mode')===9&&j===6?9:modeSteps[idx('mode')][j]),'piano',sec*3.9))
- tone(beat?84:91,stage==='turn'&&+$('click').value===0?'manual':'click',.07,'click')
+ tone(beat?84:91,'click',.07,'click')
 }
 function scheduleRhythm(sec){
  const ns=phraseNotes(),plan=rhythmPlan(ns),from=beat*4,now=beatAt

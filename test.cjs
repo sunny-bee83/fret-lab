@@ -72,8 +72,8 @@ verify(assert)
 const player=script.slice(script.indexOf('function nextMode('),script.indexOf('function tick()'))
 const simulate=new Function('assert',lib+player+`
 const inputs={backing:{selectedIndex:1},echo:{checked:true},cycle:{selectedIndex:1},zone:{selectedIndex:0},drill:{selectedIndex:0},mode:{selectedIndex:0},order:{selectedIndex:0},click:{value:'0'}}
-const $=id=>inputs[id];let sound=[]
-function tone(n,id){if(id!=='click'&&id!=='manual')sound.push(id)}
+const $=id=>inputs[id];let sound=[],toneLog=[]
+function tone(n,id){toneLog.push([n,id]);if(id!=='click'&&id!=='manual')sound.push(id)}
 function highlight(){}
 function render(){tonic=rootFor(idx('mode')).pc}
 scales=true;beginScale()
@@ -105,6 +105,15 @@ lesson=1;tonic=0;inputs.mode.selectedIndex=3;inputs.cycle.selectedIndex=1;beginS
 for(const m of [...bright,bright[0]]){
  playN(8);assert.equal(inputs.mode.selectedIndex,m);assert.equal(tonic,0)
 }
+// The Quick Start uses the existing 16-beat up/down scale and click engine.
+lesson=0;parentKey=0;tonic=0;modeRange=[0];inputs.mode.selectedIndex=0
+inputs.order.selectedIndex=2;inputs.cycle.selectedIndex=1;beginScale();toneLog=[]
+playN(32)
+const expected=[0,2,4,5,7,9,11,0,0,11,9,7,5,4,2,0]
+assert.deepEqual(toneLog.filter(x=>x[1]==='bass').map(x=>x[0]%12),expected.concat(expected))
+assert.deepEqual(toneLog.filter(x=>x[1]==='click').map(x=>x[0]),Array(8).fill([91,84,84,84]).flat())
+assert.equal(idx('mode'),0);assert.equal(parentKey,0)
+console.log('Quick Start: C major up/down repeat and accented click every four beats passed.')
 console.log('Seven-mode loops, all twelve major keys, repeat and parallel modes passed')
 console.log('Chord cue, demonstration, answer, progression and accompaniment sequences passed')
 `)
@@ -542,7 +551,7 @@ const CUSTOM=10,storageKey='test',writes=[]
 const localStorage={setItem(k,v){writes.push(JSON.parse(v))}}
 const controls=new Map()
 function $(id){
- if(!controls.has(id))controls.set(id,{value:'',selectedIndex:0,checked:false,hidden:false,defaultValue:'50',parentNode:{},options:[],attrs:{},setAttribute(k,v){this.attrs[k]=String(v)},getAttribute(k){return this.attrs[k]},toggleAttribute(){},replaceChildren(...items){this.options=items},classList:{toggle(){}}})
+ if(!controls.has(id))controls.set(id,{value:'',selectedIndex:0,checked:false,hidden:false,defaultValue:'50',parentNode:{},options:[],attrs:{},setAttribute(k,v){this.attrs[k]=String(v)},getAttribute(k){return this.attrs[k]},toggleAttribute(){},focus(){},replaceChildren(...items){this.options=items},classList:{toggle(){}}})
  return controls.get(id)
 }
 function Option(text){this.text=text;this.value=text}
@@ -608,6 +617,9 @@ const duplicate=round(scale);duplicate.searchParams.append('bpm','40');assert.th
 assert.throws(()=>decodeSharedExercise('x'.repeat(7000)))
 // Full route integration (DOM controls mocked): data reaches the real exercise
 // restore function, playback stays paused and sender preferences are not imported.
+let starts=0,timerClears=0
+function start(){running=true;starts++}
+function clearPracticeTimer(){timerClears++}
 const own=prefs
 for(const s of [scale,circle,progression]){
  location=round(s);route()
@@ -633,6 +645,30 @@ assert.equal(own.practice.bpm,80)
 location=round(scale);route();location.hash='circle';route()
 assert.equal(location.searchParams.has('exercise'),false)
 console.log('Share links: all 3 modes, 16-bar chart, validation, round-trip, paused restore and preference isolation passed.')
+// Quick Start from a returning user's non-default practice, even with muted audio.
+prefs=own;sharedOriginalPrefs=null;location=new URL('https://www.triadloop.com/#circle')
+prefs.practice.tab='circle';prefs.practice.bpm=87;prefs.levels.click='0';prefs.levels.bass='0'
+route();const before=JSON.stringify(prefs)
+initSharing();$('startBeginner').onclick()
+assert.equal(starts,1);assert.equal(running,true);assert.equal(tempo(),60)
+assert.equal(scales,true);assert.equal(studying,false);assert.equal(parentKey,0)
+assert.equal(idx('mode'),0);assert.equal(idx('drill'),0);assert.equal(idx('order'),2)
+assert.deepEqual(modeRange,[0]);assert.equal(idx('cycle'),1);assert.equal(idx('rhythm'),0)
+assert.equal($('count').checked,true);assert.equal($('echo').checked,false);assert.equal(once,false)
+assert.equal($('click').value,'45');assert.equal($('bass').value,'70')
+assert.equal($('demo').getAttribute('aria-pressed'),'true')
+assert.equal(prefs.visual,'guitar');assert.equal(prefs.voice,'piano')
+assert.equal(JSON.stringify(own),before)
+assert.deepEqual(captureSharedExercise(),beginnerExercise())
+round(beginnerExercise())
+$('startBeginner').onclick();assert.equal(starts,1)
+$('exitSharedExercise').onclick()
+assert.equal(running,false);assert.equal(tempo(),87);assert.equal(scales,false)
+assert.equal($('click').value,'0');assert.equal($('bass').value,'0')
+assert.equal(timerClears,0);assert.equal(sharedOriginalPrefs,null)
+assert.equal($('sharedExerciseStatus').hidden,true)
+console.log('Quick Start: one-tap preset, repeat guard, personal audio and practice restoration, active timer preserved.')
+
 `)(assert)
 assert.ok(html.includes('id="shareExercise"'))
 assert.ok(html.includes('id="shareDialog"'))
@@ -640,7 +676,7 @@ assert.ok(html.includes('/* SHARE */')===false)
 assert.ok(html.includes('initSharing()'))
 assert.ok(fs.readFileSync('src/mobile.js','utf8').includes("'rhythmPanel','shareExercise'"))
 // Share dialog interactions: native share supported/unsupported/cancelled and manual copy fallback.
-const shareUiCode=shareSource.slice(shareSource.indexOf('function initSharing(){'))
+const shareUiCode=shareSource.slice(shareSource.indexOf('let quickStartActive='))
 const uiTest=new Function('assert',shareUiCode+`
 const nodes=new Map()
 function $(id){
@@ -668,3 +704,20 @@ return (async()=>{
 })()
 `)(assert)
 uiTest.catch(error=>{console.error(error);process.exitCode=1})
+
+// The metronome uses the same volume control and retains the last audible level.
+const metronomeSrc=script.slice(script.indexOf('function syncMetronome(){'),script.indexOf('const focusButton='))
+new Function('assert',`
+const prefs={},nodes={click:{value:'0'},metronomeToggle:{setAttribute(k,v){this[k]=v}}}
+function $(id){return nodes[id]}
+let mixes=0;function mix(){mixes++}
+`+metronomeSrc+`
+syncMetronome();assert.equal(nodes.metronomeToggle['aria-pressed'],'false')
+nodes.metronomeToggle.onclick();assert.equal(+nodes.click.value,45);assert.equal(nodes.metronomeToggle['aria-pressed'],'true')
+nodes.click.value='73';nodes.click.oninput();assert.equal(prefs.metronomeLevel,73)
+nodes.metronomeToggle.onclick();assert.equal(+nodes.click.value,0);assert.equal(nodes.metronomeToggle['aria-pressed'],'false')
+nodes.metronomeToggle.onclick();assert.equal(+nodes.click.value,73);assert.equal(mixes,4)
+console.log('Metronome: toggle, mixer sync, accessible state and remembered volume passed.')
+`)(assert)
+assert.ok(html.includes('id="metronomeToggle"'))
+assert.ok(html.includes('id="startBeginner"'))
