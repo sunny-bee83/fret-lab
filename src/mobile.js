@@ -38,7 +38,7 @@ function openSettings(menu=false){
  restoreSettings()
  $('setupTitle').textContent=menu?'Display':'Exercise'
  const items=menu?['displayBody',...(compactScreen.matches?['audioSettings','help','credit']:[])]:
- ['practice',scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'rhythmPanel']
+ ['practice',scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'rhythmPanel','shareExercise']
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')

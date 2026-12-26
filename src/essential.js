@@ -18,13 +18,19 @@ const lineData=()=>({chords:symbols(),figure:$('figure').value,edits:JSON.parse(
 const basePath=location.pathname.replace(/index\.html$/,'')
 const storageKey='fretlab.essential:'+basePath
 const readLocal=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
-const prefs=readLocal(storageKey)||{bass:{lines:[]},guitar:{lines:[]}}
+let prefs=readLocal(storageKey)||{bass:{lines:[]},guitar:{lines:[]}},sharedOriginalPrefs=null
 const initialView=location.hash.slice(1).split('/')[0]
 const legacyView=['bass','guitar'].includes(initialView)?initialView:prefs.last==='guitar'?'guitar':'bass'
 const pref=()=>prefs.practice
 const savedLines=()=>[...new Map([...prefs.bass.lines,...prefs.guitar.lines].map(l=>[JSON.stringify(l),l])).values()]
 const lineBank=()=>prefs[$('visual').value==='guitar'?'guitar':'bass'].lines
-const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{$('notice').textContent='Storage unavailable. Export your lines before leaving.'}}
+const save=(explicitLines=false)=>{
+ // A shared exercise is temporary. Only an explicit saved-line action writes to
+ // the original preferences while the shared exercise is open.
+ if(sharedOriginalPrefs&&!explicitLines)return
+ if(sharedOriginalPrefs&&explicitLines)for(const id of ['bass','guitar'])sharedOriginalPrefs[id].lines=JSON.parse(JSON.stringify(prefs[id].lines))
+ try{localStorage.setItem(storageKey,JSON.stringify(sharedOriginalPrefs||prefs))}catch{$('notice').textContent='Storage unavailable. Export your lines before leaving.'}
+}
 function addLines(data){
  let count=0
  for(const id of ['bass','guitar']){
@@ -412,7 +418,7 @@ function initEssential(){
  useChart();const l=lineData()
  if(lineBank().length>=500)throw Error("Line storage full. Export a backup first.")
  if(!savedLines().some(x=>JSON.stringify(l)===JSON.stringify(x)))lineBank().push(l)
- save();$('chartError').textContent='Saved. Open Saved lines to play it again.'
+ save(true);$('chartError').textContent='Saved. Open Saved lines to play it again.'
  }catch(error){$('chartError').textContent=error.message}
  }
  $('saved').onclick=()=>{
@@ -434,7 +440,7 @@ function initEssential(){
  $('importLines').onclick=()=>$('backupFile').click()
  $('backupFile').onchange=async()=>{
  const f=$('backupFile').files[0];if(!f)return
- try{if(f.size>2000000)throw Error();const n=addLines(JSON.parse(await f.text()));save();$('backupStatus').textContent=n+' lines added.'}
+ try{if(f.size>2000000)throw Error();const n=addLines(JSON.parse(await f.text()));save(true);$('backupStatus').textContent=n+' lines added.'}
  catch{$('backupStatus').textContent='Unrecognized backup. No lines added.'}
  $('backupFile').value=''
  }
@@ -449,6 +455,7 @@ function initEssential(){
  prefs.practice=JSON.parse(JSON.stringify(settings))
  }
  initProgressions()
+ initSharing()
  window.onhashchange=route;route()
  document.addEventListener('change',savePrefs)
  document.addEventListener('click',savePrefs)

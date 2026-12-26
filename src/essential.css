@@ -446,3 +446,22 @@ body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
 #practiceRemaining{opacity:.72}
 @media(prefers-reduced-motion:no-preference){#practiceProgressFill{transition:transform .25s linear}}
 @media(max-width:760px){#practiceProgress .practiceProgressInner{width:91%;padding:6px 0}#practiceProgress .practiceProgressLabels{font-size:11px}}
+
+/* One share action, moved into the existing Exercise sheet on compact screens. */
+.headingActions{display:flex;align-items:center;gap:8px}
+#shareExercise{gap:7px;border:1px solid var(--line);color:var(--ink);min-height:44px}
+#shareExercise svg{flex:none}
+#setupItems #shareExercise{width:100%;justify-content:center;margin-top:4px}
+#shareDialog #shareSummary{font-size:19px;line-height:1.3;color:var(--ink);font-weight:650;margin:10px 0 3px;overflow-wrap:anywhere}
+#shareDialog #shareTempo{font-size:13px;margin:0 0 18px;color:var(--ink);opacity:.7}
+#shareDialog .shareLabel{font-size:13px;font-weight:600}
+#shareDialog #shareURL{display:block;width:100%;min-width:0;padding:10px;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);margin:6px 0 14px}
+#shareDialog .tools{display:flex;gap:8px}
+#shareDialog .tools button{flex:1;min-height:44px;border:1px solid var(--ink);font-weight:600}
+#shareDialog #copyExercise{background:var(--ink);color:var(--paper)}
+#shareDialog #shareStatus{font-size:13px;margin:10px 0 0;color:var(--ink)}
+#shareDialog #shareStatus:empty{display:none}
+#shareDialog [hidden],#sharedExerciseStatus[hidden]{display:none}
+#sharedExerciseStatus{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:13px;padding:4px 0}
+#sharedExerciseStatus button{font-size:13px;min-height:40px;height:auto;border:none;text-decoration:underline;padding:4px 0}
+body.performing #sharedExerciseStatus,body.focused #sharedExerciseStatus{display:none}

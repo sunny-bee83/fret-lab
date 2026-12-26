@@ -137,8 +137,13 @@ a{color:inherit;text-decoration:none}
   <div class="practiceProgressLabels" aria-hidden="true"><span id="practiceElapsed">0:00 practised</span><span id="practiceRemaining">5:00 left</span></div>
  </div>
 </div>
-<main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><button id="openDisplay" aria-haspopup="dialog">Display</button></div>
+<main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
+<div id="sharedExerciseStatus" hidden><span>Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
+<dialog id="shareDialog" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">Share exercise</h2><button data-close aria-label="Close share dialog">×</button></div>
+ <p id="shareSummary"></p><p id="shareTempo"></p><label for="shareURL" class="shareLabel">Exercise link</label><input id="shareURL" type="text" readonly spellcheck="false" autocomplete="off">
+ <div class="tools"><button id="copyExercise">Copy link</button><button id="nativeShareExercise" hidden>Share…</button></div><p id="shareStatus" role="status"></p>
+</dialog>
 <aside id="practiceComplete" hidden aria-labelledby="practiceEncouragement">
  <div class="completionMark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 32 32" fill="none"><path d="M8 16l5 5 11-11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
  <div class="completionCopy" role="status" aria-live="polite" aria-atomic="true"><p id="practiceDuration"></p><h2 id="practiceEncouragement"></h2></div>
@@ -615,7 +620,7 @@ function tick(){
  timer=setTimeout(tick,Math.max(0,(due-ctx.currentTime-.012)*1000))
 }
 function pause(){document.body.classList.remove('fullPlayback');cancelAnimationFrame(frameId);resetClock();clearTimeout(timer);running=false;countdown=0;silence();highlight();syncPracticeWakeLock()}
-function start(){$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
+function start(){rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
 function restart(fn){resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
 $('play').onclick=()=>{
@@ -746,23 +751,24 @@ function demoName(){
 }
 $('voice').onchange=demoName
 function route(){
+ const shared=readSharedRoute()
  restoreSettings()
  endDraft();resetPass();once=false;modeRange=[]
  setFocus(false,false)
  pause();bar=shape=0;beat=-1;stage='demo';leadBeat=0
  const [first,second]=location.hash.slice(1).split('/')
- const old=['bass','guitar'].includes(first)
- const practice=(old?second:first==='home'?'':first)||pref().tab||'scales'
+ const old=!shared&&['bass','guitar'].includes(first)
+ const practice=shared?(shared.type==='scale'?'scales':shared.type==='progression'?'harmony':'circle'):(old?second:first==='home'?'':first)||pref().tab||'scales'
  const view=old?first:prefs.visual||legacyView
  $('visual').value=view
  applyView()
  $('voice').value=prefs.voice||(view==='guitar'?'guitar':'bass')
  demoName()
  scales=practice==='scales'
- studying=!scales&&(['lessons','harmony'].includes(practice)||!!pref().progressionOn)
+ studying=shared?shared.type==='progression':!scales&&(['lessons','harmony'].includes(practice)||!!pref().progressionOn)
  try{history.replaceState(null,'',scales?'#scales':'#circle')}catch{} // sandboxed previews (about:srcdoc) block URL changes
  clearRange()
- cursor=0;restore()
+ cursor=0;restore();if(shared)applySharedExercise(shared)
  document.body.classList.toggle('training',studying)
 
  $('study').hidden=$('coach').hidden=!studying
@@ -786,5 +792,6 @@ function route(){
 /* MOTION */
 /* SIMPLE */
 /* DISPLAY */
+/* SHARE */
 initEssential()
 </script></html>
