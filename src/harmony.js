@@ -90,13 +90,7 @@ function lessonBar(chart,i,figure,area=0,key=0,minorKey=false){
  }
  reason='The first note stays close to the previous bar’s last note. '+reason
  }
- if(area){
- const target=area===1?3:9
- notes=notes.map(n=>{
- const pick=tuning.map((t,string)=>({f:n.m-t,string})).filter(x=>x.f>=0&&x.f<=15).sort((a,b)=>Math.abs(a.f-target)-Math.abs(b.f-target))[0]
- return {...n,...pick}
- })
- }else notes=compactShape(notes)
+ notes=handPositionShape(notes,area)
  return {notes,tones,pattern:Array.isArray(pattern)?"Custom line":pattern,reason,root:c.root,symbol:c.symbol}
 }
 
@@ -141,10 +135,5 @@ function walkingPhrase(chart,style,area=0){
  else if(style===1)notes=[d,at(ii,5,2+ii.tones[2]),g,at(v,5,14),c,fifth,c,fifth]
  else if(style===2)notes=[d,at(ii,3,5),g,at(v,3,11),c,fifth,third,fifth]
  else notes=[d,approach(g),g,approach(c),c,fifth,third,approach(d)]
- if(!area)return compactShape(notes)
- const target=area===1?3:9
- return notes.map(n=>{
- const pick=tuning.map((t,string)=>({string,f:n.m-t})).filter(a=>a.f>=0&&a.f<=15).sort((a,b)=>Math.abs(a.f-target)-Math.abs(b.f-target))[0]
- return {...n,...pick}
- })
+ return handPositionShape(notes,area)
 }

@@ -162,7 +162,7 @@ a{color:inherit;text-decoration:none}
 <div class="row" id="timelineHead"><small id="timelineInfo"></small></div><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
 </section>
 <div id="now" class="row"><h2 id="barName"></h2><span id="barInfo"></span></div>
-<div id="unified" class="fields"><label>Exercise<select id="playPattern"></select></label><label id="timingLabel" hidden>Timing<select id="timing"><option>1 beat each · roots</option><option selected>4 beats per chord</option><option>2 beats each · walk</option></select></label><div id="patternTools" hidden><div id="chordArrows" role="group" aria-label="Pattern direction"></div><div id="inversions" role="group" aria-label="Inversion"></div></div><small id="timingHelp" hidden></small></div><div class="fields" id="study" hidden><label hidden id="walkLabel">Walking bass<select id="walkStyle"><option>Roots</option><option>Root + fifth</option><option>Chord tones</option><option selected>From below</option><option>From above</option></select></label><label>Exercise<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
+<div id="unified" class="fields"><label>Exercise<select id="playPattern"></select></label><label id="timingLabel" hidden>Timing<select id="timing"><option>1 beat each · roots</option><option selected>4 beats per chord</option><option>2 beats each · walk</option></select></label><div id="patternTools" hidden><div id="chordArrows" role="group" aria-label="Pattern direction"></div><div id="inversions" role="group" aria-label="Inversion"></div></div><small id="timingHelp" hidden></small></div><div class="fields" id="study" hidden><label hidden id="walkLabel">Walking bass<select id="walkStyle"><option>Roots</option><option>Root + fifth</option><option>Chord tones</option><option selected>From below</option><option>From above</option></select></label><label>Exercise<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option><option hidden disabled>Low B practice</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
 <div class="fields" id="scaleFields" hidden>
 
 <label id="modeLabel">Scale / mode<select id="mode"></select></label>
@@ -188,7 +188,7 @@ a{color:inherit;text-decoration:none}
 <div id="clefBlock"><h3>Clef</h3><div class="choices" id="clefOptions" role="group" aria-label="Clef"><button data-clef="bass">Bass</button><button data-clef="treble">Treble</button></div><small id="pitchHint"></small></div>
 <div><h3>Note labels</h3><div class="choices" id="labels" role="group" aria-label="Note labels"><button id="solfege" aria-pressed="false" aria-label="Do Re Mi, fixed Do">Do Re Mi</button></div></div>
 <div id="views"><button aria-pressed="true" aria-label="1 2 3 scale degrees">1 2 3</button><button aria-pressed="true" aria-label="A B C note names">A B C</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">TAB</button><button aria-pressed="true">Sheet music</button><button aria-pressed="true" id="colours">Colour</button></div>
-<div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="false">Shape</button><button id="allView" aria-pressed="true">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option></select></label>
+<div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="false">Shape</button><button id="allView" aria-pressed="true">All frets</button></div><label id="zoneWrap"><span>Fret area</span><select aria-label="Fret area" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option><option hidden disabled>Low B practice</option></select></label>
 </div></div></div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
 <div id="systems"></div><dialog id="clefDialog" aria-labelledby="clefTitle"><div class="row"><h2 id="clefTitle">Choose clef</h2><button data-close aria-label="Close">×</button></div><div class="choices" id="clefShortcuts"></div></dialog><template id="musicTemplate"><div class="notation"><button type="button" class="clefName" aria-haspopup="dialog">Bass clef</button>
 <div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
@@ -213,7 +213,7 @@ a{color:inherit;text-decoration:none}
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">How to use</h2><button class="flat" aria-label="Close">✕</button></div>
 <ol><li><b>Pick a scale.</b> Choose a row in the list. On a phone, tap the title to change exercise.</li><li><b>Press Play.</b> Tap BPM to change the speed.</li><li><b>Follow the black ring</b> on the neck. It marks the note you hear.</li></ol>
 <button type="button" id="gotIt">Got it</button>
-<details><summary>Scales and modes</summary><p>Choose Relative modes and a parent key, then press Play to loop through all seven. Select a row to start there. Parallel modes keeps one root and changes the notes.</p><p>All frets shows every note of the scale. Shape shows only the current fingering. The neck stays still in both.</p></details>
+<details><summary>Scales and modes</summary><p>Choose Relative modes and a parent key, then press Play to loop through all seven. Select a row to start there. Parallel modes keeps one root and changes the notes.</p><p>All frets shows every note of the scale. Shape shows only the current fingering. On five-string bass, choose Low B practice to explore alternative compact fingerings. The neck stays still in both.</p></details>
 <details><summary>Chord progressions</summary><p>Pick a progression. Tap the circle to change key, or a chord on the timeline to start there. The circle shows your current chord. Choose a full-bar exercise to loop part of a progression.</p><p>Chords → Edit chords lets you write and save your own lines.</p></details>
 <details><summary>Loops and rhythm</summary><p>Tap the loop icon to play once or repeat everything. To pick keys or modes, tap them in playback order, then Apply loop. Tap one again to remove it. Natural order sorts by scale degree.</p><p>For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range, or use the range button.</p><p>Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores the original timing.</p></details>
 <details><summary>Display and sound</summary><p>Open Display to choose an instrument and combine fretboard, TAB and sheet music. Tap a clef to change it without changing pitch. Other uses concert pitch. Do Re Mi uses fixed Do.</p><p>Tap the metronome beside BPM to turn it on or off. Open Sound for its volume, the demo switch, voice, count-in and timer. Switch the demo off to play along. Tap any note or fret to hear it.</p><p>On a phone, find Display and Sound in the menu.</p><div class="legend" id="legend"></div></details>
@@ -229,7 +229,7 @@ document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterb
 const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),patterns=[
 ['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Hear the fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Roots & octaves',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
 patterns.forEach(([n])=>$('exercise').add(new Option(n)))
-const idx=id=>notationOnly&&(id==='area'||id==='zone')?0:$(id).selectedIndex,pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>notationOnly&&i>=2&&i<=4?i===4:(i===1&&fixedDo)||pressed(views[i]),tuning=[43,38,33,28];
+const idx=id=>{const i=$(id).selectedIndex;return (id==='area'||id==='zone')&&(notationOnly||tuning.length!==5&&(id==='area'?i===3:i===4))?0:i},pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>notationOnly&&i>=2&&i<=4?i===4:(i===1&&fixedDo)||pressed(views[i]),tuning=[43,38,33,28];
 // Strings are displayed high to low. Both bass profiles use bass notation.
 const stringLabel=r=>(guitar?"eBGDAE":tuning.length===5?"GDAEB":"GDAE")[r];
 /* PALETTE */
@@ -241,27 +241,44 @@ const ring=q=>[0,1,0,1,0,2,2,0,0,0][q],pitch=(i,q)=>(7*i+[0,9,11][ring(q)])%12;
 const symbol=(i,q=qual())=>rings[ring(q)][i]+['','m','maj7','m7','7','°','ø7','+','°','m'][q];
 const seventh=q=>[2,3,4,6].includes(q);
 function intervals(q){return [0,q===1||q===3||q===5||q===6||q===8||q===9?3:4,q===7?8:q===9?7:q>=5?6:7,...(seventh(q)?[q===2?11:10]:[])]}
-function music(i,q,e,s){
- const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return compactShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1].map(d=>q===7&&d===12&&pc===3&&!guitar&&tuning.length===4?5:d)))
+function music(i,q,e,s,area=0){
+ const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return handPositionShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1].map(d=>q===7&&d===12&&pc===3&&!guitar&&tuning.length===4?5:d)),area)
 }
-function compactShape(notes){
+function compactShape(notes,lowB=false){
  if(!notes.length)return notes
- let best=notes,bestCost=Infinity;
- // Score whole shapes, so repeated notes always use the same fret.
+ const five=tuning.length===5
+ let best=notes,bestCost=Infinity,bestWidth=Infinity,bestB=null,bestBCost=Infinity,bestBWidth=Infinity;
+ // Score the complete phrase: keep repeated pitches on the same string/fret.
  const pitches=[...new Set(notes.map(n=>n.m))].sort((a,b)=>a-b)
+ const choices=pitches.map(m=>tuning.map((t,string)=>({string,f:m-t})).filter(p=>p.f>=0&&p.f<=15))
+ if(choices.some(a=>!a.length))return notes
  for(let half=0;half<=30;half++){
  const centre=half/2,points=new Map()
- for(const m of pitches){
- const options=tuning.map((t,string)=>({string,f:m-t})).filter(p=>p.f>=0&&p.f<=15)
- options.sort((a,b)=>Math.abs(a.f-centre)-Math.abs(b.f-centre))
- points.set(m,options[0])
+ for(const [i,m] of pitches.entries()){
+ const pick=choices[i].reduce((a,b)=>Math.abs(a.f-centre)<=Math.abs(b.f-centre)?a:b)
+ points.set(m,pick)
  }
- const fs=[...points.values()].map(p=>p.f),low=Math.min(...fs),high=Math.max(...fs)
- const width=high-low
- const cost=width*12+high*.35+(low===0?3:0)+fs.reduce((sum,f)=>sum+Math.abs(f-centre)*.15,0)
- if(cost<bestCost){bestCost=cost;best=notes.map(n=>({...n,...points.get(n.m)}))}
+ const picked=[...points.values()],fs=picked.map(p=>p.f),low=Math.min(...fs),high=Math.max(...fs)
+ const width=high-low,bCount=five?picked.filter(p=>p.string===4).length:0
+ // One fret of additional stretch costs more than the automatic low-B bonus.
+ const cost=width*12+high*.35+(low===0?3:0)+fs.reduce((sum,f)=>sum+Math.abs(f-centre)*.15,0)-(bCount?4+Math.min(bCount,4)*.1:0)
+ if(cost<bestCost){bestCost=cost;bestWidth=width;best=notes.map(n=>({...n,...points.get(n.m)}))}
+ // In Low B practice, prefer the start note on B and use more B-string
+ // pitches when the same compact position allows it.
+ const practiceCost=cost-(points.get(notes[0].m).string===4?4:0)-Math.min(bCount,5)*1.25
+ if(bCount&&practiceCost<bestBCost){bestBCost=practiceCost;bestBWidth=width;bestB=notes.map(n=>({...n,...points.get(n.m)}))}
  }
- return best
+ // Dedicated practice may use an alternative compact hand position, but never
+ // transpose the exercise or force an excessive reach merely to touch B.
+ return five&&lowB&&bestB&&bestBWidth<=Math.max(5,bestWidth+1)?bestB:best
+}
+function handPositionShape(notes,area=0){
+ if(!area||area===3)return compactShape(notes,area===3)
+ const target=area===1?3:9
+ return notes.map(n=>{
+ const pick=tuning.map((t,string)=>({f:n.m-t,string})).filter(x=>x.f>=0&&x.f<=15).sort((a,b)=>Math.abs(a.f-target)-Math.abs(b.f-target))[0]
+ return {...n,...pick}
+ })
 }
 function sequence(pc,keyName,steps,pat){
  const base=tuning.at(-1),root=base+(pc-base%12+12)%12,letters='CDEFGAB';
@@ -312,7 +329,7 @@ function lineFor(pc,name,mode,pat,zone){
  const blue=sequence(pc,name,[0,2,3,5,6,8,10],[5])[0]
  pat.forEach((d,i)=>{if(!d)notes[i]={...blue}})
  }
- if(!zone)return compactShape(notes);
+ if(!zone||zone===4)return compactShape(notes,zone===4);
  const lo=(zone-1)*4,hi=lo+7;
  const root=tuning.at(-1)+(pc-tuning.at(-1)%12+12)%12;
  const shift=root<lo+tuning.at(-1)?12:0;
@@ -437,7 +454,7 @@ function renderNeck(ns){
  $('shapeView').parentNode.hidden=!ns.length;
  $('shapeView').disabled=!ns.length;
  $('neckTools').hidden=!show(2)||!ns.length;$('zoneWrap').hidden=!scales;
- const z=scales?idx('zone'):0,lo=(z-1)*4;
+ const z=scales&&idx('zone')<4?idx('zone'):0,lo=(z-1)*4;
  $('zoneHint').hidden=!show(2)||!z||!ns.some(n=>n.f<lo||n.f>lo+7);
  const frets=ns.map(n=>n.f);
  // The neck stays still: always nut to 12th fret, longer only if a note sits higher.
@@ -492,7 +509,16 @@ function scores(ns){
  }
 }
 /* UI */
+function syncLowBPositions(){
+ const five=tuning.length===5
+ for(const [id,i] of [["zone",4],["area",3]]){
+ const control=$(id),option=control.options[i]
+ option.hidden=option.disabled=!five
+ if(!five&&control.selectedIndex===i)control.selectedIndex=0
+ }
+}
 function render(){
+ syncLowBPositions();
  document.body.classList.toggle('mono',!show(5));
 
  for(const [i,b] of [...document.querySelectorAll('#directionGroup button')].entries())b.setAttribute('aria-pressed',i===idx('order'))

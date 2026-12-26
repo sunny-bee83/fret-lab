@@ -6,8 +6,8 @@ const quickCadence=()=>cadence()&&idx('timing')===0
 const walking=()=>cadence()&&idx('timing')===2
 const walkStarts=[0,2,4,6]
 function cadenceRoots(){
- const notes=chart.map((c,i)=>lessonBar(chart,i,'Roots',idx('area')).notes[0])
- return notes
+ const area=idx('area'),notes=chart.map((c,i)=>lessonBar(chart,i,'Roots',area).notes[0])
+ return tuning.length===5&&(area===0||area===3)?handPositionShape(notes,area):notes
 }
 const item=()=>walking()?{
  notes:walkingPhrase(chart,idx('walkStyle'),idx('area')),pattern:'Two bars',

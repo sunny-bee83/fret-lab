@@ -14,7 +14,7 @@ function fullBar(){
  return result
 }
 function circleNotes(){
- if(!circleExtra)return orientInversion(music(pos,qual(),ex(),shape),patternKeys[ex()])
+ if(!circleExtra)return orientInversion(music(pos,qual(),ex(),shape,tuning.length===5?idx('area'):0),patternKeys[ex()])
  const list=[pos,circleNext()].map(i=>parseChart(symbol(i).replace('ø7','m7b5'))[0])
  return lessonBar(list,0,circleExtra,idx('area'),pitch(pos,qual()),ring(qual())===1).notes
 }
@@ -74,7 +74,7 @@ function syncControls(){
  $('timingHelp').textContent=quickCadence()?'Roots only. Choose '+perChord+' beats per chord for all exercises.':'Two beats each · ii, V, I, I. Choose '+perChord+' beats per chord for all exercises.'
  $('playPattern').parentNode.firstChild.textContent=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default pattern':'Pattern'
  $('quality').parentNode.hidden=studying
- $('area').parentNode.hidden=!studying||notationOnly
+ $('area').parentNode.hidden=scales||(!studying&&tuning.length!==5)||notationOnly
  $('study').hidden=!studying
  $('coach').hidden=!studying
  $('chordFields').hidden=scales||studying
