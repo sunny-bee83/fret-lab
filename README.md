@@ -8,26 +8,28 @@ You can hear the same exercise in different ways. For example, follow a bass fin
 
 ## Start playing
 
+For a guided start, press **Quick Start** to play C major at 60 BPM with a metronome.
+
 1. Choose **Scales** to explore a scale or **Chords** to practise chord changes.
 2. Open **Display** to choose an instrument, then pick a **Pattern**. Try **Full scale** for scales or **Triad** and **↑** for chords.
 3. Set a comfortable tempo in beats per minute (BPM). Press **Play** and follow the highlighted notes.
 4. Open **Loop** beside Play to choose what repeats. Switch off the demo in **Sound** when you're ready to take over.
 
-**On a phone**, tap the title to switch between scales and chords or choose a pattern. Open the top-right menu for instrument, display, demo and sound. Tap the tempo to edit it. The circle of fifths or full scale table stays above the notes as you play. The highlight moves with each change. Four short bars mark the beat. A black ring marks the current fret. Read the note strip from left to right for the playing order. Pause to bring back **Learn**.
+**On a phone**, tap **Edit exercise** to switch between scales and chords, choose a mode or change a pattern. Open the top-right menu for instrument, display, demo and sound. Tap the tempo to edit it. The timer remains accessible at the top while you scroll. The circle of fifths or full scale table stays above the notes as you play. The highlight moves with each change. Four short bars mark the beat. A black ring marks the current fret. Read the note strip from left to right for the playing order. Pause to bring back **Learn**.
 
 ## Choose one scale or a sequence
 
-Pick a family and key in **Scales**. Tap the loop control, then tap one scale to repeat it or several to hear them in order. Use **Clear** to start a new list. Under **Playback** choose **Repeat**, **Play once** or a shift by fifths. Tap **Apply loop**. With one scale selected the previous and next buttons change roots by fifths.
+Pick a **Scale type** and major key or root in **Scales**. Tap the loop control, then tap one scale to repeat it or several to hear them in order. Use **Clear** to start a new list. Under **Playback** choose **Repeat**, **Play once** or a shift by fifths. Tap **Apply loop**. With one scale selected the previous and next buttons change roots by fifths.
 
 For a C blues scale, choose **Blues** and set the root to C. For D Dorian alone, choose **Relative modes** in C major, then select only D Dorian. Use **Parallel modes** to compare scales on the same root.
 
-In **Chords**, choose a triad, then use ↑, ↓ or ↕ for direction. Choose **Root**, **1st**, **2nd** or **All** for inversion. The circle accepts individual taps in order or a drag between endpoints. The pencil opens the rhythm editor.
+In **Chords**, choose a triad, then use ↑, ↓ or ↕ for direction. Choose **Root**, **1st**, **2nd** or **All** for inversion. The circle accepts individual taps in order or a drag between endpoints. Expand **Rhythm** to open the rhythm tools.
 
 ## Three exercises to try
 
 ### Hear the modes of C major
 
-In **Scales**, choose **Relative modes** and set **Parent key** to **C major**. Choose **Full scale** and **Select all → Apply loop**. Each mode uses the same seven notes, starting on a different one.
+In **Scales**, choose **Relative modes** and set **Major key** to **C major**. Choose **Full scale** and **Select all → Apply loop**. Each mode uses the same seven notes, starting on a different one.
 
 | Mode | Starting note | Seventh chord |
 | --- | --- | --- |
@@ -70,10 +72,10 @@ Notice how the same three chord tones sound when the root, third or fifth is the
 | --- | --- |
 | **Loop** | Play once, repeat everything or repeat a selection. Tap keys or modes in any order, then choose **Apply loop**. For a continuous range or full-bar progression, choose the first and last items. |
 | **Rhythm tools** | Preview a rhythm or build a pattern on an eighth-note or sixteenth-note grid. |
-| **Sound** | Choose a bass, guitar or piano demo. Adjust the backing, metronome, count-in and practice timer. |
-| **Instrument** | Bass starts in bass clef and guitar in treble. Both sound one octave below the written notes. Other uses concert pitch and starts in treble. |
-| **Display** | Combine fretboard, TAB and sheet music for bass or guitar. Other shows sheet music. Tap the clef to switch without changing pitch. Choose letters or fixed Do, degrees and colours. The browser remembers each instrument’s display. |
-| **Focus** (desktop) | During playback the circle of fifths or scale table stays beside the notes and fretboard. Pause to return, or press F to switch views while playing. |
+| **Sound** | Choose a bass, guitar or piano demo. Adjust the backing, metronome and count-in. Tap **Timer** to set a practice session; playback continues when the timer ends. |
+| **Instrument** | Bass supports four or five strings (low B) and starts in bass clef and guitar in treble. Both sound one octave below the written notes. Other uses concert pitch and starts in treble. |
+| **Display** | Combine fretboard, TAB and sheet music for bass or guitar. Other shows sheet music. **Played shape** displays the active fingering; **All frets** shows the full scale or chord. On five-string bass, use the **Low B practice** hand position for alternative fingerings. Tap the clef to switch without changing pitch. Choose letters or fixed Do, degrees and colours. The browser remembers each instrument’s display. |
+| **Focus** (desktop) | Hide exercise setup and the reference table to concentrate on notes and fretboard. Press F to switch views while playing. |
 
 ### Keyboard shortcuts
 
@@ -94,6 +96,8 @@ Cmaj7 Am7 Dm7 G7
 
 Choose **Use chords** to practise it. Use **Edit chords → Save line** to keep it, then reopen it from **Saved lines**.
 
+Use **Share exercise** to copy a link containing the current exercise setup. Shared exercises do not overwrite your saved practice preferences.
+
 TriadLoop stores preferences and saved lines in your browser. Use **Guide → Transfer saved lines** to export a backup before clearing browser data or moving to another device. To practise offline, choose **Guide → Save offline HTML**. Saved lines are transferred separately.
 
 ## Run locally
@@ -111,4 +115,4 @@ The build generates `index.html`, `sw.js` and the favicon files. Keep them toget
 
 ---
 
-Created by **Sana Ben Driss**.
+Created by **Sana Ben Driss**. Questions or feedback: [support@triadloop.com](mailto:support@triadloop.com).

@@ -100,6 +100,7 @@ function rhythmPlan(ns){
 function phraseNotes(){return studying?item().notes:scales?run():current()}
 function rhythmUI(ns){
  const active=rhythmic(),steps=hits(),size=stepSize()
+ $('rhythmSummary').textContent=rhythms[idx('rhythm')][0]
  $('carryLabel').hidden=scales||walking()||quickCadence()
  $('pulseHelp').textContent=(active?steps.length+(steps.length===1?' attack · ':' attacks · '):'')+(idx('rhythm')===5?'Swing 2:1 · editing switches to straight time.':scales?'The scale continues across bars.':walking()||quickCadence()?'Notes follow the current chord.':'Tap a dot to add or remove a note.')
  const grid=$('pulseGrid')

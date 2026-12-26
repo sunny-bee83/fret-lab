@@ -134,7 +134,7 @@ function displayMusic(){
  b.onclick=()=>pickStep(i)
  return b
  }))
- $('figure').parentNode.firstChild.textContent=edits.some(Boolean)?'Default exercise':'Exercise'
+ $('figure').parentNode.firstChild.textContent=edits.some(Boolean)?'Default pattern':'Pattern'
  why=songs[idx('song')][2]+' '+line.reason
  if(!quick&&!walk&&edits[cursor])why='This bar uses '+line.pattern+'. '+why
  if(walk){

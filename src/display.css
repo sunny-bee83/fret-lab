@@ -64,15 +64,11 @@
  body.performing:not(.focused) #systems .score{height:150px}
 }
 @media(max-width:760px) and (max-height:790px){
- body.performing:not(.focused) header{display:none}
  body.performing:not(.focused) #neck{--string-height:28px}
 }
 @media(max-width:760px) and (max-height:705px){
  body.performing:not(.focused) #quickViews{display:none}
  body.performing:not(.focused) #viewBar{height:0;margin:0;position:static}
- body.performing:not(.focused) #quickDisplay{position:fixed;top:0;right:4px;z-index:8;background:var(--paper);height:40px;width:42px;padding:0}
- body.performing:not(.focused) #quickDisplay:after{content:none}
- body.performing:not(.focused) #mobileBar{padding-right:42px}
  body.performing:not(.focused) #systems .score{zoom:.8;margin-bottom:-10px}
 }
 
@@ -106,8 +102,8 @@ body.performing #quickStart,body.focused #quickStart,#sharedExerciseStatus:not([
 @media(max-width:760px){
  body:not(.focused) #dock .player{width:94%;grid-template-columns:auto 1fr auto}
  body:not(.focused) #dock .tempo{display:grid;grid-template-columns:48px 44px;grid-template-rows:30px 14px;align-items:center;gap:0}
- body:not(.focused) #dock .tempo input{grid-area:1/1;width:48px;min-width:0;height:30px}
- body:not(.focused) #dock .tempo span{grid-area:2/1;width:48px;margin:0;text-align:center}
+ body:not(.focused) #dock .tempo input{grid-area:1/1/3/2;width:48px;min-width:0;height:44px;padding:0 0 12px}
+ body:not(.focused) #dock .tempo span{display:block;grid-area:2/1;width:48px;margin:0;text-align:center;pointer-events:none;z-index:1}
  body:not(.focused) #dock .tempo #metronomeToggle{grid-area:1/2/3/3}
  #quickStart{gap:8px;margin-bottom:6px}
  #quickStart #startBeginner{min-width:120px;padding:8px 10px}
@@ -121,3 +117,50 @@ body.performing #quickStart,body.focused #quickStart,#sharedExerciseStatus:not([
 @media(max-width:360px){
  body:not(.focused) #dock #loopButton{width:52px;min-width:52px}
 }
+
+/* V23: a single settings entry per layout, stable mobile setup and playback. */
+body:not(.focused) #quickDisplay{display:none}
+@media(min-width:761px){
+ body.performing:not(.focused,.fullPlayback) main .grid .panel{width:100%;min-width:0}
+}
+@media(max-width:760px){
+ body:not(.focused) #quickDisplay{display:none!important}
+ body:not(.focused) #viewBar.concert{display:none}
+ body:not(.focused) #mobileBar #configure,
+ body.performing:not(.focused) main #mobileBar #configure{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:44px;padding:5px 0;font-size:clamp(22px,6.5vw,30px);line-height:1.1;letter-spacing:-.035em;text-align:left
+ }
+ body:not(.focused) #mobileBar #configure.longTitle{font-size:clamp(20px,5.9vw,28px)}
+ #configure #exerciseName{min-width:0;overflow-wrap:anywhere}
+ #configure #exerciseEdit{display:flex;align-items:center;gap:7px;flex:none;font:600 13px "DM Sans",sans-serif;letter-spacing:0;min-height:44px;padding:0 5px;color:var(--ink)}
+ #configure #exerciseEdit i{width:8px;height:8px;border-width:0 1.6px 1.6px 0;margin:-4px 2px 0 0;opacity:1}
+ #clockReadout,#themeToggle,#mobileMenu{min-height:44px;min-width:44px}
+ body:not(.focused) main .grid>#referencePanel #scaleRows button,
+ body.performing:not(.focused) main .grid>#referencePanel #scaleRows button{min-height:44px}
+ body:not(.focused) #phrase #notes .tile,
+ body.performing:not(.focused) #phrase #notes .tile{min-height:44px}
+}
+#rhythmDetails{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#rhythmDetails>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 0;cursor:pointer;font-size:14px;font-weight:600;list-style:none}
+#rhythmDetails>summary::-webkit-details-marker{display:none}
+#rhythmDetails>summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 7px 4px 2px;flex:none}
+#rhythmDetails[open]>summary:after{transform:rotate(225deg);margin-top:6px}
+#rhythmSummary{margin-left:auto;font-size:13px;font-weight:400;color:var(--ink);opacity:.78}
+#rhythmDetails[open] #rhythmPanel{padding:6px 0 12px}
+#rhythmDetails>summary:focus-visible,#configure:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.focused #rhythmDetails{display:none}
+.focused #clockReadout{min-height:44px}
+
+@media(max-width:360px){#configure #exerciseEdit{font-size:12px;gap:4px;padding-inline:2px}}
+
+/* Timer stays available while scrolling; the progress strip sits below it. */
+@media(max-width:760px){
+ body:not(.focused) header{position:sticky;top:0;z-index:13;background:var(--paper)}
+ body:not(.focused) header nav{height:48px}
+ body:not(.focused) #practiceProgress{top:48px}
+ body:not(.focused) #dock #loopButton.repeatOne #loopLabel{font-size:0}
+ body:not(.focused) #dock #loopButton.repeatOne #loopLabel:after{display:block;content:'Repeat';font-size:11px}
+ #setupItems #reference[aria-expanded=true]:after{transform:rotate(90deg)}
+}
+.focused #focusTitle #clockReadout{margin-left:auto;flex:none;min-height:44px}

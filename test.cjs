@@ -674,7 +674,7 @@ assert.ok(html.includes('id="shareExercise"'))
 assert.ok(html.includes('id="shareDialog"'))
 assert.ok(html.includes('/* SHARE */')===false)
 assert.ok(html.includes('initSharing()'))
-assert.ok(fs.readFileSync('src/mobile.js','utf8').includes("'rhythmPanel','shareExercise'"))
+assert.ok(fs.readFileSync('src/mobile.js','utf8').includes("'rhythmDetails','shareExercise'"))
 // Share dialog interactions: native share supported/unsupported/cancelled and manual copy fallback.
 const shareUiCode=shareSource.slice(shareSource.indexOf('let quickStartActive='))
 const uiTest=new Function('assert',shareUiCode+`
@@ -801,3 +801,56 @@ tuning.pop();syncLowBPositions()
 assert.equal(controls.zone.selectedIndex,0);assert.equal(controls.area.selectedIndex,0)
 assert.equal(controls.zone.options[4].hidden,true);assert.equal(controls.area.options[3].disabled,true)
 `)(assert)
+
+// V23: UI labels and progressive disclosure keep the underlying controls.
+assert.match(html,/id="familyLabel">Scale type/)
+assert.match(html,/id="shapeView" aria-pressed="false">Played shape/)
+assert.match(html,/aria-labelledby="exerciseEdit exerciseName"/)
+assert.match(html,/id="editModes" hidden/)
+assert.match(html,/<details id="rhythmDetails"><summary>/)
+assert.match(html,/id="rhythmSummary">As written/)
+assert.ok(!fs.readFileSync('src/mobile.css','utf8').includes('header{display:none}'))
+assert.ok(!fs.readFileSync('src/display.css','utf8').includes('header{display:none}'))
+console.log('V23: explicit edit controls, single loop entry, collapsed rhythm and playback timer visibility checked.')
+
+// Repeat and loop-all after Play once must never select an invalid scale cycle.
+const chooseLoopCode=fs.readFileSync('src/loops.js','utf8').split('function chooseLoop(')[1].split('function showLoopOptions(')[0]
+new Function('assert','function chooseLoop('+chooseLoopCode+`
+let scales=true,studying=false,once=true,modeRange=[],modeClicks=[],naturalOrder=false,previous=0,running=false,beat=-1,bar=0,leadBeat=0,shape=0,carryOffset=0,stage='demo',solo=false
+const controls={cycle:{selectedIndex:0},shift:{selectedIndex:3},mode:{selectedIndex:2},loops:{close(){}}}
+function $(id){return controls[id]}function idx(id){return $(id).selectedIndex}
+function endDraft(){}function pause(){}function resetPass(){}function clearSelection(){modeRange=[]}function render(){}function savePrefs(){}function start(){}function singleScale(){return solo}
+chooseLoop('all');assert.equal(controls.cycle.selectedIndex,1);assert.equal(once,false)
+chooseLoop('part',[2]);assert.deepEqual(modeRange,[2]);assert.equal(controls.cycle.selectedIndex,1)
+chooseLoop('once',[2]);assert.equal(once,true);assert.equal(controls.cycle.selectedIndex,1)
+solo=true;chooseLoop('all');assert.equal(controls.cycle.selectedIndex,0)
+`)(assert)
+
+// V23.1: mode chooser, timer placement, loop labels and shift state.
+const mobileSource=fs.readFileSync('src/mobile.js','utf8')
+assert.match(mobileSource,/reference.textContent=scales\?'Choose mode'/)
+assert.match(mobileSource,/reference.hidden=scales&&lesson===2/)
+const toggleRef=mobileSource.slice(mobileSource.indexOf('function revealReference('),mobileSource.indexOf('function restoreSettings('))
+new Function('assert',`
+const element={expanded:'false',getAttribute(){return this.expanded},setAttribute(k,v){this.expanded=v}}
+const reference=element;let expanded=false
+const $=()=>({classList:{toggle(k,v){expanded=v}}})
+`+toggleRef+`
+reference.onclick();assert.equal(expanded,true);assert.equal(reference.expanded,'true')
+reference.onclick();assert.equal(expanded,false);assert.equal(reference.expanded,'false')
+`)(assert)
+const loopSrc231=fs.readFileSync('src/loops.js','utf8')
+const shiftCode=loopSrc231.slice(loopSrc231.indexOf('function loopShiftIndex('),loopSrc231.indexOf('function syncLoop('))
+new Function('assert',shiftCode+`
+for(const single of [true,false])for(let shift=0;shift<3;shift++){
+ assert.equal(loopShiftIndex(true,single,false,shift+(single?0:1)),shift)
+ assert.equal(loopShiftIndex(true,single,true,shift+(single?0:1)),3)
+}
+assert.equal(loopShiftIndex(false,false,true,1),0)
+`)(assert)
+assert.match(loopSrc231,/loopOne'\).setAttribute\('aria-pressed',!once&&/)
+assert.match(html,/\$\('focusTitle'\).append\(\$\('clockReadout'\)\)/)
+assert.match(html,/id="rootTitle">Major key/)
+assert.match(html,/#practiceProgress\{top:48px\}/)
+assert.match(html,/grid-area:1\/1\/3\/2;width:48px;min-width:0;height:44px/)
+console.log('V23.1: mode chooser toggle, timer layout, 44px tempo target, and loop shift/once state checked.')

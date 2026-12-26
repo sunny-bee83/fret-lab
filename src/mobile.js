@@ -7,7 +7,7 @@ function mobileSummary(){
  const title=scales?$('modeName').textContent:studying?cueInfo().title:symbol(pos)+' · '+label('playPattern')
  $('configure').firstElementChild.textContent=title
  $('configure').classList.toggle('longTitle',title.length>17)
- reference.textContent=scales?loopLabel():'Circle of fifths'
+ reference.textContent=scales?'Choose mode':'Circle of fifths'
  reference.hidden=scales&&lesson===2
  $('learnContext').hidden=!compactScreen.matches||!scales
  $('learnContext').textContent=scales?$('modeChord').textContent:''
@@ -28,7 +28,7 @@ function revealReference(on){
  reference.setAttribute('aria-expanded',String(on))
  $('referencePanel').classList.toggle('expanded',on)
 }
-reference.onclick=()=>scales?showLoopOptions():revealReference(reference.getAttribute('aria-expanded')!=='true')
+reference.onclick=()=>revealReference(reference.getAttribute('aria-expanded')!=='true')
 function restoreSettings(){
  for(const [el,slot] of homes)slot.replaceWith(el)
  homes.clear()
@@ -36,9 +36,9 @@ function restoreSettings(){
 }
 function openSettings(menu=false){
  restoreSettings()
- $('setupTitle').textContent=menu?'Display':'Exercise'
+ $('setupTitle').textContent=menu?(compactScreen.matches?'Settings':'Display'):'Exercise'
  const items=menu?['displayBody',...(compactScreen.matches?['audioSettings','help','credit']:[])]:
- ['practice',scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'rhythmPanel','shareExercise']
+ ['practice',scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'rhythmDetails','shareExercise']
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')

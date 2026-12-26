@@ -7,7 +7,7 @@
 @media(max-width:760px){
  :root{--dock:68px}
  .phoneTip{display:block}
- main>#scaleNav,.heading #visualLabel,.panel>.fields,.panel>#rhythmPanel,#coach .tools,
+ main>#scaleNav,.heading #visualLabel,.panel>.fields,.panel>#rhythmDetails,#coach .tools,
  #referencePanel:not(.expanded),#referencePanel #progressionLabel,body:not(.focused) #dock #audioSettings{display:none!important}
  body:not(.focused) #mobileBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
  #mobileBar button{font-size:14px;min-height:44px;height:auto;padding:6px 10px;line-height:1.35}
@@ -117,7 +117,7 @@
  #mobileBar #configure{background:transparent;padding:0;justify-content:flex-start;gap:16px;font-size:clamp(30px,9.5vw,46px);letter-spacing:-.05em;line-height:1.05;font-weight:700;min-height:46px}
  #mobileBar #configure.longTitle{font-size:clamp(22px,6.5vw,32px)}
  #configure i{width:12px;height:12px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-5px 4px 0 0;flex:none}
- .performing #configure i,.performing #mobileMenu svg{opacity:.35}
+ .performing #configure i,.performing #mobileMenu svg{opacity:1}
  #phrase #meter{display:flex;flex-direction:column-reverse;align-items:start;justify-content:space-between;border:0;padding:0;min-height:0;height:clamp(44px,8dvh,70px);margin:3px 0 clamp(8px,2.5dvh,24px)}
  #meter #cueNext{text-align:left;color:#65645d;font-size:clamp(17px,5vw,22px);font-weight:500;text-decoration:none}
  #beats{gap:8px}
@@ -270,7 +270,7 @@
  body.performing:not(.focused) #dock,body.performing:not(.focused) #dock .player{background:var(--ink);color:var(--paper)}
  body.performing:not(.focused) #dock :is(button,input,span){color:white;background:transparent}
  body.performing:not(.focused) #dock #play{background:var(--gold);color:var(--ink)}
- body.performing:not(.focused) main :is(#scaleNav,.heading,#rhythmPanel,#unified,#scaleFields):not(:hover):not(:focus-within){opacity:.6}
+ body.performing:not(.focused) main :is(#scaleNav,#rhythmDetails,#unified,#scaleFields):not(:hover):not(:focus-within){opacity:.6}
 }
 #learnNotes p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px}
 #learnNotes em{margin-right:6px}
@@ -323,7 +323,7 @@
  #neck .cell{height:clamp(36px,5.7vh,52px)}
  #neck .cell i{min-width:30px;line-height:30px}
  body.performing:not(.focused,.fullPlayback) main{max-width:980px}
- body.performing:not(.focused,.fullPlayback) main :is(.heading,#scaleNav,#rhythmPanel,#scaleFields,#unified,#study,#chordFields,#insight,#neckTools,.board>.row,#coach .tools,#qualities,#zoneHint){display:none!important}
+ body.performing:not(.focused,.fullPlayback) main :is(#scaleNav,#rhythmDetails,#scaleFields,#unified,#study,#chordFields,#insight,#neckTools,.board>.row,#coach .tools,#qualities,#zoneHint){display:none!important}
  body.performing:not(.focused,.fullPlayback) main .grid{display:block;margin:0}
  body.performing:not(.focused,.fullPlayback) main .grid .panel{border:0;padding:0;gap:0;width:100%;display:flex;flex-direction:column}
  body.performing:not(.focused,.fullPlayback) #coach{width:100%;border:0;padding:0}
@@ -352,29 +352,19 @@ main .grid>#referencePanel #scaleRows button[aria-pressed=true]{
 }
 main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
 @media(min-width:761px){
- body.performing:not(.focused,.fullPlayback) main{
-  max-width:1240px;display:grid;grid-template-columns:minmax(320px,43fr) minmax(0,57fr);
-  grid-template-rows:auto auto 1fr;align-items:start;column-gap:clamp(18px,3vw,48px);padding-top:2vh
- }
- body.performing:not(.focused,.fullPlayback) main .grid{display:contents}
- body.performing:not(.focused,.fullPlayback) main #notice{grid-column:1/-1;grid-row:1}
- body.performing:not(.focused,.fullPlayback) main #referencePanel{
-  grid-column:1;grid-row:2/4;display:block;padding:0;border:none;min-width:0;width:100%
- }
- body.performing:not(.focused,.fullPlayback) main .grid .panel{grid-column:2;grid-row:2;min-width:0}
- body.performing:not(.focused,.fullPlayback) main .board{grid-column:2;grid-row:3;min-width:0;margin:16px 0}
+ body.performing:not(.focused,.fullPlayback) main{display:block;max-width:1120px}
+ body.performing:not(.focused,.fullPlayback) main .grid{display:grid}
+ body.performing:not(.focused,.fullPlayback) main .board{margin:20px 0 36px}
  body.performing:not(.focused,.fullPlayback) #referencePanel :is(#progressionLabel,#keyHint,#arcTools,#modeHead,#formula){display:none!important}
  body.performing:not(.focused,.fullPlayback) #referencePanel #circle:not([hidden]){
-  display:block;width:min(100%,max(310px,65vh));height:auto;margin:0 auto
+  display:block;width:min(100%,390px);height:auto;margin:0 auto
  }
  body.performing:not(.focused,.fullPlayback) #referencePanel #scaleHeading{
   display:block;font-size:18px;text-align:left;letter-spacing:-.03em
  }
- body.performing:not(.focused,.fullPlayback) #scaleRows button{min-height:46px;padding-block:clamp(3px,.7vh,9px)}
  body.performing:not(.focused,.fullPlayback) #scaleRows .series span{font-size:clamp(13px,1.2vw,17px)}
  body.performing:not(.focused,.fullPlayback) #notes .tile b{font-size:clamp(15px,1.9vw,26px)}
  body.performing:not(.focused,.fullPlayback) #nowScale{flex-wrap:wrap}
- body.performing:not(.focused,.fullPlayback) #modeName{font-size:clamp(27px,3vw,44px)}
 }
 @media(max-width:760px){
  body:not(.focused) main .grid{display:flex;flex-direction:column}
@@ -419,14 +409,9 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
  body:not(.focused) main .grid>#referencePanel #circle:not([hidden]){width:min(100%,clamp(248px,39dvh,290px))}
 }
 @media(max-width:760px) and (max-height:660px){
- body.performing:not(.focused) header{display:none}
- body.performing:not(.focused) main #mobileBar #configure{min-height:36px;font-size:22px}
  body.performing:not(.focused) #phrase #meter{height:24px;margin:0}
- body.performing:not(.focused) #phrase #notes .tile{min-height:36px;height:36px}
  body.performing:not(.focused) main .grid>#referencePanel #circle:not([hidden]){width:min(100%,clamp(226px,41dvh,260px))}
- body.performing:not(.focused) main .grid>#referencePanel #scaleRows button{min-height:31px}
  body.performing:not(.focused) #fret{padding-top:5px}
- body.performing:not(.focused) #neck .cell{height:26px}
  body.performing:not(.focused) #neck .num{font-size:11px}
  body.performing:not(.focused) #dock .player{padding-block:8px}
 }
