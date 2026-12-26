@@ -417,3 +417,22 @@ body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
  #scaleRows:has(.numbered) .series span,#scaleRows.editingModes .series span{font-size:11px}
 }
 .brand img{display:block;width:clamp(126px,18vw,184px);height:auto} @media(max-width:760px){.brand img{width:clamp(118px,39vw,155px)}}
+
+/* Practice timer: the gold progress underline and compact completion note. */
+#clockReadout.running{position:relative;font-variant-numeric:tabular-nums;min-width:48px}
+#clockReadout.running::after{content:"";position:absolute;bottom:2px;left:6px;width:var(--timer-progress,0%);max-width:calc(100% - 12px);height:3px;background:var(--gold)}
+#clockReadout.awake::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--gold);vertical-align:middle}
+#timerBox .timerOptions{display:grid;gap:12px;margin:0 0 20px}
+#timerBox .timerOptions label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px}
+#timerBox .timerOptions input{display:inline-block;width:18px;height:18px;margin:0;accent-color:var(--gold);flex:none}
+#timerBox #wakeStatus{font-size:12px;margin:0;color:var(--ink);opacity:.72}
+#practiceComplete[hidden]{display:none}
+#practiceComplete{position:fixed;z-index:1000;top:calc(env(safe-area-inset-top,0px) + 66px);left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:13px;padding:20px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:0 8px 28px #12121020}
+#practiceComplete .completionMark{width:54px;height:54px;background:var(--gold);color:#161510;border-radius:50%;display:grid;place-items:center}
+#practiceComplete .completionCopy{min-width:0}
+#practiceComplete p{margin:0 0 5px;font-size:13px;color:var(--ink);opacity:.7}
+#practiceComplete h2{font-size:clamp(20px,5vw,28px);line-height:1.15;margin:0;overflow-wrap:break-word;color:var(--ink)}
+#practiceComplete .completionActions{grid-column:1/-1;display:flex;gap:8px}
+#practiceComplete .completionActions button{flex:1;min-height:44px;font-weight:650;border:1px solid var(--ink)}
+#practiceComplete #practiceAgain{background:var(--ink);color:var(--paper)}
+@media(prefers-reduced-motion:no-preference){#practiceComplete:not([hidden]) .completionMark{animation:practicePulse .48s ease-out}@keyframes practicePulse{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}}

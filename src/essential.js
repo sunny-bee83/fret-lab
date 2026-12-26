@@ -234,12 +234,130 @@ function useChart(){
  }
  fillEditor();render();savePrefs()
 }
+// Practice timer: wall-clock deadline, foreground wake lock, and completion feedback.
+const practiceMessages=['Time well spent.','Every note counts.','A moment for music.','Showing up is what matters.','One loop closer.','Enjoy the progress.','Small steps. Stronger musicianship.']
+let practiceMinutes=5,practiceMessageIndex=0,practiceWasPlaying=false
+let practiceWakeLock=null,practiceWakeRequest=false,practicePageHidden=false,wakeFailed=false
+let practiceBell=null
+function wakeWanted(){
+ return $('timerKeepAwake').checked && (running||endTime>0) && !practicePageHidden && document.visibilityState==='visible'
+}
+function renderWakeStatus(){
+ const active=!!practiceWakeLock&&!practiceWakeLock.released
+ const status=$('wakeStatus')
+ const message=active?'Screen is staying awake.':!('wakeLock' in navigator)?'Screen wake lock is unavailable in this browser.':wakeFailed?'Screen wake lock is unavailable right now.':''
+ status.textContent=message
+ status.hidden=!message
+ $('clockReadout').classList.toggle('awake',active)
+ $('clockReadout').title=active?'Screen is staying awake. Tap to set timer.':'Set timer'
+}
+async function syncPracticeWakeLock(){
+ if(!wakeWanted()){
+  const lock=practiceWakeLock;practiceWakeLock=null
+  if(lock&&!lock.released)try{await lock.release()}catch{}
+  renderWakeStatus();return
+ }
+ if(!('wakeLock' in navigator)||practiceWakeRequest||practiceWakeLock&&!practiceWakeLock.released){renderWakeStatus();return}
+ practiceWakeRequest=true;wakeFailed=false
+ try{
+  const lock=await navigator.wakeLock.request('screen')
+  if(!wakeWanted()){await lock.release();return}
+  practiceWakeLock=lock
+  lock.addEventListener('release',()=>{if(practiceWakeLock===lock){practiceWakeLock=null;wakeFailed=wakeWanted()}renderWakeStatus()})
+ }catch{wakeFailed=true}
+ finally{practiceWakeRequest=false;renderWakeStatus()}
+}
+function closePracticeBell(){
+ const bell=practiceBell;practiceBell=null
+ if(bell&&bell.state!=='closed')bell.close().catch(()=>{})
+}
+function preparePracticeBell(){
+ closePracticeBell()
+ if(!$('timerChime').checked)return
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext
+  if(!Audio)return
+  practiceBell=new Audio()
+  practiceBell.resume().catch(()=>{})
+ }catch{}
+}
+function playPracticeBell(){
+ const bell=practiceBell;practiceBell=null
+ if(!bell)return
+ if(!$('timerChime').checked||document.visibilityState!=='visible'||bell.state!=='running'){bell.close().catch(()=>{});return}
+ // A single, short bell sound; independent from the instrument and metronome mix.
+ try{
+  const t=bell.currentTime+.02
+  for(const [hz,amp] of [[660,.075],[1320,.017],[1661,.008]]){
+   const o=bell.createOscillator(),g=bell.createGain()
+   o.frequency.value=hz;o.connect(g);g.connect(bell.destination)
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.025)
+   g.gain.exponentialRampToValueAtTime(.0001,t+.75);o.start(t);o.stop(t+.8)
+  }
+  setTimeout(()=>bell.close().catch(()=>{}),1000)
+ }catch{bell.close().catch(()=>{})}
+}
+function updatePracticeClock(s){
+ const label=endTime?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Timer'
+ $('timer').textContent=label
+ $('timer').classList.toggle('running',!!s)
+ $('clockReadout').textContent=label
+ $('clockReadout').classList.toggle('running',!!endTime)
+ $('clockReadout').style.setProperty('--timer-progress',(endTime?Math.max(0,Math.min(100,100*(1-s/(practiceMinutes*60)))):0)+'%')
+ $('clockReadout').setAttribute('aria-label',endTime?'Practice timer '+label:'Set timer')
+}
+function hidePracticeComplete(){$('practiceComplete').hidden=true}
+function startPracticeTimer(minutes){
+ hidePracticeComplete()
+ practiceMinutes=Math.round(Math.min(120,Math.max(1,+minutes||5)))
+ $('minutes').value=practiceMinutes
+ endTime=Date.now()+practiceMinutes*60000
+ preparePracticeBell()
+ $('notice').textContent=''
+ countdownTimer();syncPracticeWakeLock()
+}
+function clearPracticeTimer(){
+ endTime=0;closePracticeBell();updatePracticeClock(0);syncPracticeWakeLock();hidePracticeComplete()
+}
+function finishPracticeTimer(){
+ if(!endTime)return
+ practiceWasPlaying=running
+ endTime=0;pause();setFocus(false);updatePracticeClock(0);syncPracticeWakeLock()
+ if($('timerBox').open)$('timerBox').close()
+ $('practiceDuration').textContent=practiceMinutes+' '+(practiceMinutes===1?'minute':'minutes')+' of practice'
+ $('practiceComplete').hidden=false
+ $('practiceEncouragement').textContent=practiceMessages[practiceMessageIndex++%practiceMessages.length]
+ playPracticeBell()
+}
 function countdownTimer(){
  const s=Math.max(0,Math.ceil((endTime-Date.now())/1000))
- $('timer').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Timer'
- $('timer').classList.toggle('running',!!s)
- $('clockReadout').textContent=$('timer').textContent
- if(!s&&endTime){endTime=0;pause();setFocus(false);$('notice').textContent='Time’s up. Playback paused.'}
+ if(endTime&&!s){
+  // Playback stops at the next beat. If the tab is suspended, stop on return;
+  // the grace limit prevents a stalled player leaving the timer at zero forever.
+  if(!running||document.visibilityState!=='visible'||Date.now()-endTime>=2500)finishPracticeTimer()
+  else updatePracticeClock(0)
+  return
+ }
+ updatePracticeClock(s)
+}
+function initPracticeTimer(){
+ $('timerKeepAwake').checked=prefs.timerKeepAwake!==false
+ $('timerChime').checked=prefs.timerChime!==false
+ $('clockReadout').onclick=()=>$('timer').click()
+ $('timer').onclick=()=>{$('sound').close();$('startTimer').textContent=endTime?'Restart':'Start';renderWakeStatus();$('timerBox').showModal()}
+ $('startTimer').onclick=()=>{$('timerBox').close();startPracticeTimer($('minutes').value)}
+ $('stopTimer').onclick=()=>{clearPracticeTimer();$('timerBox').close()}
+ $('timerKeepAwake').onchange=()=>{prefs.timerKeepAwake=$('timerKeepAwake').checked;save();syncPracticeWakeLock()}
+ $('timerChime').onchange=()=>{prefs.timerChime=$('timerChime').checked;save();if(endTime){if(prefs.timerChime)preparePracticeBell();else closePracticeBell()}}
+ $('practiceDone').onclick=()=>{hidePracticeComplete();$('clockReadout').focus()}
+ $('practiceAgain').onclick=()=>{const resume=practiceWasPlaying;startPracticeTimer(practiceMinutes);if(resume&&!running)start();$('clockReadout').focus()}
+ setInterval(()=>{if(endTime)countdownTimer()},250)
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&endTime&&Date.now()>=endTime)finishPracticeTimer()
+  syncPracticeWakeLock()
+ })
+ window.addEventListener('pagehide',()=>{practicePageHidden=true;syncPracticeWakeLock()})
+ window.addEventListener('pageshow',()=>{practicePageHidden=false;if(endTime&&Date.now()>=endTime)finishPracticeTimer();syncPracticeWakeLock()})
 }
 function initEssential(){
  const old=readLocal('fretlab.v1:'+basePath)
@@ -296,11 +414,7 @@ function initEssential(){
  $('backupFile').value=''
  }
  $('hearWhy').onclick=()=>{pause();audio();const now=ctx.currentTime;resolved.forEach((m,i)=>tone(m,'manual',.52,'bass',now+i*.55))}
- $('clockReadout').onclick=()=>$('timer').click()
- $('timer').onclick=()=>{$('sound').close();$('startTimer').textContent=endTime?'Restart':'Start';$('timerBox').showModal()}
- $('startTimer').onclick=()=>{endTime=Date.now()+Math.round(Math.min(120,Math.max(1,+$('minutes').value||5)))*60000;$('timerBox').close();$('notice').textContent='';countdownTimer()}
- $('stopTimer').onclick=()=>{endTime=0;countdownTimer();$('timerBox').close();$('notice').textContent=''}
- setInterval(()=>{if(endTime)countdownTimer()},500)
+ initPracticeTimer()
  $('drums').oninput=mix
  if('serviceWorker' in navigator&&(location.hostname.endsWith('.github.io')||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineInfo').textContent='Offline copy ready in this browser.'}).catch(()=>{})

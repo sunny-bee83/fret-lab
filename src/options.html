@@ -1,6 +1,11 @@
 <dialog id="timerBox"><div class="row"><h2>Timer</h2><button data-close aria-label="Close timer">×</button></div>
 <p>Playback stops when the timer ends.</p>
 <label>Minutes<input type="number" id="minutes" min="1" max="120" value="5"></label>
+<div class="timerOptions">
+<label><input type="checkbox" id="timerKeepAwake" checked> Keep screen awake during practice</label>
+<label><input type="checkbox" id="timerChime" checked> Gentle completion chime</label>
+<p id="wakeStatus" role="status" hidden></p>
+</div>
 <div class="tools"><button id="startTimer">Start</button><button id="stopTimer">Clear</button></div></dialog>
 <dialog id="lines"><div class="row"><h2>Saved lines</h2><button data-close aria-label="Close lines">×</button></div><div id="lineList"></div></dialog>
 <dialog id="editor"><div class="row"><h2>Edit progression</h2><button data-close aria-label="Close editor">×</button></div>
