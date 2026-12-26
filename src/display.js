@@ -1,7 +1,7 @@
 // A display profile belongs to the instrument, independent of exercise and voice.
 let staffClef='bass',fixedDo=false
 const instrument=()=>$('visual').value
-const defaultClef=()=>instrument()==='bass'?'bass':'treble'
+const defaultClef=()=>['bass','bass5'].includes(instrument())?'bass':'treble'
 function saveDisplay(){
  prefs.displays??={}
  prefs.displays[instrument()]={views:views.map(pressed),clef:staffClef,fixedDo}
@@ -65,8 +65,8 @@ function syncDisplay(){
  const single=views.slice(2,5).filter(pressed).length===1
  for(const b of [...views.slice(2,5),...$('quickViews').children])b.setAttribute('aria-disabled',single&&pressed(b))
  $('labels').classList.toggle('fixed',fixedDo)
- $('openDisplay').textContent='Display · '+(notationOnly?'Other':guitar?'Guitar':'Bass')
- $('quickDisplay').setAttribute('aria-label','Display · '+(notationOnly?'Other':guitar?'Guitar':'Bass'))
+ $('openDisplay').textContent='Display · '+(notationOnly?'Other':guitar?'Guitar':instrument()==='bass5'?'5-string bass':'Bass')
+ $('quickDisplay').setAttribute('aria-label','Display · '+(notationOnly?'Other':guitar?'Guitar':instrument()==='bass5'?'5-string bass':'Bass'))
  $('viewBar').classList.toggle('concert',notationOnly)
  $('viewBar').classList.toggle('sheetVisible',show(4))
  document.body.classList.toggle('fixedDo',fixedDo&&show(1))

@@ -4,7 +4,7 @@ const {name,year,coffeeUrl}=JSON.parse(read('footer.json'))
 const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 if(coffeeUrl && new URL(coffeeUrl).protocol!=='https:')throw Error('Use an HTTPS support link')
 const support=coffeeUrl?`<a href="${escapeHtml(coffeeUrl)}" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true" class="arrow">↗</span></a>`:''
-const footer=`<footer id="credit"><span>© ${escapeHtml(year)} ${escapeHtml(name)}</span>${support}</footer>`
+const footer=`<footer id="credit"><span>© ${escapeHtml(year)} ${escapeHtml(name)}</span><a href="mailto:support@triadloop.com">support@triadloop.com</a>${support}</footer>`
 const icon=read('triadloop.svg').trim()
 const mark='<img alt="TriadLoop" width="720" height="165" src="data:image/png;base64,'+fs.readFileSync("src/wordmark.png").toString("base64")+'">'
 const embeddedIcons='<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,'+fs.readFileSync('src/favicon.png').toString('base64')+'">\n'+'<link rel="icon" sizes="any" type="image/svg+xml" href="data:image/svg+xml;base64,'+Buffer.from(icon).toString('base64')+'">'

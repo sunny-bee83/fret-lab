@@ -24,9 +24,9 @@ for(let i=0;i<12;i++)for(let q=0;q<7;q++){
  assert.deepEqual(notes.slice(0,intervals(q).length).map(x=>x.m-notes[0].m),intervals(q))
 }
 let cases=0
-for (const g of [false,true]){
- setGuitar(g)
- tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+for (const g of [false,true,"bass5"]){
+ setGuitar(g===true)
+ tuning.splice(0,tuning.length,...(g===true?[64,59,55,50,45,40]:g==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
  for(let i=0;i<12;i++)for(let mode=0;mode<9;mode++)for(let order=0;order<3;order++){
  const line=scaleRun(i,mode,order)
  assert.equal(line.length,order===2?16:8)
@@ -48,8 +48,8 @@ console.log(cases,'scale runs verified')
 const lib=script.slice(script.indexOf('const keys='),script.indexOf('patterns.forEach'))+script.slice(script.indexOf('const idx='),script.indexOf('function wheel')).replace("views=[...$('views').children]","views=[]")
 const verify=new Function('assert',lib+`
 let count=0
-for(const g of [false,true]){
- guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+for(const g of [false,true,"bass5"]){
+ guitar=g===true;tuning.splice(0,tuning.length,...(g===true?[64,59,55,50,45,40]:g==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
  for(let key=0;key<12;key++)for(let m=0;m<12;m++){
  if(m<7){
  const rr=relative(key,m)
@@ -152,9 +152,9 @@ const jazz=parseChart('Dm7 | G7 Cmaj7')
 assert.deepEqual(lessonBar(jazz,0,'Sevenths').notes.map(n=>n.name),['D','F','A','C'])
 assert.match(lessonBar(jazz,1,'Guide tones').reason,/F moves down a semitone to E/)
 assert.deepEqual(transposeChart(jazz,2).map(c=>c.symbol),['Em7','A7','Dmaj7'])
-for(const instrument of [false,true]){
- guitar=instrument
- tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:[43,38,33,28]))
+for(const instrument of [false,true,"bass5"]){
+ guitar=instrument===true
+ tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:instrument==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
  for(const l of songs)parseChart(l[1]).forEach((c,i,a)=>assert.equal(lessonBar(a,i,"Walk").notes.length,4))
  for(const root of new Set([...flats,...sharps]))for(const q of Object.keys(chordsDB)){
  const changes=parseChart(root+q+' E')
@@ -171,8 +171,8 @@ for(const instrument of [false,true]){
 }
 `)(assert)
 new Function('assert',lib+`
-for(const g of [false,true]){
- guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+for(const g of [false,true,"bass5"]){
+ guitar=g===true;tuning.splice(0,tuning.length,...(g===true?[64,59,55,50,45,40]:g==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
  for(let i=0;i<12;i++){
  for(const q of triads)assert.equal(pitch(i,q),pitch(i,0))
  for(const q of [7,8])for(let e=0;e<patterns.length;e++)for(const n of music(i,q,e,0))assert.equal(tuning[n.string]+n.f,n.m)
@@ -207,8 +207,8 @@ const render=()=>{},highlight=()=>{}
 let events=[]
 const tone=(m,id,duration)=>events.push({m,id,duration})
 studying=true
-for(const g of [true,false]){
- guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+for(const g of [true,false,"bass5"]){
+ guitar=g===true;tuning.splice(0,tuning.length,...(g===true?[64,59,55,50,45,40]:g==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
  for(const song of [0,1])for(const [k,key] of scaleKeys.entries()){
  settings.song=song
  chart=transposeChart(parseChart(songs[song][1]),k,'C',key)
@@ -227,7 +227,7 @@ for(const g of [true,false]){
  }
 }
 `)(assert)
-console.log('One-bar major and minor ii–V–I playback passed on both instruments in 12 keys.')
+console.log('One-bar major and minor ii–V–I playback passed on all three tunings in 12 keys.')
 new Function('assert',lib+roots+tick+`
 const settings={song:0,timing:2,area:0,walkStyle:0}
 const $=id=>({selectedIndex:settings[id]})
@@ -235,8 +235,8 @@ const render=()=>{},highlight=()=>{}
 let events=[]
 const tone=(m,id,duration)=>events.push({m,id,duration})
 studying=true
-for(const g of [true,false]){
- guitar=g;tuning.splice(0,tuning.length,...(g?[64,59,55,50,45,40]:[43,38,33,28]))
+for(const g of [true,false,"bass5"]){
+ guitar=g===true;tuning.splice(0,tuning.length,...(g===true?[64,59,55,50,45,40]:g==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
  for(const song of [0,1])for(const [k,key] of scaleKeys.entries()){
  settings.song=song
  chart=transposeChart(parseChart(songs[song][1]),k,'C',key)
@@ -271,7 +271,7 @@ for(const g of [true,false]){
  }
 }
 `)(assert)
-console.log('720 walking combinations checked across both instruments, including the loop boundary.')
+console.log('1080 walking combinations checked across all three tunings, including the loop boundary.')
 const rhythm=fs.readFileSync('src/rhythm.js','utf8')
 const extract=(a,b)=>rhythm.slice(rhythm.indexOf(a),b?rhythm.indexOf(b,rhythm.indexOf(a)):undefined)
 new Function('assert',extract('function arcRange','function circleNext')+
@@ -721,3 +721,29 @@ console.log('Metronome: toggle, mixer sync, accessible state and remembered volu
 `)(assert)
 assert.ok(html.includes('id="metronomeToggle"'))
 assert.ok(html.includes('id="startBeginner"'))
+
+// Actual instrument switch, labels, low-B pitch and bass clef.
+const applyInstrument=script.slice(script.indexOf('function applyView(){'),script.indexOf('function demoName(){'))
+const defaultClefSource=displayCode.slice(displayCode.indexOf('const instrument='),displayCode.indexOf('function saveDisplay('))
+new Function('assert',lib+applyInstrument+defaultClefSource+`
+const control={value:'bass'},$=()=>control
+for(const [view,notes,clef,labels] of [
+ ['bass',[43,38,33,28],'bass','GDAE'],
+ ['bass5',[43,38,33,28,23],'bass','GDAEB'],
+ ['guitar',[64,59,55,50,45,40],'treble','eBGDAE'],
+ ['bass',[43,38,33,28],'bass','GDAE']
+]){
+ control.value=view;applyView()
+ assert.deepEqual(tuning,notes);assert.equal(defaultClef(),clef)
+ assert.equal(tuning.map((_,i)=>stringLabel(i)).join(''),labels)
+ assert.equal(guitar,view==='guitar')
+}
+control.value='bass5';applyView()
+const low=sequence(11,'B',major,[1])[0]
+assert.equal(low.m,23);assert.equal(low.string,4);assert.equal(low.f,0)
+assert.equal(low.y,130)
+console.log('Four/five-string bass switching, open B0, labels and bass clef passed.')
+`)(assert)
+assert.match(html,/href="mailto:support@triadloop.com">support@triadloop.com<\/a>/)
+assert.match(fs.readFileSync('src/rhythm.js','utf8'),/stringLabel\(s\)/)
+assert.match(fs.readFileSync('src/template.html','utf8'),/stringLabel\(r\)/)

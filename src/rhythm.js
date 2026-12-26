@@ -260,6 +260,6 @@ function rhythmScore(ns){
  return '<div '+data(f)+'><svg role="img" aria-label="'+(n?n.name:'Rest')+' · '+len+'/16" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+(f.toNext?'<em style="top:'+(n.y+6)+'px"></em>':'')+'</div>'
  }).join('')
  if(notationOnly)frame.querySelector('.tabs').remove()
- else tab.innerHTML=tuning.map((_,s)=>'<b>'+(guitar?'eBGDAE':'GDAE')[s]+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
+ else tab.innerHTML=tuning.map((_,s)=>'<b>'+stringLabel(s)+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
  area.append(frame)
 }

@@ -1387,7 +1387,7 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
 }
 /* All six guitar strings must stay above the play bar on a phone. */
 @media(max-width:599px){
- body #neck#neck:not(.bass) .cell{height:clamp(22px,3.3dvh,32px)}
+ body #neck#neck:not(.bass) .cell,body #neck#neck.bass5 .cell{height:clamp(22px,3.3dvh,32px)}
 }
 
 /* How to use: short start, details on demand, one-time hint. */
@@ -2825,7 +2825,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <section class="board">
 <div id="viewBar"><div id="quickViews" role="group" aria-label="Show together"></div><button id="quickDisplay" aria-label="Display settings" title="Display settings" aria-haspopup="dialog" data-icon="sound"></button></div>
 <div hidden id="displayHome"><div id="displayBody">
-<label id="visualLabel">Instrument<select id="visual"><option value="bass">Bass</option><option value="guitar">Guitar</option><option value="notation">Other · concert pitch</option></select></label>
+<label id="visualLabel">Instrument<select id="visual"><option value="bass">Bass · 4 strings</option><option value="bass5">Bass · 5 strings (low B)</option><option value="guitar">Guitar</option><option value="notation">Other · concert pitch</option></select></label>
 <div id="formatBlock"><h3>Show</h3><div class="choices" id="formats" role="group" aria-label="Show together"></div></div>
 <label>Appearance<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <div id="clefBlock"><h3>Clef</h3><div class="choices" id="clefOptions" role="group" aria-label="Clef"><button data-clef="bass">Bass</button><button data-clef="treble">Treble</button></div><small id="pitchHint"></small></div>
@@ -2839,7 +2839,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <div id="dock"><div class="row player" role="region" aria-label="Playback"><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button><button type="button" id="metronomeToggle" aria-label="Metronome" aria-pressed="false" title="Metronome on/off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l5 18H4L9 3zM8 17h8M12 15l5-10"/><circle cx="12" cy="15" r="1"/></svg></button></div>
 <div class="mid transport"><button id="prev" class="flat" aria-label="Previous chord" data-icon="prev"></button><button id="play" aria-label="Play"></button><button id="next" class="flat" aria-label="Next chord" data-icon="next"></button></div>
 <button id="loopButton" aria-keyshortcuts="l" aria-haspopup="dialog" aria-controls="loops"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 11V9q0-4 4-4h13m-4-4 4 4-4 4M21 13v2q0 4-4 4H4m4 4-4-4 4-4"/></svg><span id="loopLabel">Loop all</span></button><span class="srOnly" id="transportStatus" role="status"></span><button class="switch" id="demo" aria-pressed="true">Bass demo</button><button class="flat" id="audioSettings" aria-label="Sound settings" data-icon="sound">Sound</button></div></div>
-<footer id="credit"><span>© 2026 Sana Ben Driss</span></footer>
+<footer id="credit"><span>© 2026 Sana Ben Driss</span><a href="mailto:support@triadloop.com">support@triadloop.com</a></footer>
 <dialog id="loops" aria-labelledby="loopTitle">
 <div class="row"><h2 id="loopTitle">Loop</h2><button data-close aria-label="Close loop settings">×</button></div>
 <div class="loopActions"><button id="loopOnce">Play once</button><button id="loopAll">Loop all</button><button id="loopOne">Repeat current</button></div>
@@ -2901,6 +2901,8 @@ const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),patterns=[
 ['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Hear the fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Roots & octaves',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
 patterns.forEach(([n])=>$('exercise').add(new Option(n)))
 const idx=id=>notationOnly&&(id==='area'||id==='zone')?0:$(id).selectedIndex,pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>notationOnly&&i>=2&&i<=4?i===4:(i===1&&fixedDo)||pressed(views[i]),tuning=[43,38,33,28];
+// Strings are displayed high to low. Both bass profiles use bass notation.
+const stringLabel=r=>(guitar?"eBGDAE":tuning.length===5?"GDAEB":"GDAE")[r];
 const palette=Object.freeze({C:'#D96D57',D:'#DF963E',E:'#D8B73F',F:'#69A67B',G:'#458FAF',A:'#9276BD',B:'#BE648C'});
 const paintCache=new Map();
 function luminance(rgb){
@@ -2929,7 +2931,7 @@ const symbol=(i,q=qual())=>rings[ring(q)][i]+['','m','maj7','m7','7','°','ø7',
 const seventh=q=>[2,3,4,6].includes(q);
 function intervals(q){return [0,q===1||q===3||q===5||q===6||q===8||q===9?3:4,q===7?8:q===9?7:q>=5?6:7,...(seventh(q)?[q===2?11:10]:[])]}
 function music(i,q,e,s){
- const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return compactShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1].map(d=>q===7&&d===12&&pc===3&&!guitar?5:d)))
+ const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return compactShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1].map(d=>q===7&&d===12&&pc===3&&!guitar&&tuning.length===4?5:d)))
 }
 function compactShape(notes){
  if(!notes.length)return notes
@@ -3025,7 +3027,7 @@ function buildLine(pat){
 let cachedPattern='',cachedNotes;
 function run(){
  const m=idx('mode'),root=rootFor(m),drill=idx('drill'),order=idx('order');
- const k=[guitar,root.label,m,drill,order,idx('zone')].join('/');
+ const k=[tuning.join(","),root.label,m,drill,order,idx('zone')].join('/');
  if(k!==cachedPattern){cachedNotes=buildLine(patternFor(m,drill,order));cachedPattern=k}
  return cachedNotes
 }
@@ -3265,7 +3267,7 @@ $('legend').innerHTML=Object.keys(palette).map(name=>'<b style="'+style({name})+
 
 // Position markers sit between two strings: one dot, or two at the 12th fret.
 function inlay(f,r){
- const rows=f===12?(guitar?[1,3]:[0,2]):[3,5,7,9,15].includes(f)?[guitar?2:1]:[];
+ const rows=f===12?(guitar?[1,3]:tuning.length===5?[0,3]:[0,2]):[3,5,7,9,15].includes(f)?[guitar||tuning.length===5?2:1]:[];
  return rows.includes(r)?' inlay':'';
 }
 
@@ -3283,7 +3285,7 @@ function renderNeck(ns){
  const tones=scales?buildLine(patternFor(idx('mode'),0,0)):!ns.length?music(pos,qual(),seventh(qual())?14:0,0):ns;
  let neck='';
  tuning.forEach((t,r)=>{
- const str=(guitar?'eBGDAE':'GDAE')[r];neck+='<b>'+str+'</b>';
+ const str=stringLabel(r);neck+='<b>'+str+'</b>';
  for(let f=first;f<=last;f++){
  const here=x=>x.f===f&&x.string===r;
  const n=shaped?ns.find(here):tones.find(x=>(x.m-t-f)%12===0);
@@ -3297,6 +3299,7 @@ function renderNeck(ns){
  // The open-string column sits behind the nut, so it has a fixed width.
  const openCol=first===0,widths=Array.from({length:cols-openCol},(_,i)=>2**(-(first+openCol+i)/12));
  el.classList.toggle('bass',!guitar);
+ el.classList.toggle('bass5',!guitar&&tuning.length===5);
  // Phones get tighter columns so the whole neck fits without scrolling.
  const narrow=window.innerWidth<600,label=narrow?18:30,nut=narrow?22:34,marker=narrow?18:26;
  el.style.gridTemplateColumns=label+'px '+(openCol?nut+'px ':'')+widths.map(w=>'minmax(0,'+w.toFixed(4)+'fr)').join(' ');
@@ -3320,7 +3323,7 @@ function scores(ns){
  if(notationOnly){block.querySelector('.tabs').remove();area.append(block);continue}
  let tab='';
  tuning.forEach((t,r)=>{
- tab+='<b>'+(guitar?'eBGDAE':'GDAE')[r]+'</b>';
+ tab+='<b>'+stringLabel(r)+'</b>';
  tab+=group.map((n,i)=>'<div class="cell '+(i===4?'break':'')+'" style="--th:1px" data-beats="'+(n.string===r?offset+i:'')+'">'+(n.string===r?'<i style="'+style(n)+'">'+n.f+'</i>':'')+'</div>').join('')
  })
  block.querySelector('.tab').innerHTML=tab;
@@ -3589,7 +3592,7 @@ function rhythmScore(ns){
  return '<div '+data(f)+'><svg role="img" aria-label="'+(n?n.name:'Rest')+' · '+len+'/16" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+(f.toNext?'<em style="top:'+(n.y+6)+'px"></em>':'')+'</div>'
  }).join('')
  if(notationOnly)frame.querySelector('.tabs').remove()
- else tab.innerHTML=tuning.map((_,s)=>'<b>'+(guitar?'eBGDAE':'GDAE')[s]+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
+ else tab.innerHTML=tuning.map((_,s)=>'<b>'+stringLabel(s)+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
  area.append(frame)
 }
 
@@ -4342,8 +4345,8 @@ $('notes').onclick=e=>{const b=e.target.closest('[data-note]');if(b){audio();if(
 function applyView(){
  const view=$('visual').value
  notationOnly=view==='notation'
- guitar=view!=='bass'
- tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:[43,38,33,28]))
+ guitar=view==='guitar'||notationOnly
+ tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:view==='bass5'?[43,38,33,28,23]:[43,38,33,28]))
  cachedPattern=''
 }
 function demoName(){
@@ -5147,7 +5150,7 @@ $('play').title='Play or pause'
 // A display profile belongs to the instrument, independent of exercise and voice.
 let staffClef='bass',fixedDo=false
 const instrument=()=>$('visual').value
-const defaultClef=()=>instrument()==='bass'?'bass':'treble'
+const defaultClef=()=>['bass','bass5'].includes(instrument())?'bass':'treble'
 function saveDisplay(){
  prefs.displays??={}
  prefs.displays[instrument()]={views:views.map(pressed),clef:staffClef,fixedDo}
@@ -5211,8 +5214,8 @@ function syncDisplay(){
  const single=views.slice(2,5).filter(pressed).length===1
  for(const b of [...views.slice(2,5),...$('quickViews').children])b.setAttribute('aria-disabled',single&&pressed(b))
  $('labels').classList.toggle('fixed',fixedDo)
- $('openDisplay').textContent='Display · '+(notationOnly?'Other':guitar?'Guitar':'Bass')
- $('quickDisplay').setAttribute('aria-label','Display · '+(notationOnly?'Other':guitar?'Guitar':'Bass'))
+ $('openDisplay').textContent='Display · '+(notationOnly?'Other':guitar?'Guitar':instrument()==='bass5'?'5-string bass':'Bass')
+ $('quickDisplay').setAttribute('aria-label','Display · '+(notationOnly?'Other':guitar?'Guitar':instrument()==='bass5'?'5-string bass':'Bass'))
  $('viewBar').classList.toggle('concert',notationOnly)
  $('viewBar').classList.toggle('sheetVisible',show(4))
  document.body.classList.toggle('fixedDo',fixedDo&&show(1))
