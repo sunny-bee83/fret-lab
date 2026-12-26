@@ -129,6 +129,14 @@ a{color:inherit;text-decoration:none}
 /* ESSENTIAL */
 </style>
 <header><nav><span class="brand mid"><!-- MARK --></span><div class="mid" id="navTools"><button id="mobileMenu" aria-label="Display, sound and help" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button><button id="clockReadout" aria-label="Set timer">Timer</button><button id="themeToggle"></button><button id="focusToggle" title="Focus mode (F)" aria-keyshortcuts="f" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Focus</span></button><button class="flat" id="help" data-icon="help" aria-label="How to use"><span class="hideMobile">How to use</span></button></div></nav></header>
+<div id="practiceProgress" hidden>
+ <div class="practiceProgressInner">
+  <div id="practiceProgressTrack" role="progressbar" aria-label="Practice timer progress" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0" aria-valuetext="0:00 practised, 5:00 left">
+   <div id="practiceProgressFill"></div>
+  </div>
+  <div class="practiceProgressLabels" aria-hidden="true"><span id="practiceElapsed">0:00 practised</span><span id="practiceRemaining">5:00 left</span></div>
+ </div>
+</div>
 <main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><button id="openDisplay" aria-haspopup="dialog">Display</button></div>
 <div id="notice" role="status"></div>
 <aside id="practiceComplete" hidden aria-labelledby="practiceEncouragement">

@@ -418,9 +418,8 @@ body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
 }
 .brand img{display:block;width:clamp(126px,18vw,184px);height:auto} @media(max-width:760px){.brand img{width:clamp(118px,39vw,155px)}}
 
-/* Practice timer: the gold progress underline and compact completion note. */
+/* Practice timer: full-width progress and compact completion note. */
 #clockReadout.running{position:relative;font-variant-numeric:tabular-nums;min-width:48px}
-#clockReadout.running::after{content:"";position:absolute;bottom:2px;left:6px;width:var(--timer-progress,0%);max-width:calc(100% - 12px);height:3px;background:var(--gold)}
 #clockReadout.awake::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--gold);vertical-align:middle}
 #timerBox .timerOptions{display:grid;gap:12px;margin:0 0 20px}
 #timerBox .timerOptions label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px}
@@ -436,3 +435,14 @@ body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
 #practiceComplete .completionActions button{flex:1;min-height:44px;font-weight:650;border:1px solid var(--ink)}
 #practiceComplete #practiceAgain{background:var(--ink);color:var(--paper)}
 @media(prefers-reduced-motion:no-preference){#practiceComplete:not([hidden]) .completionMark{animation:practicePulse .48s ease-out}@keyframes practicePulse{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}}
+
+/* Keep progress visible even when the practice layout hides the main header. */
+#practiceProgress[hidden]{display:none}
+#practiceProgress{position:sticky;top:0;z-index:12;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+#practiceProgress .practiceProgressInner{width:min(1120px,94%);margin:auto;padding:7px 0 8px}
+#practiceProgressTrack{height:4px;background:var(--line);overflow:hidden}
+#practiceProgressFill{height:100%;background:var(--gold);transform-origin:left;transform:scaleX(var(--practice-fraction,0))}
+#practiceProgress .practiceProgressLabels{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ink)}
+#practiceRemaining{opacity:.72}
+@media(prefers-reduced-motion:no-preference){#practiceProgressFill{transition:transform .25s linear}}
+@media(max-width:760px){#practiceProgress .practiceProgressInner{width:91%;padding:6px 0}#practiceProgress .practiceProgressLabels{font-size:11px}}
