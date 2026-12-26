@@ -34,7 +34,7 @@ const html=read('template.html').replace('/* THEME */',read('fonts.css')+'\n'+re
  .replace('/* PROGRESSION */',read('progression.js'))
  .replace('<!-- LOOPS -->',read('loops.html')).replace('/* LOOPS */',()=>read('loops.js')+'\n'+read('mode-picker.js'))
  .replace('/* DISPLAY */',()=>read('display.js')).replace('/* SHARE */',()=>read('share.js')).replace('/* SIMPLE */',()=>read('simple.js')).replace('/* MOTION */',()=>read('motion.js')+'\n'+read('mobile.js'))
- .replace('<!-- FOOTER -->',()=>footer).replace('/* ANALYTICS */',()=>read('analytics.js'))
+ .replace('<!-- FOOTER -->',()=>footer).replace('<!-- ANALYTICS OPERATOR -->',()=>escapeHtml(name)).replace('/* ANALYTICS */',()=>read('analytics.js'))
 fs.writeFileSync('index.html',html)
 const revision=require('node:crypto').createHash('sha256').update(html).digest('hex').slice(0,16)
 fs.writeFileSync('sw.js',read('sw.js').replace('BUILD_ID',revision))

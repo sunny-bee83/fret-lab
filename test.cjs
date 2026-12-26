@@ -903,3 +903,16 @@ assert.match(html,/id="analyticsSettings" type="button" hidden/)
 assert.match(html,/initEssential\(\)\s*initAnalytics\(\)/)
 assert.ok(!html.includes('<script async src="https://www.googletagmanager.com'))
 console.log('V24: opt-in, offline/preview exclusion, routing, event allowlist, sanitized payloads, duration and revocation passed (mocked Google tag).')
+
+// V24.1: concise first-person copy, neutral equally prominent choices.
+const privacyBanner=html.match(/<aside id="analyticsBanner"[\s\S]*?<\/aside>/)[0]
+assert.match(privacyBanner,/help me understand how TriadLoop is used/)
+assert.match(privacyBanner,/All features remain available without analytics/)
+assert.match(privacyBanner,/id="analyticsDecline">Decline analytics<\/button>/)
+assert.match(privacyBanner,/id="analyticsAllow">Allow analytics<\/button>/)
+assert.ok(!privacyBanner.includes('Sana'))
+assert.match(html,/I use optional Google Analytics/)
+assert.match(html,/Site operator: Sana Ben Driss/)
+assert.ok(!html.includes('helps Sana'))
+assert.match(html,/\.analyticsActions button\{[^}]*flex:1 1 0/)
+console.log('V24.1: analytics copy, equally styled options and operator details passed.')
