@@ -1292,8 +1292,8 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
 #viewBar,#quickViews,.choices{display:flex;gap:5px;align-items:center}
 #viewBar{justify-content:space-between;margin:0 auto 6px;width:100%;gap:8px}
 #quickViews{flex:1;max-width:410px}
-#quickViews button,.choices button,#displayBody #colours{flex:1;padding:0 10px;background:#efeee9;border:1px solid transparent;white-space:nowrap;color:var(--ink);justify-content:center}
-#quickViews button[aria-pressed=true],.choices button[aria-pressed=true],#displayBody #colours[aria-pressed=true]{background:var(--ink);color:white}
+#quickViews button,.choices button{flex:1;padding:0 10px;background:#efeee9;border:1px solid transparent;white-space:nowrap;color:var(--ink);justify-content:center}
+#quickViews button[aria-pressed=true],.choices button[aria-pressed=true]{background:var(--ink);color:white}
 #quickDisplay{width:44px;padding:0;justify-content:center;background:transparent;border:0}
 #quickDisplay svg{height:22px;width:22px}
 #viewBar.concert{justify-content:end}
@@ -1304,8 +1304,7 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
 #displayBody #visual{height:44px;margin:0;max-width:68%;font-size:15px;padding-right:30px}
 #displayBody h3{font-size:14px;letter-spacing:0;font-weight:600;margin:0 0 6px}
 #displayBody #pitchHint{display:block;margin-top:6px;line-height:1.3;color:#625f58;font-size:13px}
-#displayBody #views{display:flex;width:auto;margin:0}
-#displayBody #colours{flex:none;min-width:94px}
+#displayBody #views{display:none;width:auto;margin:0}
 #displayBody #neckTools{margin:0;gap:12px;flex-wrap:wrap}
 #displayBody #neckTools button{padding-inline:10px}
 #displayBody #neckTools select{margin:0}
@@ -2774,8 +2773,8 @@ html[data-theme=dark] #openDisplay{background:#25241f}
 
 
 
-html[data-theme=dark] #quickViews button,html[data-theme=dark] .choices button,html[data-theme=dark] #displayBody #colours{background:#25241f;border:1px solid transparent;color:var(--ink)}
-html[data-theme=dark] #quickViews button[aria-pressed=true],html[data-theme=dark] .choices button[aria-pressed=true],html[data-theme=dark] #displayBody #colours[aria-pressed=true]{background:var(--ink);color:#121212}
+html[data-theme=dark] #quickViews button,html[data-theme=dark] .choices button{background:#25241f;border:1px solid transparent;color:var(--ink)}
+html[data-theme=dark] #quickViews button[aria-pressed=true],html[data-theme=dark] .choices button[aria-pressed=true]{background:var(--ink);color:#121212}
 html[data-theme=dark] #quickDisplay{background:transparent}
 
 
@@ -3089,10 +3088,10 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <div hidden id="displayHome"><div id="displayBody">
 <label id="visualLabel">Instrument<select id="visual"><option value="bass">Bass · 4 strings</option><option value="bass5">Bass · 5 strings (low B)</option><option value="guitar">Guitar</option><option value="notation">Other · concert pitch</option></select></label>
 <div id="formatBlock"><h3>Show</h3><div class="choices" id="formats" role="group" aria-label="Show together"></div></div>
-<label>Appearance<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+
 <div id="clefBlock"><h3>Clef</h3><div class="choices" id="clefOptions" role="group" aria-label="Clef"><button data-clef="bass">Bass</button><button data-clef="treble">Treble</button></div><small id="pitchHint"></small></div>
 <div><h3>Note labels</h3><div class="choices" id="labels" role="group" aria-label="Note labels"><button id="solfege" aria-pressed="false" aria-label="Do Re Mi, fixed Do">Do Re Mi</button></div></div>
-<div id="views"><button aria-pressed="true" aria-label="1 2 3 scale degrees">1 2 3</button><button aria-pressed="true" aria-label="A B C note names">A B C</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">TAB</button><button aria-pressed="true">Sheet music</button><button aria-pressed="true" id="colours">Colour</button></div>
+<div id="views"><button aria-pressed="true" aria-label="1 2 3 scale degrees">1 2 3</button><button aria-pressed="true" aria-label="A B C note names">A B C</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">TAB</button><button aria-pressed="true">Sheet music</button></div>
 <div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="false">Played shape</button><button id="allView" aria-pressed="true">All frets</button></div><label id="zoneWrap"><span>Hand position</span><select aria-label="Hand position" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option><option hidden disabled>Low B practice</option></select></label>
 </div></div></div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
 <div id="phrasePageControls" hidden><button id="phraseBackPage" aria-label="Previous four bars">←</button><span id="phrasePageRange" aria-live="polite"></span><button id="phraseNextPage" aria-label="Next four bars">→</button></div><div id="systems"></div><dialog id="clefDialog" aria-labelledby="clefTitle"><div class="row"><h2 id="clefTitle">Choose clef</h2><button data-close aria-label="Close">×</button></div><div class="choices" id="clefShortcuts"></div></dialog><template id="musicTemplate"><div class="notation"><button type="button" class="clefName" aria-haspopup="dialog">Bass clef</button>
@@ -3245,7 +3244,7 @@ document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterb
 const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),patterns=[
 ['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Hear the fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Roots & octaves',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
 patterns.forEach(([n])=>$('exercise').add(new Option(n)))
-const idx=id=>{const i=$(id).selectedIndex;return (id==='area'||id==='zone')&&(notationOnly||tuning.length!==5&&(id==='area'?i===3:i===4))?0:i},pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>notationOnly&&i>=2&&i<=4?i===4:(i===1&&fixedDo)||pressed(views[i]),tuning=[43,38,33,28];
+const idx=id=>{const i=$(id).selectedIndex;return (id==='area'||id==='zone')&&(notationOnly||tuning.length!==5&&(id==='area'?i===3:i===4))?0:i},pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>i===5?true:notationOnly&&i>=2&&i<=4?i===4:(i===1&&fixedDo)||pressed(views[i]),tuning=[43,38,33,28];
 // Strings are displayed high to low. Both bass profiles use bass notation.
 const stringLabel=r=>(guitar?"eBGDAE":tuning.length===5?"GDAEB":"GDAE")[r];
 const palette=Object.freeze({C:'#D96D57',D:'#DF963E',E:'#D8B73F',F:'#69A67B',G:'#458FAF',A:'#9276BD',B:'#BE648C'});
@@ -4127,7 +4126,7 @@ function savePrefs(){
  if(!prefs.practice)return
  const p=pref()
  p.values=Object.fromEntries(['quality','exercise','direction','drill','mode','order','cycle','backing','groove','zone','area','song','keyOf','bars','timing','walkStyle'].map(id=>[id,$(id).selectedIndex]))
- Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:views.map(pressed),demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'progressions':scales?'scales':'circle'})
+ Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:[...views.map(pressed),true],demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'progressions':scales?'scales':'circle'})
  p.timingVersion=1
  if(!scales){p.progressionOn=studying;p.extraCircle=circleExtra}
  if(scales&&lesson!==2){
@@ -5659,7 +5658,7 @@ const instrument=()=>$('visual').value
 const defaultClef=()=>['bass','bass5'].includes(instrument())?'bass':'treble'
 function saveDisplay(){
  prefs.displays??={}
- prefs.displays[instrument()]={views:views.map(pressed),clef:staffClef,fixedDo}
+ prefs.displays[instrument()]={views:[...views.map(pressed),true],clef:staffClef,fixedDo}
 }
 function restoreDisplay(legacy){
  const profile=prefs.displays?.[instrument()]
@@ -5754,17 +5753,16 @@ $('solfege').onclick=()=>{
 }
 $('clefShortcuts').innerHTML=$('clefOptions').innerHTML
 for(const b of document.querySelectorAll('[data-clef]'))b.onclick=()=>chooseClef(b.dataset.clef)
-{const r=document.documentElement,b=$('themeToggle'),pick=$('appearance'),system=matchMedia('(prefers-color-scheme: dark)')
+{const r=document.documentElement,b=$('themeToggle'),system=matchMedia('(prefers-color-scheme: dark)')
 const icon=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'+(d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>':'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/>')+'</svg>'
 let choice='system'
 try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')choice=t}catch{}
 const apply=()=>{const d=choice==='dark'||choice==='system'&&system.matches
- r.dataset.theme=d?'dark':'light';pick.value=choice;b.innerHTML=icon(d)
+ r.dataset.theme=d?'dark':'light';b.innerHTML=icon(d)
  b.title=d?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',b.title)}
 const set=v=>{choice=v;try{v==='system'?localStorage.removeItem('theme'):localStorage.setItem('theme',v)}catch{}
  r.classList.add('theming');apply();setTimeout(()=>r.classList.remove('theming'),250)}
 b.onclick=()=>set(r.dataset.theme==='dark'?'light':'dark')
-pick.onchange=()=>set(pick.value)
 system.addEventListener?.('change',apply)
 apply()}
 
