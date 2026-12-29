@@ -1,0 +1,32 @@
+
+@media screen {
+html[data-theme=dark] body{--paper:#191a18;--ink:#eeece4;--line:#454840;--gold:#d48b70;--green:#e29b7f;--surface:#262824;background:var(--paper);color:var(--ink)}
+html[data-theme=dark] #circle{background:var(--paper)}
+html[data-theme=dark] #circle g[role=button][aria-pressed=false]>path:first-child{fill:#30332e;stroke:#191a18}
+html[data-theme=dark] #circle g[role=button][aria-pressed=false]>path:first-child[fill$="50"]{fill:#45413b}
+html[data-theme=dark] #circle g[role=button][aria-pressed=false]>text{fill:#eeece4}
+html[data-theme=dark] #circle g[role=button][aria-pressed=true]>path:first-child{stroke:#eeece4}
+html[data-theme=dark] #circle>g:not([role])>text{fill:#eeece4}
+html[data-theme=dark] #circle>g:not([role])>text:first-child{fill:#a7a9a1}
+html[data-theme=dark] #circle g[role=button]:is(:hover,:focus-visible)>path:first-child{stroke:#e29b7f;stroke-width:2}
+html[data-theme=dark] main #practice a{color:#a7a9a1;background:transparent;border-bottom:3px solid transparent}
+html[data-theme=dark] main #practice a[aria-current=page]{color:#e29b7f;background:transparent;border-bottom:3px solid #d48b70}
+html[data-theme=dark] main #practice a:hover{color:#eeece4}
+html[data-theme=dark] #neck,html[data-theme=dark] #systems .score,html[data-theme=dark] #systems .tab{background:#262824;color:#eeece4}
+html[data-theme=dark] #systems .tab i{background:#262824}
+html[data-theme=dark] #systems .score .lines{background:repeating-linear-gradient(#797c73 0 1px,transparent 1px 12px)}
+html[data-theme=dark] #neck .cell{border-right-color:#454840}
+html[data-theme=dark] #neck .cell.inZone{background-color:#34382f}
+html[data-theme=dark] #neck .cell:hover{background-color:#41453c}
+html[data-theme=dark] :is(#quickViews,#views,#patternTools,#directionGroup,#qualities,#changes) button[aria-pressed=true]{background:#45352e;color:#f4c2ac;border-color:#d48b70}
+html[data-theme=dark] #circle>g[pointer-events=none]>g>text{fill:#191a18}
+html[data-theme=dark] body.performing:not(.focused) #dock,html[data-theme=dark] body.performing:not(.focused) #dock .player{background:var(--surface);color:var(--ink)}
+html[data-theme=dark] body.performing:not(.focused) #dock :is(button,input,span){color:var(--ink)}
+html[data-theme=dark] body.performing:not(.focused) #dock #play{background:var(--gold);color:var(--paper)}
+html[data-theme=dark] body.performing:not(.focused) #dock #loopButton{color:var(--ink)}
+html[data-theme=dark] #setupItems select{color:var(--ink)}
+html[data-theme=dark] #setupItems :is(#patternTools,#directionGroup) button[aria-pressed=true]{background:#45352e;color:#f4c2ac;border-color:#d48b70}
+html[data-theme=dark] #play:hover{background:#e29b7f;color:var(--paper)}
+html[data-theme=dark] dialog::backdrop{background:#0009}
+html[data-theme=dark] :is(button,a,select):focus-visible{outline-color:#e29b7f}
+}

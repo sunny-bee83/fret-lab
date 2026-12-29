@@ -1,0 +1,1429 @@
+@media screen{html[data-theme=dark]{color-scheme:dark}
+
+html[data-theme=dark] body{background:#16181a;color:#bccbdc;--green:#007d72;--line:#22282e}
+html[data-theme=dark] header{background:#121212;border-bottom:1px solid var(--line)}
+
+
+
+
+
+
+html[data-theme=dark] button,html[data-theme=dark] select,html[data-theme=dark] input{color:inherit}
+html[data-theme=dark] button,html[data-theme=dark] select{background:#121212;border:1px solid var(--line)}
+html[data-theme=dark] button:hover,html[data-theme=dark] select:hover{background:#181e1f}
+
+html[data-theme=dark] button.flat{background:transparent;border:none}
+html[data-theme=dark] .flat:hover{color:var(--green)}
+
+
+
+
+html[data-theme=dark] section,html[data-theme=dark] dialog{border:1px solid var(--line);background:#121212;color:inherit}
+html[data-theme=dark] .wheel{background:linear-gradient(145deg,#121212,#121514)}
+
+
+html[data-theme=dark] g[role]:focus{outline:none}
+html[data-theme=dark] g[role]:focus-visible path{stroke:#b3cada}
+
+
+html[data-theme=dark] .fields label,html[data-theme=dark] .small{color:#8795a8}
+html[data-theme=dark] select{background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23536174' stroke-width='1.7'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center!important;color:#bccbdc}
+
+
+html[data-theme=dark] .tile{border:2px solid transparent}
+
+
+html[data-theme=dark] .on{border-color:currentColor}
+html[data-theme=dark] .player{border-top:1px solid var(--line)}
+
+html[data-theme=dark] #play{background:var(--green);color:#121212;border:none}
+html[data-theme=dark] #play:hover{background:#00645b}
+html[data-theme=dark] .tempo{border:1px solid var(--line)}
+
+
+html[data-theme=dark] .tempo span{color:#8394a6}
+html[data-theme=dark] button[aria-pressed=true]{background:#192e28;color:#006c60;border-color:#255249}
+html[data-theme=dark] .switch:after{background:radial-gradient(circle at 9px,#121212 6px,transparent 7px),#505d6a}
+html[data-theme=dark] .switch[aria-pressed=true]:after{background:radial-gradient(circle at 22px,#121212 6px,transparent 7px),var(--green)}
+html[data-theme=dark] .switch{border:none!important;background:none!important}
+
+
+
+
+html[data-theme=dark] .neck{color:#8493a6}
+html[data-theme=dark] .cell{border:none;background:linear-gradient(#3c474f,#3c474f) center/100% var(--th) no-repeat;border-right:1px solid #2f3941}
+html[data-theme=dark] .cell:hover{background:#1a2020}
+html[data-theme=dark] .cell.open{border-right:3px solid #63727f}
+
+
+
+
+
+html[data-theme=dark] .tab i{background:#121212}
+html[data-theme=dark] .tab .hit{color:var(--green)}
+
+html[data-theme=dark] dialog::backdrop{background:#b3cce155}
+
+
+
+html[data-theme=dark] p{color:#8f9fb3}
+html[data-theme=dark] #status{color:var(--green)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #circle g:hover text{fill:#b2d9e1}
+html[data-theme=dark] .score{color:#adc0ce}
+
+
+html[data-theme=dark] .staff .hit{color:var(--green);background:#14201d80}
+html[data-theme=dark] .score .lines{background:repeating-linear-gradient(#6f7b87 0 1px,transparent 1px 12px)}
+
+
+
+
+html[data-theme=dark] a{color:inherit}
+html[data-theme=dark] #practice{background:#1d2125}
+html[data-theme=dark] #practice a{color:#8796a9}
+html[data-theme=dark] #practice a[aria-current=page]{background:#121212;color:var(--green)}
+
+
+html[data-theme=dark] #modeChord{color:var(--green)}
+
+
+html[data-theme=dark] #scaleNotes button:hover,html[data-theme=dark] #scaleNotes .playing{border-color:currentColor}
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #scaleNav{color:#8795a8}
+html[data-theme=dark] #lessons{border:1px solid #283438;background:#121212}
+
+html[data-theme=dark] #lessons button[aria-pressed=true]{background:#007d72;color:#121212}
+
+
+html[data-theme=dark] #scaleRows button{background:#121212;border:1px solid transparent;border-bottom-color:var(--line);color:inherit}
+html[data-theme=dark] #scaleRows button:hover{background:#181e1f}
+html[data-theme=dark] #scaleRows button[aria-pressed=true]{background:#182a25;border-color:#69bcac;color:#005f56}
+
+
+html[data-theme=dark] #scaleRows em{color:#7b8e9d}
+
+
+html[data-theme=dark] #formula{color:#8fa3b6}
+
+
+
+
+
+
+
+html[data-theme=dark] #neck .cell.inZone{background-color:#172220}
+
+
+
+html[data-theme=dark] #scaleRows button:focus-visible{outline:2px solid var(--green)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #notes .tile:hover{border-color:currentColor}
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #neck .cell.inlay::after{background:#4c493f}
+
+
+
+
+
+
+html[data-theme=dark] #neckTools button+button{border-left:none}
+
+html[data-theme=dark] #zoneHint{color:#805114}
+html[data-theme=dark] #neckTools label{color:#8795a8}
+
+
+html[data-theme=dark] #systems .system+.system{border-top:1px solid var(--line)}
+
+
+
+html[data-theme=dark] #systems .tab .cell.break{border-left:1px solid #5f6d79}
+html[data-theme=dark] .score .lines.divided:after{border-left:1px solid #5f6d79}
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #playOptions summary{color:var(--green)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #focusToggle{color:#006c60;border-color:#2c534d;background:#162320}
+html[data-theme=dark] #focusToggle:hover{background:#1a352e}
+
+
+
+
+
+
+html[data-theme=dark] #focusTitle small{color:#8795a8}
+html[data-theme=dark] .focused .player{background:#16181a;border-bottom:1px solid var(--line)}
+
+
+
+
+
+
+
+
+html[data-theme=dark] .focused .board h2{color:#8795a8}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] body{--ink:#e0e0de;--paper:#191815;--gold:#e9a72a;--line:#46443c;--green:var(--ink);background:var(--paper);color:var(--ink)}
+html[data-theme=dark] header{background:var(--paper);border-color:var(--ink)}
+
+
+html[data-theme=dark] section,html[data-theme=dark] dialog,html[data-theme=dark] .wheel,html[data-theme=dark] .board,html[data-theme=dark] .panel{border:none;background:transparent}
+html[data-theme=dark] dialog{background:var(--paper);border:2px solid var(--ink)}
+
+html[data-theme=dark] #focusToggle,html[data-theme=dark] #lessons,html[data-theme=dark] .tempo,html[data-theme=dark] .tempo input,html[data-theme=dark] button:not(.cell),html[data-theme=dark] #practice{background:transparent;color:var(--ink)}
+html[data-theme=dark] #focusToggle{border:1px solid var(--ink)}
+html[data-theme=dark] #focusToggle:hover,html[data-theme=dark] .flat:hover,html[data-theme=dark] #reset:hover{background:#543f17}
+html[data-theme=dark] #play{background:var(--ink);color:#121212}
+html[data-theme=dark] #play:hover{background:var(--gold);color:#dfdfdf}
+
+html[data-theme=dark] #practice a{color:#a29f98;border-bottom:4px solid transparent}
+html[data-theme=dark] #practice a[aria-current=page]{color:var(--ink);border-color:var(--gold);background:transparent}
+
+html[data-theme=dark] #lessons{border-color:var(--ink)}
+html[data-theme=dark] #lessons button[aria-pressed=true],html[data-theme=dark] #views button[aria-pressed=true],html[data-theme=dark] #neckTools button[aria-pressed=true]{color:#121212;background:var(--ink);border-color:var(--ink)}
+html[data-theme=dark] #lessons button:hover:not([aria-pressed=true]),html[data-theme=dark] #views button:hover:not([aria-pressed=true]),html[data-theme=dark] #neckTools button:hover:not([aria-pressed=true]){background:#40341a}
+
+
+html[data-theme=dark] .grid{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+html[data-theme=dark] .wheel{border-right:1px solid var(--line)}
+
+
+
+html[data-theme=dark] .focused .player{background:var(--paper);border-bottom:1px solid var(--ink)}
+
+
+html[data-theme=dark] #scaleRows button{color:var(--ink);border-bottom-color:var(--line)}
+html[data-theme=dark] #scaleRows button[aria-pressed=true]{background:#25221b;color:var(--ink);border-color:transparent;border-left:4px solid var(--ink)}
+html[data-theme=dark] #scaleRows button:hover{background:#26231b}
+html[data-theme=dark] #scaleRows em,html[data-theme=dark] #scaleNav,html[data-theme=dark] #focusTitle small,html[data-theme=dark] .fields label,html[data-theme=dark] .small,html[data-theme=dark] .num,html[data-theme=dark] #formula,html[data-theme=dark] .neck,html[data-theme=dark] p{color:#b1aea8}
+
+html[data-theme=dark] #scaleRows .series span:after{background:var(--pitch)}
+
+html[data-theme=dark] select,html[data-theme=dark] #scaleFields select{border-color:#57554d;color:var(--ink);background-color:var(--paper)!important}
+html[data-theme=dark] select:hover{border-color:var(--ink)}
+html[data-theme=dark] #demo.switch:after{background:radial-gradient(circle at 9px,#121212 6px,transparent 7px),#87837d}
+html[data-theme=dark] #demo.switch[aria-pressed=true]:after{background:radial-gradient(circle at 22px,#121212 6px,transparent 7px),#e0e0dd}
+html[data-theme=dark] #demo.switch[aria-pressed=true]{color:var(--ink)}
+html[data-theme=dark] #notes .tile{border:2px solid transparent}
+
+html[data-theme=dark] #systems .tab .hit i{outline:2.5px solid var(--ink)}
+html[data-theme=dark] #neck .cell.hit i{outline:3px solid var(--ink)}
+html[data-theme=dark] #neck .cell.inZone{background-color:#27241d}
+html[data-theme=dark] #neck .cell:hover{background-color:#322d23}
+
+
+html[data-theme=dark] body:not(.performing) #notes .altered{border-bottom:4px solid var(--ink)}
+html[data-theme=dark] #systems .staff .hit{background:#e0e0db0e;color:#e0e0de}
+
+html[data-theme=dark] #circle g:hover text{fill:inherit}
+html[data-theme=dark] button:focus-visible,html[data-theme=dark] a:focus-visible,html[data-theme=dark] select:focus-visible{outline:3px solid #dfdfdf}
+
+
+
+
+
+
+html[data-theme=dark] .wheel{border-right:none;border-bottom:1px solid var(--line)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #circle g:hover path:first-child{stroke:#e0e0de}
+
+html[data-theme=dark] #circle g:focus-visible path:first-child{stroke:#e0e0de}
+html[data-theme=dark] #circle g:hover text{fill:inherit}
+
+
+
+html[data-theme=dark] body.mono{--gold:#c3c3bf}
+html[data-theme=dark] body.mono .brand svg circle{fill:#4c4c4c}
+
+html[data-theme=dark] #guide details{border-top:1px solid var(--line)}
+
+
+
+
+
+
+html[data-theme=dark] #notes .tile:focus-visible{outline:3px double var(--ink)}
+
+
+
+
+
+
+
+
+html[data-theme=dark] #lessons{border:1px solid var(--ink)}
+
+html[data-theme=dark] #lessons button[aria-pressed=true],html[data-theme=dark] #changes button[aria-pressed=true],html[data-theme=dark] #qualities button[aria-pressed=true],html[data-theme=dark] #startTimer,html[data-theme=dark] #chartForm button:first-child{background:var(--ink);color:var(--paper)}
+
+html[data-theme=dark] #coach{border-right:1px solid var(--line)}
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #coach label,html[data-theme=dark] #editor label,html[data-theme=dark] #timerBox label{color:#b1aea8}
+html[data-theme=dark] #editor input,html[data-theme=dark] #timerBox input{background:var(--paper);border:1px solid #767369}
+
+html[data-theme=dark] dialog::backdrop{background:#dcdcd966}
+
+
+
+
+
+
+
+
+html[data-theme=dark] #now span,html[data-theme=dark] #modeChord{color:#ada8a3}
+
+
+
+
+
+
+
+
+html[data-theme=dark] #timer:before{background:conic-gradient(var(--gold) 90deg,transparent 90deg)}
+html[data-theme=dark] #timer.running{background:var(--ink);color:var(--paper)}
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #coach{border-bottom:1px solid var(--line)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #credit{border-top:1px solid var(--ink)}
+
+html[data-theme=dark] #credit>span:before{background:var(--gold)}
+html[data-theme=dark] #credit a{color:var(--ink)}
+
+
+
+
+html[data-theme=dark] #changes.walking button:nth-child(3),html[data-theme=dark] #notes.walking .tile:nth-child(5){border-left:3px solid var(--ink)}
+html[data-theme=dark] #walkHint{color:var(--ink)}
+
+
+html[data-theme=dark] #notes.walking .tile:nth-child(5){border-left:1px solid var(--ink)}
+
+
+html[data-theme=dark] #arcTools button,html[data-theme=dark] .rhythmRow button,html[data-theme=dark] .rhythmRow select{color:var(--ink)}
+html[data-theme=dark] #arcTools button[aria-pressed=true],html[data-theme=dark] #editPulse[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+html[data-theme=dark] #arcDir,html[data-theme=dark] #arcClear,html[data-theme=dark] #resetPulse{background:transparent;border:none}
+
+
+
+
+html[data-theme=dark] .rhythmRow select{background:var(--paper);border:1px solid var(--line)}
+html[data-theme=dark] #pulseEditor{border-top:1px solid var(--line)}
+
+html[data-theme=dark] #pulseGrid button{border-bottom:3px solid transparent;background:#28261f;color:var(--ink)}
+html[data-theme=dark] #pulseGrid button:nth-child(4n+1){border-left:1px solid var(--ink)}
+html[data-theme=dark] #pulseGrid i{background:#807f78}
+html[data-theme=dark] #pulseGrid [aria-pressed=true] i{background:var(--dot);border:1px solid var(--ink)}
+html[data-theme=dark] #pulseGrid button.playing{border-bottom-color:var(--ink);background:#6e5111}
+html[data-theme=dark] #pulseHelp{color:#b1aea8}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #pulseGrid button:nth-child(4n+1){border-left:none}
+html[data-theme=dark] #pulseGrid button.down{border-left:1px solid var(--ink)}
+
+
+
+html[data-theme=dark] #progressionLabel,html[data-theme=dark] #unified label{color:#b1aea8}
+
+
+html[data-theme=dark] #keyHint{color:#aba9a3}
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #changes .marked{outline:3px solid var(--gold)}
+html[data-theme=dark] #timelineHead button,html[data-theme=dark] #coach .tools button{background:transparent;border:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #timingHelp{color:#b1aea8}
+
+
+html[data-theme=dark] #meter{border-block:1px solid var(--line)}
+
+html[data-theme=dark] #cueNext{color:#a39f98}
+
+
+
+html[data-theme=dark] #systems .pulseScore .staff .hit{background:#e9a72a26}
+html[data-theme=dark] #systems .pulseScore .tab .hit{background-color:#e9a72a16}
+
+
+
+html[data-theme=dark] #listenRhythm{border-color:transparent}
+
+html[data-theme=dark] #sampleGrid span{background:#282620;border-bottom:3px solid transparent}
+html[data-theme=dark] #sampleGrid span:after{background:#6a6862}
+html[data-theme=dark] #sampleGrid .attack:after{background:var(--ink)}
+html[data-theme=dark] #sampleGrid .current{border-color:var(--ink);background:var(--gold)}
+html[data-theme=dark] #applySample{background:var(--ink);color:var(--paper)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] .learning .wheel{border-top:1px solid var(--line);border-bottom:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #dock{background:var(--paper);border-top:2px solid var(--ink)}
+html[data-theme=dark] #dock .player{background:var(--paper)}
+
+
+
+
+
+
+
+html[data-theme=dark] #dock #play{background:var(--ink);color:var(--paper)}
+html[data-theme=dark] #dock #play:hover{background:#c6c4bc}
+html[data-theme=dark] #dock #loopButton{border:1px solid var(--line);background:#28251d}
+
+html[data-theme=dark] #dock #loopButton.part{background:var(--gold);border-color:var(--ink)}
+html[data-theme=dark] #dock #loopButton.once{background:transparent}
+
+
+
+
+html[data-theme=dark] #loops #pickArea{border-top:1px solid var(--line)}
+
+
+
+
+html[data-theme=dark] #loops .loopActions button[aria-pressed=true],html[data-theme=dark] #directionGroup button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+
+
+html[data-theme=dark] #loops #pickList button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+
+
+
+html[data-theme=dark] #scaleRows button.inLoop{border-left:5px solid var(--gold)}
+html[data-theme=dark] #scaleRows button.inLoop[aria-pressed=true]{background:#453615}
+html[data-theme=dark] #changes button.inLoop{border-top:5px solid var(--gold)}
+
+html[data-theme=dark] #directionGroup{color:#b1aea8}
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #editPulse,html[data-theme=dark] #listenRhythm{border:none;background:none}
+
+
+
+
+
+
+
+html[data-theme=dark] #loops button:focus-visible,html[data-theme=dark] button:focus-visible,html[data-theme=dark] select:focus-visible,html[data-theme=dark] input:focus-visible{outline:3px solid #1b61a4}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #clockReadout{border:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #modeHead{color:#aeaaa3}
+html[data-theme=dark] #modeHead button,html[data-theme=dark] #modeTools button,html[data-theme=dark] #loops #modeTools button{border:none;background:none}
+
+
+
+
+html[data-theme=dark] #modeResult #modePreview{color:var(--ink)}
+html[data-theme=dark] #modeResult #applyModes{background:var(--ink);color:var(--paper)}
+
+html[data-theme=dark] .pickNumber{background:var(--gold);color:var(--ink)}
+
+
+
+html[data-theme=dark] #scaleRows.editingModes button[aria-pressed=true]{border-left:5px solid var(--gold);background:#3a2e13}
+html[data-theme=dark] #scaleRows.editingModes button:not(.numbered):before{border:1px solid #8b867b}
+
+
+
+
+
+
+html[data-theme=dark] #loops.modeDialog #pickList button[aria-pressed=true]{background:#3a2e13}
+html[data-theme=dark] #loops.modeDialog #pickList button[aria-pressed=false]:before{border:1px solid #8b867b}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #clockReadout.awake::before{background:var(--gold)}
+
+html[data-theme=dark] #timerBox .timerOptions label{color:var(--ink)}
+
+html[data-theme=dark] #timerBox #wakeStatus{color:var(--ink)}
+
+html[data-theme=dark] #practiceComplete{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+html[data-theme=dark] #practiceComplete .completionMark{background:var(--gold);color:#e0dfda}
+
+html[data-theme=dark] #practiceComplete p{color:var(--ink)}
+html[data-theme=dark] #practiceComplete h2{color:var(--ink)}
+
+html[data-theme=dark] #practiceComplete .completionActions button{border:1px solid var(--ink)}
+html[data-theme=dark] #practiceComplete #practiceAgain{background:var(--ink);color:var(--paper)}
+
+
+
+
+
+html[data-theme=dark] #practiceProgress{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+
+html[data-theme=dark] #practiceProgressTrack{background:var(--line)}
+html[data-theme=dark] #practiceProgressFill{background:var(--gold)}
+html[data-theme=dark] #practiceProgress .practiceProgressLabels{color:var(--ink)}
+
+
+
+
+
+html[data-theme=dark] #shareExercise{border:1px solid var(--line);color:var(--ink)}
+
+
+html[data-theme=dark] #shareDialog #shareSummary{color:var(--ink)}
+html[data-theme=dark] #shareDialog #shareTempo{color:var(--ink)}
+
+html[data-theme=dark] #shareDialog #shareURL{border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+
+html[data-theme=dark] #shareDialog .tools button{border:1px solid var(--ink)}
+html[data-theme=dark] #shareDialog #copyExercise{background:var(--ink);color:var(--paper)}
+html[data-theme=dark] #shareDialog #shareStatus{color:var(--ink)}
+
+
+html[data-theme=dark] #sharedExerciseStatus{border-bottom:1px solid var(--line)}
+html[data-theme=dark] #sharedExerciseStatus button{border:none}
+
+
+html[data-theme=dark] #notes .tile[data-note]:not(.on){
+ background:linear-gradient(var(--pitch),var(--pitch)) bottom/100% 4px no-repeat, color-mix(in srgb,var(--pitch) 9%,var(--paper))!important;
+ color:var(--ink)!important;border-color:transparent}
+html[data-theme=dark] #notes .tile.on{outline:2px solid var(--ink)}
+
+
+
+
+
+html[data-theme=dark] #mobileBar #configure{background:#25241f}
+html[data-theme=dark] #reference[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+
+
+
+
+
+
+
+html[data-theme=dark] #setupSheet{border:none;border-top:2px solid var(--ink)}
+html[data-theme=dark] #setupSheet::backdrop{background:#e2e0db66}
+html[data-theme=dark] #setupSheet>.row{background:var(--paper);border-bottom:1px solid var(--line)}
+
+html[data-theme=dark] #setupSheet [data-close]{background:var(--ink);color:#121212}
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] body:not(.focused) #dock .tempo{border:none}
+
+
+
+
+
+
+
+
+html[data-theme=dark] body:not(.focused) #dock #demo{background:transparent;color:var(--ink)}
+html[data-theme=dark] body:not(.focused) #dock #demo:before{background:none;border:none}
+html[data-theme=dark] body:not(.focused) #dock #demo:after{background:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #keyWheel:before{border:2px solid #4d493d}
+html[data-theme=dark] #keyWheel button{background:var(--paper)}
+html[data-theme=dark] #keyWheel button[aria-pressed=true],html[data-theme=dark] #keyPicker #applyKeys{background:var(--ink);color:#121212}
+html[data-theme=dark] #keyWheel button[aria-pressed=true]:after{background:var(--gold)}
+
+
+html[data-theme=dark] body:not(.focused) #mobileMenu{background:none;border:none}
+
+html[data-theme=dark] header{border:none!important}
+
+
+
+
+html[data-theme=dark] #mobileBar #configure{background:transparent}
+
+
+
+
+html[data-theme=dark] #meter #cueNext{color:#9e9d96}
+
+html[data-theme=dark] #meter #beats span{background:#3c3932;border:none}
+html[data-theme=dark] #meter #beats span.now{background:var(--gold)}
+
+
+html[data-theme=dark] #phrase #notes .tile[data-note]:not(.on){background:linear-gradient(var(--pitch),var(--pitch)) bottom/100% 4px no-repeat!important}
+
+
+html[data-theme=dark] #phrase #notes .tile.on{background:var(--ink)!important;color:#121212!important}
+html[data-theme=dark] #notes .tile.on>*{color:#121212!important}
+
+
+
+html[data-theme=dark] #neck .cell.hit i{outline:3px solid var(--ink)}
+
+
+
+
+
+html[data-theme=dark] body:not(.focused) #dock .tempo input{color:inherit;background:none}
+html[data-theme=dark] body:not(.focused) #dock .tempo span{color:inherit}
+html[data-theme=dark] body:not(.focused) #dock #loopButton{background:none;color:inherit}
+
+
+
+
+html[data-theme=dark] body.performing:not(.focused) #dock,html[data-theme=dark] body.performing:not(.focused) #dock .player{background:var(--ink);color:var(--paper)}
+html[data-theme=dark] body.performing #dock .flat{color:#121212}
+html[data-theme=dark] body.performing #dock #play{background:var(--gold);border-color:var(--gold)}
+
+
+
+html[data-theme=dark] #setupItems #practice a[aria-current=page]{border-bottom:4px solid var(--gold)}
+
+
+
+
+
+html[data-theme=dark] #loops,html[data-theme=dark] #loops.modeDialog{border-top:2px solid var(--ink)}
+html[data-theme=dark] #loops>.row:first-child{background:var(--paper)}
+
+
+
+
+
+
+
+html[data-theme=dark] body.performing:not(.focused) #dock .tempo,html[data-theme=dark] body.performing:not(.focused) #dock .tempo input,html[data-theme=dark] body.performing:not(.focused) #dock .tempo span{color:#121212}
+
+
+
+html[data-theme=dark] #loops #keyPicker .row{background:var(--paper)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #familyLabel,html[data-theme=dark] #scaleSetup label{color:#aba8a2}
+
+
+
+
+html[data-theme=dark] #patternTools button,html[data-theme=dark] #arcDir,html[data-theme=dark] #editPulse,html[data-theme=dark] #resetPulse,html[data-theme=dark] #listenRhythm,html[data-theme=dark] #directionGroup button{color:var(--ink);border:1px solid #4c4940;background:var(--paper)}
+
+html[data-theme=dark] #patternTools button+button,html[data-theme=dark] #directionGroup button+button{border-left:none}
+
+
+html[data-theme=dark] #patternTools button[aria-pressed=true],html[data-theme=dark] #directionGroup button[aria-pressed=true],html[data-theme=dark] #editPulse[aria-expanded=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #loops.modeDialog #pickList button[aria-pressed=true]{border:1px solid #b67d16;background:#362a0f}
+html[data-theme=dark] #loops.modeDialog #pickList .pickNumber{background:var(--ink);color:#121212}
+
+
+html[data-theme=dark] #loops.modeDialog #applyModes{background:var(--ink);color:#121212}
+
+
+html[data-theme=dark] #loops.modeDialog #modeResult{background:var(--paper)}
+
+html[data-theme=dark] #setupItems #reference{border:none;background:#2b281f;color:var(--ink)}
+
+html[data-theme=dark] #setupItems #practice{border-bottom:1px solid var(--line)}
+html[data-theme=dark] #setupItems #practice a{border-bottom:4px solid transparent}
+html[data-theme=dark] #setupItems #practice a[aria-current=page]{border-color:var(--gold)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] body.performing:not(.focused) #dock,html[data-theme=dark] body.performing:not(.focused) #dock .player{background:var(--ink);color:var(--paper)}
+html[data-theme=dark] body.performing:not(.focused) #dock :is(button,input,span){color:#121212;background:transparent}
+html[data-theme=dark] body.performing:not(.focused) #dock #play{background:var(--gold);color:var(--ink)}
+
+
+
+
+
+html[data-theme=dark] #loops.modeDialog #pickList button[aria-pressed=true] small{color:#d1c8a4}
+html[data-theme=dark] #loops.modeDialog #pickList button[aria-pressed=true]{color:var(--ink)}
+html[data-theme=dark] #setupItems #scaleNav #lessonHint:not(:empty){color:#a6a095}
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #neck .cell{border-right-color:#3c3b35}
+html[data-theme=dark] #neck .cell.open{border-right:5px solid #aba9a3}
+html[data-theme=dark] #neck .cell.hit i{outline:3px solid var(--ink)}
+
+html[data-theme=dark] #notes .tile.on{outline:none;background:var(--ink)!important;color:#121212!important}
+html[data-theme=dark] #notes .tile.on>*{color:#121212!important}
+
+
+
+html[data-theme=dark] #meter #beats span{background:#3d3b34;border:none}
+html[data-theme=dark] #meter #beats span.now{background:var(--gold)}
+
+html[data-theme=dark] #setupItems select,html[data-theme=dark] #setupItems #patternTools button,html[data-theme=dark] #setupItems #directionGroup button,html[data-theme=dark] #setupItems #editPulse{border-color:transparent;background-color:#25241f}
+html[data-theme=dark] #setupItems :is(#patternTools,#directionGroup) button[aria-pressed=true],html[data-theme=dark] #setupItems #editPulse[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+html[data-theme=dark] #setupItems #reference{background-color:#3a3016}
+
+html[data-theme=dark] #setupItems button:focus-visible,html[data-theme=dark] #setupItems select:focus-visible,html[data-theme=dark] #notes .tile:focus-visible{outline:2px solid var(--ink)}
+
+
+
+
+
+
+html[data-theme=dark] #notes .tile[data-note]:not(.on){background:linear-gradient(var(--pitch),var(--pitch)) bottom/100% 4px no-repeat!important}
+html[data-theme=dark] :is(#scaleNav,.panel,#neckTools,.heading) select{border:1px solid transparent;background-color:#25241f}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] body.performing:not(.focused) #dock #loopButton{background:transparent;color:#121212;border-color:#918f86}
+html[data-theme=dark] body.performing:not(.focused) #dock #loopButton.part{border-color:var(--gold)}
+
+
+
+html[data-theme=dark] main .grid>#referencePanel #scaleRows button[aria-pressed=true]{
+ background:#4f3e12;border-left:4px solid #c08208;color:#e0e0de
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] main .grid>#referencePanel #scaleRows button{border-left:4px solid transparent;background:transparent
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #openDisplay{background:#25241f}
+
+
+
+html[data-theme=dark] #quickViews button,html[data-theme=dark] .choices button{background:#25241f;border:1px solid transparent;color:var(--ink)}
+html[data-theme=dark] #quickViews button[aria-pressed=true],html[data-theme=dark] .choices button[aria-pressed=true]{background:var(--ink);color:#121212}
+html[data-theme=dark] #quickDisplay{background:transparent}
+
+
+
+
+
+
+
+
+html[data-theme=dark] #displayBody #pitchHint{color:#a29f98}
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #clefDialog [data-close]{background:transparent}
+html[data-theme=dark] #systems .chooseClef{border:none;background:transparent}
+html[data-theme=dark] #systems .chooseClef:hover{background:#e8ac1822}
+html[data-theme=dark] #systems .clefName{color:#acaaa2}
+html[data-theme=dark] #systems .score{color:var(--ink)}
+
+html[data-theme=dark] #systems .staff svg.hit ellipse:first-of-type,html[data-theme=dark] #systems .staff .hit svg ellipse:first-of-type{stroke:var(--ink)}
+
+
+html[data-theme=dark] #setupSheet{background:var(--paper);color:var(--ink)}
+html[data-theme=dark] #setupSheet::backdrop,html[data-theme=dark] #clefDialog::backdrop{background:#e1dfd966}
+html[data-theme=dark] #setupSheet{border-top:3px solid var(--ink)}
+html[data-theme=dark] #setupSheet>.row{background:var(--paper)}
+
+html[data-theme=dark] #setupSheet [data-close]{background:var(--ink);color:#121212}
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #systems button.clefName{background:transparent}
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #gotIt{background:var(--ink);color:var(--paper)}
+
+
+
+html[data-theme=dark] #quickStart #startBeginner{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+
+
+html[data-theme=dark] #quickStart.returning #startBeginner{background:transparent;color:var(--ink);border-color:transparent}
+
+
+html[data-theme=dark] #dock .tempo #metronomeToggle{border:1px solid transparent;background:transparent;color:inherit}
+html[data-theme=dark] #dock .tempo #metronomeToggle[aria-pressed=true]{background:var(--gold);border-color:var(--ink)}
+
+html[data-theme=dark] #metronomeToggle:focus-visible,html[data-theme=dark] #startBeginner:focus-visible{outline:2px solid var(--gold)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #configure #exerciseEdit{color:var(--ink)}
+
+
+
+
+html[data-theme=dark] #rhythmDetails{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+
+
+
+html[data-theme=dark] #rhythmSummary{color:var(--ink)}
+
+html[data-theme=dark] #rhythmDetails>summary:focus-visible,html[data-theme=dark] #configure:focus-visible{outline:2px solid var(--gold)}
+
+
+
+html[data-theme=dark] body:not(.focused) header{background:var(--paper)}
+
+
+
+
+
+
+html[data-theme=dark] #analyticsBanner{border-bottom:1px solid var(--line)}
+html[data-theme=dark] #analyticsBanner p{color:var(--ink)}
+
+html[data-theme=dark] .analyticsActions button{border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+html[data-theme=dark] .analyticsActions button:hover{background:var(--line)}
+html[data-theme=dark] #analyticsSettings{background:transparent;color:var(--ink)}
+
+
+
+
+
+html[data-theme=dark] #analyticsDetails{background:transparent;color:var(--ink)}
+
+
+
+
+
+html[data-theme=dark] #systems .measureFrame .meter44{color:var(--ink)}
+
+
+
+html[data-theme=dark] #systems .measureFrame .beamLink{background:currentColor}
+
+
+
+html[data-theme=dark] #systems .measureFrame.activeMeasure .clefName{color:var(--ink)}
+
+
+
+
+
+html[data-theme=dark] .phraseTop small,html[data-theme=dark] #phraseCredit,html[data-theme=dark] .phraseChoice small,html[data-theme=dark] #phraseMeter,html[data-theme=dark] #phrasePosition{color:var(--ink)}
+
+html[data-theme=dark] .phraseChoice{border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+
+
+html[data-theme=dark] .phraseChoice[aria-pressed=true]{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+html[data-theme=dark] .phraseLesson{border-top:1px solid var(--line)}
+
+
+
+html[data-theme=dark] #phraseModes button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+
+html[data-theme=dark] #phraseStart{background:var(--gold);color:#e0e0de;border-color:#e0e0de}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme=dark] #systems .phraseTabFrame.activeMeasure .phraseBarLabel{color:var(--ink)}
+
+
+
+html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
+#clockReadout,#themeToggle{font-size:13px;width:auto;padding:0 8px}
+#themeToggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+@media(prefers-reduced-motion:no-preference){.theming *{transition:background-color .2s,color .2s,border-color .2s!important}}
+
+#navTools #clockReadout,#navTools #themeToggle{display:inline-flex!important;align-items:center;justify-content:center}

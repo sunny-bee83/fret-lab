@@ -1,5 +1,6 @@
 let studying=false,chart=[],cursor=0,edits=[],resolved=[],endTime=0
 const figureNames={'Walk scale':'Diatonic approach',Roots:'Roots',Octaves:'Root + octave',Fifths:'Root + fifth',Triad:'Triads','First inversion':'First inversion','Second inversion':'Second inversion',Sevenths:'Seventh arpeggios','Guide tones':'Guide tones','Voice leading':'Voice leading',Walk:'Walking · from below','Walk from above':'Walking · from above'}
+Object.assign(figureNames,{'Walk descent':'Diatonic descent','Walk chromatic':'Chromatic approach','Walk ascent':'Chromatic ascent','Walk mixed':'Mixed walking patterns'})
 for(const [j,k] of patternKeys.entries())figureNames[k]??=patterns[j][0]
 const cadence=()=>studying&&idx('song')<2&&chart.length===4
 const quickCadence=()=>cadence()&&idx('timing')===0
@@ -44,10 +45,11 @@ function addLines(data){
  return count
 }
 function savePrefs(){
+ if(phrasing){prefs.phrase={index:phraseIndex,key:phraseKey,mode:phraseMode,bpm:tempo()};save();return}
  if(!prefs.practice)return
  const p=pref()
  p.values=Object.fromEntries(['quality','exercise','direction','drill','mode','order','cycle','backing','groove','zone','area','song','keyOf','bars','timing','walkStyle'].map(id=>[id,$(id).selectedIndex]))
- Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:views.map(pressed),demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'harmony':scales?'scales':'circle'})
+ Object.assign(p,{bpm:tempo(),lesson,tonic,parentKey,pos,triadIndex,views:[...views.map(pressed),true],demo:pressed($('demo')),shape:pressed($('shapeView')),line:lineData(),tab:studying?'progressions':scales?'scales':'circle'})
  p.timingVersion=1
  if(!scales){p.progressionOn=studying;p.extraCircle=circleExtra}
  if(scales&&lesson!==2){
@@ -74,7 +76,7 @@ function restore(){
  const oldSingle=p.lesson===2,legacyMode=idx('mode')
  lesson=oldSingle?(legacyMode<7?1:legacyMode<9?3:legacyMode<11?4:5):p.lesson??0
  setLesson(lesson)
- for(const [id,v] of Object.entries(p.values||{}))if($(id)?.options?.[v])$(id).selectedIndex=v
+ for(const [id,v] of Object.entries(p.values||{}))if(!['area','zone'].includes(id)&&$(id)?.options?.[v])$(id).selectedIndex=v
  // Earlier builds persisted a fast cadence even if the player never chose it.
  if(p.timingVersion!==1||idx('song')>1)$('timing').selectedIndex=1
  if(validLine(p.line)){chart=parseChart(p.line.chords);edits=JSON.parse(JSON.stringify(p.line.edits));$('figure').value=p.line.figure}
@@ -106,7 +108,7 @@ function restore(){
  $('count').checked=!!prefs.countIn
  $('echo').checked=!!prefs.echo
  $('demo').setAttribute('aria-pressed',p.demo??true)
- $('shapeView').setAttribute('aria-pressed',p.shape??false);$('allView').setAttribute('aria-pressed',!p.shape)
+ $('shapeView').setAttribute('aria-pressed',false);$('allView').setAttribute('aria-pressed',true)
 }
 function studyChange(fn){resetPass();shape=0;carryOffset=0;pause();beat=-1;bar=0;fn();render()}
 function displayMusic(){
@@ -200,7 +202,7 @@ function studyTick(sec){
  return true
  }
  if(++beat===4){
- beat=0
+ materialPass++;beat=0
  if(++bar>=+$('bars').value){bar=0
  if($('figure').value==='Cycle inversions')shape=(shape+1)%3
  if($('figure').value!=='Cycle inversions'||shape===0)cursor=chartNext()

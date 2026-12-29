@@ -3,8 +3,11 @@ const compactScreen=matchMedia('(max-width:760px)')
 const sheet=$('setupSheet'), reference=$('reference'),homes=new Map()
 const chartTools=document.querySelector('#coach .tools')
 function mobileSummary(){
+ if(!scales){$('prev').ariaLabel='Previous chord';$('next').ariaLabel='Next chord'}
+ $('prev').title=$('prev').ariaLabel;$('next').title=$('next').ariaLabel
+
  const label=id=>$(id).selectedOptions[0]?.text||''
- const title=scales?$('modeName').textContent:studying?cueInfo().title:symbol(pos)+' · '+label('playPattern')
+ const title=scales?$('modeName').textContent:studying?(chartCueVisible()?progressionTitle():cueInfo().title):symbol(pos)+' · '+label('playPattern')
  $('configure').firstElementChild.textContent=title
  $('configure').classList.toggle('longTitle',title.length>17)
  reference.textContent=scales?'Choose mode':'Circle of fifths'
@@ -17,7 +20,7 @@ function mobileSummary(){
  if(scales){
  const root=modeRange.length===1||lesson===5
  $('prev').ariaLabel=root?'Previous root':'Previous scale'
- $('next').ariaLabel=root?'Next root':'Next scale'
+ $('next').ariaLabel=root?'Next root':'Next scale';$('prev').title=$('prev').ariaLabel;$('next').title=$('next').ariaLabel
  if(compactScreen.matches){
  learn.replaceChildren()
  if($('formula').textContent)learn.append($('formula').textContent)
@@ -36,9 +39,10 @@ function restoreSettings(){
 }
 function openSettings(menu=false){
  restoreSettings()
- $('setupTitle').textContent=menu?(compactScreen.matches?'Settings':'Display'):'Exercise'
- const items=menu?['displayBody',...(compactScreen.matches?['audioSettings','help','credit']:[])]:
- ['practice',scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'rhythmDetails','shareExercise']
+ $('setupTitle').textContent=menu?'Settings':'Exercise'
+ sheet.classList.toggle('globalSettings',menu)
+ const items=menu?['globalSound','rhythmDetails','displayBody','neckTools','globalExtras']:
+ [scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'shareExercise']
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')
@@ -59,8 +63,8 @@ window.addEventListener('hashchange',()=>{
 function placeExplanation(){
  if(compactScreen.matches){
  if(focused())setFocus(false,false)
- $('systems').after($('insight'))
- }else $('phrase').after($('insight'))
+ $('insight').hidden=true
+ }else $('insight').hidden=true
 }
 compactScreen.addEventListener('change',()=>{
  sheet.close();restoreSettings();placeExplanation();render()

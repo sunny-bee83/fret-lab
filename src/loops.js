@@ -46,14 +46,14 @@ function loopLabel(){
  if(once)return 'Play once'
  if(singleScale())return ['Loop scale','Up a fifth','Down a fifth'][idx('cycle')]
  if(a.length){
- if(scales)return a.length===1?itemLabel(a[0]):a.length+(lesson>2?' scales':' modes')
- if(studying)return a.length===1?'Step '+(a[0]+1):'Steps '+(a[0]+1)+'–'+(a.at(-1)+1)
+ if(scales)return a.length===1?'Repeat':'Custom loop'
+ if(studying)return a.length===1?'Repeat':'Custom loop'
  const label=itemLabel
- return a.length===1?label(a[0]):a.length+' keys'
+ return a.length===1?'Repeat':'Custom loop'
  }
  if(scales&&idx('cycle')>=2)return idx('cycle')===2?'↑ 5th':'↓ 5th'
- if(scales&&lesson>2)return lesson===5?'Blues':'2 scales'
- return scales?'7 modes':studying?'Loop all':four()?'4 triads':'12 keys'
+ if(scales&&lesson>2)return 'Loop all'
+ return 'Loop all'
 }
 function loopShiftIndex(scales,single,once,cycle){
  return !scales?0:once?3:Math.max(0,cycle-(single?0:1))
@@ -64,15 +64,15 @@ function syncLoop(){
  $('loopLabel').textContent=loopLabel()
  const repeatOne=!once&&(singleScale()?idx('cycle')===0:a.length===1&&(!scales||idx('cycle')===1))
  $('loopButton').classList.toggle('repeatOne',repeatOne)
- $('loopButton').setAttribute('aria-label','Loop settings · '+(repeatOne?(singleScale()?'Repeat current scale':'Repeat '+loopLabel()):loopLabel()))
+ $('loopButton').setAttribute('aria-label','Loop settings · '+(repeatOne?(singleScale()?'Repeat current scale':'Repeat '+itemLabel(a[0])):loopLabel()))
  $('loopButton').classList.toggle('part',!!a.length)
  if(scales&&lesson!==2){
  paintRows()
  if(draft?.inline)updateDraft()
- $('loopButton').title=a.length?a.map(itemLabel).join(' → '):'Loop settings (L)'
+ $('loopButton').title='Loop settings (L) · '+(a.length?a.map(itemLabel).join(' → '):loopLabel())
  return
  }
- $('loopButton').title='Loop settings (L)'
+ $('loopButton').title='Loop settings (L) · '+loopLabel()
 
  for(const b of document.querySelectorAll(scales?'#scaleRows [data-mode]':'#changes button')){
  const i=scales?+b.dataset.mode:Array.prototype.indexOf.call(b.parentNode.children,b)
@@ -106,6 +106,7 @@ function chooseLoop(action,items=[],clicks=items,natural=false){
  if(was)start()
 }
 function showLoopOptions(){
+ if(phrasing){phraseOnce=!phraseOnce;render();return}
  firstPick=null
  const single=singleScale(),short=shortChart(),allow=!single&&!short
  const ids=scales?modeList():studying?chart.map((_,i)=>i):Array.from({length:12},(_,i)=>(pos+i*dir()+12)%12)

@@ -21,8 +21,7 @@ function cueInfo(){
  if(!idx('cycle')||idx('cycle')===1&&(modeRange.length===1||lesson===5))return {title,next:'↻ Repeat'}
  const {mode,key}=nextMode(1,true)
  const root=lesson===0?relative(key,mode).label:scaleKeys[key]
- const list=modeRange.length?modeRange:modeList(),position=list.indexOf(idx('mode'))
- return {title:focused()?title:(lesson>2?'Scale ':'Mode ')+(1+position)+' / '+list.length,next:'→ '+root+' '+modes[mode]}
+ return {title,next:'→ '+root+' '+modes[mode]}
  }
  const quick=quickCadence(),walk=walking()
  const stay=!walk&&!quick&&(bar+1<+$('bars').value||
@@ -36,25 +35,52 @@ function cueInfo(){
  const index=stay||four()&&(!arc.length||triadIndex!==3)?pos:circleNext()
  return {title:symbol(pos),next:symbol(index,q),index,q,ready}
 }
+function chartCueVisible(){
+ return studying&&!$('coach').hidden&&$('changes').getClientRects().length>0
+}
+function progressionTitle(){
+ return $('song').selectedOptions[0]?.text||'Chord progression'
+}
+function applyChartCue(cue,ending,chartVisible){
+ const next=chartVisible&&!countdown&&!ending&&cue.index!==cursor?cue.index:-1
+ for(const [i,button] of [...$('changes').children].entries()){
+  const upcoming=i===next
+  button.classList.toggle('nextChord',upcoming)
+  if(studying&&chart[i]){
+   const label=chart[i].symbol+' · Step '+(i+1)+(i===cursor?' · Current chord':upcoming?' · Next chord':'')
+   button.setAttribute('aria-label',label)
+  }
+ }
+}
 function drawGuidance(step){
  const live=running
  document.body.classList.toggle('performing',live)
- const b=meterBeat(),cue=cueInfo()
- $('cueNow').textContent=countdown?'Count in':cue.title
- $('cueNext').textContent=scales?(stage==='intro'?'Chord':stage==='turn'?'Your turn':$('echo').checked?'Listen':cue.next||'Scale'):
-  (cue.next===cue.title?'↻ ':'→ ')+cue.next
- if(once&&lastItem()&&!countdown)$('cueNext').textContent='End'
- if(compactScreen.matches){
-  const next=$('cueNext')
-  if(countdown)next.textContent='Count in · '+countdown
-  else if(next.textContent.startsWith('→ '))next.textContent='Next  '+next.textContent.slice(2)
-  else if(next.textContent==='Scale')next.textContent=$('drill').selectedOptions[0].text
-  if(studying)$('configure').firstElementChild.textContent=cue.title
+ const b=meterBeat(),cue=cueInfo(),chartVisible=chartCueVisible()
+ const ending=once&&lastItem()&&!countdown
+ $('meter').classList.toggle('chartCue',chartVisible)
+ applyChartCue(cue,ending,chartVisible)
+ if(chartVisible){
+  $('cueNow').textContent=''
+  $('cueNext').textContent=countdown?'Count in · '+countdown:ending?'End':cue.index===cursor?'Repeat':''
+  if(countdown)$('status').textContent=''
+ }else{
+  $('cueNow').textContent=countdown?'Count in':cue.title
+  $('cueNext').textContent=scales?(stage==='intro'?'Chord':stage==='turn'?'Your turn':$('echo').checked?'Listen':cue.next||'Scale'):
+   (cue.next===cue.title?'↻ ':'→ ')+cue.next
+  if(ending)$('cueNext').textContent='End'
+  if(compactScreen.matches){
+   const next=$('cueNext')
+   if(countdown)next.textContent='Count in · '+countdown
+   else if(next.textContent.startsWith('→ '))next.textContent='Next  '+next.textContent.slice(2)
+   else if(next.textContent==='Scale')next.textContent=$('drill').selectedOptions[0].text
+  }
  }
+ if(compactScreen.matches&&studying)$('configure').firstElementChild.textContent=chartVisible?progressionTitle():cue.title
  for(const [i,dot] of [...$('beats').children].entries()){
- dot.classList.toggle('now',live&&b===i)
+  dot.classList.toggle('now',live&&b===i)
  }
 }
+
 function stopPreview(){
  cancelAnimationFrame(previewFrame)
  if(previewing)silence()

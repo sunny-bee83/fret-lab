@@ -11,10 +11,13 @@ const songs=[
  ['Jazz blues','C7 F7 C7 C7 F7 Fdim7 C7 A7 Dm7 G7 C7 G7','Listen for the quick change to IV in bar two and the ii–V in bars nine and ten.'],
  ['I–IV–V','C F G G','Play V again in bar four, then return to I.'],
  ['Autumn Leaves · first 8','Dm7 G7 Cmaj7 Fmaj7 Bm7b5 E7 Am Am','Four descending fifths lead into a minor ii–V–i.'],
+ ['12-bar blues','C7 C7 C7 C7 F7 F7 C7 C7 G7 F7 C7 C7','Four quarter notes per bar. Connect I, IV and V; the last bar returns to I.'],
  ['Custom','Dm7 G7 Cmaj7 Cmaj7','One chord per bar. Listen for common tones between chords.']
 ]
 const figures={Roots:[1,1,1,1],'Octaves':[1,8,1,8],'Fifths':[1,5,1,5],Triad:[1,3,5,8],'First inversion':[3,5,8,10],'Second inversion':[5,8,10,12],Sevenths:[1,3,5,7],'Guide tones':[3,7,3,7],'Voice leading':[3,7,3,7],Walk:[1,3,5,8],'Walk from above':[1,3,5,8]};
 figures['Walk scale']=[1,3,5,8]
+const connectionPatterns=['Walk descent','Walk chromatic','Walk ascent','Walk mixed']
+connectionPatterns.forEach(k=>figures[k]=[1,3,5,8])
 const patternKeys=['Triad','Triad down','Up and down','Roots','Fifth only','Third only','Fifths','Root + third','Octaves','Root position','First inversion','Second inversion','Cycle inversions','Root, third, seventh','Sevenths','Seventh down','Guide tones','Jazz 1–2–3–5','Root return','Broken triad','Alternate','Chords only']
 patternKeys.forEach((k,j)=>{if(!figures[k]&&j!==21)figures[k]=patterns[j===12?9:j][1]})
 const flats='C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ');
@@ -49,13 +52,55 @@ function chordNotes(c,pattern){
  return {...n,degree:(alter<0?'♭':'♯').repeat(Math.abs(alter))+n.d}
  })
 }
+// Two independently tracked guide voices, with distinct tones on seventh chords.
+function guideVoiceLines(chart){
+ let prev=null
+ return chart.map(c=>{
+ const pair=chordNotes(c,c.tones.length===4?[3,7]:[3])
+ const candidates=pair.flatMap(n=>[-24,-12,0,12,24].map(k=>({...n,m:n.m+k,y:n.y-3.5*k}))).filter(n=>n.m>=tuning.at(-1)&&n.m<=tuning[0]+15)
+ if(!prev){prev=[pair[0],pair[1]??pair[0]];return prev}
+ const paths=candidates.flatMap(a=>candidates.filter(b=>pair.length===1||a.d!==b.d).map(b=>[a,b]))
+ const cost=([a,b])=>Math.abs(a.m-prev[0].m)+Math.abs(b.m-prev[1].m)
+ prev=paths.sort((a,b)=>cost(a)-cost(b)||Math.abs(a[0].m-a[1].m)-Math.abs(b[0].m-b[1].m))[0]
+ return prev
+ })
+}
 function lessonBar(chart,i,figure,area=0,key=0,minorKey=false){
  const c=chart[i],next=chart[(i+1)%chart.length],tones=chordNotes(c,c.tones.length===4?[1,3,5,7]:[1,3,5])
  const fallback=c.tones.length===3&&['Sevenths','Seventh down','Root, third, seventh','Guide tones'].includes(figure)
  const pattern=fallback?(figure==='Guide tones'?'Fifths':'Triad'):figure
  let notes=chordNotes(c,Array.isArray(pattern)?pattern:figures[pattern])
  let reason=''
- if(String(pattern).startsWith('Walk')){
+ if(connectionPatterns.includes(pattern)){
+ const style=pattern==='Walk mixed'?i%3:connectionPatterns.indexOf(pattern)
+ const base=tuning.at(-1), ceiling=tuning[0]+15
+ const root=tones[0], target=chordNotes(next,[1])[0]
+ const scale=minorKey?[0,2,3,5,7,8,10]:major
+ const pcs=scale.map(d=>(key+d)%12)
+ const pitchNote=(m,preferSharp=false)=>{
+  const pc=(m%12+12)%12, n=sequence(pc,(preferSharp?sharps:flats)[pc],major,[1])[0]
+  return {...n,m,y:n.y-42*((m-n.m)/12),degree:'·'}
+ }
+ const candidates=[-12,0,12].map(d=>target.m+d).filter(m=>m>=base&&m<=ceiling)
+ const goal=candidates.sort((a,b)=>Math.abs(a-root.m)-Math.abs(b-root.m))[0]
+ let pitches
+ if(style===0){
+  // Three descending scale steps into the next root, including a chromatic fallback if necessary.
+  let m=goal;const tail=[]
+  for(let j=0;j<3;j++){do{m++}while(!pcs.includes(m%12));tail.unshift(m)}
+  pitches=[root.m,...tail]
+ }else if(style===1){
+  pitches=[root.m,tones[1].m,tones[2].m,goal+1]
+ }else{
+  pitches=[root.m,goal-3,goal-2,goal-1]
+ }
+ // Keep the entire approach in range, preserving its contour and intervals.
+ const tail=pitches.slice(1);const shifts=[0,12,-12,24,-24].filter(d=>tail.every(m=>m+d>=base&&m+d<=ceiling))
+ const shift=shifts.sort((a,b)=>Math.abs(tail[0]+a-root.m)-Math.abs(tail[0]+b-root.m))[0]??0
+ notes=[root,...tail.map((m,j)=>{const v=m+shift;const chordTone=tones.find(n=>n.m%12===v%12);return chordTone?{...chordTone,m:v,y:chordTone.y-42*((v-chordTone.m)/12)}:pitchNote(v,style===2)})]
+ reason=['Descend through scale tones toward '+next.root+'.','Outline the chord, then approach '+next.root+' from a semitone above.','Use three rising chromatic notes toward '+next.root+'.'][style]
+ if(pattern==='Walk mixed')reason='Mixed · '+reason
+ }else if(String(pattern).startsWith('Walk')){
  const scaleWalk=pattern==='Walk scale',below=pattern!=='Walk from above'
  const steps=minorKey?[0,2,3,5,7,8,10]:major
  const distance=scaleWalk?[1,2,3].find(d=>steps.includes((next.pc-key-d+24)%12)):1
@@ -79,17 +124,12 @@ function lessonBar(chart,i,figure,area=0,key=0,minorKey=false){
  if(!reason)reason='The third is '+tones[1].name+' ('+c.tones[1]+' semitones). The fifth is '+tones[2].name+' ('+c.tones[2]+' semitones).'
  if(fallback)reason='No seventh in '+c.symbol+'. Playing '+pattern.toLowerCase()+' instead. '+reason
  if(pattern==='Voice leading'){
- let last
- for(const bar of chart.slice(0,i+1)){
- const pair=chordNotes(bar,bar.tones.length===4?[3,7]:[3,5])
- const candidates=pair.flatMap(n=>[-12,0,12].map(k=>({...n,m:n.m+k,y:n.y-3.5*k}))).filter(n=>n.m>=tuning.at(-1)&&n.m<=tuning[0]+15)
- const anchor=last?.m??pair[0].m
- const a=candidates.sort((a,b)=>Math.abs(a.m-anchor)-Math.abs(b.m-anchor))[0]
- const b=candidates.find(n=>n.d!==a.d)
- notes=[a,b,a,b];last=b
+ const voices=guideVoiceLines(chart)[i],mode=prefs.guideVoice??0
+ const [a,b]=voices
+ notes=mode===0?[a,a,a,a]:mode===1?[b,b,b,b]:[a,b,a,b]
+ reason=c.tones.length===4?'Follow the nearest third or seventh. Common tones may stay on the same pitch.':'This triad has no seventh; both voices use its third.'
  }
- reason='The first note stays close to the previous bar’s last note. '+reason
- }
+
  notes=handPositionShape(notes,area)
  return {notes,tones,pattern:Array.isArray(pattern)?"Custom line":pattern,reason,root:c.root,symbol:c.symbol}
 }

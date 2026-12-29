@@ -10,18 +10,19 @@ function fullBar(){
  if(k==='Chords only')return {notes:[],pattern:k,reason:'Listen to the piano or play your own line.'}
  const list=range.length?range.map(j=>chart[j]):chart
  const result=lessonBar(list,range.length?range.indexOf(cursor):cursor,k==='Cycle inversions'?patternKeys[9+shape]:k,idx('area'),idx('keyOf'),idx('song')===1)
- if(!edits[cursor])result.notes=orientInversion(result.notes,k)
+ if(!edits[cursor]){if(seventhKeys.includes(k)&&seventhEligible())result.notes=handPositionShape(chordNotes(list[range.length?range.indexOf(cursor):cursor],seventhPattern()),idx('area'));result.notes=orientMaterial(orientInversion(result.notes,k),k)}
  return result
 }
 function circleNotes(){
- if(!circleExtra)return orientInversion(music(pos,qual(),ex(),shape,tuning.length===5?idx('area'):0),patternKeys[ex()])
- const list=[pos,circleNext()].map(i=>parseChart(symbol(i).replace('ø7','m7b5'))[0])
- return lessonBar(list,0,circleExtra,idx('area'),pitch(pos,qual()),ring(qual())===1).notes
+ if(!circleExtra){const k=patternKeys[ex()],q=qual(),area=tuning.length===5?idx('area'):0;let ns=music(pos,q,ex(),shape,area);if(seventhKeys.includes(k)&&seventh(q)){const ch=intervals(q);ns=handPositionShape(sequence(pitch(pos,q),rings[ring(q)][pos],[0,2,ch[1],5,ch[2],9,ch[3]],seventhPattern()),area)}return orientMaterial(orientInversion(ns,k),k)}
+ const order=circleExtra==='Voice leading'?(arc.length?arc:Array.from({length:12},(_,i)=>(i*dir()+12)%12)):[pos,circleNext()]
+ const list=order.map(i=>parseChart(symbol(i).replace('ø7','m7b5'))[0])
+ return lessonBar(list,Math.max(0,order.indexOf(pos)),circleExtra,idx('area'),pitch(pos,qual()),ring(qual())===1).notes
 }
 function pickStep(i){
  restart(()=>{if(!range.includes(i))clearRange();cursor=i})
 }
-const degreesBySong=[['ii','V','I','I'],['iiø','V','i','i'],['I','vi','ii','V'],['iii','vi','ii','V','I'],['I','IV','I','I','IV','♯iv°','I','VI','ii','V','I','V'],['I','IV','V','V'],['ii','V','I','IV','viiø','III','vi','vi']]
+const degreesBySong=[['ii','V','I','I'],['iiø','V','i','i'],['I','vi','ii','V'],['iii','vi','ii','V','I'],['I','IV','I','I','IV','♯iv°','I','VI','ii','V','I','V'],['I','IV','V','V'],['ii','V','I','IV','viiø','III','vi','vi'],['I','I','I','I','IV','IV','I','I','V','IV','I','I']]
 function decorateStep(b,c,i){
  const degree=degreesBySong[idx('song')]?.[i]
  if(degree){const el=document.createElement('em');el.textContent=degree;b.append(el)}
@@ -60,8 +61,9 @@ function choosePattern(k){
  })
 }
 function syncControls(){
- $('progressionLabel').hidden=$('unified').hidden=scales
- $('keyHint').hidden=!studying
+ $('progressionLabel').hidden=!studying;$('unified').hidden=scales
+ $('keyHint').hidden=scales
+ $('keyHint').textContent=studying?'Choose key':'Choose chord'
  $('progression').selectedIndex=studying?idx('song')+1:0
  for(const option of $('playPattern').options){
  option.disabled=quickCadence()?option.value!=='Roots':walking()&&!twoBarExercises.includes(option.value)
@@ -74,7 +76,7 @@ function syncControls(){
  $('timingHelp').textContent=quickCadence()?'Roots only. Choose '+perChord+' beats per chord for all exercises.':'Two beats each · ii, V, I, I. Choose '+perChord+' beats per chord for all exercises.'
  $('playPattern').parentNode.firstChild.textContent=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default pattern':'Pattern'
  $('quality').parentNode.hidden=studying
- $('area').parentNode.hidden=scales||(!studying&&tuning.length!==5)||notationOnly
+ $('area').parentNode.hidden=true
  $('study').hidden=!studying
  $('coach').hidden=!studying
  $('chordFields').hidden=scales||studying
@@ -88,14 +90,14 @@ function initProgressions(){
  const menu=$('progression')
  $('unified').prepend($('quality').parentNode)
  $('unified').append($('area').parentNode)
- menu.add(new Option('Circle of fifths'))
+ menu.add(new Option('Circle of fifths'));menu.options[0].hidden=true;menu.options[0].disabled=true
  songs.forEach(([name])=>menu.add(new Option(name)))
  const groups=[
  ['Fundamentals',['Roots','Fifths','Octaves','Fifth only','Third only','Root + third','Chords only']],
  ['Arpeggios',['Triad','Triad down','Up and down','Root position','First inversion','Second inversion','Cycle inversions','Sevenths','Seventh down','Root, third, seventh','Jazz 1–2–3–5','Root return','Broken triad','Alternate']],
  ['Voice leading',['Guide tones','Voice leading']],
- ['Walking bass',['Walk scale','Walk','Walk from above']]]
- const names={Triad:'Triad',Roots:'Root',Sevenths:'7th',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
+ ['Walking bass',['Walk scale','Walk','Walk from above',...connectionPatterns]]]
+ const names={Triad:'Triads',Roots:'Roots',Sevenths:'Seventh arpeggios','Jazz 1–2–3–5':'1–2–3–5',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
  for(const [label,values] of groups){
  const group=document.createElement('optgroup');group.label=label
  for(const k of values)if(basePattern(k)===k)group.append(new Option(names[k]||figureNames[k],k))
@@ -147,9 +149,9 @@ function progressionWheel(){
  const [color,ink]=paint(root,!show(5))
  const title=root+suffix
  const split=title.length>3
- const content=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="11">'+suffix+'</tspan>':title
+ const content=split?'<tspan x="0" y="-7">'+root+'</tspan><tspan x="0" y="9" font-size="12">'+suffix+'</tspan>':title
  const path='M'+xy(o,b)+' A'+o+' '+o+' 0 0 1 '+xy(o,d)+' L'+xy(r,d)+' A'+r+' '+r+' 0 0 0 '+xy(r,b)+'Z'
- cells+='<g role="button" tabindex="0" data-i="'+i+'" data-row="'+row+'" data-order="'+seq.filter(x=>x.row===row&&x.i===i).map(x=>x.j).join(' ')+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/><text transform="translate('+xy((o+r)/2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(row===2?13:hit?17:15)+'" font-weight="'+(hit?700:500)+'" fill="'+(active?ink:hit?'#121210':'#908e88')+'">'+content+'</text></g>'
+ cells+='<g role="button" tabindex="0" data-i="'+i+'" data-row="'+row+'" data-order="'+seq.filter(x=>x.row===row&&x.i===i).map(x=>x.j).join(' ')+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/><text transform="translate('+xy((o+r)/2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(row===2?16:18)+'" font-weight="'+700+'" fill="'+(active?ink:'#121210')+'">'+content+'</text></g>'
  }
  const points=visible.map(x=>({...x,p:xy(x.r,x.a+(x.row===1?.16:-.159))}))
  for(const [j,x] of points.entries()){
@@ -166,5 +168,5 @@ function progressionWheel(){
  }
  const svg=$('circle')
  svg.setAttribute('viewBox','-213 -213 426 426')
- svg.innerHTML=cells+'<g pointer-events="none" text-anchor="middle" fill="var(--ink)"><g stroke="var(--gold)" fill="none" stroke-width="3">'+links+'</g>'+markers+'<text y="-27" font-size="11" letter-spacing="1">KEY · '+scaleKeys[idx('keyOf')]+'</text><text y="9" font-size="'+Math.min(32,133/chart[cursor].symbol.length)+'" font-weight="700">'+chart[cursor].symbol+'</text><text y="32" font-size="13">Next · '+chart[chartNext()].symbol+'</text></g>'
+ svg.innerHTML=cells+'<g pointer-events="none" text-anchor="middle" fill="var(--ink)"><g stroke="var(--gold)" fill="none" stroke-width="3">'+links+'</g>'+markers+'<text y="-27" font-size="11" letter-spacing="1">KEY · '+scaleKeys[idx('keyOf')]+'</text><text y="9" font-size="'+Math.min(32,133/chart[cursor].symbol.length)+'" font-weight="700">'+chart[cursor].symbol+'</text></g>'
 }

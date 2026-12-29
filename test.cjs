@@ -1,5 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs')
-const html=fs.readFileSync('index.html','utf8'),script=html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>'))
+const html=fs.readFileSync('index.html','utf8'),script=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('const portableIcons='))
+assert.ok(script,'main script found')
+for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new Function(m[1])
 new Function(script)
 const {music,patterns,pitch,intervals,scaleRun,tuning,setGuitar}=new Function(script.slice(script.indexOf('const keys='),script.indexOf('patterns.forEach'))+script.slice(script.indexOf('const idx='),script.indexOf('function wheel')).replace("views=[...$('views').children]","views=[]")+'; return {music,patterns,pitch,intervals,scaleRun,tuning,setGuitar:v=>guitar=v}')()
 let n=0
@@ -146,6 +148,7 @@ assert.deepEqual(music(0,0,0,0)[1].color,music(4,0,0,0)[0].color)
 console.log('35 note colours verified, minimum contrast',minimum)
 
 new Function('assert',lib+`
+const prefs={guideVoice:0}
 assert.throws(()=>parseChart('Cm9'))
 assert.throws(()=>parseChart('C '.repeat(17)))
 const jazz=parseChart('Dm7 | G7 Cmaj7')
@@ -184,6 +187,7 @@ assert(!validLine({chords:'C',figure:'Walk',edits:[[1,3,5,7]]}))
 `)(assert)
 console.log('Progressions, inversions, blues, parallel triads and saved lines passed.')
 new Function('assert',lib+`
+const prefs={guideVoice:0}
 assert.deepEqual(transposeChart(parseChart('Dm7 G7 Cmaj7'),4,'C','E').map(c=>c.symbol),['F♯m7','B7','Emaj7'])
 assert.equal(songs[5][1],'C F G G')
 for(const [name,symbols] of songs)for(const [k,key] of scaleKeys.entries()){
@@ -198,7 +202,7 @@ for(const [name,symbols] of songs)for(const [k,key] of scaleKeys.entries()){
 assert(!/getUserMedia|Plan practice|Ear training|Check answer/.test(html))
 console.log('All progressions and keys passed. No planner, quiz or microphone code in the build.')
 const ui=fs.readFileSync('src/essential.js','utf8')
-const roots=ui.slice(ui.indexOf('let studying'),ui.indexOf('const symbols='))
+const roots='let materialPass=0;'+ui.slice(ui.indexOf('let studying'),ui.indexOf('const symbols='))
 const quarterCode=script.slice(script.indexOf('function quarterPlan('),script.indexOf('function scaleTick('))
 const tick=quarterCode+ui.slice(ui.indexOf('function studyTick'),ui.indexOf('function editBar'))
 new Function('assert',lib+roots+tick+`
@@ -565,7 +569,8 @@ const cadence=()=>studying&&idx('song')<2&&chart.length===4
 const quickCadence=()=>cadence()&&idx('timing')===0,walking=()=>cadence()&&idx('timing')===2
 const lineData=()=>({chords:chart.map(c=>c.symbol).join(' '),figure:$('figure').value,edits:JSON.parse(JSON.stringify(edits))})
 const patternValue=()=>circleExtra||patternKeys[ex()]
-let resetCount=0
+let resetCount=0,materialPass=0
+function phraseRoute(){}
 function resetClock(){resetCount++}
 function resetPass(){}
 function clearRange(){range=[]}
@@ -588,7 +593,7 @@ const progression={...base,type:'progression',song:7,key:6,chords:'F♯m7 B7 Ema
 const round=s=>{
  const url=new URL(sharedExerciseURL(s))
  assert.equal(url.origin,'https://www.triadloop.com')
- assert.equal(url.hash,s.type==='scale'?'#scales':'#circle')
+ assert.equal(url.hash,s.type==='scale'?'#scales':s.type==='progression'?'#progressions':'#circle')
  const decoded=decodeSharedExercise(url.search)
  assert.deepEqual(decoded,s)
  return url
@@ -675,7 +680,8 @@ assert.ok(html.includes('id="shareExercise"'))
 assert.ok(html.includes('id="shareDialog"'))
 assert.ok(html.includes('/* SHARE */')===false)
 assert.ok(html.includes('initSharing()'))
-assert.ok(fs.readFileSync('src/mobile.js','utf8').includes("'rhythmDetails','shareExercise'"))
+assert.match(fs.readFileSync('src/mobile.js','utf8'),/menu\?\['globalSound','rhythmDetails'/)
+assert.match(fs.readFileSync('src/mobile.js','utf8'),/chartTools,'shareExercise'/)
 // Share dialog interactions: native share supported/unsupported/cancelled and manual copy fallback.
 const shareUiCode=shareSource.slice(shareSource.indexOf('let quickStartActive='))
 const uiTest=new Function('assert',shareUiCode+`
@@ -707,7 +713,7 @@ return (async()=>{
 uiTest.catch(error=>{console.error(error);process.exitCode=1})
 
 // The metronome uses the same volume control and retains the last audible level.
-const metronomeSrc=script.slice(script.indexOf('function syncMetronome(){'),script.indexOf('const focusButton='))
+const metronomeSrc=script.slice(script.indexOf('function syncMetronome(){'),script.indexOf('const focused='))
 new Function('assert',`
 const prefs={},nodes={click:{value:'0'},metronomeToggle:{setAttribute(k,v){this[k]=v}}}
 function $(id){return nodes[id]}
@@ -747,11 +753,12 @@ console.log('Four/five-string bass switching, open B0, labels and bass clef pass
 `)(assert)
 assert.match(html,/href="mailto:support@triadloop.com">support@triadloop.com<\/a>/)
 assert.match(fs.readFileSync('src/rhythm.js','utf8'),/stringLabel\(s\)/)
-assert.match(fs.readFileSync('src/template.html','utf8'),/stringLabel\(r\)/)
+assert.match(fs.readFileSync('src/fretboard.js','utf8'),/stringLabel\(r\)/)
 
 // Low B practice keeps the exact pitch, order and note spelling, while
 // favoring a natural compact five-string position.
 new Function('assert',lib+`
+const prefs={guideVoice:0}
 tuning.splice(0,tuning.length,43,38,33,28,23)
 let total=0,automatic=0,lowB=0,alternative=0
 const span=ns=>Math.max(...ns.map(n=>n.f))-Math.min(...ns.map(n=>n.f))
@@ -850,7 +857,7 @@ for(const single of [true,false])for(let shift=0;shift<3;shift++){
 assert.equal(loopShiftIndex(false,false,true,1),0)
 `)(assert)
 assert.match(loopSrc231,/loopOne'\).setAttribute\('aria-pressed',!once&&/)
-assert.match(html,/\$\('focusTitle'\).append\(\$\('clockReadout'\)\)/)
+assert.match(html,/<header><nav>[\s\S]*?id="clockReadout"[\s\S]*?<\/nav><\/header>/)
 assert.match(html,/id="rootTitle">Major key/)
 assert.match(html,/#practiceProgress\{top:48px\}/)
 assert.match(html,/grid-area:1\/1\/3\/2;width:48px;min-width:0;height:44px/)
@@ -901,7 +908,8 @@ for(const [host,protocol] of [['localhost','http:'],['preview.example.com','http
 }
 assert.match(html,/id="analyticsBanner" hidden/)
 assert.match(html,/id="analyticsSettings" type="button" hidden/)
-assert.match(html,/initEssential\(\)\s*initAnalytics\(\)/)
+assert.match(fs.readFileSync('src/boot.js','utf8'),/initEssential\(\)/)
+assert.doesNotMatch(fs.readFileSync('src/boot.js','utf8'),/initAnalytics\(\)/) // current release deliberately disables analytics
 assert.ok(!html.includes('<script async src="https://www.googletagmanager.com'))
 console.log('V24: opt-in, offline/preview exclusion, routing, event allowlist, sanitized payloads, duration and revocation passed (mocked Google tag).')
 
@@ -1022,7 +1030,7 @@ class Element{
 const area=new Element(),doc={createElement:()=>new Element()},document=doc,$=id=>id==='systems'?area:new Element()
 const show=()=>true,staffNote=n=>n,paint=()=>['#111'],style=()=>'',stringLabel=()=> 'E',tuning=[40],notationOnly=false
 const setScoreClef=(frame,notes,context)=>{frame.context=context}
-let bar=0,scales=true;const walking=()=>false,rhythmic=()=>false
+let bar=0,scales=true,phrasing=false;const walking=()=>false,rhythmic=()=>false
 const notes=Array.from({length:6},(_,i)=>({name:'C',y:76,m:40+i,string:0,f:i}))
 rhythmScore(notes)
 const frames=area.children[0].children
@@ -1034,3 +1042,48 @@ assert.match(frames[1].querySelector('.tab').innerHTML,/data-time="8" data-until
 assert.equal(frames[1].querySelector('.staff').style.gridTemplateColumns,'minmax(0,4fr) minmax(0,4fr) minmax(0,8fr)')
 `)(assert)
 console.log('V25: generated score and TAB use complete 4/4 bar grids with visible rests.')
+
+// The current release retains the phrase library even while its unfinished tab is hidden.
+// Validate the provided material across all supported keys/instruments, not just the tab label.
+const phraseCode=fs.readFileSync('src/phrases.js','utf8');
+new Function('assert',lib+phraseCode.slice(0,phraseCode.indexOf('function phraseSelect('))+shareSource.slice(0,shareSource.indexOf('let sharePlayOrigin='))+`
+assert.equal(phraseLibrary.length,4);
+let checked=0;
+for(const [label,strings] of [
+ ['bass',[43,38,33,28]],['bass5',[43,38,33,28,23]],['guitar',[64,59,55,50,45,40]]
+]){
+ guitar=label==='guitar';tuning.splice(0,tuning.length,...strings);
+ for(let i=0;i<phraseLibrary.length;i++)for(let key=0;key<12;key++){
+  const p=phraseLibrary[i];
+  phraseIndex=i;phraseKey=key;
+  const material=phraseParts();
+  assert.equal(material.bars.length,p.bars.length);
+  assert.equal(material.notes.length,p.bars.flat().length);
+  for(const [barIndex,bar] of material.bars.entries()){
+   let end=0;
+   for(const event of bar){
+    assert.ok(event.t>=end && event.t+event.length<=p.beats*4);
+    end=event.t+event.length;
+    assert.equal(strings[event.n.string]+event.n.f,event.n.m);
+    assert.ok(event.n.f>=0&&event.n.f<=15);
+   }
+   const harmony=phraseHarmony(p,key,barIndex);
+   assert.equal(harmony.reduce((n,c)=>n+c.length,0),p.beats);
+  }
+  const shared={type:'phrase',phrase:i,key,bpm:p.bpm};
+  const url=new URL(sharedExerciseURL(shared));
+  assert.equal(url.hash,'#phrases');
+  assert.deepEqual(decodeSharedExercise(url.search),shared);
+  checked++;
+ }
+}
+assert.deepEqual([0,3,4,7,8,11].map(phrasePageStart),[0,0,4,4,8,8]);
+console.log('Phrases: '+checked+' key/instrument combinations, measure timing, playable fingerings, harmony, pagination and URL encoding passed.');
+`)(assert)
+assert.match(html,/id="phraseLink" hidden aria-hidden="true"/);
+assert.ok(html.includes('id="phrasePage"'));
+assert.ok(html.includes('id="globalSoundOpen"'));
+assert.ok(html.includes('id="globalHelpOpen"'));
+assert.ok(html.includes('id="progressionLink" href="#progressions"'));
+assert.match(html,/id="ux-v3-polish"/);
+assert.match(html,/id="darkTheme294"/);

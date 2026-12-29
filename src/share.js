@@ -7,13 +7,13 @@ const shareIds={
  order:['up','down','up-down'],cycle:['single','repeat','up-fifth','down-fifth'],
  quality:['major','minor','maj7','m7','7','diminished','half-diminished','augmented','four-triads'],
  direction:['descending','ascending'],timing:['roots','full-bars','walk'],
- song:['jazz-ii-v-i','minor-ii-v-i','turnaround','circle-progression','jazz-blues','i-iv-v','autumn-leaves-first-8','custom'],
+ song:['jazz-ii-v-i','minor-ii-v-i','turnaround','circle-progression','jazz-blues','i-iv-v','autumn-leaves-first-8','12-bar-blues','custom'],
  walk:['roots','fifth','chord-tones','from-below','from-above'],
  rhythm:['as-written','whole','half','quarters','eighths','swing','syncopated','offbeats','funk','bossa','custom'],
  backing:['scale-only','chord-first','root-drone','chords-throughout'],groove:['piano','jazz-swing','straight-eighths'],
  inversion:['up','down','up-down']
 }
-const shareFields=['v','exercise','bpm','rhythm','grid','hits','hold','carry','groove','count','once','family','key','mode','pattern','direction','cycle','loop','natural','backing','echo','quality','inversion','bars','song','chords','edits','timing','walk','start']
+const shareFields=['v','exercise','bpm','rhythm','grid','hits','hold','carry','groove','count','once','family','key','mode','pattern','direction','cycle','loop','natural','backing','echo','quality','inversion','bars','song','chords','edits','timing','walk','start','phrase']
 const shareMaxQuery=6000
 const shareHome='https://www.triadloop.com/'
 const shareFail=()=>{throw Error('Invalid exercise link')}
@@ -37,6 +37,7 @@ function encodeSharedExercise(s){
  const choice=(k,ids,i)=>add(k,ids[i])
  const flag=(k,v)=>add(k,v?1:0)
  add('v',1);add('exercise',s.type);add('bpm',s.bpm)
+ if(s.type==='phrase'){add('phrase',phraseLibrary[s.phrase]?.id);choice('key',scaleKeys,s.key);return p}
  choice('rhythm',shareIds.rhythm,s.rhythm);add('grid',s.grid);flag('hold',s.hold);flag('carry',s.carry)
  choice('groove',shareIds.groove,s.groove);flag('count',s.count);flag('once',s.once)
  if(s.rhythm===CUSTOM)add('hits',s.hits.join(','))
@@ -65,6 +66,7 @@ function decodeSharedExercise(search){
  const opt=(k,fallback)=>p.has(k)?get(k):fallback
  if(get('v')!=='1')shareFail()
  const type=get('exercise')
+ if(type==='phrase'){const phrase=phraseLibrary.findIndex(x=>x.id===get('phrase'));if(phrase<0)shareFail();return {type,phrase,key:shareChoice(scaleKeys,get('key')),bpm:shareBpm(get('bpm'))}}
  if(!['scale','circle','progression'].includes(type))shareFail()
  const number=(k,a,b)=>shareNumber(get(k),a,b),choice=(k,ids)=>shareChoice(ids,get(k)),flag=k=>shareBool(get(k))
  const s={type,bpm:shareBpm(get('bpm')),rhythm:choice('rhythm',shareIds.rhythm),grid:number('grid',1,2),
@@ -112,12 +114,13 @@ function sharedExerciseURL(s){
  const params=encodeSharedExercise(s)
  // Validate our own snapshot before handing out any link.
  decodeSharedExercise(params.toString())
- const url=new URL(shareHome);url.search=params.toString();url.hash=s.type==='scale'?'scales':'circle'
+ const url=new URL(shareHome);url.search=params.toString();url.hash=s.type==='phrase'?'phrases':s.type==='scale'?'scales':s.type==='progression'?'progressions':'circle'
  return url.href
 }
 let sharePlayOrigin=null,shareRouteSeen=false
 function rememberShareOrigin(){sharePlayOrigin={scales,studying,lesson,mode:idx('mode'),parentKey,tonic,pos,cursor}}
 function captureSharedExercise(){
+ if(typeof phrasing!=='undefined'&&phrasing)return {type:'phrase',phrase:phraseIndex,key:phraseKey,bpm:tempo()}
  const origin=running&&sharePlayOrigin&&sharePlayOrigin.scales===scales&&sharePlayOrigin.studying===studying&&sharePlayOrigin.lesson===lesson?sharePlayOrigin:null
  const s={type:scales?'scale':studying?'progression':'circle',bpm:tempo(),rhythm:idx('rhythm'),grid:stepSize(),hits:custom.slice(),
   hold:$('sustain').checked,carry:!!idx('carry'),groove:idx('groove'),count:$('count').checked,once}
@@ -143,8 +146,9 @@ function readSharedRoute(){
  const p=new URLSearchParams(location.search),first=!shareRouteSeen;shareRouteSeen=true
  if(!p.has('exercise'))return null
  try{
-  const s=decodeSharedExercise(location.search),hash=s.type==='scale'?'#scales':'#circle'
+  const s=decodeSharedExercise(location.search),hash=s.type==='phrase'?'#phrases':s.type==='scale'?'#scales':s.type==='progression'?'#progressions':'#circle'
   // A manual switch of tabs must not restore the old shared exercise again.
+  if(s.type==='phrase'){shareStripURL();return null}
   if(!first&&location.hash!==hash){shareStripURL();return null}
   if(!sharedOriginalPrefs){sharedOriginalPrefs=prefs; prefs=JSON.parse(JSON.stringify(prefs))}
   $('sharedExerciseStatus').hidden=false
@@ -179,6 +183,7 @@ function applySharedExercise(s){
  beat=-1;bar=shape=leadBeat=carryOffset=0;stage='demo';resetPass();resetClock()
 }
 function sharedExerciseSummary(s){
+ if(s.type==='phrase')return phraseLibrary[s.phrase].title+' · '+scaleKeys[s.key]
  if(s.type==='scale'){
   const root=s.family===0?relative(s.key,s.mode).label:scaleKeys[s.key]
   return root+' '+modes[s.mode]+' · '+['Full scale','Triads',s.mode===9?'Sixth arpeggio':'Seventh arpeggio','Colour tones','Thirds','Groups of 4'][s.pattern]
@@ -193,7 +198,7 @@ function launchQuickStart(){
  if(running||sharedOriginalPrefs)return
  savePrefs()
  sharedOriginalPrefs=prefs;prefs=JSON.parse(JSON.stringify(prefs));quickStartActive=true
- $('temporaryExerciseLabel').textContent='Quick Start'
+ $('temporaryExerciseLabel').textContent='Demo · C Ionian'
  $('sharedExerciseStatus').hidden=false
  // Use the current route and existing snapshot restore, rather than a second player.
  history.replaceState(null,'','#scales')

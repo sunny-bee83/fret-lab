@@ -1,0 +1,54 @@
+/* V26 — Phrases: two cards, one active lesson, shared notation and transport. */
+#phrasePage{padding:22px;max-width:100%;margin:12px 0 20px}
+.phraseTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.phraseTop small,#phraseCredit,.phraseChoice small,#phraseMeter,#phrasePosition{color:var(--ink);opacity:.72;font-size:12px}
+#phraseChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phraseChoice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;height:auto;min-height:96px;padding:14px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink)}
+.phraseChoice strong{font-size:18px}.phraseChoice span{font-weight:500}
+.phraseChoice[aria-pressed=true]{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:inset 5px 0 var(--gold)}
+.phraseLesson{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px}
+.phraseLesson p{margin:7px 0;line-height:1.45}
+#phraseModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#phraseModes button{height:44px;font-size:14px;border-radius:0}
+#phraseModes button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.phraseControls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.phraseControls label{font-size:12px;min-width:100px}
+#phraseStart{min-width:100px;background:var(--gold);color:#121210;border-color:#121210;height:45px}
+#phraseMeter,#phrasePosition{align-self:center}
+body.phrasing :is(#quickStart,#mobileBar,#scaleNav,#insight,#nowScale){display:none!important}
+body.phrasing main>.grid{display:none!important}
+body.phrasing #phrasePage{display:block!important}
+body.phrasing #phrasePage[hidden]{display:none!important}
+body.phrasing #neckTools{display:flex}
+body.phrasing #viewBar{display:flex!important}
+@media(max-width:760px){
+ body.phrasing:not(.focused) main>.heading{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:10px}
+ body.phrasing #practice{display:flex!important}
+ #phrasePage{padding:14px;margin-top:8px}
+ .phraseTop{gap:5px;margin-bottom:12px}
+ .phraseChoice{min-height:85px;padding:10px}
+ .phraseChoice strong{font-size:15px}.phraseChoice span{font-size:12px}
+ #phraseModes button{padding:0 5px;font-size:13px}
+ body.phrasing #dock #loopButton{display:flex!important}
+}
+@media(max-width:760px){
+ body:not(.focused) main>.heading{display:flex!important;margin:7px 0;justify-content:space-between}
+ body:not(.focused) main>.heading #practice{display:flex!important;gap:17px}
+ body:not(.focused) main>.heading #practice a{font-size:15px;min-height:44px;display:flex;align-items:center}
+ body:not(.focused):not(.phrasing) main>.heading .headingActions{display:none}
+ body.phrasing main>.heading .headingActions{display:flex}
+ body.phrasing #openDisplay{display:none}
+}
+
+/* V26.1: one combined TAB lane with aligned measure columns and a single heading. */
+#phrasePageControls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0;font-size:13px}
+#phrasePageControls button{min-width:44px;min-height:44px}
+#phrasePageControls button:disabled{opacity:.45;cursor:default}
+#systems .phraseMeasureSet{display:grid;gap:12px;align-items:start}
+#systems .phraseTabHeading{margin:20px 0 8px;font-size:20px}
+#systems .phraseBarLabel{font-size:13px;letter-spacing:0;margin:2px 0 8px}
+#systems .phraseTabFrame.activeMeasure .phraseBarLabel{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+#systems .phraseTabFrame .tabs{margin:0}
+#systems .phraseTabFrame .scroll{padding-top:3px}
+body.phrasing #systems{overflow-x:auto}
+body:not(.phrasing) #phrasePageControls{display:none!important}

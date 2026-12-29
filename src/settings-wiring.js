@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const q=id=>document.getElementById(id);for(const [a,b] of [['globalSoundOpen','audioSettings'],['globalHelpOpen','help']])q(a).addEventListener('click',()=>{q('setupSheet').close();q(b).click()});});

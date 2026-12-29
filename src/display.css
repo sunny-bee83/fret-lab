@@ -3,8 +3,8 @@
 #viewBar,#quickViews,.choices{display:flex;gap:5px;align-items:center}
 #viewBar{justify-content:space-between;margin:0 auto 6px;width:100%;gap:8px}
 #quickViews{flex:1;max-width:410px}
-#quickViews button,.choices button,#displayBody #colours{flex:1;padding:0 10px;background:#efeee9;border:1px solid transparent;white-space:nowrap;color:var(--ink);justify-content:center}
-#quickViews button[aria-pressed=true],.choices button[aria-pressed=true],#displayBody #colours[aria-pressed=true]{background:var(--ink);color:white}
+#quickViews button,.choices button{flex:1;padding:0 10px;background:#efeee9;border:1px solid transparent;white-space:nowrap;color:var(--ink);justify-content:center}
+#quickViews button[aria-pressed=true],.choices button[aria-pressed=true]{background:var(--ink);color:white}
 #quickDisplay{width:44px;padding:0;justify-content:center;background:transparent;border:0}
 #quickDisplay svg{height:22px;width:22px}
 #viewBar.concert{justify-content:end}
@@ -15,8 +15,7 @@
 #displayBody #visual{height:44px;margin:0;max-width:68%;font-size:15px;padding-right:30px}
 #displayBody h3{font-size:14px;letter-spacing:0;font-weight:600;margin:0 0 6px}
 #displayBody #pitchHint{display:block;margin-top:6px;line-height:1.3;color:#625f58;font-size:13px}
-#displayBody #views{display:flex;width:auto;margin:0}
-#displayBody #colours{flex:none;min-width:94px}
+#displayBody #views{display:none;width:auto;margin:0}
 #displayBody #neckTools{margin:0;gap:12px;flex-wrap:wrap}
 #displayBody #neckTools button{padding-inline:10px}
 #displayBody #neckTools select{margin:0}

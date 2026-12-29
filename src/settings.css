@@ -1,0 +1,9 @@
+
+body:not(.focused) #navTools #mobileMenu{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+#insight,#advancedDisplay,#openDisplay,#quickDisplay,.player #audioSettings,#navTools #help,#navTools #focusToggle{display:none!important}
+main #rhythmDetails,main #neckTools{display:none!important}
+#setupItems #globalSound,#setupItems #globalExtras,#setupItems #rhythmDetails,#setupItems #neckTools{display:block!important}
+#setupItems #globalExtras button{margin:4px 4px 4px 0}
+#setupSheet.globalSettings{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;border-radius:0;overflow:auto;padding:24px;box-sizing:border-box}
+#setupSheet.globalSettings #setupItems{display:grid;gap:18px}
+@media(max-width:600px){#setupSheet.globalSettings{width:100vw;padding:16px}}

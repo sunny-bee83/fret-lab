@@ -10,12 +10,12 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
  function gtag(){try{win.dataLayer.push(arguments)}catch{}}
  function safeContext(){
   const c=context()
-  return {practice_mode:['scales','circle','progression'].includes(c.mode)?c.mode:'scales',
+  return {practice_mode:['scales','circle','progression','phrases'].includes(c.mode)?c.mode:'scales',
    instrument:['bass','bass5','guitar','notation'].includes(c.instrument)?c.instrument:'bass'}
  }
  function pageInfo(c=safeContext()){
-  return {page_location:win.location.origin+'/'+(c.practice_mode==='scales'?'#scales':'#circle'),
-   page_title:c.practice_mode==='scales'?'Scales & Modes · TriadLoop':'Chords & Progressions · TriadLoop'}
+  return {page_location:win.location.origin+'/'+(c.practice_mode==='phrases'?'#phrases':c.practice_mode==='scales'?'#scales':'#circle'),
+   page_title:c.practice_mode==='phrases'?'Phrases · TriadLoop':c.practice_mode==='scales'?'Scales & Modes · TriadLoop':'Chords & Progressions · TriadLoop'}
  }
  function referrer(){
   try{const u=new URL(doc.referrer);return ['https:','http:'].includes(u.protocol)?u.origin+'/':''}catch{return ''}
@@ -89,10 +89,10 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
  }
  return {eligible,get choice(){return choice},get active(){return active},enable,setChoice,page,track,playback}
 }
-const analytics=createAnalytics(window,document,()=>({mode:scales?'scales':studying?'progression':'circle',instrument:$('visual').value}))
-function analyticsPage(){analytics.page()}
-function analyticsTrack(name,params){analytics.track(name,params)}
-function analyticsPlayback(on){analytics.playback(on)}
+const analytics=createAnalytics(window,document,()=>({mode:phrasing?'phrases':scales?'scales':studying?'progression':'circle',instrument:$('visual').value}))
+function analyticsPage(){}
+function analyticsTrack(name,params){}
+function analyticsPlayback(on){}
 function initAnalytics(){
  const banner=$('analyticsBanner'),settings=$('analyticsSettings'),dialog=$('analyticsDialog')
  if(!analytics.eligible)return

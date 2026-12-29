@@ -1,0 +1,1 @@
+body.performing:not(.focused) main :is(#scaleNav,#scaleFields,#unified,#study,#chordFields,#coach .tools,#qualities){opacity:1} @media(max-width:760px){body.performing:not(.focused,.fullPlayback) main :is(#scaleNav,#scaleFields,#unified,#study,#chordFields,#coach .tools,#qualities):not([hidden]){display:revert!important}}

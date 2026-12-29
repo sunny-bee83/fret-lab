@@ -36,10 +36,10 @@ function paintRows(){
  $('scaleRows').classList.toggle('editingModes',!!editing)
  $('editModes').textContent='Loop'
  $('editModes').setAttribute('aria-expanded',String(!!editing))
- $('editTitle').textContent=modeRange.length?'Loop · '+modeRange.length+' of '+modeList().length:'Tap to start here'
+ $('editTitle').textContent=editing?'Choose the modes to loop':''
  for(const b of $('scaleRows').children){
  const i=+b.dataset.mode,n=ids.indexOf(i)+1
- paintPick(b,n)
+ paintPick(b,editing?n:0)
  b.classList.toggle('inLoop',!!n)
  b.classList.toggle('mutedStep',!editing&&!!ids.length&&!n)
  b.setAttribute('aria-pressed',editing?!!n:i===idx('mode'))

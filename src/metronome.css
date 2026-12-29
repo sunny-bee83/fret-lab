@@ -1,0 +1,5 @@
+
+#dock .tempo button#metronomeToggle{display:flex;color:var(--ink)}
+body.performing:not(.focused) #dock .tempo button#metronomeToggle{color:var(--paper)}
+html[data-theme=dark] body.performing:not(.focused) #dock .tempo button#metronomeToggle{color:var(--ink)}
+#dock .tempo button#metronomeToggle[aria-pressed=true],body.performing:not(.focused) #dock .tempo button#metronomeToggle[aria-pressed=true],html[data-theme=dark] body.performing:not(.focused) #dock .tempo button#metronomeToggle[aria-pressed=true]{background:var(--gold);color:#191a18;border-color:var(--gold)}

@@ -1,134 +1,18 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TriadLoop</title>
-<!-- ICON -->
+<!-- FAVICONS -->
 <script data-boot>try{const t=localStorage.getItem("theme");if(t==="dark"||!t&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"}catch{}</script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#172637;font:16px system-ui,sans-serif;--green:#007d72;--line:#dfe5eb}header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1120px,94%);margin:auto}nav,.row,.tools,.mid,button,.item{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:68px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750}.brand svg{width:36px;height:36px}button,select,input{font:inherit;color:inherit}button,select{background:white;border:1px solid var(--line);border-radius:10px;padding:0 14px;height:41px;cursor:pointer;font-size:14px;font-weight:550;justify-content:center}button:hover,select:hover{background:#f0f6f7}button svg{width:19px;height:19px}button.flat{background:transparent;border:none;padding:0 7px}.flat:hover{color:var(--green)}h1{font-size:clamp(25px,3vw,34px);margin:0;letter-spacing:-1.3px;font-weight:680}h2{font-size:20px;margin:0;letter-spacing:-.6px}.heading{margin:26px 0 20px}.grid{display:grid;grid-template-columns:42fr 58fr;gap:20px}section,dialog{border:1px solid var(--line);background:white;border-radius:20px;padding:24px;box-shadow:0 3px 6px #273e5005;color:inherit}.wheel{display:grid;place-items:center;position:relative;padding:18px;background:linear-gradient(145deg,#fff,#fbfefd)}#circle{width:100%;max-width:390px;display:block}g[role]{cursor:pointer}g[role]:focus{outline:none}g[role]:focus-visible path{stroke:#193040;stroke-width:2}svg text{font-family:inherit;user-select:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields label,.small{color:#536174;font-size:14px;font-weight:540}select{display:block;width:100%;margin-top:7px;height:45px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23536174' stroke-width='1.7'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center!important;padding-right:32px;font-size:16px;color:#172637}.panel{display:flex;flex-direction:column;justify-content:center;gap:20px}.strip{display:flex;gap:10px;margin-top:11px}.tile{flex:1;height:82px;border-radius:12px;display:grid;align-content:center;text-align:center;gap:1px;border:2px solid transparent}.tile b{font-size:25px;font-weight:650}.tile span{font-size:15px;font-weight:550}.on{border-color:currentColor}.player{border-top:1px solid var(--line);padding-top:18px}.mid{justify-content:center;gap:5px}#play{width:54px;height:54px;border-radius:50%;background:var(--green);color:white;border:none}#play:hover{background:#00645b}.tempo{border:1px solid var(--line);border-radius:10px;gap:0;font-size:14px}.tempo input{width:40px;height:38px;appearance:textfield;border:0;text-align:center;font-size:16px;font-weight:600}.tempo input::-webkit-inner-spin-button{appearance:none}.tempo span{font-size:12px;color:#556678;margin-right:5px}button[aria-pressed=true]{background:#e0f5ef;color:#006c60;border-color:#b8e5dc}.switch:after{content:'';width:31px;height:18px;background:radial-gradient(circle at 9px,#fff 6px,transparent 7px),#9ba8b5;border-radius:12px}.switch[aria-pressed=true]:after{background:radial-gradient(circle at 22px,#fff 6px,transparent 7px),var(--green)}.switch{border:none!important;background:none!important;padding:0}
-.board{margin:20px 0 35px;padding-bottom:18px}.tools{flex-wrap:wrap}.tools button{height:34px;padding:0 12px;border-radius:20px}.scroll{overflow:auto;padding:15px 0 5px}.neck{min-width:640px;display:grid;grid-template-columns:35px repeat(13,1fr);text-align:center;align-items:center;font-size:14px;color:#556477}.cell{position:relative;width:100%;height:36px;border:none;border-radius:0;background:linear-gradient(#bac5cd,#bac5cd) center/100% var(--th) no-repeat;border-right:1px solid #cad4dc;padding:0}.cell:hover{background:#eff5f5}.cell.open{border-right:3px solid #82919e}.cell i{border-radius:50%;font:600 14px/30px system-ui;min-width:30px;padding:0 3px}.cell:active i,.cell.hit i{outline:2px solid currentColor;outline-offset:2px}.num{padding:8px 0 0;font-size:13px}.tab{min-width:0;grid-template-columns:35px repeat(4,1fr)}.tab .cell{cursor:auto;border:0}.tab i{background:white}.tab .hit{color:var(--green)}dialog{width:min(420px,94%);line-height:1.55}dialog::backdrop{background:#122b4055}.item{justify-content:space-between;margin:18px 0}input{accent-color:var(--green)}[hidden]{display:none!important}p{color:#46566a}#status{color:var(--green);font-weight:600}.panel .small{display:flex;gap:6px;align-items:center}.toggle{display:flex;gap:8px;align-items:center;font-size:14px}.toggle input{width:17px;height:17px}
-@media(max-width:960px){.grid{grid-template-columns:38fr 62fr;gap:12px}section{padding:16px}.wheel{padding:5px}.player{flex-wrap:wrap}.panel{gap:16px}.tools{gap:5px}.board>.row{flex-wrap:wrap}}
-@media(max-width:760px){.grid{display:flex;flex-direction:column}.wheel{padding:8px}#circle{width:235px}nav{height:56px}.heading{margin:14px 0}.fields{gap:10px}select{font-size:14px;padding-left:8px;padding-right:23px;background-position:right 4px center!important}.fields label{min-width:0}.panel{padding:14px}.tile{height:64px}.tile b{font-size:21px}.player{gap:8px}.mid{gap:0}#play{width:44px;height:44px}.switch{width:100%;justify-content:flex-end;height:25px}.tools button{padding:0 8px;font-size:13px}.board{margin-top:12px}.brand{font-size:20px}.brand svg{width:30px}.hideMobile{display:none}.tempo button{padding:0 5px}.heading button{font-size:13px}.panel .small{font-size:13px}}
+<!-- SOURCE:base.css --><!-- SOURCE:fonts.css -->
+<!-- SOURCE:theme.css -->
+<!-- SOURCE:essential.css -->
+<!-- SOURCE:mobile.css -->
+<!-- SOURCE:display.css -->
+<!-- SOURCE:phrases.css -->
+<!-- SOURCE:dark.css --></style>
 
-.wheel{padding:8px}#circle{max-width:423px}#circle g:hover text{fill:#123941}
-.score{position:relative;margin-top:4px;height:166px;color:#273a48}
-.staff{position:absolute;inset:0 0 0 35px;display:grid;grid-template-columns:repeat(4,1fr)}
-.staff svg{width:100%;height:166px;overflow:visible;min-width:0}
-.staff .hit{color:var(--green);background:#effbf880;border-radius:10px}
-.score .lines{position:absolute;left:0;right:0;top:52px;height:49px;background:repeating-linear-gradient(#798591 0 1px,transparent 1px 12px);border-right:2px solid}
-.score .clef{position:absolute;left:0;top:52px;width:34px}
-@media(max-width:760px){#circle{width:min(100%,330px)}.tools{gap:5px}.tools button{padding:0 7px}}
-a{color:inherit;text-decoration:none}
-#practice{display:flex;gap:4px;background:#e9edf1;border-radius:12px;padding:4px}#practice a{padding:10px 17px;font-weight:600;font-size:16px;border-radius:9px;color:#526174}#practice a[aria-current=page]{background:white;color:var(--green);box-shadow:0 1px 4px #20344019}
-#scaleCard{text-align:center;padding:20px;width:100%}#modeName{font-size:28px}#modeChord{margin:6px 0 20px;color:var(--green)}#scaleNotes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#scaleNotes button{height:65px;padding:0;gap:0}#scaleNotes button:hover,#scaleNotes .playing{border-color:currentColor}#formula{margin-top:18px;white-space:pre-wrap}
-#guide{max-height:85vh}
-@media(max-width:700px){#practice a{font-size:14px;padding:9px 8px}nav .mid{gap:3px}#scaleCard{padding:10px}#scaleNotes button{height:52px}#scaleNotes b{font-size:18px}#modeName{font-size:22px}.heading{gap:2px;flex-wrap:wrap}.brand{font-size:18px}#audioSettings{font-size:13px;gap:4px}}
-@media(max-width:365px){#reset{font-size:0;gap:0;padding:0 4px}#practice a{padding:10px 6px;font-size:13px}}#scaleNav{display:flex;gap:18px;align-items:center;margin:-4px 0 18px;font-size:14px;color:#536174}
-#lessons{gap:0;border:1px solid #d4e0e4;border-radius:11px;background:white;padding:3px}
-#lessons button{border:0;height:34px;border-radius:8px}#lessons button[aria-pressed=true]{background:#007d72;color:white}
-#scaleCard{padding:12px;min-width:0;text-align:left}#scaleCard h2{font-size:21px;margin:0 0 15px 4px}
-#scaleRows button{display:grid;grid-template-columns:1fr auto;gap:4px;width:100%;height:auto;min-height:52px;background:white;border:1px solid transparent;border-bottom-color:var(--line);text-align:left;padding:8px 10px;color:inherit}
-#scaleRows button:hover{background:#f0f6f7}#scaleRows button[aria-pressed=true]{background:#e4f6f1;border-color:#69bcac;color:#005f56}
-#scaleRows small{font-size:13px;font-weight:500}#scaleRows strong{font-size:15px}#scaleRows em{font-size:13px;display:inline-block;min-width:27px;color:#607382;font-style:normal}
-.series{grid-column:1/-1;display:flex;gap:3px}.series span{flex:1;font-weight:500;text-align:center;border-radius:5px;font-size:14px}
-#formula{margin:13px 4px 0;line-height:1.5;color:#43576a}
-#modeName{font-size:23px}#modeChord{margin:0;font-size:14px;font-weight:600}
-#scaleFields{gap:11px 15px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#scaleFields label{min-width:0}#scaleFields select{font-size:15px;height:40px;margin-top:4px}
-#scaleFields .toggle{align-self:end;height:42px}
-#scaleFields .toggle input{flex-shrink:0;margin:0}
-#neck .cell.inZone{background-color:#edf8f6}
-#scaleNotes{margin:16px 0;max-height:315px;overflow:auto}
-.grid.learning{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.learning .panel{gap:15px}
-#scaleRows button:focus-visible{outline:2px solid var(--green)}
-@media(max-width:760px){.grid.learning{display:flex}#scaleNav{align-items:start;flex-direction:column;gap:8px;margin:0 0 12px}#scaleCard{padding:8px}#scaleRows button{grid-template-columns:125px 1fr;padding:7px 2px;min-height:40px}#scaleRows small{display:none}.series{grid-column:2;gap:0}.series span{font-size:12px}#scaleRows strong{font-size:13px}#scaleRows em{min-width:21px;font-size:11px}#scaleFields select{font-size:14px}#modeName{font-size:20px}#scaleCard h2{margin-bottom:6px;font-size:18px}#lessons{width:100%}#lessons button{flex:1;padding:0 6px}#scaleFields{gap:9px}#formula{font-size:13px}.learning .panel{gap:10px}}
-#chordFields label:last-child{grid-column:1/-1}
-#notes{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:6px}
-#notes .tile{padding:0;min-width:0;width:100%;height:68px;gap:0}
-#notes .tile:hover{border-color:currentColor}
-#notes .tile b{font-size:21px}
-#notes:has(.tile:nth-child(17)) .tile{height:48px}
-#notes:has(.tile:nth-child(17)) b{font-size:17px}
-#pattern:empty,#status:empty,#formula:empty{display:none}
-#pattern:empty+#status{margin-left:auto}
-#phrase>.row:has(#status:empty):has(#pattern:empty)+#notes{margin-top:0}
-#neck{position:relative;min-width:0}
-#neck .cell i{z-index:2;position:relative}
-#neck .cell{position:relative}
-#neck .cell.inlay::after{content:"";position:absolute;left:50%;bottom:0;width:10px;height:10px;border-radius:50%;background:#c9c6bc;transform:translate(-50%,50%);z-index:1;pointer-events:none}
-#neck.bass .cell{box-sizing:content-box;padding:4px 0}
-#neck .cell i{font-size:14px}
-#fret{padding-top:8px}
-#neckTools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 4px}
-#neckTools .mid{gap:0}
-#neckTools button{height:34px;padding:0 12px;border-radius:9px 0 0 9px}
-#neckTools button+button{border-radius:0 9px 9px 0;border-left:none}
-#zone{margin:0;width:auto;font-size:14px;height:34px}
-#zoneHint{font-size:14px;color:#805114}
-#neckTools label{display:flex;align-items:center;gap:8px;font-size:14px;color:#536174}
-#systems{overflow-x:auto}
-#systems .system{min-width:var(--systemMin);margin:8px 0 0}
-#systems .system+.system{border-top:1px solid var(--line)}
-#systems .tab{grid-template-columns:35px repeat(var(--beats),minmax(0,1fr));min-width:0}
-#systems .staff{grid-template-columns:repeat(var(--beats),minmax(0,1fr))}
-#systems .tab .cell:nth-child(4n){border-right:0}
-#systems .tab .cell.break{border-left:1px solid #8997a3}
-.score .lines.divided:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #8997a3}
-#systems .score{height:166px}
-#systems .scroll{overflow:visible;padding:8px 0}
-#systems .system:not(:first-child) h2{display:none}
-.grid.solo{grid-template-columns:1fr}
-.solo .wheel{display:none}
-.solo #scaleFields{grid-template-columns:repeat(4,minmax(0,1fr))}
-.solo .panel{padding:18px 24px}
-.solo .player{padding-top:10px}
-#scaleFields label.toggle{align-self:center;height:auto}
-#scaleFields #playOptions{grid-column:1/-1}
-#playOptions summary{cursor:pointer;color:var(--green);font-size:14px;font-weight:600}
-#playOptions[open] summary{margin-bottom:10px}
-#playOptions .row label{flex:1}
-#scaleRows button{min-height:45px;padding:5px 9px}
-#scaleCard{padding:8px}
-#scaleHeading{margin-bottom:8px!important}
-#scaleNav{margin-bottom:12px}
-.heading{margin:17px 0}
-#views button,#neckTools button{font-weight:550}
-@media(max-width:960px){#notes{gap:4px}#notes .tile b{font-size:17px}.learning #notes .tile{height:58px}.solo #scaleFields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.solo .panel{padding:14px}#neckTools{gap:5px;flex-wrap:wrap}#neckTools button{font-size:13px;padding:0 8px}#zone{font-size:13px}#neckTools label span{display:none}#notes .tile b{font-size:16px}#notes .tile span{font-size:13px}#scaleRows button{padding:5px 2px;min-height:36px}#notes .tile{height:55px}#scaleNav{margin:0 0 10px}.board{padding:12px}#neck .cell i{font-size:12px;min-width:24px;line-height:24px;padding:0 1px}.learning .panel{gap:12px}#scaleRows small{display:none}.heading{margin:12px 0}}
-@media(max-width:520px){#notes .tile b{font-size:14px}#notes .tile span{font-size:12px}#notes{gap:3px}#notes .tile{padding:0;border-width:1px}#systems .staff svg{transform:scaleY(1.0)}.grid.learning #scaleFields label{font-size:13px}.grid.learning #scaleFields select{font-size:13px}}
-#showViews{display:none}
-@media(max-width:760px){#showViews{display:flex;height:32px}#showViews[aria-expanded=false]+#views{display:none}#views{width:100%}#views button{font-size:12px;padding:0 6px}#neckTools{margin:9px 0 0}#scaleFields .toggle{font-size:13px}}
-#focusToggle{color:#006c60;border-color:#b6ddd7;background:#ecf9f6;height:37px;padding:0 12px;gap:7px}
-#focusToggle:hover{background:#d8f3ec}
-#focusTitle{display:none;min-width:0}
-.focused header,.focused .heading,.focused #scaleNav,.focused .wheel,.focused .fields,.focused #nowScale,.focused .board>.row,.focused #neckTools,.focused #zoneHint{display:none!important}
-.focused main{display:flex;flex-direction:column;padding:0 0 20px}.focused main>*{min-width:0}
-
-
-.focused #focusTitle{display:flex;flex-direction:column;gap:2px}
-#focusTitle strong{font-size:24px;letter-spacing:-.7px;line-height:1.2}
-#focusTitle small{font-size:14px;color:#536174}
-.focused .player{order:-1;display:flex;position:sticky;top:0;z-index:8;flex-wrap:nowrap;background:#f6f8fa;border:0;border-bottom:1px solid var(--line);padding:15px 0;gap:16px}
-.focused #focusTitle{margin-right:auto}
-.focused #phrase{width:100%}
-.focused #notes .tile{height:78px}
-.focused #notes .tile b{font-size:26px}
-.focused #notes:has(.tile:nth-child(17)) .tile{height:50px}
-.focused #notes:has(.tile:nth-child(17)) b{font-size:17px}
-.focused .board{margin:16px 0 0;padding:14px 22px}
-.focused .board:has(#fret[hidden]):has(#systems[hidden]){display:none}
-.focused .board h2{font-size:16px;margin:6px 0 0!important;color:#536174}
-.focused #systems .system{margin:0}
-.focused #fret{padding-top:0}
-.focused #systems .tab .cell{height:29px}
-.focused #systems .tab i{line-height:24px}
-.focused .grid .panel{display:contents}
-.focused .grid{display:contents}
-.focused .player{margin-bottom:14px}
-@media(max-width:850px){.focused .player{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:10px 0}.focused #focusTitle{grid-column:1/3;grid-row:1}.focused #focusToggle{grid-column:3;grid-row:1;justify-self:end}.focused .tempo{justify-self:start}.focused #demo{justify-self:end;width:auto}.focused .board{padding:12px}.focused #notes .tile b{font-size:18px}.focused #notes .tile{height:58px}}
-@media(max-width:540px){#navTools{gap:1px}#focusToggle{font-size:13px;padding:0 7px;height:34px}#focusToggle svg{display:none}.focused #focusToggle{font-size:14px;padding:0 10px}#focusTitle strong{font-size:21px}#focusTitle small{font-size:12px}.focused #demo{font-size:0;gap:5px}.focused #demo:before{content:'Demo';font-size:13px}.focused .player{gap:5px}.focused #notes .tile b{font-size:15px}.focused #notes .tile{height:52px}.focused .player>.mid:not(.tempo) button.flat{padding:0 4px}.focused .tempo input{width:34px}.focused .tempo span{font-size:11px;margin-right:0}}
-@media(max-width:365px){.brand{font-size:16px}.brand svg{width:24px}.focused #demo:before{font-size:11px}.focused .tempo span{display:none}#navTools .flat{padding:0 4px}}
-/* THEME */
-/* ESSENTIAL */
-</style>
-<header><nav><span class="brand mid"><!-- MARK --></span><div class="mid" id="navTools"><button id="mobileMenu" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button><button id="clockReadout" aria-label="Set timer">Timer</button><button id="themeToggle"></button><button id="focusToggle" title="Focus mode (F)" aria-keyshortcuts="f" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Focus</span></button><button class="flat" id="help" data-icon="help" aria-label="How to use"><span class="hideMobile">How to use</span></button></div></nav></header>
+<style><!-- SOURCE:responsive.css --></style>
+<style><!-- SOURCE:guide-voices.css --></style>
+<header><nav><span class="brand mid"><!-- WORDMARK --></span><div class="mid" id="navTools"><button id="mobileMenu" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button><button id="clockReadout" aria-label="Set timer">Timer</button><button id="themeToggle"></button><button class="flat" id="help" data-icon="help" aria-label="How to use"><span class="hideMobile">How to use</span></button></div></nav></header>
 <div id="practiceProgress" hidden>
  <div class="practiceProgressInner">
   <div id="practiceProgressTrack" role="progressbar" aria-label="Practice timer progress" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0" aria-valuetext="0:00 practised, 5:00 left">
@@ -141,10 +25,10 @@ a{color:inherit;text-decoration:none}
  <p><strong>Help improve TriadLoop.</strong> Optional Google Analytics cookies help me understand how TriadLoop is used and improve the practice experience. All features remain available without analytics. <button type="button" id="analyticsDetails">Privacy details</button></p>
  <div class="analyticsActions"><button type="button" id="analyticsDecline">Decline analytics</button><button type="button" id="analyticsAllow">Allow analytics</button></div>
 </aside>
-<main><div class="row heading"><div id="practice"><a id="scaleLink">Scales</a><a id="circleLink">Chords</a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
+<main><div class="row heading"><div id="practice"><a id="circleLink" href="#circle">Circle of fifths</a><a id="scaleLink" href="#scales">Scales &amp; modes</a><a id="progressionLink" href="#progressions">Progressions</a><a id="phraseLink" hidden aria-hidden="true" tabindex="-1"></a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
 <div id="sharedExerciseStatus" hidden><span id="temporaryExerciseLabel">Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
-<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Quick Start</button><span id="quickStartDetails">C Major · 60 BPM · Metronome</span></div>
+<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong>C Ionian · 60 BPM · Metronome</strong></span><span class="firstRunHint">Choose key → pattern → Play.<small>For bass, guitar and other musicians</small></span></div>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">Share exercise</h2><button data-close aria-label="Close share dialog">×</button></div>
  <p id="shareSummary"></p><p id="shareTempo"></p><label for="shareURL" class="shareLabel">Exercise link</label><input id="shareURL" type="text" readonly spellcheck="false" autocomplete="off">
  <div class="tools"><button id="copyExercise">Copy link</button><button id="nativeShareExercise" hidden>Share…</button></div><p id="shareStatus" role="status"></p>
@@ -155,24 +39,32 @@ a{color:inherit;text-decoration:none}
  <div class="completionActions"><button id="practiceAgain">Practice again</button><button id="practiceDone">Done</button></div>
 </aside>
 <div id="mobileBar"><button id="configure" aria-haspopup="dialog" aria-controls="setupSheet" aria-labelledby="exerciseEdit exerciseName"><span id="exerciseName"></span><span id="exerciseEdit">Edit exercise<i aria-hidden="true"></i></span></button><button id="reference" aria-controls="referencePanel" aria-expanded="false"></button></div>
-<dialog id="setupSheet" aria-labelledby="setupTitle"><div class="row"><h2 id="setupTitle">Exercise</h2><button data-close>Done</button></div><div id="setupItems"></div></dialog>
+<div id="globalSound" hidden><h3>Sound & playback</h3><button type="button" id="globalSoundOpen">Sound, backing & metronome</button></div><div id="globalExtras" hidden><h3>Other preferences</h3><button type="button" id="globalHelpOpen">How to use</button></div><dialog id="setupSheet" aria-labelledby="setupTitle"><div class="row"><h2 id="setupTitle">Exercise</h2><button data-close>Done</button></div><div id="setupItems"></div></dialog>
 <div id="scaleNav" hidden>
 <label id="familyLabel">Scale type<select id="family"><option value="0">Relative modes</option><option value="1">Parallel modes</option><option value="3">Minor scales</option><option value="4">Pentatonic</option><option value="5">Blues</option></select></label>
 <div id="scaleSetup"><label><span id="rootTitle">Major key</span><select id="scaleKey"></select></label><label hidden><select id="cycle"></select></label></div>
 <span id="lessonHint"></span></div>
-<div class="grid"><section class="wheel" id="referencePanel"><label id="progressionLabel">Progression<select id="progression"></select></label><small id="keyHint" hidden>Tap a root to transpose</small><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" hidden aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+<section id="phrasePage" hidden aria-labelledby="phrasePageTitle">
+ <div class="phraseTop"><h1 id="phrasePageTitle">Phrases</h1><small>Work in progress · More phrases coming soon.</small></div>
+ <div id="phraseChoices" role="group" aria-label="Choose phrase"></div>
+ <div class="phraseLesson"><div><h2 id="phraseLessonTitle"></h2><small id="phraseCredit"></small><p id="phraseGoal"></p></div>
+ <div id="phraseModes" role="group" aria-label="Practice mode"><button data-mode="listen">Listen</button><button data-mode="along">Play along</button><button data-mode="alone">Play alone</button></div>
+ <div class="phraseControls"><label>Key<select id="phraseKey"></select></label><button id="phraseStart" type="button">Play</button><small id="phraseMeter"></small><small id="phrasePosition" role="status"></small></div>
+ <details><summary>Practice challenge</summary><p id="phraseChallenge"></p><p>Listen to the melody, then play with it. Play alone keeps the simplified accompaniment and metronome.</p></details></div>
+ </section>
+ <div class="grid"><section class="wheel" id="referencePanel"><label id="progressionLabel">Progression<select id="progression"></select></label><small id="keyHint" hidden>Tap a root to transpose</small><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" hidden aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
 <section class="panel"><section id="coach" hidden>
 <div hidden><select id="song"></select><select id="keyOf"></select></div>
 <div class="row" id="timelineHead"><small id="timelineInfo"></small></div><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
 </section>
 <div id="now" class="row"><h2 id="barName"></h2><span id="barInfo"></span></div>
-<div id="unified" class="fields"><label>Pattern<select id="playPattern"></select></label><label id="timingLabel" hidden>Timing<select id="timing"><option>1 beat each · roots</option><option selected>4 beats per chord</option><option>2 beats each · walk</option></select></label><div id="patternTools" hidden><div id="chordArrows" role="group" aria-label="Pattern direction"></div><div id="inversions" role="group" aria-label="Inversion"></div></div><small id="timingHelp" hidden></small></div><div class="fields" id="study" hidden><label hidden id="walkLabel">Walking bass<select id="walkStyle"><option>Roots</option><option>Root + fifth</option><option>Chord tones</option><option selected>From below</option><option>From above</option></select></label><label>Pattern<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option><option hidden disabled>Low B practice</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
+<div id="unified" class="fields"><label>Pattern<select id="playPattern"></select></label><label id="timingLabel" hidden>Timing<select id="timing"><option>1 beat each · roots</option><option selected>4 beats per chord</option><option>2 beats each · walk</option></select></label><div id="guideVoiceTools" hidden><label>Guide-tone voice<select id="guideVoice"><option>Voice 1</option><option>Voice 2</option><option>Both voices</option></select></label><small>Nearest pitch · common tones may repeat</small></div><div id="patternTools" hidden><div class="directionCaption">Direction</div><div id="chordArrows" role="group" aria-label="Pattern direction"></div><div class="inversionCaption">Inversion</div><div id="inversions" role="group" aria-label="Inversion"></div></div><small id="timingHelp" hidden></small></div><div class="fields" id="study" hidden><label hidden id="walkLabel">Walking bass<select id="walkStyle"><option>Roots</option><option>Root + fifth</option><option>Chord tones</option><option selected>From below</option><option>From above</option></select></label><label>Pattern<select id="figure"></select></label><label>Hand position<select id="area"><option>Compact</option><option>Near fret 3</option><option>Near fret 9</option><option hidden disabled>Low B practice</option></select></label></div><div class="row" id="nowScale" hidden><h2 id="modeName"></h2><span id="modeChord"></span></div>
 <div class="fields" id="scaleFields" hidden>
 
 <label id="modeLabel">Scale / mode<select id="mode"></select></label>
 
 
-<label hidden>Direction<select id="order"><option>Ascending</option><option>Descending</option><option>Up &amp; down</option></select></label><div id="directionGroup" role="group" aria-label="Direction"><div><button aria-label="Ascending" title="Ascending">↑</button><button aria-label="Descending" title="Descending">↓</button><button aria-label="Up and down" title="Up and down">↕</button></div></div>
+<label hidden>Direction<select id="order"><option>Ascending</option><option>Descending</option><option>Up &amp; down</option></select></label><div id="directionGroup" role="group" aria-label="Direction"><span class="dirLabel">Direction</span><div><button aria-label="Ascending" title="Ascending">↑</button><button aria-label="Descending" title="Descending">↓</button><button aria-label="Up and down" title="Up and down">↕</button></div></div>
 <label>Pattern<select id="drill"><option>Full scale</option><option>Triad</option><option>Seventh arpeggio</option><option>Colour tones</option><option>Thirds</option><option>Groups of 4</option></select></label>
 
 </div>
@@ -181,20 +73,34 @@ a{color:inherit;text-decoration:none}
 <label>Quality<select id="quality"><option>Major</option><option>Minor</option><option>maj7</option><option>m7</option><option>7</option><option>Diminished</option><option>ø7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
 
 <label>Pattern<select id="exercise"></select></label></div>
-<!-- RHYTHM --><div id="qualities" hidden></div><div id="phrase"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div id="meter"><strong id="cueNow"></strong><div id="beats" aria-label="Four beats"><span>1</span><span>2</span><span>3</span><span>4</span></div><strong id="cueNext"></strong></div><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div><div id="walkHint" hidden aria-live="polite"></div></div>
+<details id="rhythmDetails"><summary><span>Rhythm &amp; timing</span><span id="rhythmSummary">As written</span></summary>
+<div id="rhythmPanel">
+ <div class="rhythmRow"><label>Pattern <select id="rhythm" aria-label="Rhythm pattern"></select></label>
+ <div class="sampleButtons"><button id="editPulse" aria-expanded="false" aria-controls="pulseEditor">Rhythm tools</button></div></div>
+ <div id="pulseEditor" hidden><button id="listenRhythm" aria-label="Preview rhythm">Preview</button>
+  <div class="rhythmRow"><label>Grid <select id="division"><option value="2">8ths</option><option value="4">16ths</option></select></label>
+  <label><input id="sustain" type="checkbox"> Hold to next</label></div>
+  <div id="pulseGrid" aria-label="Rhythm steps"></div>
+  <div class="rhythmRow"><label id="carryLabel"><select id="carry" aria-label="Note order"><option>Restart each bar</option><option>Continue pattern</option></select></label><button id="resetPulse">Reset</button></div>
+  <small id="pulseHelp" role="status"></small>
+ </div>
+</div>
+</details>
+<details id="advancedDisplay"><summary>Sound &amp; display</summary><div class="tools"><button type="button" id="advancedSound">Sound settings</button><button type="button" id="advancedView">Display settings</button></div></details>
+<div id="qualities" hidden></div><div id="phrase"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div id="meter"><strong id="cueNow"></strong><div id="beats" aria-label="Four beats"><span>1</span><span>2</span><span>3</span><span>4</span></div><strong id="cueNext"></strong></div><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div><div id="walkHint" hidden aria-live="polite"></div></div>
 <details id="insight"><summary>Learn</summary><p id="learnContext" hidden></p><div id="learnNotes" hidden></div><p id="why"></p><button id="hearWhy">Hear the change</button></details></section></div>
 <section class="board">
 <div id="viewBar"><div id="quickViews" role="group" aria-label="Show together"></div><button id="quickDisplay" aria-label="Display settings" title="Display settings" aria-haspopup="dialog" data-icon="sound"></button></div>
 <div hidden id="displayHome"><div id="displayBody">
 <label id="visualLabel">Instrument<select id="visual"><option value="bass">Bass · 4 strings</option><option value="bass5">Bass · 5 strings (low B)</option><option value="guitar">Guitar</option><option value="notation">Other · concert pitch</option></select></label>
 <div id="formatBlock"><h3>Show</h3><div class="choices" id="formats" role="group" aria-label="Show together"></div></div>
-<label>Appearance<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+
 <div id="clefBlock"><h3>Clef</h3><div class="choices" id="clefOptions" role="group" aria-label="Clef"><button data-clef="bass">Bass</button><button data-clef="treble">Treble</button></div><small id="pitchHint"></small></div>
 <div><h3>Note labels</h3><div class="choices" id="labels" role="group" aria-label="Note labels"><button id="solfege" aria-pressed="false" aria-label="Do Re Mi, fixed Do">Do Re Mi</button></div></div>
-<div id="views"><button aria-pressed="true" aria-label="1 2 3 scale degrees">1 2 3</button><button aria-pressed="true" aria-label="A B C note names">A B C</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">TAB</button><button aria-pressed="true">Sheet music</button><button aria-pressed="true" id="colours">Colour</button></div>
+<div id="views"><button aria-pressed="true" aria-label="1 2 3 scale degrees">1 2 3</button><button aria-pressed="true" aria-label="A B C note names">A B C</button><button aria-pressed="true">Fretboard</button><button aria-pressed="true">TAB</button><button aria-pressed="true">Sheet music</button></div>
 <div id="neckTools"><div class="mid"><button id="shapeView" aria-pressed="false">Played shape</button><button id="allView" aria-pressed="true">All frets</button></div><label id="zoneWrap"><span>Hand position</span><select aria-label="Hand position" id="zone"><option>Automatic</option><option>Frets 0–7</option><option>Frets 4–11</option><option>Frets 8–15</option><option hidden disabled>Low B practice</option></select></label>
 </div></div></div><div id="zoneHint" hidden>This pattern extends outside the selected frets.</div><div id="fret" class="scroll"><div id="neck" class="neck"></div></div>
-<div id="systems"></div><dialog id="clefDialog" aria-labelledby="clefTitle"><div class="row"><h2 id="clefTitle">Choose clef</h2><button data-close aria-label="Close">×</button></div><div class="choices" id="clefShortcuts"></div></dialog><template id="musicTemplate"><div class="notation"><button type="button" class="clefName" aria-haspopup="dialog">Bass clef</button>
+<div id="phrasePageControls" hidden><button id="phraseBackPage" aria-label="Previous four bars">←</button><span id="phrasePageRange" aria-live="polite"></span><button id="phraseNextPage" aria-label="Next four bars">→</button></div><div id="systems"></div><dialog id="clefDialog" aria-labelledby="clefTitle"><div class="row"><h2 id="clefTitle">Choose clef</h2><button data-close aria-label="Close">×</button></div><div class="choices" id="clefShortcuts"></div></dialog><template id="musicTemplate"><div class="notation"><button type="button" class="clefName" aria-haspopup="dialog">Bass clef</button>
 <div class="score"><div class="lines"></div><svg class="clef" viewBox="0 0 34 50" fill="currentColor" aria-hidden="true"><path d="M2 39Q22 29 20 12C19-3 5 0 5 10C12 6 15 17 7 18C-2 18 1 0 13 0C30 0 34 25 2 40Z"/><circle cx="30" cy="6" r="2.2"/><circle cx="30" cy="18" r="2.2"/></svg><svg class="clef treble" hidden viewBox="0 0 34 88" style="top:33px"><path d="M11 75Q24 81 22 67L12 16Q10 6 18 1Q33 18 13 35C-5 51 7 67 20 60C37 52 24 33 13 44Q8 49 14 55Q5 51 10 43C19 30 38 45 29 57Q23 65 12 62C-3 58 -1 41 11 30Q26 17 19 9Q12 13 15 25L24 68Q26 82 10 77Z" fill="currentColor"/><circle cx="11" cy="73" r="4" fill="currentColor"/></svg><div class="staff"></div></div></div>
 <div class="tabs"><h2 style="margin-top:15px">Tablature</h2><div class="scroll"><div class="neck tab"></div></div></div></template></section></main>
 <div id="dock"><div class="row player" role="region" aria-label="Playback"><div class="mid tempo"><button class="flat" id="minus" aria-label="Slower">−</button><input id="bpm" aria-label="Tempo" type="number" min="30" max="200" value="80"><span>BPM</span><button class="flat" id="plus" aria-label="Faster">+</button><button type="button" id="metronomeToggle" aria-label="Metronome" aria-pressed="false" title="Metronome on/off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l5 18H4L9 3zM8 17h8M12 15l5-10"/><circle cx="12" cy="15" r="1"/></svg></button></div>
@@ -206,11 +112,39 @@ a{color:inherit;text-decoration:none}
  <p>I use optional Google Analytics to understand visits, device types, approximate regions and how the practice tools are used. Google Analytics uses cookies and receives usage information after you allow analytics. Advertising features are disabled in this integration.</p>
  <p>TriadLoop sends coarse practice categories, playback time, timer use and sharing events, not saved chord text or exact shared exercise links as custom event parameters. Your choice is remembered in this browser.</p>
  <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy information</a></p>
- <p>Site operator: <!-- ANALYTICS OPERATOR --> · <a href="mailto:support@triadloop.com">Contact</a></p>
+ <p>Site operator: <!-- OPERATOR --> · <a href="mailto:support@triadloop.com">Contact</a></p>
  <p id="analyticsStatus" role="status"></p><div class="analyticsActions"><button type="button" id="analyticsDialogDecline">Decline analytics</button><button type="button" id="analyticsDialogAllow">Allow analytics</button></div>
 </dialog>
-<!-- LOOPS -->
-<!-- OPTIONS -->
+<dialog id="loops" aria-labelledby="loopTitle">
+<div class="row"><h2 id="loopTitle">Loop</h2><button data-close aria-label="Close loop settings">×</button></div>
+<div class="loopActions"><button id="loopOnce">Play once</button><button id="loopAll">Loop all</button><button id="loopOne">Repeat current</button></div>
+<section id="pickArea"><h3>Loop a selection</h3><p id="pickHelp" role="status"></p><div id="pickList"></div>
+<div id="modeTools" hidden><button id="selectModes">Select all</button><button id="clearModes">Clear</button><label><input id="naturalOrder" type="checkbox"> Natural order</label></div>
+<div id="modeResult" hidden><p id="modePreview" role="status" aria-live="polite"></p><button id="applyModes">Apply loop</button></div>
+<section id="keyPicker" hidden><div id="keyWheel" role="group" aria-label="Choose keys in playback order"></div><p id="keyPreview" role="status"></p><div class="row"><button id="clearKeys">Clear</button><button id="applyKeys">Apply loop</button></div></section><button id="circleSelect">Select a continuous range</button></section>
+<p id="shortNote">For a shorter selection, switch to full bars in Timing. This exercise keeps its complete 4/4 pattern.</p>
+<label id="keyShift">Playback<select id="shift"><option>Repeat</option><option>Up a fifth</option><option>Down a fifth</option><option>Play once</option></select></label>
+</dialog>
+
+<dialog id="timerBox"><div class="row"><h2>Timer</h2><button data-close aria-label="Close timer">×</button></div>
+<p>When the timer ends, you can keep playing.</p>
+<label>Minutes<input type="number" id="minutes" min="1" max="120" value="5"></label>
+<div class="timerOptions">
+<label><input type="checkbox" id="timerKeepAwake" checked> Keep screen awake during practice</label>
+<label><input type="checkbox" id="timerChime" checked> Gentle completion chime</label>
+<p id="wakeStatus" role="status" hidden></p>
+</div>
+<div class="tools"><button id="startTimer">Start</button><button id="stopTimer">Clear</button></div></dialog>
+<dialog id="lines"><div class="row"><h2>Saved lines</h2><button data-close aria-label="Close lines">×</button></div><div id="lineList"></div></dialog>
+<dialog id="editor"><div class="row"><h2>Edit progression</h2><button data-close aria-label="Close editor">×</button></div>
+<form id="chartForm"><label>One chord per bar<input id="chartInput" maxlength="160" autocomplete="off" spellcheck="false"></label>
+<p>Enter up to 16 chords, for example Dm7 G7 Cmaj7 Cmaj7.</p>
+<div class="tools"><button>Use chords</button><button type="button" id="saveLine">Save line</button></div></form>
+<p role="status" id="chartError"></p>
+<details><summary>Write a line by bar</summary><p>Apply your chords first. Select a bar and choose a pattern or write four notes.</p>
+<div class="pair"><label>Bar<select id="barEdit"></select></label><label>Pattern<select id="override"></select></label></div>
+<div id="compose" hidden></div></details></dialog>
+
 <dialog id="audition" aria-labelledby="sampleTitle">
 <div class="row"><h2 id="sampleTitle">Preview rhythm</h2><button data-close aria-label="Close preview">×</button></div>
 <p id="sampleTempo"></p><select id="sampleChoice" aria-label="Rhythm to preview"></select>
@@ -232,585 +166,26 @@ a{color:inherit;text-decoration:none}
 <details><summary>Keyboard shortcuts</summary><ul><li>Space: play or pause</li><li>L: open Loop</li><li>F: full view</li><li>Escape: leave full view or cancel loop edits</li></ul></details>
 <details><summary>Save and offline</summary><p>Use Share exercise to copy a link to your current setup. Opening a shared exercise does not replace saved preferences. Your lines and preferences stay in this browser. Import adds lines from this or an earlier version and leaves existing ones untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p><p id="offlineInfo">Download one file to practise offline. Export lines separately before changing sites.</p><button id="download">Save offline HTML</button></details></dialog>
 
+<style><!-- SOURCE:settings.css --></style><style><!-- SOURCE:settings-playback.css --></style><style id="darkTheme294"><!-- SOURCE:dark-overrides.css --></style>
+<style id="metronome295"><!-- SOURCE:metronome.css --></style>
+
+<style id="ux-refinement"><!-- SOURCE:ux-refinement.css --></style>
+<style id="ux-v3-polish"><!-- SOURCE:ux-polish.css --></style>
+
 <script>
-const portableIcons=/* PORTABLE_ICONS */
-const source='<!doctype html>'+document.documentElement.outerHTML.split('<script>')[0].replace(/<link rel="icon"[^>]*>/g,'').replace('</head>',portableIcons+'</head>');
-const $=id=>document.getElementById(id),icons={sound:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8zM13 14h4v6h-4z',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',prev:'M5 5v14M19 5L8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',play:'M6 4l13 8-13 8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z'};
-function icon(k){return '<svg viewBox="0 0 24 24" fill="'+(['play','pause','prev','next'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'}
-document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
-const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),patterns=[
-['Triad up',[1,3,5,8]],['Triad down',[8,5,3,1]],['Up and down',[1,3,5,3]],['Root only',[1,1,1,1]],['Fifth only',[5,5,5,5]],['Third only',[3,3,3,3]],['Hear the fifth',[1,5,1,5]],['Root + third',[1,3,1,3]],['Roots & octaves',[1,8,1,8]],['Root position',[1,3,5,8]],['1st inversion',[3,5,8,10]],['2nd inversion',[5,8,10,12]],['All inversions',[]],['Root, third, seventh',[1,3,7,3]],['Seventh up',[1,3,5,7]],['Seventh down',[7,5,3,1]],['Guide tones',[3,7,3,7]],['Jazz 1–2–3–5',[1,2,3,5]],['Root return',[1,3,5,1]],['Broken triad',[1,5,8,3]],['Alternate',[1,5,3,5]],['Chords only',[]]]
-patterns.forEach(([n])=>$('exercise').add(new Option(n)))
-const idx=id=>{const i=$(id).selectedIndex;return (id==='area'||id==='zone')&&(notationOnly||tuning.length!==5&&(id==='area'?i===3:i===4))?0:i},pressed=b=>b.getAttribute('aria-pressed')==='true',views=[...$('views').children],show=i=>notationOnly&&i>=2&&i<=4?i===4:(i===1&&fixedDo)||pressed(views[i]),tuning=[43,38,33,28];
-// Strings are displayed high to low. Both bass profiles use bass notation.
-const stringLabel=r=>(guitar?"eBGDAE":tuning.length===5?"GDAEB":"GDAE")[r];
-/* PALETTE */
-let pos=0,shape=0,bar=0,beat=-1,running=false,countdown=0;
-let triadIndex=0;const four=()=>idx('quality')===8,triads=[0,9,8,7];
-const dir=()=>idx('direction')?1:-1,qual=()=>four()?triads[triadIndex]:idx('quality'),ex=()=>idx('exercise');
-const rings=[keys,'A E B F♯ C♯ G♯ D♯ B♭ F C G D'.split(' '),'B F♯ C♯ G♯ D♯ A♯ E♯ C G D A E'.split(' ')];
-const ring=q=>[0,1,0,1,0,2,2,0,0,0][q],pitch=(i,q)=>(7*i+[0,9,11][ring(q)])%12;
-const symbol=(i,q=qual())=>rings[ring(q)][i]+['','m','maj7','m7','7','°','ø7','+','°','m'][q];
-const seventh=q=>[2,3,4,6].includes(q);
-function intervals(q){return [0,q===1||q===3||q===5||q===6||q===8||q===9?3:4,q===7?8:q===9?7:q>=5?6:7,...(seventh(q)?[q===2?11:10]:[])]}
-function music(i,q,e,s,area=0){
- const pc=pitch(i,q),ch=intervals(q),steps=[0,2,ch[1],5,ch[2],9,ch[3]??(q===0?11:10)];return handPositionShape(sequence(pc,rings[ring(q)][i],steps,patterns[e===12?9+s:e][1].map(d=>q===7&&d===12&&pc===3&&!guitar&&tuning.length===4?5:d)),area)
-}
-function compactShape(notes,lowB=false){
- if(!notes.length)return notes
- const five=tuning.length===5
- let best=notes,bestCost=Infinity,bestWidth=Infinity,bestB=null,bestBCost=Infinity,bestBWidth=Infinity;
- // Score the complete phrase: keep repeated pitches on the same string/fret.
- const pitches=[...new Set(notes.map(n=>n.m))].sort((a,b)=>a-b)
- const choices=pitches.map(m=>tuning.map((t,string)=>({string,f:m-t})).filter(p=>p.f>=0&&p.f<=15))
- if(choices.some(a=>!a.length))return notes
- for(let half=0;half<=30;half++){
- const centre=half/2,points=new Map()
- for(const [i,m] of pitches.entries()){
- const pick=choices[i].reduce((a,b)=>Math.abs(a.f-centre)<=Math.abs(b.f-centre)?a:b)
- points.set(m,pick)
- }
- const picked=[...points.values()],fs=picked.map(p=>p.f),low=Math.min(...fs),high=Math.max(...fs)
- const width=high-low,bCount=five?picked.filter(p=>p.string===4).length:0
- // One fret of additional stretch costs more than the automatic low-B bonus.
- const cost=width*12+high*.35+(low===0?3:0)+fs.reduce((sum,f)=>sum+Math.abs(f-centre)*.15,0)-(bCount?4+Math.min(bCount,4)*.1:0)
- if(cost<bestCost){bestCost=cost;bestWidth=width;best=notes.map(n=>({...n,...points.get(n.m)}))}
- // In Low B practice, prefer the start note on B and use more B-string
- // pitches when the same compact position allows it.
- const practiceCost=cost-(points.get(notes[0].m).string===4?4:0)-Math.min(bCount,5)*1.25
- if(bCount&&practiceCost<bestBCost){bestBCost=practiceCost;bestBWidth=width;bestB=notes.map(n=>({...n,...points.get(n.m)}))}
- }
- // Dedicated practice may use an alternative compact hand position, but never
- // transpose the exercise or force an excessive reach merely to touch B.
- return five&&lowB&&bestB&&bestBWidth<=Math.max(5,bestWidth+1)?bestB:best
-}
-function handPositionShape(notes,area=0){
- if(!area||area===3)return compactShape(notes,area===3)
- const target=area===1?3:9
- return notes.map(n=>{
- const pick=tuning.map((t,string)=>({f:n.m-t,string})).filter(x=>x.f>=0&&x.f<=15).sort((a,b)=>Math.abs(a.f-target)-Math.abs(b.f-target))[0]
- return {...n,...pick}
- })
-}
-function sequence(pc,keyName,steps,pat){
- const base=tuning.at(-1),root=base+(pc-base%12+12)%12,letters='CDEFGAB';
- return pat.map(d=>{
- const j=(d-1)%7,interval=steps[j]+12*Math.floor((d-1)/7),m=root+interval,l=(letters.indexOf(keyName[0])+j)%7,a=(pc+interval-[0,2,4,5,7,9,11][l]+18)%12-6;
- const name=letters[l]+(a<0?'♭':'♯').repeat(Math.abs(a)),degree=(steps[j]<[0,2,4,5,7,9,11][j]?'♭':steps[j]>[0,2,4,5,7,9,11][j]?'♯':'')+d;
- const writtenOctave=(m-[0,2,4,5,7,9,11][l]-a)/12;
- const y=100-6*(writtenOctave*7+l-(guitar?30:18));
- const possible=tuning.map((t,string)=>({string,f:m-t})).filter(x=>x.f>=0&&x.f<=15);
- const target=Math.min(9,Math.max(2,root-base-2));
- possible.sort((x,y)=>Math.abs(x.f-target)-Math.abs(y.f-target));
- return {d,degree,name,m,y,...possible[0],color:paint(name)}
- })
-}
-let notationOnly=false,guitar=false,scales=false,tonic=0;
-const modes=['Ionian','Dorian','Phrygian','Lydian','Mixolydian','Aeolian','Locrian','Harmonic minor','Melodic minor','Major pentatonic','Minor pentatonic','Blues'];
-const modeSteps=[[0,2,4,5,7,9,11],[0,2,3,5,7,9,10],[0,1,3,5,7,8,10],[0,2,4,6,7,9,11],[0,2,4,5,7,9,10],[0,2,3,5,7,8,10],[0,1,3,5,6,8,10],[0,2,3,5,7,8,11],[0,2,3,5,7,9,11],[0,2,4,5,7,9,11],[0,2,3,5,7,8,10],[0,2,3,5,7,8,10]];
-const scaleKeys='C D♭ D E♭ E F F♯ G A♭ A B♭ B'.split(' ');
-function scaleRun(pc,mode,order){
- const up=[1,2,3,4,5,6,7,8],down=up.slice().reverse();
- return sequence(pc,scaleKeys[pc],modeSteps[mode],order===2?up.concat(down):order?down:up)
-}
-let modeRange=[];let lesson=0,parentKey=0,previous=0,stage='demo',leadBeat=0;
-const families={3:[7,8],4:[9,10],5:[11]}
-const bright=[3,0,4,1,5,2,6],roman=['I','ii','iii','IV','V','vi','vii°'];
-const qualityName=['maj7','m7','m7','maj7','7','m7','ø7','m(maj7)','m(maj7)','6','m7','m7'];
-const major=modeSteps[0],degrees=[1,2,3,4,5,6,7];
-function relative(pc,m){
- const spelled=sequence(pc,scaleKeys[pc],major,degrees);
- return {pc:(pc+major[m])%12,label:spelled[m].name}
-}
-function rootFor(m){return lesson===0?relative(parentKey,m):{pc:tonic,label:scaleKeys[tonic]}}
-function patternFor(m,drill,order){
- if(m>=9){
- const scale=[[1,2,3,5,6,8],[1,3,4,5,7,8],[1,3,4,0,5,7,8]][m-9]
- const up=drill===0?scale:drill===1?[1,3,5,8]:drill===2?[1,3,5,m===9?6:7]:drill===3?[[1,2,3,6],[1,3,4,7],[4,0,5,7]][m-9]:drill===4?scale.slice(0,-2).flatMap((n,i)=>[n,scale[i+2]]):scale.slice(0,-3).flatMap((n,i)=>scale.slice(i,i+4))
- return order===2?up.concat([...up].reverse()):order?[...up].reverse():up
- }
- const up=[[1,2,3,4,5,6,7,8],[1,3,5,8],[1,3,5,7],
- [[1,3,5,7],[1,3,5,6],[1,2,3,1],[1,3,4,5],[1,3,5,7],[1,3,5,6],[1,3,5,1],[1,5,6,7],[1,3,6,7]][m],
- [1,3,2,4,3,5,4,6,5,7,6,8],[1,2,3,4,2,3,4,5,3,4,5,6,4,5,6,7,5,6,7,8]][drill]
- const down=[...up].reverse();
- return order===2?up.concat(down):order?down:up
-}
-function lineFor(pc,name,mode,pat,zone){
- const notes=sequence(pc,name,modeSteps[mode],pat.map(d=>d||5))
- if(mode===11&&pat.includes(0)){
- const blue=sequence(pc,name,[0,2,3,5,6,8,10],[5])[0]
- pat.forEach((d,i)=>{if(!d)notes[i]={...blue}})
- }
- if(!zone||zone===4)return compactShape(notes,zone===4);
- const lo=(zone-1)*4,hi=lo+7;
- const root=tuning.at(-1)+(pc-tuning.at(-1)%12+12)%12;
- const shift=root<lo+tuning.at(-1)?12:0;
- const opts=[shift,shift+12,shift-12].map(offset=>{
- let cost=0;
- const line=notes.map(n=>{
- const m=n.m+offset;
- const choices=tuning.map((t,string)=>({string,f:m-t})).filter(x=>x.f>=0&&x.f<=15);
- const dist=f=>Math.abs(f-lo-3.5);
- choices.sort((a,b)=>dist(a.f)-dist(b.f));
- const pick=choices[0];
- if(!pick){cost=Infinity;return n}
- cost+=Math.max(0,lo-pick.f,pick.f-hi)*100+dist(pick.f)
- return {...n,m,y:n.y-offset*3.5,...pick}
- });return {cost,line}
- })
- return opts.sort((a,b)=>a.cost-b.cost)[0].line
-}
-function buildLine(pat){
- const m=idx('mode'),r=rootFor(m);
- return lineFor(r.pc,r.label,m,pat,idx('zone'))
-}
-let cachedPattern='',cachedNotes;
-function run(){
- const m=idx('mode'),root=rootFor(m),drill=idx('drill'),order=idx('order');
- const k=[tuning.join(","),root.label,m,drill,order,idx('zone')].join('/');
- if(k!==cachedPattern){cachedNotes=buildLine(patternFor(m,drill,order));cachedPattern=k}
- return cachedNotes
-}
-const current=()=>scales?run().slice(bar*4,bar*4+4):circleNotes()
-function changed(d){return lesson===1&&modeSteps[previous][(d-1)%7]!==modeSteps[idx('mode')][(d-1)%7]}
-function setLesson(l){
- modeRange=[]
- let mode=idx('mode');
- if(l<2&&mode>=7)mode=mode===9?0:5
- if(families[l]&&!families[l].includes(mode))mode=families[l][0]
- if(l===0&&lesson!==0){parentKey=tonic;mode=0}
- lesson=l;$('mode').selectedIndex=mode;
- previous=mode===0?3:bright[(bright.indexOf(mode)+6)%7];
- $('modeLabel').hidden=l!==2;
- $('rootTitle').textContent=l===0?'Major key':'Root';
- $('lessonHint').textContent=['Same notes, different roots.','Same root, different notes.','','Harmonic and melodic minor.','Major and minor pentatonic.','Minor blues scale.'][l];
- $('family').value=String(l)
-
- $('cycle').replaceChildren(...(l===2?['Repeat root','Up a fifth','Down a fifth']:['Repeat this mode','All modes','All 7, then up a fifth','All 7, then down a fifth']).map(n=>new Option(n)));
- $('cycle').selectedIndex=l===2?0:1
- $('scaleKey').replaceChildren(...scaleKeys.map(k=>new Option(k+(l===0?' major':''))));
- $('prev').ariaLabel=l===2?'Previous root':'Previous mode';$('next').ariaLabel=l===2?'Next root':'Next mode';
-}
-function displayScale(){
- const mode=idx('mode'),r=rootFor(mode),steps=modeSteps[mode],ns=run();
- tonic=r.pc;$('scaleKey').selectedIndex=lesson===0?parentKey:tonic;
- $('drill').options[2].text=mode===9?'Sixth arpeggio':'Seventh arpeggio';
- $('modeName').textContent=r.label+' '+(lesson!==2?modes[mode]:mode===0?'Major':mode===5?'Natural minor':modes[mode]);
- $('modeChord').textContent='Chord · '+r.label+qualityName[mode];
- $('scaleHeading').textContent=lesson===0?scaleKeys[parentKey]+' major · Relative modes':r.label+' · '+$('family').selectedOptions[0].text;
- $('scaleRows').hidden=lesson===2;document.querySelector('.grid').classList.toggle('solo',lesson===2);
- if(lesson!==2){
- const active=document.activeElement?.closest('#scaleRows [data-mode]')?.dataset.mode
- $('scaleRows').innerHTML=modeList().map((m,i)=>{
- const rr=rootFor(m),notes=lineFor(rr.pc,rr.label,m,patternFor(m,0,0).slice(0,-1),0);
- return '<button data-mode="'+m+'" aria-pressed="'+(m===mode)+'"><span class="pickNumber" aria-hidden="true" hidden></span><strong>'+(lesson===0?'<em>'+roman[m]+'</em>':'')+rr.label+' '+modes[m]+'</strong><small>'+rr.label+qualityName[m]+'</small><div class="series">'+notes.map(n=>'<span style="--pitch:'+paint(n.name,!show(5))[0]+'" class="'+(m===mode&&changed(n.d)?'altered':'')+'">'+(show(1)?n.name:show(0)?n.degree:'·')+'</span>').join('')+'</div></button>'
- }).join('')
- if(active!==undefined)$('scaleRows').querySelector('[data-mode="'+active+'"]')?.focus({preventScroll:true})
- }
- let hint=lesson===0?'':lesson===2?'Tap a note to hear it.':'';
- if(lesson===1){
- const old=sequence(tonic,r.label,modeSteps[previous],degrees),now=sequence(tonic,r.label,steps,degrees);
- hint='From '+modes[previous]+' · '+now.filter(n=>changed(n.d)).map(n=>show(1)?old[n.d-1].name+' becomes '+n.name:old[n.d-1].degree+' becomes '+n.degree).join(', ');
- if(previous===mode)hint='Choose a different mode to compare notes.';else if(!show(1)&&!show(0))hint='Outlines mark the notes that changed.'
- }
- $('formula').textContent=hint;
-}
-/* HARMONY */
-function wheel(){
- $('circle').setAttribute('viewBox','-200 -200 400 400')
- const xy=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].join(' ');let html='';
- const active=ring(qual()),next=circleNext();
-
- for(let row=0;row<3;row++){
- const q=active===row?(four()?0:qual()):[0,1,5][row],outer=[198,151,108][row],inner=[152,109,68][row];
- for(let i=0;i<12;i++){
- const a=i*Math.PI/6,b=a-.260,c=a+.260,sel=i===pos&&active===row,label=symbol(i,q);
- const [ringColor,ink]=paint(rings[row][i],!show(5));
- const fill=sel?ringColor:'#fbfaf7',type=sel?ink:'#121210';
- const root=rings[row][i],suffix=label.slice(root.length)
- const split=['maj7','m7','ø7'].includes(suffix)
- const size=split?[16,15,14][row]:Math.min([20,17,15][row],label.length>2?14:19)
- const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?11:12)+'">'+suffix+'</tspan>':label
- html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-row="'+row+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
- }}
- $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text><text y="36" font-size="14" fill="#121210">Next · '+(four()?symbol(pos,triads[(triadIndex+1)%4]):symbol(next))+'</text></g>';
-}
-function style(n){
- const [fill,ink]=paint(n.name,!show(5));
- return "--pitch:"+fill+";background:"+fill+';color:'+ink
-}
-$('legend').innerHTML=Object.keys(palette).map(name=>'<b style="'+style({name})+'">'+name+'</b>').join('')
-
-// Position markers sit between two strings: one dot, or two at the 12th fret.
-function inlay(f,r){
- const rows=f===12?(guitar?[1,3]:tuning.length===5?[0,3]:[0,2]):[3,5,7,9,15].includes(f)?[guitar||tuning.length===5?2:1]:[];
- return rows.includes(r)?' inlay':'';
-}
-
-function renderNeck(ns){
- const shaped=pressed($('shapeView'))&&ns.length>0;
- $('shapeView').parentNode.hidden=!ns.length;
- $('shapeView').disabled=!ns.length;
- $('neckTools').hidden=!show(2)||!ns.length;$('zoneWrap').hidden=!scales;
- const z=scales&&idx('zone')<4?idx('zone'):0,lo=(z-1)*4;
- $('zoneHint').hidden=!show(2)||!z||!ns.some(n=>n.f<lo||n.f>lo+7);
- const frets=ns.map(n=>n.f);
- // The neck stays still: always nut to 12th fret, longer only if a note sits higher.
- const first=0,last=Math.max(12,...frets);
- const cols=last-first+1;
- const tones=scales?buildLine(patternFor(idx('mode'),0,0)):!ns.length?music(pos,qual(),seventh(qual())?14:0,0):ns;
- let neck='';
- tuning.forEach((t,r)=>{
- const str=stringLabel(r);neck+='<b>'+str+'</b>';
- for(let f=first;f<=last;f++){
- const here=x=>x.f===f&&x.string===r;
- const n=shaped?ns.find(here):tones.find(x=>(x.m-t-f)%12===0);
- const active=ns.map((x,i)=>here(x)?i:'').join(' ');
- const inside=z&&f>=lo&&f<=lo+7;
- neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+inlay(f,r)+'" style="--th:'+(guitar?1+r*.65:2+r*.8)+'px" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?noteLabel(n.name):show(0)?n.degree:'•')+'</i>':'')+'</button>'
- }
- })
- const el=$('neck');
- // Real fret spacing (equal temperament): each fret is 2^(-1/12) as wide as the one before.
- // The open-string column sits behind the nut, so it has a fixed width.
- const openCol=first===0,widths=Array.from({length:cols-openCol},(_,i)=>2**(-(first+openCol+i)/12));
- el.classList.toggle('bass',!guitar);
- el.classList.toggle('bass5',!guitar&&tuning.length===5);
- // Phones get tighter columns so the whole neck fits without scrolling.
- const narrow=window.innerWidth<600,label=narrow?18:30,nut=narrow?22:34,marker=narrow?18:26;
- el.style.gridTemplateColumns=label+'px '+(openCol?nut+'px ':'')+widths.map(w=>'minmax(0,'+w.toFixed(4)+'fr)').join(' ');
- // Keep the narrowest (highest) fret wide enough for its note marker.
- el.style.minWidth=Math.ceil(label+(openCol?nut:0)+widths.reduce((a,w)=>a+w,0)*marker/Math.min(...widths))+'px';
- el.innerHTML=neck+'<b></b>'+Array.from({length:cols},(_,i)=>'<div class="num">'+(first+i)+'</div>').join('');
-
-}
-/* UI */
-function syncLowBPositions(){
- const five=tuning.length===5
- for(const [id,i] of [["zone",4],["area",3]]){
- const control=$(id),option=control.options[i]
- option.hidden=option.disabled=!five
- if(!five&&control.selectedIndex===i)control.selectedIndex=0
- }
-}
-function render(){
- syncLowBPositions();
- document.body.classList.toggle('mono',!show(5));
-
- for(const [i,b] of [...document.querySelectorAll('#directionGroup button')].entries())b.setAttribute('aria-pressed',i===idx('order'))
- const compact=window.innerWidth<480;
- Array.from($('mode').options).forEach((o,i)=>o.text=(compact?{0:'Major',5:'Natural minor',7:'Harm. minor',8:'Melodic minor'}:{0:'Major (Ionian)',5:'Natural minor (Aeolian)',8:'Jazz melodic minor'})[i]||modes[i]);
- Array.from($('direction').options).forEach((o,i)=>o.text=compact?['Descending','Ascending'][i]:['Descending fifths','Ascending fifths'][i]);
- const short={2:'Up / down',6:'1 + 5',7:'1 + 3',8:'1 + 8',9:'Root pos.',10:'1st inv.',11:'2nd inv.',12:'All inv.',13:'1–3–7–3',14:'7th up',15:'7th down',16:'3–7–3–7',17:'1–2–3–5',18:'1–3–5–1',19:'1–5–8–3',21:'Chords'};
- Array.from($('exercise').options).forEach((o,i)=>o.text=compact&&short[i]?short[i]:patterns[i][0]);
-
- if(scales)displayScale();else if(studying)progressionWheel();else wheel()
- syncControls()
- displayMusic()
- const ns=studying?item().notes:scales?run():current(),only=!ns.length;
- $('pattern').textContent=studying?'':!scales&&ex()===12?patterns[9+shape][0]:only?'Piano accompaniment':'';
- const count=ns.length||4;
- $('notes').style.setProperty('--count',Math.min(count,8));
- $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i];
- const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+noteLabel(n.name)+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
- $('fret').hidden=!show(2)
- syncDisplay()
- loopUI();rhythmUI(ns);
- if(notationOnly){$('neckTools').hidden=$('zoneHint').hidden=true;$('neck').replaceChildren()}
- else renderNeck(ns);
- rhythmScore(ns)
- syncLoop();updateFocusTitle();highlight();mobileSummary();syncPatternUI();syncMetronome()
-}
-function highlight(){
- rhythmHighlight();const step=beat<0?-1:rhythmic()?noteIndex:walking()?bar*4+beat:quickCadence()?cursor:(scales?bar*4:0)+beat;
- $('status').textContent=countdown?'Count in · '+countdown:walking()?(beat<0?'2 bars':'Bar '+(bar+1)+' · Beat '+(beat+1)):quickCadence()?(beat<0?'4/4':'Beat '+(beat+1)+' of 4'):scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
- [...$('notes').children].forEach((c,i)=>c.classList.toggle('on',i===step));
- document.querySelectorAll('[data-beats].hit').forEach(c=>c.classList.remove('hit'));if(step>=0)document.querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
- drawGuidance(step)
- $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':studying?'Start playback':'Play')
-}
-let ctx,buses={},timer,due=0,remaining=0;
-function audio(){
- if(!ctx){ctx=new AudioContext();for(let id of ['piano','bass','click','manual','drums']){let g=buses[id]=ctx.createGain();g.connect(ctx.destination)}mix()}
- if(ctx.state==='suspended')ctx.resume()
-}
-function mix(){if(ctx)for(let id of Object.keys(buses))buses[id].gain.setTargetAtTime(id==='manual'?.65:id==='bass'&&!pressed($('demo'))?0:+$(id).value/100,ctx.currentTime,.01)}
-function tone(m,id,duration,kind=id,t=running?beatAt:ctx.currentTime,strength=1,scheduled=false){
- if(id==='bass'&&rhythmic()&&!scheduled)return;
- // Melody, note previews and rhythm previews share a voice. The backing has its own bus.
- if(kind==='bass'){
- if(notationOnly)m+=12
- kind=$('voice').value
- }
- const f=440*2**((m-69)/12),parts=kind==='piano'?[.105,.054,.027,.012,.009]:kind==='guitar'?[.23,.095,.066,.043,.025,.016]:kind==='bass'?[.29,.13,.059,.025]:[.24];
- parts.forEach((amp,j)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*(j+1)*(1+j*j*.00009);o.connect(g);g.connect(buses[id]);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp*strength,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.04,duration/(1+j*.45)));o.start(t);o.stop(t+duration+.02)})
-}
-function silence(){if(ctx){stopDrone();Object.values(buses).forEach(g=>g.disconnect());ctx.close();ctx=null}}
-function nextMode(n,automatic){
- const list=modeRange.length?modeRange:lesson===0?[0,1,2,3,4,5,6]:families[lesson]||bright
- const pos=(list.indexOf(idx('mode'))+n+list.length)%list.length
- const delta=automatic&&pos===0&&idx('cycle')>=2?(idx('cycle')===2?7:5):0
- const key=((lesson===0?parentKey:tonic)+delta)%12
- return {mode:list[pos],key}
-}
-function move(n,automatic=false){
- if(scales){
- if(lesson===2)tonic=(tonic+n*(idx('cycle')===2?5:7)+12)%12;
- else{
- const next=nextMode(n,automatic)
- previous=idx('mode')
- $('mode').selectedIndex=next.mode
- if(lesson===0)parentKey=next.key
- else tonic=next.key
- }
- }else if(four()){
- triadIndex=(triadIndex+n+4)%4
- if(arc.length&&triadIndex===(n>0?0:3))pos=circleNext(n)
- }else pos=circleNext(n);
- shape=bar=0;beat=-1
-}
-let drone=null;
-function stopDrone(){
- if(!drone)return;
- const {o,g}=drone,t=ctx.currentTime;g.gain.setTargetAtTime(0,t,.012);o.stop(t+.08);drone=null
-}
-function startDrone(){
- if(drone&&drone.pc===tonic)return;
- stopDrone();const o=ctx.createOscillator(),g=ctx.createGain();
- o.frequency.value=440*2**((36+tonic-69)/12);o.type='triangle';g.gain.value=0;g.gain.setTargetAtTime(.18,ctx.currentTime,.03);
- o.connect(g);g.connect(buses.piano);o.start();drone={o,g,pc:tonic}
-}
-function beginScale(){stage=idx('backing')===1?'intro':'demo';leadBeat=0;beat=-1;bar=0}
-function quarterPlan(ns,measure=0){
- return Array.from({length:4},(_,j)=>({t:j*4,i:measure*4+j,length:4,n:ns[measure*4+j]}))
-}
-function scaleTick(sec){
- if(stage!=='intro'&&beat===3){
- beat=-1;bar++;
- if(bar>=run().length/4){
- bar=0;
- if(stage==='demo'&&$('echo').checked)stage='turn';
- else{if(idx('cycle')){move(1,true);render()}beginScale()}
- }
- }
- const sound=idx('backing');
- if(sound===2)startDrone()
- const chord=()=>[0,2,4,6].forEach(j=>tone(48+tonic+(idx('mode')===9&&j===6?9:modeSteps[idx('mode')][j]),'piano',sec*3.9))
- if(stage==='intro'){
- if(leadBeat===0)chord();
- tone(leadBeat?84:91,'click',.07);leadBeat++;highlight();if(leadBeat===4)stage='demo';return
- }
- beat++;
- if(beat===0&&sound===3)chord()
- const n=quarterPlan(run(),bar)[beat]?.n
- if(stage==='demo'&&n)tone(n.m,'bass',sec*.98)
- tone(beat?84:91,'click',.07,'click')
- highlight()
-}
-function tick(){
- if(!running)return;
- if(atPassEnd()){finishPass();return}
- const sec=60/tempo();
- beatAt=Math.max(due,ctx.currentTime)
- cancelAnimationFrame(frameId)
- if(!remaining&&beat===3&&rhythmic()&&!scales&&!quickCadence()&&!walking()){
- carryOffset=(carryOffset+hits().length)%4
- }
- if(remaining){countdown=remaining--;tone(countdown===4?91:84,'manual',.08,'click');highlight()}
- else if(studying){if(!studyTick(sec))return}else if(scales){countdown=0;if(rhythmic())rhythmScaleTick(sec);else scaleTick(sec)}else{
- countdown=0;
- if(++beat===4){beat=0;if(++bar>=+$('bars').value){bar=0;if(ex()!==12||++shape===3){shape=0;move(1);beat=0}}render()}
- if(beat===0&&(!rhythmic()||ex()!==patterns.length-1)){let root=48+pitch(pos,qual());intervals(qual()).forEach(v=>tone(root+v,'piano',sec*4))}
- let n=quarterPlan(current())[beat]?.n;if(n)tone(n.m,'bass',sec*.99);tone(beat?84:91,'click',.07);highlight()
- }
- if(!countdown&&beat>=0){playBand(beat,sec);if(rhythmic())scheduleRhythm(sec);else{pulse=beat*4;rhythmHighlight()}}
- due+=sec
- if(due<=ctx.currentTime)due=ctx.currentTime+sec
- timer=setTimeout(tick,Math.max(0,(due-ctx.currentTime-.012)*1000))
-}
-function pause(){if(typeof analyticsPlayback==="function")analyticsPlayback(false);document.body.classList.remove('fullPlayback');cancelAnimationFrame(frameId);resetClock();clearTimeout(timer);running=false;countdown=0;silence();highlight();syncPracticeWakeLock()}
-function start(){markQuickStartSeen();rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;if(typeof analyticsPlayback==="function")analyticsPlayback(true);syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
-function restart(fn){resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
-function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
-$('play').onclick=()=>{
- if(running){pause();return}
- start()
- if(running&&typeof analyticsTrack==="function")analyticsTrack("practice_start")
- // A player can start from the bottom of a long fretboard or notation view.
- if(!focused()&&$('referencePanel').getBoundingClientRect().top<0)window.scrollTo(0,0)
-}
-function skip(n){restart(()=>{
- if(studying)cursor=chartNext(n)
- else if(scales&&(modeRange.length===1||lesson===5)){
- const delta=n*(idx('cycle')===3?5:7)
- if(lesson===0)parentKey=(parentKey+delta+12)%12
- else tonic=(tonic+delta+12)%12
- }else move(n)
- })}
-$('next').onclick=()=>skip(1);$('prev').onclick=()=>skip(-1)
-$('bpm').onchange=()=>$('bpm').value=tempo()
-for(let [id,n] of [['minus',-5],['plus',5]])$(id).onclick=()=>$('bpm').value=Math.max(30,Math.min(200,tempo()+n))
-function toggle(b){b.setAttribute('aria-pressed',!pressed(b))}
-$('demo').onclick=()=>{toggle($('demo'));mix()}
-for(let id of ['direction','exercise','quality','bars'])$(id).onchange=()=>restart(()=>{
-
- if(id==='direction'&&arc.length){arc.reverse();pos=arc[0]}
- if(id==='quality')triadIndex=0;
- if(ex()>=13&&ex()<=16&&!seventh(qual())){if(id==='quality')$('exercise').selectedIndex=0;else $('quality').selectedIndex=qual()===5?6:qual()===1?3:2}
-})
-function choose(e){let g=e.target.closest('[data-i]');if(g){
- if(ignoreClick&&e.type==='click'&&e.detail){ignoreClick=false;return}
- if(studying){
- const cell=[...$('circle').querySelectorAll('[data-i]')].indexOf(g)
- transposeTo(+g.dataset.pc)
- if(e.type==='keydown')$('circle').querySelectorAll('[data-i]')[cell].focus({preventScroll:true})
- return
- }
- if(picking){selectArc(g);return}
- if(!arc.includes(+g.dataset.i))arc=[]
- pos=+g.dataset.i;if(!four()||+g.dataset.q!==0)$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
-$('circle').onclick=choose;$('circle').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e)}}
-$('neck').onclick=e=>{let b=e.target.closest('[data-m]');if(b){audio();tone(+b.dataset.m,'manual',1,'bass')}}
-for(let id of ['piano','bass','click'])$(id).oninput=mix
-for(let [id,d] of [['audioSettings','sound'],['help','guide']]){$(id).onclick=()=>$(d).showModal();$(d).querySelector('button').onclick=()=>$(d).close()}
-$('gotIt').onclick=()=>$('guide').close();
-// The one-tap preset is prominent only before a visitor has saved a practice.
-$('quickStart').classList.toggle('returning',!!readLocal(storageKey)?.practice)
-function markQuickStartSeen(){$('quickStart').classList.add('returning')}
-function syncMetronome(){
- const level=+$('click').value
- if(level>0)prefs.metronomeLevel=level
- $('metronomeToggle').setAttribute('aria-pressed',String(level>0))
-}
-$('metronomeToggle').onclick=()=>{
- $('click').value=+$('click').value>0?0:Math.max(1,Math.min(100,+prefs.metronomeLevel||45))
- syncMetronome();mix()
-}
-$('click').oninput=()=>{syncMetronome();mix()}
-const focusButton=$('focusToggle'),focusHome=focusButton.parentNode;
-const clockHome=$('clockReadout').parentNode;
-const focused=()=>document.body.classList.contains('focused');
-function updateFocusTitle(){
- if(!focused())return
- $('focusName').textContent=scales?$('drill').value:studying?$('progression').selectedOptions[0].text:$('playPattern').selectedOptions[0].text
- $('focusInfo').textContent=scales?$('order').value:studying?item().pattern:$('rhythm').selectedOptions[0].text
-}
-let priorScroll=0;
-function setFocus(on,restore=true){
- if(on===focused())return;
- if(on)priorScroll=window.scrollY;
- document.body.classList.toggle('focused',on);
- if(on){document.querySelector('.player').append(focusButton);$('focusTitle').append($('clockReadout'))}
- else{focusHome.insertBefore(focusButton,$('help'));clockHome.insertBefore($('clockReadout'),$('themeToggle'))}
- focusButton.lastElementChild.textContent=on?'Exit focus':'Focus';
- focusButton.title=on?'Exit focus (Esc)':'Focus mode (F)';
- focusButton.setAttribute('aria-pressed',String(on));
- updateFocusTitle();if(scales)highlight();
- if(restore){
- window.scrollTo(0,on?0:priorScroll);
- if(on)$('play').focus({preventScroll:true});else focusButton.focus({preventScroll:true})
- }
-}
-focusButton.onclick=()=>setFocus(!focused());
-document.onkeydown=e=>{
- if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
- if(e.key.toLowerCase()==='l'&&!e.repeat&&!e.target.matches('input,select,textarea,[contenteditable]')){e.preventDefault();showLoopOptions();return}
- if(e.key==='Escape'&&draft?.inline){$('editModes').click();$('editModes').focus();return}
- if(e.key==='Escape'&&picking){$('arcPick').click();return}
- if(e.key==='Escape'&&running&&!compactScreen.matches&&!focused()){document.body.classList.add('fullPlayback');return}
- if(e.key==='Escape'&&focused()){e.preventDefault();setFocus(false);return}
- if(e.target.matches('input,select,textarea,[contenteditable]'))return;
- if(e.key.toLowerCase()==='f'){e.preventDefault();if(!e.repeat){
- if(running&&!compactScreen.matches&&!focused())document.body.classList.toggle('fullPlayback')
- else setFocus(!focused())
- }return}
- if(e.code==='Space'&&(e.target===document.body||e.target===$('play')||e.target===focusButton)){
- e.preventDefault();if(!e.repeat)$('play').click()
- }
-}
-document.onvisibilitychange=()=>{if(document.hidden&&running)pause()}
-window.matchMedia('(max-width:479px)').onchange=render;
-const scriptText=document.currentScript.textContent;
-$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source,'<script>',scriptText,'<\/script></body></html>'],{type:'text/html'}));a.download='TriadLoop.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-scaleKeys.forEach(k=>$('scaleKey').add(new Option(k)))
-modes.forEach((m,i)=>$('mode').add(new Option(({0:'Major (Ionian)',5:'Natural minor (Aeolian)',8:'Jazz melodic minor'})[i]||m)))
-for(let id of ['scaleKey','mode','order','cycle','zone','drill','backing','echo'])$(id).onchange=()=>restart(()=>{
- if(id==='scaleKey'){if(lesson===0){parentKey=idx('scaleKey');$('mode').selectedIndex=modeRange[0]??0}else tonic=idx('scaleKey')}
- if((id==='echo'&&$('echo').checked)||id==='backing')$('demo').setAttribute('aria-pressed','true')
-})
-$('family').onchange=()=>restart(()=>{
- endDraft();once=false;setLesson(+$('family').value);restoreModes(pref(),true)
-})
-$('scaleRows').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return
- if(draft?.inline){toggleMode(+b.dataset.mode);return}
- restart(()=>{
- const m=+b.dataset.mode;if(!modeRange.includes(m)){modeRange=[];modeClicks=[];}if(idx('mode')!==m)previous=idx('mode');$('mode').selectedIndex=m
-})}
-for(const id of ['shapeView','allView'])$(id).onclick=()=>{
- for(const other of ['shapeView','allView'])$(other).setAttribute('aria-pressed',other===id);
- render();$('fret').scrollLeft=0
-}
-$('notes').onclick=e=>{const b=e.target.closest('[data-note]');if(b){audio();if(walking()){
- const n=item().notes[[...$('notes').children].indexOf(b)]
- $('walkHint').textContent=n.name+' · '+n.role+(n.goal?' → '+n.goal.name:'')
- tone(n.m,'manual',.45,'bass')
- if(n.goal)tone(n.goal.m,'manual',.55,'bass',ctx.currentTime+.45)
- }else tone(+b.dataset.note,'manual',1,'bass')}}
-function applyView(){
- const view=$('visual').value
- notationOnly=view==='notation'
- guitar=view==='guitar'||notationOnly
- tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:view==='bass5'?[43,38,33,28,23]:[43,38,33,28]))
- cachedPattern=''
-}
-function demoName(){
- $('demo').textContent=$('voice').selectedOptions[0].text+' demo'
-}
-$('voice').onchange=demoName
-function route(){
- const shared=readSharedRoute()
- restoreSettings()
- endDraft();resetPass();once=false;modeRange=[]
- setFocus(false,false)
- pause();bar=shape=0;beat=-1;stage='demo';leadBeat=0
- const [first,second]=location.hash.slice(1).split('/')
- const old=!shared&&['bass','guitar'].includes(first)
- const practice=shared?(shared.type==='scale'?'scales':shared.type==='progression'?'harmony':'circle'):(old?second:first==='home'?'':first)||pref().tab||'scales'
- const view=old?first:prefs.visual||legacyView
- $('visual').value=view
- applyView()
- $('voice').value=prefs.voice||(view==='guitar'?'guitar':'bass')
- demoName()
- scales=practice==='scales'
- studying=shared?shared.type==='progression':!scales&&(['lessons','harmony'].includes(practice)||!!pref().progressionOn)
- try{history.replaceState(null,'',scales?'#scales':'#circle')}catch{} // sandboxed previews (about:srcdoc) block URL changes
- clearRange()
- cursor=0;restore();if(shared)applySharedExercise(shared)
- document.body.classList.toggle('training',studying)
-
- $('study').hidden=$('coach').hidden=!studying
- $('now').hidden=scales;$('insight').open=false
- for(const id of ['backing','echo'])$(id).parentNode.hidden=!scales
- $('direction').parentNode.hidden=true
- $('demo').disabled=false
- for(const id of ['bass','piano','click','drums'])$(id).value=prefs.levels?.[id]??$(id).defaultValue
- $('circleLink').href='#circle';$('scaleLink').href='#scales'
- $('circleLink').setAttribute('aria-current',scales?'false':'page');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
- $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales);$('chordFields').hidden=scales||studying;
- $('bars').parentNode.hidden=scales;
- $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';
- $('scaleNav').hidden=$('nowScale').hidden=!scales;document.querySelector('.grid').classList.toggle('learning',scales);document.querySelector('.grid').classList.toggle('solo',scales&&lesson===2);
- if(scales){$('prev').ariaLabel=lesson===2?'Previous root':'Previous mode';$('next').ariaLabel=lesson===2?'Next root':'Next mode'}
- document.body.classList.toggle('mono',!show(5));document.title=(scales?'Scales & Modes':'Chords & Progressions')+' · TriadLoop';
- render();savePrefs();window.scrollTo(0,0);if(typeof analyticsPage==="function")analyticsPage()
-}
-/* PROGRESSION */
-/* LOOPS */
-/* MOTION */
-/* SIMPLE */
-/* DISPLAY */
-/* SHARE */
-/* ANALYTICS */
-initEssential()
-initAnalytics()
-</script></html>
+<!-- SOURCE:core-init.js --><!-- SOURCE:palette.js -->
+<!-- SOURCE:theory.js --><!-- SOURCE:harmony.js -->
+<!-- SOURCE:fretboard.js --><!-- SOURCE:rhythm.js -->
+<!-- SOURCE:groove.js -->
+<!-- SOURCE:essential.js -->
+<!-- SOURCE:player.js --><!-- SOURCE:progression.js -->
+<!-- SOURCE:loops.js -->
+<!-- SOURCE:mode-picker.js -->
+<!-- SOURCE:motion.js -->
+<!-- SOURCE:mobile.js -->
+<!-- SOURCE:simple.js -->
+<!-- SOURCE:display.js -->
+<!-- SOURCE:share.js -->
+<!-- SOURCE:analytics.js -->
+<!-- SOURCE:phrases.js -->
+<!-- SOURCE:boot.js --></script><script><!-- SOURCE:settings-wiring.js --></script></html>

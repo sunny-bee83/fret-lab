@@ -1,0 +1,31 @@
+
+/* Practice environments — responsive preview */
+#practice{gap:clamp(12px,2.6vw,32px);flex-wrap:nowrap}
+#practice a{white-space:nowrap;font-size:clamp(14px,1.5vw,19px);letter-spacing:-.025em}
+#practice a[hidden]{display:none!important}
+#progressionLabel[hidden],#scaleNav[hidden],#unified[hidden],#scaleFields[hidden],#inversions[hidden],#patternTools[hidden]{display:none!important}
+#practice a[aria-current=page]{border-bottom:3px solid var(--gold)}
+#scaleHeading,.phraseTop{display:none!important}
+#now,#nowScale{display:none!important}
+#referencePanel #circle:not([hidden]){max-width:100%}
+#unified,#scaleFields{margin-block:10px}
+#rhythmDetails{margin-top:12px}
+#advancedDisplay{margin:4px 0 12px}#advancedDisplay summary{cursor:pointer;font-size:14px;padding:9px 0}#advancedDisplay .tools{display:flex;gap:8px;flex-wrap:wrap}body.performing #advancedDisplay,body.focused #advancedDisplay{display:none!important}
+#progressionLabel select{width:100%}
+@media(max-width:760px){
+ body:not(.focused) main>.heading{display:flex!important;margin:4px 0 12px}
+ body:not(.focused) main>.heading #practice{display:grid!important;grid-template-columns:1.1fr 1.1fr .95fr;gap:4px;width:100%;align-items:stretch}
+ body:not(.focused) main>.heading #practice a{font-size:clamp(12px,3.6vw,15px);justify-content:center;white-space:normal;text-align:center;line-height:1.15;min-height:44px;padding:5px 2px}
+ body:not(.focused):not(.performing) main>#scaleNav:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px}
+ body:not(.focused):not(.performing) main .panel>#unified:not([hidden]),body:not(.focused):not(.performing) main .panel>#scaleFields:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:not(.focused):not(.performing) main .panel>#rhythmDetails{display:block!important}
+ body:not(.focused):not(.performing) main #referencePanel #progressionLabel:not([hidden]){display:block!important;margin-bottom:8px}
+ body:not(.focused):not(.performing) main #referencePanel #arcTools:not([hidden]){display:flex!important}
+ body:not(.focused):not(.performing) main #referencePanel #modeHead:not([hidden]){display:flex!important}
+ body:not(.focused):not(.performing) main #coach .tools:not([hidden]){display:flex!important}
+ body:not(.focused) #mobileBar #configure{font-size:16px;min-height:40px;font-weight:500}
+ body:not(.focused) main #viewBar{display:flex!important}
+ #patternTools{grid-column:1/-1}
+ #unified label,#scaleFields label{min-width:0}
+ #unified select,#scaleFields select{width:100%;min-width:0}
+}
