@@ -3682,7 +3682,8 @@ function wheel(){
  const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?12:13)+'">'+suffix+'</tspan>':label
  html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-row="'+row+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
  }}
- $('circle').innerHTML=html+'<g text-anchor="middle"><text dominant-baseline="central" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text></g>';
+ // The current/next chord cue already displays the selected chord.
+ $('circle').innerHTML=html;
 }
 function style(n){
  const [fill,ink]=paint(n.name,!show(5));
@@ -3752,7 +3753,8 @@ function loopUI(){
  $('arcPick').setAttribute('aria-pressed',picking)
  $('arcPick').textContent=picking?'Cancel':arc.length?'Edit loop':'↻ Loop'
  glyph($('arcDir'),dir()>0?'M20 10a8 8 0 1 0-1 7M20 4v6h-6':'M4 10a8 8 0 1 1 1 7M4 4v6h6',dir()>0?'Clockwise. Switch to counterclockwise':'Counterclockwise. Switch to clockwise')
- $('arcHint').textContent=picking?(anchor===null?'Tap first chord':symbol(anchor)+' → Tap last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
+ // Keep chord names in the practice cue and in the selected wheel cells.
+ $('arcHint').textContent=picking?(anchor===null?'Tap first chord':'Tap last chord'):''
  $('circle').classList.toggle('selecting',picking)
  if(scales||studying)return
  const active=ring(qual()),selected=picking?(anchor===null?[]:[anchor]):arc

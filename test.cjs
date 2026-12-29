@@ -1096,7 +1096,7 @@ const circleControls=fs.readFileSync('src/rhythm.js','utf8');
 new Function('assert',circleControls.slice(0,circleControls.indexOf('function selectArc('))+
  simple.slice(simple.indexOf('function svgPath('),simple.indexOf('function appendControlLabel('))+`
 const nodes=new Map();
-const $=id=>{if(!nodes.has(id))nodes.set(id,{classList:{toggle(){}},setAttribute(k,v){this[k]=v}});return nodes.get(id)};
+const $=id=>{if(!nodes.has(id))nodes.set(id,{classList:{toggle(){}},setAttribute(k,v){this[k]=v},querySelectorAll(){return []},insertAdjacentHTML(where,html){this.arcMarkup=html}});return nodes.get(id)};
 let direction=1,pos=0,scales=false,studying=false;
 const dir=()=>direction,ring=()=>0,qual=()=>0,symbol=i=>['C','G','D'][i];
 loopUI();
@@ -1111,5 +1111,27 @@ assert.equal($('arcDir')['aria-label'],'Counterclockwise. Switch to clockwise');
 assert.equal($('arcHint').textContent,'');
 picking=true;anchor=null;loopUI();
 assert.equal($('arcHint').textContent,'Tap first chord');
+anchor=0;loopUI();
+assert.equal($('arcHint').textContent,'Tap last chord');
+picking=false;anchor=null;direction=1;arc=[0,1,2];loopUI();
+assert.equal($('arcHint').textContent,'');
+assert.equal(circleNext(),1);
+assert.match($('circle').arcMarkup,/<path/);
+pos=2;assert.equal(circleNext(),0);
 console.log('Circle direction: icon only, accessible direction names, correct chord order and contextual instructions passed.');
+`)(assert)
+
+
+// No extra current-chord readout in the circle: selected sectors retain their labels.
+const wheelCode=fs.readFileSync('src/fretboard.js','utf8').split('function style(n)')[0];
+new Function('assert',wheelCode+`
+const node={innerHTML:'',setAttribute(){}},$=()=>node;
+const roots='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),rings=[roots,roots,roots];
+const ring=()=>0,qual=()=>0,four=()=>false,circleNext=()=>1,show=()=>true,paint=()=>['#fedcba','#111'],pos=0;
+const symbol=(i,q)=>roots[i]+(q===1?'m':q===5?'°':'');
+wheel();
+assert.equal((node.innerHTML.match(/role="button"/g)||[]).length,36);
+assert.match(node.innerHTML,/aria-pressed="true" aria-label="C"/);
+assert.doesNotMatch(node.innerHTML,/<g text-anchor="middle">/);
+console.log('Circle: all selectable chord cells preserved, no duplicate central readout.');
 `)(assert)
