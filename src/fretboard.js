@@ -15,7 +15,7 @@ function wheel(){
  const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?12:13)+'">'+suffix+'</tspan>':label
  html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-row="'+row+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
  }}
- $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text></g>';
+ $('circle').innerHTML=html+'<g text-anchor="middle"><text dominant-baseline="central" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text></g>';
 }
 function style(n){
  const [fill,ink]=paint(n.name,!show(5));

@@ -1,22 +1,20 @@
 
 /* A single practice flow, one accent for selected controls, pitch colors untouched. */
 #quickStart:not(.returning){display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-#quickStart .firstRunHint{order:-1;flex:1;min-width:160px;margin:0;font-size:16px;font-weight:700;line-height:1.2}
-#quickStart .firstRunHint small{display:block;font-size:12px;font-weight:400;margin-top:3px}
-#quickStart.returning .firstRunHint{display:none}
 #quickStart:not(.returning) #startBeginner,html[data-theme=dark] #quickStart:not(.returning) #startBeginner{background:var(--paper);color:var(--ink);border:1px solid var(--line);min-width:0}
 #quickStartDetails strong{font-weight:500}
-#keyHint:not([hidden]){display:block;font-size:13px;font-weight:650;color:var(--ink);margin:5px 0}
 #unified label:has(#playPattern),#scaleFields label:has(#drill),#chordFields label:has(#exercise){font-weight:700;color:var(--ink)}
 #unified #playPattern,#scaleFields #drill,#chordFields #exercise,#scaleSetup #scaleKey{border:1px solid var(--line)}
 #directionGroup .dirLabel{display:block;margin-bottom:4px;font-size:12px;font-weight:600;color:var(--ink)}
 #directionGroup button,#chordArrows button,#arcDir,#resetPulse{gap:4px;white-space:nowrap}
-#directionGroup button .controlLabel,#chordArrows button .controlLabel,#arcDir .controlLabel,#resetPulse .controlLabel{font-size:12px;line-height:1.15;font-weight:600}
+#resetPulse .controlLabel{font-size:12px;line-height:1.15;font-weight:600}
 #directionGroup button svg,#chordArrows button svg,#arcDir svg,#resetPulse svg{flex-shrink:0;width:17px;height:17px}
 #directionGroup{grid-column:1/-1}
 #directionGroup button{flex:1;min-height:44px}
 #chordArrows{flex-basis:100%;min-width:0}
 #arcDir,#resetPulse{padding-inline:8px;min-height:44px}
+#arcDir{min-width:44px;justify-content:center}
+#arcDir svg,#directionGroup button svg,#chordArrows button svg{width:21px;height:21px}
 #arcTools>div{flex-wrap:wrap;gap:6px}
 :is(#quickViews,#formats,#labels,#clefOptions,#patternTools,#directionGroup,#qualities,#loops .loopActions) button[aria-pressed=true],
 #dock #metronomeToggle[aria-pressed=true],#dock #loopButton.part:not(.once){
@@ -45,10 +43,8 @@ body{padding-bottom:calc(var(--measured-dock,var(--dock)) + 12px)}
  main #referencePanel #arcTools{margin-block:3px}
 }
 @media(max-width:760px){
- #quickStart:not(.returning) .firstRunHint{flex-basis:100%;font-size:15px}
  #quickStart:not(.returning) #startBeginner{min-height:44px}
  #quickStartDetails strong{font-size:12px}
  #directionGroup{grid-column:1/-1}
- #directionGroup button .controlLabel,#chordArrows button .controlLabel{font-size:11px}
  #chordArrows button,#directionGroup button{gap:3px}
 }

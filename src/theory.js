@@ -139,7 +139,7 @@ function setLesson(l){
  $('lessonHint').textContent=['Same notes, different roots.','Same root, different notes.','','Harmonic and melodic minor.','Major and minor pentatonic.','Minor blues scale.'][l];
  $('family').value=String(l)
 
- $('cycle').replaceChildren(...(l===2?['Repeat root','Up a fifth','Down a fifth']:['Repeat this mode','All modes','All 7, then up a fifth','All 7, then down a fifth']).map(n=>new Option(n)));
+ $('cycle').replaceChildren(...(l===2?['Repeat root','Transpose up a fifth','Transpose down a fifth']:['Repeat this mode','All modes','All 7, then up a fifth','All 7, then down a fifth']).map(n=>new Option(n)));
  $('cycle').selectedIndex=l===2?0:1
  $('scaleKey').replaceChildren(...scaleKeys.map(k=>new Option(k+(l===0?' major':''))));
  $('prev').ariaLabel=l===2?'Previous root':'Previous mode';$('next').ariaLabel=l===2?'Next root':'Next mode';

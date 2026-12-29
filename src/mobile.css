@@ -355,7 +355,7 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
  body.performing:not(.focused,.fullPlayback) main{display:block;max-width:1120px}
  body.performing:not(.focused,.fullPlayback) main .grid{display:grid}
  body.performing:not(.focused,.fullPlayback) main .board{margin:20px 0 36px}
- body.performing:not(.focused,.fullPlayback) #referencePanel :is(#progressionLabel,#keyHint,#arcTools,#modeHead,#formula){display:none!important}
+ body.performing:not(.focused,.fullPlayback) #referencePanel :is(#progressionLabel,#arcTools,#modeHead,#formula){display:none!important}
  body.performing:not(.focused,.fullPlayback) #referencePanel #circle:not([hidden]){
   display:block;width:min(100%,390px);height:auto;margin:0 auto
  }
@@ -371,7 +371,7 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
  body:not(.focused) main .grid>#referencePanel:not(.expanded),body:not(.focused) main .grid>#referencePanel.expanded{
   display:block!important;width:100%;border:0;padding:0;margin:6px auto;order:-3
  }
- main .grid>#referencePanel :is(#progressionLabel,#keyHint,#arcTools,#modeHead,#formula){display:none!important}
+ main .grid>#referencePanel :is(#progressionLabel,#arcTools,#modeHead,#formula){display:none!important}
  main .grid>#referencePanel #circle:not([hidden]){
   display:block;margin:0 auto;width:min(100%,clamp(270px,41dvh,390px));height:auto
  }

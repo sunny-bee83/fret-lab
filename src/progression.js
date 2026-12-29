@@ -62,8 +62,7 @@ function choosePattern(k){
 }
 function syncControls(){
  $('progressionLabel').hidden=!studying;$('unified').hidden=scales
- $('keyHint').hidden=scales
- $('keyHint').textContent=studying?'Choose key':'Choose chord'
+ $('circle').setAttribute('aria-label',studying?'Select a key to transpose progression':'Select a chord')
  $('progression').selectedIndex=studying?idx('song')+1:0
  for(const option of $('playPattern').options){
  option.disabled=quickCadence()?option.value!=='Roots':walking()&&!twoBarExercises.includes(option.value)

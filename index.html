@@ -525,7 +525,6 @@ body:not(.training) #now{display:none}
 #progressionLabel,#unified label{font-size:14px;color:#504d47;font-weight:600;width:100%;min-width:0}
 #progressionLabel{align-self:start}
 #progressionLabel select,#unified select{font-size:15px;width:100%;min-width:0}
-#keyHint{color:#56544e;margin:8px auto}
 #unified:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 #unified #timingLabel{margin:0;display:block}
 #study,#chordFields{display:none!important}
@@ -1226,7 +1225,7 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
  body.performing:not(.focused,.fullPlayback) main{display:block;max-width:1120px}
  body.performing:not(.focused,.fullPlayback) main .grid{display:grid}
  body.performing:not(.focused,.fullPlayback) main .board{margin:20px 0 36px}
- body.performing:not(.focused,.fullPlayback) #referencePanel :is(#progressionLabel,#keyHint,#arcTools,#modeHead,#formula){display:none!important}
+ body.performing:not(.focused,.fullPlayback) #referencePanel :is(#progressionLabel,#arcTools,#modeHead,#formula){display:none!important}
  body.performing:not(.focused,.fullPlayback) #referencePanel #circle:not([hidden]){
   display:block;width:min(100%,390px);height:auto;margin:0 auto
  }
@@ -1242,7 +1241,7 @@ main .grid>#referencePanel #scaleRows button.mutedStep{opacity:.78}
  body:not(.focused) main .grid>#referencePanel:not(.expanded),body:not(.focused) main .grid>#referencePanel.expanded{
   display:block!important;width:100%;border:0;padding:0;margin:6px auto;order:-3
  }
- main .grid>#referencePanel :is(#progressionLabel,#keyHint,#arcTools,#modeHead,#formula){display:none!important}
+ main .grid>#referencePanel :is(#progressionLabel,#arcTools,#modeHead,#formula){display:none!important}
  main .grid>#referencePanel #circle:not([hidden]){
   display:block;margin:0 auto;width:min(100%,clamp(270px,41dvh,390px));height:auto
  }
@@ -2097,7 +2096,6 @@ html[data-theme=dark] #pulseGrid button.down{border-left:1px solid var(--ink)}
 html[data-theme=dark] #progressionLabel,html[data-theme=dark] #unified label{color:#b1aea8}
 
 
-html[data-theme=dark] #keyHint{color:#aba9a3}
 
 
 
@@ -3022,7 +3020,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <main><div class="row heading"><div id="practice"><a id="circleLink" href="#circle">Circle of fifths</a><a id="scaleLink" href="#scales">Scales &amp; modes</a><a id="progressionLink" href="#progressions">Progressions</a><a id="phraseLink" hidden aria-hidden="true" tabindex="-1"></a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
 <div id="sharedExerciseStatus" hidden><span id="temporaryExerciseLabel">Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
-<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong>C Ionian · 60 BPM · Metronome</strong></span><span class="firstRunHint">Choose key → pattern → Play.<small>For bass, guitar and other musicians</small></span></div>
+<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong>C Ionian · 60 BPM · Metronome</strong></span></div>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">Share exercise</h2><button data-close aria-label="Close share dialog">×</button></div>
  <p id="shareSummary"></p><p id="shareTempo"></p><label for="shareURL" class="shareLabel">Exercise link</label><input id="shareURL" type="text" readonly spellcheck="false" autocomplete="off">
  <div class="tools"><button id="copyExercise">Copy link</button><button id="nativeShareExercise" hidden>Share…</button></div><p id="shareStatus" role="status"></p>
@@ -3046,7 +3044,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
  <div class="phraseControls"><label>Key<select id="phraseKey"></select></label><button id="phraseStart" type="button">Play</button><small id="phraseMeter"></small><small id="phrasePosition" role="status"></small></div>
  <details><summary>Practice challenge</summary><p id="phraseChallenge"></p><p>Listen to the melody, then play with it. Play alone keeps the simplified accompaniment and metronome.</p></details></div>
  </section>
- <div class="grid"><section class="wheel" id="referencePanel"><label id="progressionLabel">Progression<select id="progression"></select></label><small id="keyHint" hidden>Tap a root to transpose</small><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" hidden aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+ <div class="grid"><section class="wheel" id="referencePanel"><label id="progressionLabel">Progression<select id="progression"></select></label><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Select a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" hidden aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
 <section class="panel"><section id="coach" hidden>
 <div hidden><select id="song"></select><select id="keyOf"></select></div>
 <div class="row" id="timelineHead"><small id="timelineInfo"></small></div><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
@@ -3064,7 +3062,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 </div>
 <div class="fields" id="chordFields">
 
-<label>Quality<select id="quality"><option>Major</option><option>Minor</option><option>maj7</option><option>m7</option><option>7</option><option>Diminished</option><option>ø7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
+<label>Chord type<select id="quality"><option>Major</option><option>Minor</option><option>maj7</option><option>m7</option><option>7</option><option>Diminished</option><option>ø7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
 
 <label>Pattern<select id="exercise"></select></label></div>
 <details id="rhythmDetails"><summary><span>Rhythm &amp; timing</span><span id="rhythmSummary">As written</span></summary>
@@ -3115,9 +3113,9 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <section id="pickArea"><h3>Loop a selection</h3><p id="pickHelp" role="status"></p><div id="pickList"></div>
 <div id="modeTools" hidden><button id="selectModes">Select all</button><button id="clearModes">Clear</button><label><input id="naturalOrder" type="checkbox"> Natural order</label></div>
 <div id="modeResult" hidden><p id="modePreview" role="status" aria-live="polite"></p><button id="applyModes">Apply loop</button></div>
-<section id="keyPicker" hidden><div id="keyWheel" role="group" aria-label="Choose keys in playback order"></div><p id="keyPreview" role="status"></p><div class="row"><button id="clearKeys">Clear</button><button id="applyKeys">Apply loop</button></div></section><button id="circleSelect">Select a continuous range</button></section>
+<section id="keyPicker" hidden><div id="keyWheel" role="group" aria-label="Choose keys in playback order"></div><p id="keyPreview" role="status"></p><div class="row"><button id="clearKeys">Clear</button><button id="applyKeys">Apply loop</button></div></section><button id="circleSelect">Select range</button></section>
 <p id="shortNote">For a shorter selection, switch to full bars in Timing. This exercise keeps its complete 4/4 pattern.</p>
-<label id="keyShift">Playback<select id="shift"><option>Repeat</option><option>Up a fifth</option><option>Down a fifth</option><option>Play once</option></select></label>
+<label id="keyShift">Playback<select id="shift"><option>Repeat</option><option>Transpose up a fifth</option><option>Transpose down a fifth</option><option>Play once</option></select></label>
 </dialog>
 
 <dialog id="timerBox"><div class="row"><h2>Timer</h2><button data-close aria-label="Close timer">×</button></div>
@@ -3210,7 +3208,6 @@ html[data-theme=dark] body.performing:not(.focused) #dock .tempo button#metronom
 </style>
 
 <style id="ux-refinement">
-.firstRunHint{display:block;margin-top:4px;color:var(--ink);font-weight:400}
 #quickStartDetails strong{font-weight:650}
 #quickStart.returning #startBeginner{min-height:44px}
 #editTitle:empty,#cueNext:empty{display:none!important}
@@ -3233,27 +3230,25 @@ html[data-theme=dark] body.performing:not(.focused) #dock .tempo button#metronom
 #meter.chartCue #cueNext{font-size:13px!important;color:var(--ink);text-align:left}
 @media(min-width:761px){#navTools #mobileMenu::after{content:'Settings';font-size:13px;font-weight:600;margin-left:6px}#navTools #mobileMenu{width:auto;padding-inline:8px}}
 @media(min-width:761px) and (max-height:850px){:root{--dock:60px}#dock .player{min-height:60px;padding-block:6px;gap:10px}#dock #play{width:44px;height:44px}#dock .transport button.flat{min-height:44px}}
-@media(max-width:760px){#quickViews button::before,#formats button::before{width:12px;height:12px;flex-basis:12px;margin-right:2px;font-size:10px}.firstRunHint{font-size:11px}}
+@media(max-width:760px){#quickViews button::before,#formats button::before{width:12px;height:12px;flex-basis:12px;margin-right:2px;font-size:10px}}
 </style>
 <style id="ux-v3-polish">
 /* A single practice flow, one accent for selected controls, pitch colors untouched. */
 #quickStart:not(.returning){display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-#quickStart .firstRunHint{order:-1;flex:1;min-width:160px;margin:0;font-size:16px;font-weight:700;line-height:1.2}
-#quickStart .firstRunHint small{display:block;font-size:12px;font-weight:400;margin-top:3px}
-#quickStart.returning .firstRunHint{display:none}
 #quickStart:not(.returning) #startBeginner,html[data-theme=dark] #quickStart:not(.returning) #startBeginner{background:var(--paper);color:var(--ink);border:1px solid var(--line);min-width:0}
 #quickStartDetails strong{font-weight:500}
-#keyHint:not([hidden]){display:block;font-size:13px;font-weight:650;color:var(--ink);margin:5px 0}
 #unified label:has(#playPattern),#scaleFields label:has(#drill),#chordFields label:has(#exercise){font-weight:700;color:var(--ink)}
 #unified #playPattern,#scaleFields #drill,#chordFields #exercise,#scaleSetup #scaleKey{border:1px solid var(--line)}
 #directionGroup .dirLabel{display:block;margin-bottom:4px;font-size:12px;font-weight:600;color:var(--ink)}
 #directionGroup button,#chordArrows button,#arcDir,#resetPulse{gap:4px;white-space:nowrap}
-#directionGroup button .controlLabel,#chordArrows button .controlLabel,#arcDir .controlLabel,#resetPulse .controlLabel{font-size:12px;line-height:1.15;font-weight:600}
+#resetPulse .controlLabel{font-size:12px;line-height:1.15;font-weight:600}
 #directionGroup button svg,#chordArrows button svg,#arcDir svg,#resetPulse svg{flex-shrink:0;width:17px;height:17px}
 #directionGroup{grid-column:1/-1}
 #directionGroup button{flex:1;min-height:44px}
 #chordArrows{flex-basis:100%;min-width:0}
 #arcDir,#resetPulse{padding-inline:8px;min-height:44px}
+#arcDir{min-width:44px;justify-content:center}
+#arcDir svg,#directionGroup button svg,#chordArrows button svg{width:21px;height:21px}
 #arcTools>div{flex-wrap:wrap;gap:6px}
 :is(#quickViews,#formats,#labels,#clefOptions,#patternTools,#directionGroup,#qualities,#loops .loopActions) button[aria-pressed=true],
 #dock #metronomeToggle[aria-pressed=true],#dock #loopButton.part:not(.once){
@@ -3282,11 +3277,9 @@ body{padding-bottom:calc(var(--measured-dock,var(--dock)) + 12px)}
  main #referencePanel #arcTools{margin-block:3px}
 }
 @media(max-width:760px){
- #quickStart:not(.returning) .firstRunHint{flex-basis:100%;font-size:15px}
  #quickStart:not(.returning) #startBeginner{min-height:44px}
  #quickStartDetails strong{font-size:12px}
  #directionGroup{grid-column:1/-1}
- #directionGroup button .controlLabel,#chordArrows button .controlLabel{font-size:11px}
  #chordArrows button,#directionGroup button{gap:3px}
 }
 </style>
@@ -3463,7 +3456,7 @@ function setLesson(l){
  $('lessonHint').textContent=['Same notes, different roots.','Same root, different notes.','','Harmonic and melodic minor.','Major and minor pentatonic.','Minor blues scale.'][l];
  $('family').value=String(l)
 
- $('cycle').replaceChildren(...(l===2?['Repeat root','Up a fifth','Down a fifth']:['Repeat this mode','All modes','All 7, then up a fifth','All 7, then down a fifth']).map(n=>new Option(n)));
+ $('cycle').replaceChildren(...(l===2?['Repeat root','Transpose up a fifth','Transpose down a fifth']:['Repeat this mode','All modes','All 7, then up a fifth','All 7, then down a fifth']).map(n=>new Option(n)));
  $('cycle').selectedIndex=l===2?0:1
  $('scaleKey').replaceChildren(...scaleKeys.map(k=>new Option(k+(l===0?' major':''))));
  $('prev').ariaLabel=l===2?'Previous root':'Previous mode';$('next').ariaLabel=l===2?'Next root':'Next mode';
@@ -3689,7 +3682,7 @@ function wheel(){
  const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?12:13)+'">'+suffix+'</tspan>':label
  html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-row="'+row+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
  }}
- $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text></g>';
+ $('circle').innerHTML=html+'<g text-anchor="middle"><text dominant-baseline="central" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text></g>';
 }
 function style(n){
  const [fill,ink]=paint(n.name,!show(5));
@@ -3758,9 +3751,8 @@ function loopUI(){
  $('arcPick').hidden=!picking
  $('arcPick').setAttribute('aria-pressed',picking)
  $('arcPick').textContent=picking?'Cancel':arc.length?'Edit loop':'↻ Loop'
- glyph($('arcDir'),dir()>0?'M20 10a8 8 0 1 0-1 7M20 4v6h-6':'M4 10a8 8 0 1 1 1 7M4 4v6h6',dir()>0?'Ascending fifths · switch to descending':'Descending fifths · switch to ascending')
- appendControlLabel($('arcDir'),dir()>0?'Up fifths':'Down fifths')
- $('arcHint').textContent=picking?(anchor===null?'Choose the first chord':'From '+symbol(anchor)+' · choose the last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
+ glyph($('arcDir'),dir()>0?'M20 10a8 8 0 1 0-1 7M20 4v6h-6':'M4 10a8 8 0 1 1 1 7M4 4v6h6',dir()>0?'Clockwise. Switch to counterclockwise':'Counterclockwise. Switch to clockwise')
+ $('arcHint').textContent=picking?(anchor===null?'Tap first chord':symbol(anchor)+' → Tap last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
  $('circle').classList.toggle('selecting',picking)
  if(scales||studying)return
  const active=ring(qual()),selected=picking?(anchor===null?[]:[anchor]):arc
@@ -4968,8 +4960,7 @@ function choosePattern(k){
 }
 function syncControls(){
  $('progressionLabel').hidden=!studying;$('unified').hidden=scales
- $('keyHint').hidden=scales
- $('keyHint').textContent=studying?'Choose key':'Choose chord'
+ $('circle').setAttribute('aria-label',studying?'Select a key to transpose progression':'Select a chord')
  $('progression').selectedIndex=studying?idx('song')+1:0
  for(const option of $('playPattern').options){
  option.disabled=quickCadence()?option.value!=='Roots':walking()&&!twoBarExercises.includes(option.value)
@@ -5123,7 +5114,7 @@ function itemLabel(i){
 function loopLabel(){
  const a=selection()
  if(once)return 'Play once'
- if(singleScale())return ['Loop scale','Up a fifth','Down a fifth'][idx('cycle')]
+ if(singleScale())return ['Loop scale','↑ 5th','↓ 5th'][idx('cycle')]
  if(a.length){
  if(scales)return a.length===1?'Repeat':'Custom loop'
  if(studying)return a.length===1?'Repeat':'Custom loop'
@@ -5668,13 +5659,13 @@ function selectTriad(i,d){
 }
 arrows.forEach((name,i)=>{
  const scaleButton=$('directionGroup').querySelectorAll('button')[i]
- glyph(scaleButton,paths[i],name);appendControlLabel(scaleButton,['Up','Down','Up/down'][i])
+ glyph(scaleButton,paths[i],name)
  const b=groupButton('chordArrows',()=>{
  const k=patternValue()
  if(seventhKeys.includes(k)||melodicKeys.includes(k)){prefs.materialDirections??={};prefs.materialDirections[basePattern(k)]=i;restart(()=>{});savePrefs()}
  else selectTriad(Math.max(0,inversionKeys.indexOf(k)),i)
  })
- glyph(b,paths[i],name);appendControlLabel(b,['Up','Down','Up/down'][i])
+ glyph(b,paths[i],name)
 })
 ;['Root','1st','2nd','All'].forEach((name,i)=>{
  const b=groupButton('inversions',()=>{if(seventhKeys.includes(patternValue())){prefs.seventhInversion=i;restart(()=>{});savePrefs()}else selectTriad(i,triadDirection(patternValue()))})
@@ -5696,7 +5687,6 @@ function syncPatternUI(){
  Array.from($('inversions').children).forEach((b,i)=>{b.textContent=(eligible?['Root','1st','2nd','3rd']:['Root','1st','2nd','All'])[i];b.title=(eligible?['Root position','First inversion','Second inversion','Third inversion']:['Root position','First inversion','Second inversion','Cycle all inversions'])[i];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===(eligible?(prefs.seventhInversion||0):inv))})
  Array.from($('chordArrows').children).forEach((b,i)=>{
  b.hidden=false;if(!tri&&i===2){b.title='Alternate ascending and descending on successive chords or bars';b.setAttribute('aria-label',b.title)}else {b.title=arrows[i];b.setAttribute('aria-label',arrows[i])}
- appendControlLabel(b,i===2&&!tri?'Alternate':['Up','Down','Up/down'][i])
  b.setAttribute('aria-pressed',i===direction)
  })
  if(!scales&&!studying&&enabled&&(tri||sev)){

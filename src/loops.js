@@ -44,7 +44,7 @@ function itemLabel(i){
 function loopLabel(){
  const a=selection()
  if(once)return 'Play once'
- if(singleScale())return ['Loop scale','Up a fifth','Down a fifth'][idx('cycle')]
+ if(singleScale())return ['Loop scale','↑ 5th','↓ 5th'][idx('cycle')]
  if(a.length){
  if(scales)return a.length===1?'Repeat':'Custom loop'
  if(studying)return a.length===1?'Repeat':'Custom loop'

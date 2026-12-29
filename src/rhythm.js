@@ -14,9 +14,8 @@ function loopUI(){
  $('arcPick').hidden=!picking
  $('arcPick').setAttribute('aria-pressed',picking)
  $('arcPick').textContent=picking?'Cancel':arc.length?'Edit loop':'↻ Loop'
- glyph($('arcDir'),dir()>0?'M20 10a8 8 0 1 0-1 7M20 4v6h-6':'M4 10a8 8 0 1 1 1 7M4 4v6h6',dir()>0?'Ascending fifths · switch to descending':'Descending fifths · switch to ascending')
- appendControlLabel($('arcDir'),dir()>0?'Up fifths':'Down fifths')
- $('arcHint').textContent=picking?(anchor===null?'Choose the first chord':'From '+symbol(anchor)+' · choose the last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
+ glyph($('arcDir'),dir()>0?'M20 10a8 8 0 1 0-1 7M20 4v6h-6':'M4 10a8 8 0 1 1 1 7M4 4v6h6',dir()>0?'Clockwise. Switch to counterclockwise':'Counterclockwise. Switch to clockwise')
+ $('arcHint').textContent=picking?(anchor===null?'Tap first chord':symbol(anchor)+' → Tap last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
  $('circle').classList.toggle('selecting',picking)
  if(scales||studying)return
  const active=ring(qual()),selected=picking?(anchor===null?[]:[anchor]):arc

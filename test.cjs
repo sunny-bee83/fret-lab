@@ -1087,3 +1087,29 @@ assert.ok(html.includes('id="globalHelpOpen"'));
 assert.ok(html.includes('id="progressionLink" href="#progressions"'));
 assert.match(html,/id="ux-v3-polish"/);
 assert.match(html,/id="darkTheme294"/);
+
+// Minimal visual labels with meaningful accessible names, preserving circular order.
+assert.doesNotMatch(html,/Up fifths|Down fifths|Choose chord|id="keyHint"/);
+assert.match(html,/Chord type<select id="quality">/);
+assert.doesNotMatch(fs.readFileSync('src/simple.js','utf8'),/appendControlLabel\((scaleButton|b),/);
+const circleControls=fs.readFileSync('src/rhythm.js','utf8');
+new Function('assert',circleControls.slice(0,circleControls.indexOf('function selectArc('))+
+ simple.slice(simple.indexOf('function svgPath('),simple.indexOf('function appendControlLabel('))+`
+const nodes=new Map();
+const $=id=>{if(!nodes.has(id))nodes.set(id,{classList:{toggle(){}},setAttribute(k,v){this[k]=v}});return nodes.get(id)};
+let direction=1,pos=0,scales=false,studying=false;
+const dir=()=>direction,ring=()=>0,qual=()=>0,symbol=i=>['C','G','D'][i];
+loopUI();
+assert.equal(circleNext(),1);
+assert.match($('arcDir').innerHTML,/<svg/);
+assert.doesNotMatch($('arcDir').innerHTML,/<span/);
+assert.equal($('arcDir')['aria-label'],'Clockwise. Switch to counterclockwise');
+direction=-1;
+loopUI();
+assert.equal(circleNext(),11);
+assert.equal($('arcDir')['aria-label'],'Counterclockwise. Switch to clockwise');
+assert.equal($('arcHint').textContent,'');
+picking=true;anchor=null;loopUI();
+assert.equal($('arcHint').textContent,'Tap first chord');
+console.log('Circle direction: icon only, accessible direction names, correct chord order and contextual instructions passed.');
+`)(assert)

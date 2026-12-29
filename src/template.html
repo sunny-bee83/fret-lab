@@ -28,7 +28,7 @@
 <main><div class="row heading"><div id="practice"><a id="circleLink" href="#circle">Circle of fifths</a><a id="scaleLink" href="#scales">Scales &amp; modes</a><a id="progressionLink" href="#progressions">Progressions</a><a id="phraseLink" hidden aria-hidden="true" tabindex="-1"></a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
 <div id="sharedExerciseStatus" hidden><span id="temporaryExerciseLabel">Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
-<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong>C Ionian · 60 BPM · Metronome</strong></span><span class="firstRunHint">Choose key → pattern → Play.<small>For bass, guitar and other musicians</small></span></div>
+<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong>C Ionian · 60 BPM · Metronome</strong></span></div>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">Share exercise</h2><button data-close aria-label="Close share dialog">×</button></div>
  <p id="shareSummary"></p><p id="shareTempo"></p><label for="shareURL" class="shareLabel">Exercise link</label><input id="shareURL" type="text" readonly spellcheck="false" autocomplete="off">
  <div class="tools"><button id="copyExercise">Copy link</button><button id="nativeShareExercise" hidden>Share…</button></div><p id="shareStatus" role="status"></p>
@@ -52,7 +52,7 @@
  <div class="phraseControls"><label>Key<select id="phraseKey"></select></label><button id="phraseStart" type="button">Play</button><small id="phraseMeter"></small><small id="phrasePosition" role="status"></small></div>
  <details><summary>Practice challenge</summary><p id="phraseChallenge"></p><p>Listen to the melody, then play with it. Play alone keeps the simplified accompaniment and metronome.</p></details></div>
  </section>
- <div class="grid"><section class="wheel" id="referencePanel"><label id="progressionLabel">Progression<select id="progression"></select></label><small id="keyHint" hidden>Tap a root to transpose</small><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Choose a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" hidden aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
+ <div class="grid"><section class="wheel" id="referencePanel"><label id="progressionLabel">Progression<select id="progression"></select></label><div id="arcTools"><div><button id="arcPick" aria-pressed="false">↻ Loop</button><button id="arcDir"></button></div><small role="status" id="arcHint"></small></div><svg id="circle" viewBox="-200 -200 400 400" aria-label="Select a chord"></svg><div id="scaleCard" hidden><h2 id="scaleHeading"></h2><div id="modeHead"><span id="editTitle"></span><button id="editModes" hidden aria-expanded="false" aria-controls="scaleRows">Pick modes</button></div><div id="scaleRows"></div><div id="formula" class="small"></div></div></section>
 <section class="panel"><section id="coach" hidden>
 <div hidden><select id="song"></select><select id="keyOf"></select></div>
 <div class="row" id="timelineHead"><small id="timelineInfo"></small></div><div id="changes"></div><div class="tools"><button id="write">Edit chords</button><button id="saved">Saved lines</button></div>
@@ -70,7 +70,7 @@
 </div>
 <div class="fields" id="chordFields">
 
-<label>Quality<select id="quality"><option>Major</option><option>Minor</option><option>maj7</option><option>m7</option><option>7</option><option>Diminished</option><option>ø7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
+<label>Chord type<select id="quality"><option>Major</option><option>Minor</option><option>maj7</option><option>m7</option><option>7</option><option>Diminished</option><option>ø7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
 
 <label>Pattern<select id="exercise"></select></label></div>
 <details id="rhythmDetails"><summary><span>Rhythm &amp; timing</span><span id="rhythmSummary">As written</span></summary>
@@ -121,9 +121,9 @@
 <section id="pickArea"><h3>Loop a selection</h3><p id="pickHelp" role="status"></p><div id="pickList"></div>
 <div id="modeTools" hidden><button id="selectModes">Select all</button><button id="clearModes">Clear</button><label><input id="naturalOrder" type="checkbox"> Natural order</label></div>
 <div id="modeResult" hidden><p id="modePreview" role="status" aria-live="polite"></p><button id="applyModes">Apply loop</button></div>
-<section id="keyPicker" hidden><div id="keyWheel" role="group" aria-label="Choose keys in playback order"></div><p id="keyPreview" role="status"></p><div class="row"><button id="clearKeys">Clear</button><button id="applyKeys">Apply loop</button></div></section><button id="circleSelect">Select a continuous range</button></section>
+<section id="keyPicker" hidden><div id="keyWheel" role="group" aria-label="Choose keys in playback order"></div><p id="keyPreview" role="status"></p><div class="row"><button id="clearKeys">Clear</button><button id="applyKeys">Apply loop</button></div></section><button id="circleSelect">Select range</button></section>
 <p id="shortNote">For a shorter selection, switch to full bars in Timing. This exercise keeps its complete 4/4 pattern.</p>
-<label id="keyShift">Playback<select id="shift"><option>Repeat</option><option>Up a fifth</option><option>Down a fifth</option><option>Play once</option></select></label>
+<label id="keyShift">Playback<select id="shift"><option>Repeat</option><option>Transpose up a fifth</option><option>Transpose down a fifth</option><option>Play once</option></select></label>
 </dialog>
 
 <dialog id="timerBox"><div class="row"><h2>Timer</h2><button data-close aria-label="Close timer">×</button></div>

@@ -122,7 +122,6 @@ body:not(.training) #now{display:none}
 #progressionLabel,#unified label{font-size:14px;color:#504d47;font-weight:600;width:100%;min-width:0}
 #progressionLabel{align-self:start}
 #progressionLabel select,#unified select{font-size:15px;width:100%;min-width:0}
-#keyHint{color:#56544e;margin:8px auto}
 #unified:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 #unified #timingLabel{margin:0;display:block}
 #study,#chordFields{display:none!important}

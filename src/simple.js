@@ -41,13 +41,13 @@ function selectTriad(i,d){
 }
 arrows.forEach((name,i)=>{
  const scaleButton=$('directionGroup').querySelectorAll('button')[i]
- glyph(scaleButton,paths[i],name);appendControlLabel(scaleButton,['Up','Down','Up/down'][i])
+ glyph(scaleButton,paths[i],name)
  const b=groupButton('chordArrows',()=>{
  const k=patternValue()
  if(seventhKeys.includes(k)||melodicKeys.includes(k)){prefs.materialDirections??={};prefs.materialDirections[basePattern(k)]=i;restart(()=>{});savePrefs()}
  else selectTriad(Math.max(0,inversionKeys.indexOf(k)),i)
  })
- glyph(b,paths[i],name);appendControlLabel(b,['Up','Down','Up/down'][i])
+ glyph(b,paths[i],name)
 })
 ;['Root','1st','2nd','All'].forEach((name,i)=>{
  const b=groupButton('inversions',()=>{if(seventhKeys.includes(patternValue())){prefs.seventhInversion=i;restart(()=>{});savePrefs()}else selectTriad(i,triadDirection(patternValue()))})
@@ -69,7 +69,6 @@ function syncPatternUI(){
  Array.from($('inversions').children).forEach((b,i)=>{b.textContent=(eligible?['Root','1st','2nd','3rd']:['Root','1st','2nd','All'])[i];b.title=(eligible?['Root position','First inversion','Second inversion','Third inversion']:['Root position','First inversion','Second inversion','Cycle all inversions'])[i];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===(eligible?(prefs.seventhInversion||0):inv))})
  Array.from($('chordArrows').children).forEach((b,i)=>{
  b.hidden=false;if(!tri&&i===2){b.title='Alternate ascending and descending on successive chords or bars';b.setAttribute('aria-label',b.title)}else {b.title=arrows[i];b.setAttribute('aria-label',arrows[i])}
- appendControlLabel(b,i===2&&!tri?'Alternate':['Up','Down','Up/down'][i])
  b.setAttribute('aria-pressed',i===direction)
  })
  if(!scales&&!studying&&enabled&&(tri||sev)){
