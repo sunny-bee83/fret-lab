@@ -3022,7 +3022,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <main><div class="row heading"><div id="practice"><a id="circleLink" href="#circle">Circle of fifths</a><a id="scaleLink" href="#scales">Scales &amp; modes</a><a id="progressionLink" href="#progressions">Progressions</a><a id="phraseLink" hidden aria-hidden="true" tabindex="-1"></a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
 <div id="sharedExerciseStatus" hidden><span id="temporaryExerciseLabel">Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
-<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong> C Ionian · 60 BPM · Metronome</strong><span class="firstRunHint">For bass, guitar and other musicians: Choose key → pattern → Play.</span></span></div>
+<div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong>C Ionian · 60 BPM · Metronome</strong></span><span class="firstRunHint">Choose key → pattern → Play.<small>For bass, guitar and other musicians</small></span></div>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">Share exercise</h2><button data-close aria-label="Close share dialog">×</button></div>
  <p id="shareSummary"></p><p id="shareTempo"></p><label for="shareURL" class="shareLabel">Exercise link</label><input id="shareURL" type="text" readonly spellcheck="false" autocomplete="off">
  <div class="tools"><button id="copyExercise">Copy link</button><button id="nativeShareExercise" hidden>Share…</button></div><p id="shareStatus" role="status"></p>
@@ -3058,7 +3058,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <label id="modeLabel">Scale / mode<select id="mode"></select></label>
 
 
-<label hidden>Direction<select id="order"><option>Ascending</option><option>Descending</option><option>Up &amp; down</option></select></label><div id="directionGroup" role="group" aria-label="Direction"><div><button aria-label="Ascending" title="Ascending">↑</button><button aria-label="Descending" title="Descending">↓</button><button aria-label="Up and down" title="Up and down">↕</button></div></div>
+<label hidden>Direction<select id="order"><option>Ascending</option><option>Descending</option><option>Up &amp; down</option></select></label><div id="directionGroup" role="group" aria-label="Direction"><span class="dirLabel">Direction</span><div><button aria-label="Ascending" title="Ascending">↑</button><button aria-label="Descending" title="Descending">↓</button><button aria-label="Up and down" title="Up and down">↕</button></div></div>
 <label>Pattern<select id="drill"><option>Full scale</option><option>Triad</option><option>Seventh arpeggio</option><option>Colour tones</option><option>Thirds</option><option>Groups of 4</option></select></label>
 
 </div>
@@ -3235,6 +3235,62 @@ html[data-theme=dark] body.performing:not(.focused) #dock .tempo button#metronom
 @media(min-width:761px) and (max-height:850px){:root{--dock:60px}#dock .player{min-height:60px;padding-block:6px;gap:10px}#dock #play{width:44px;height:44px}#dock .transport button.flat{min-height:44px}}
 @media(max-width:760px){#quickViews button::before,#formats button::before{width:12px;height:12px;flex-basis:12px;margin-right:2px;font-size:10px}.firstRunHint{font-size:11px}}
 </style>
+<style id="ux-v3-polish">
+/* A single practice flow, one accent for selected controls, pitch colors untouched. */
+#quickStart:not(.returning){display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+#quickStart .firstRunHint{order:-1;flex:1;min-width:160px;margin:0;font-size:16px;font-weight:700;line-height:1.2}
+#quickStart .firstRunHint small{display:block;font-size:12px;font-weight:400;margin-top:3px}
+#quickStart.returning .firstRunHint{display:none}
+#quickStart:not(.returning) #startBeginner,html[data-theme=dark] #quickStart:not(.returning) #startBeginner{background:var(--paper);color:var(--ink);border:1px solid var(--line);min-width:0}
+#quickStartDetails strong{font-weight:500}
+#keyHint:not([hidden]){display:block;font-size:13px;font-weight:650;color:var(--ink);margin:5px 0}
+#unified label:has(#playPattern),#scaleFields label:has(#drill),#chordFields label:has(#exercise){font-weight:700;color:var(--ink)}
+#unified #playPattern,#scaleFields #drill,#chordFields #exercise,#scaleSetup #scaleKey{border:1px solid var(--line)}
+#directionGroup .dirLabel{display:block;margin-bottom:4px;font-size:12px;font-weight:600;color:var(--ink)}
+#directionGroup button,#chordArrows button,#arcDir,#resetPulse{gap:4px;white-space:nowrap}
+#directionGroup button .controlLabel,#chordArrows button .controlLabel,#arcDir .controlLabel,#resetPulse .controlLabel{font-size:12px;line-height:1.15;font-weight:600}
+#directionGroup button svg,#chordArrows button svg,#arcDir svg,#resetPulse svg{flex-shrink:0;width:17px;height:17px}
+#directionGroup{grid-column:1/-1}
+#directionGroup button{flex:1;min-height:44px}
+#chordArrows{flex-basis:100%;min-width:0}
+#arcDir,#resetPulse{padding-inline:8px;min-height:44px}
+#arcTools>div{flex-wrap:wrap;gap:6px}
+:is(#quickViews,#formats,#labels,#clefOptions,#patternTools,#directionGroup,#qualities,#loops .loopActions) button[aria-pressed=true],
+#dock #metronomeToggle[aria-pressed=true],#dock #loopButton.part:not(.once){
+ background:var(--gold)!important;color:#121210!important;border-color:var(--gold)!important
+}
+:is(#quickViews,#formats,#labels,#clefOptions,#patternTools,#directionGroup,#qualities,#loops .loopActions) button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #121210}
+#dock #play:focus-visible,:is(#directionGroup,#chordArrows,#quickViews,#formats) button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#circle g.outsideLoop>path{opacity:.4}
+#circle g[role=button][aria-pressed=false]>text{font-weight:700}
+html:not([data-theme=dark]) #circle g[role=button][aria-pressed=false]>text{fill:#121210}
+#circle g[role=button][aria-pressed=true]>path:first-child{stroke-width:3}
+html{scroll-padding-bottom:calc(var(--measured-dock,var(--dock)) + 16px)}
+body{padding-bottom:calc(var(--measured-dock,var(--dock)) + 12px)}
+#dock #play{min-width:44px;min-height:44px}
+@media(min-width:761px){
+ body:not(.focused) main #referencePanel #circle:not([hidden]){
+  width:min(100%,423px,var(--wheel-fit,423px))!important;height:auto;margin-inline:auto
+ }
+ body:not(.focused) main #referencePanel{align-self:start}
+}
+@media(min-width:761px) and (max-height:850px){
+ main>.heading{margin-block:6px 8px}
+ #quickStart:not(.returning){margin-bottom:6px}
+ main #referencePanel{padding-block:6px}
+ main #referencePanel #progressionLabel{margin-bottom:5px}
+ main #referencePanel #arcTools{margin-block:3px}
+}
+@media(max-width:760px){
+ #quickStart:not(.returning) .firstRunHint{flex-basis:100%;font-size:15px}
+ #quickStart:not(.returning) #startBeginner{min-height:44px}
+ #quickStartDetails strong{font-size:12px}
+ #directionGroup{grid-column:1/-1}
+ #directionGroup button .controlLabel,#chordArrows button .controlLabel{font-size:11px}
+ #chordArrows button,#directionGroup button{gap:3px}
+}
+</style>
+
 <script>
 const portableIcons="<link rel=\"icon\" type=\"image/png\" sizes=\"64x64\" href=\"data:image/png;base64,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\">\n<link rel=\"icon\" sizes=\"any\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI2ZiZmFmNyIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzUiIHI9IjIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjEyMTAiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGcgZmlsbD0iI2NlOGMwMCI+CiAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjEyIiByPSI4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMi4wOCIgY3k9IjQ2LjUiIHI9IjgiLz4KICAgIDxjaXJjbGUgY3g9IjUxLjkyIiBjeT0iNDYuNSIgcj0iOCIvPgogIDwvZz4KPC9zdmc+\">"
 const source='<!doctype html>'+document.documentElement.outerHTML.split('<script>')[0].replace(/<link rel="icon"[^>]*>/g,'').replace('</head>',portableIcons+'</head>');
@@ -3629,8 +3685,8 @@ function wheel(){
  const fill=sel?ringColor:'#fbfaf7',type=sel?ink:'#121210';
  const root=rings[row][i],suffix=label.slice(root.length)
  const split=['maj7','m7','ø7'].includes(suffix)
- const size=split?[17,16,15][row]:Math.min([21,18,16][row],label.length>2?15:20)
- const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?11:12)+'">'+suffix+'</tspan>':label
+ const size=split?[18,17,16][row]:Math.min([22,20,17][row],label.length>2?16:22)
+ const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?12:13)+'">'+suffix+'</tspan>':label
  html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-row="'+row+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
  }}
  $('circle').innerHTML=html+'<g text-anchor="middle"><text y="-31" font-size="11" letter-spacing="1" fill="#504d47">CURRENT</text><text y="10" font-size="'+Math.min(39,154/symbol(pos).length)+'" font-weight="650" fill="#121210">'+symbol(pos)+'</text></g>';
@@ -3703,6 +3759,7 @@ function loopUI(){
  $('arcPick').setAttribute('aria-pressed',picking)
  $('arcPick').textContent=picking?'Cancel':arc.length?'Edit loop':'↻ Loop'
  glyph($('arcDir'),dir()>0?'M20 10a8 8 0 1 0-1 7M20 4v6h-6':'M4 10a8 8 0 1 1 1 7M4 4v6h6',dir()>0?'Ascending fifths · switch to descending':'Descending fifths · switch to ascending')
+ appendControlLabel($('arcDir'),dir()>0?'Up fifths':'Down fifths')
  $('arcHint').textContent=picking?(anchor===null?'Choose the first chord':'From '+symbol(anchor)+' · choose the last chord'):arc.length?arc.map(i=>symbol(i)).join(' → '):''
  $('circle').classList.toggle('selecting',picking)
  if(scales||studying)return
@@ -3710,7 +3767,7 @@ function loopUI(){
  if(!selected.length)return
  for(const g of $('circle').querySelectorAll('[data-i]')){
  const yes=selected.includes(+g.dataset.i)&&ring(+g.dataset.q)===active
- if(!yes)g.style.opacity='.36'
+ if(!yes)g.classList.add('outsideLoop')
  else{
  const path=g.querySelector('path')
  if(+g.dataset.i!==pos)path.setAttribute('fill',paint(rings[active][+g.dataset.i],!show(5))[0]+'44')
@@ -4911,7 +4968,8 @@ function choosePattern(k){
 }
 function syncControls(){
  $('progressionLabel').hidden=!studying;$('unified').hidden=scales
- $('keyHint').hidden=!studying
+ $('keyHint').hidden=scales
+ $('keyHint').textContent=studying?'Choose key':'Choose chord'
  $('progression').selectedIndex=studying?idx('song')+1:0
  for(const option of $('playPattern').options){
  option.disabled=quickCadence()?option.value!=='Roots':walking()&&!twoBarExercises.includes(option.value)
@@ -4997,9 +5055,9 @@ function progressionWheel(){
  const [color,ink]=paint(root,!show(5))
  const title=root+suffix
  const split=title.length>3
- const content=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="11">'+suffix+'</tspan>':title
+ const content=split?'<tspan x="0" y="-7">'+root+'</tspan><tspan x="0" y="9" font-size="12">'+suffix+'</tspan>':title
  const path='M'+xy(o,b)+' A'+o+' '+o+' 0 0 1 '+xy(o,d)+' L'+xy(r,d)+' A'+r+' '+r+' 0 0 0 '+xy(r,b)+'Z'
- cells+='<g role="button" tabindex="0" data-i="'+i+'" data-row="'+row+'" data-order="'+seq.filter(x=>x.row===row&&x.i===i).map(x=>x.j).join(' ')+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/><text transform="translate('+xy((o+r)/2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(row===2?14:hit?18:16)+'" font-weight="'+(hit?700:600)+'" fill="'+(active?ink:hit?'#121210':'#58564e')+'">'+content+'</text></g>'
+ cells+='<g role="button" tabindex="0" data-i="'+i+'" data-row="'+row+'" data-order="'+seq.filter(x=>x.row===row&&x.i===i).map(x=>x.j).join(' ')+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/><text transform="translate('+xy((o+r)/2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(row===2?16:18)+'" font-weight="'+700+'" fill="'+(active?ink:'#121210')+'">'+content+'</text></g>'
  }
  const points=visible.map(x=>({...x,p:xy(x.r,x.a+(x.row===1?.16:-.159))}))
  for(const [j,x] of points.entries()){
@@ -5090,10 +5148,10 @@ function syncLoop(){
  if(scales&&lesson!==2){
  paintRows()
  if(draft?.inline)updateDraft()
- $('loopButton').title=a.length?a.map(itemLabel).join(' → '):'Loop settings (L)'
+ $('loopButton').title='Loop settings (L) · '+(a.length?a.map(itemLabel).join(' → '):loopLabel())
  return
  }
- $('loopButton').title='Loop settings (L)'
+ $('loopButton').title='Loop settings (L) · '+loopLabel()
 
  for(const b of document.querySelectorAll(scales?'#scaleRows [data-mode]':'#changes button')){
  const i=scales?+b.dataset.mode:Array.prototype.indexOf.call(b.parentNode.children,b)
@@ -5586,6 +5644,11 @@ function svgPath(d){
 function glyph(b,d,name){
  b.innerHTML=svgPath(d);b.title=name;b.setAttribute('aria-label',name)
 }
+function appendControlLabel(button,label){
+ let caption=button.querySelector('.controlLabel')
+ if(!caption){caption=document.createElement('span');caption.className='controlLabel';button.append(caption)}
+ caption.textContent=label
+}
 function groupButton(container,action){
  const b=document.createElement('button')
  b.onclick=action;$(container).append(b)
@@ -5604,13 +5667,14 @@ function selectTriad(i,d){
  choosePattern(i?inversionKeys[i]:triadKeys[d])
 }
 arrows.forEach((name,i)=>{
- glyph($('directionGroup').querySelectorAll('button')[i],paths[i],name)
+ const scaleButton=$('directionGroup').querySelectorAll('button')[i]
+ glyph(scaleButton,paths[i],name);appendControlLabel(scaleButton,['Up','Down','Up/down'][i])
  const b=groupButton('chordArrows',()=>{
  const k=patternValue()
  if(seventhKeys.includes(k)||melodicKeys.includes(k)){prefs.materialDirections??={};prefs.materialDirections[basePattern(k)]=i;restart(()=>{});savePrefs()}
  else selectTriad(Math.max(0,inversionKeys.indexOf(k)),i)
  })
- glyph(b,paths[i],name)
+ glyph(b,paths[i],name);appendControlLabel(b,['Up','Down','Up/down'][i])
 })
 ;['Root','1st','2nd','All'].forEach((name,i)=>{
  const b=groupButton('inversions',()=>{if(seventhKeys.includes(patternValue())){prefs.seventhInversion=i;restart(()=>{});savePrefs()}else selectTriad(i,triadDirection(patternValue()))})
@@ -5632,6 +5696,7 @@ function syncPatternUI(){
  Array.from($('inversions').children).forEach((b,i)=>{b.textContent=(eligible?['Root','1st','2nd','3rd']:['Root','1st','2nd','All'])[i];b.title=(eligible?['Root position','First inversion','Second inversion','Third inversion']:['Root position','First inversion','Second inversion','Cycle all inversions'])[i];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===(eligible?(prefs.seventhInversion||0):inv))})
  Array.from($('chordArrows').children).forEach((b,i)=>{
  b.hidden=false;if(!tri&&i===2){b.title='Alternate ascending and descending on successive chords or bars';b.setAttribute('aria-label',b.title)}else {b.title=arrows[i];b.setAttribute('aria-label',arrows[i])}
+ appendControlLabel(b,i===2&&!tri?'Alternate':['Up','Down','Up/down'][i])
  b.setAttribute('aria-pressed',i===direction)
  })
  if(!scales&&!studying&&enabled&&(tri||sev)){
@@ -5642,7 +5707,7 @@ function syncPatternUI(){
  $('editPulse').setAttribute('aria-label',$('editPulse').title)
 }
 glyph($('editPulse'),'M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3','Edit rhythm')
-glyph($('resetPulse'),icons.reset,'Reset rhythm')
+glyph($('resetPulse'),icons.reset,'Reset rhythm');appendControlLabel($('resetPulse'),'Reset rhythm')
 glyph($('listenRhythm'),'M6 4l13 8-13 8z','Preview rhythm')
 $('demoLabel').closest('label').before($('demo'))
 $('demo').title='Play or mute the demonstration'
@@ -6339,5 +6404,34 @@ if(!location.hash)location.hash="#circle";
 initPhrases()
 $('advancedSound').onclick=()=>$('audioSettings').click();$('advancedView').onclick=()=>openSettings(true);
 initEssential()
+
+// Keep fixed-player reservation accurate and fit the wheel above it when space allows.
+// Keep a readable minimum: on very short screens normal page scrolling remains available.
+function wheelFit(available,top,dock){return Math.max(300,Math.min(423,Math.floor(available-top-dock-12)))}
+function refreshPracticeLayout(){
+ const dock=$('dock'),circle=$('circle')
+ const height=Math.ceil(dock.getBoundingClientRect().height)
+ if(height)document.documentElement.style.setProperty('--measured-dock',height+'px')
+ if(circle.getClientRects().length&&circle.closest('main')){
+  const top=circle.getBoundingClientRect().top+window.scrollY
+  const fit=wheelFit(window.innerHeight,top,height)
+  const value=fit+'px'
+  if(circle.style.getPropertyValue('--wheel-fit')!==value)circle.style.setProperty('--wheel-fit',value)
+ }
+}
+let layoutFrame=0
+function schedulePracticeLayout(){
+ if(layoutFrame)return
+ layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;refreshPracticeLayout()})
+}
+window.addEventListener('resize',schedulePracticeLayout)
+window.addEventListener('hashchange',schedulePracticeLayout)
+if(typeof ResizeObserver!=='undefined'){
+ const layoutObserver=new ResizeObserver(schedulePracticeLayout)
+ for(const el of [$('dock'),$('circle'),$('referencePanel'),$('quickStart'),document.querySelector('header'),document.querySelector('main')])if(el)layoutObserver.observe(el)
+}
+document.fonts?.ready.then(schedulePracticeLayout)
+schedulePracticeLayout()
+
 // Analytics disabled in the private preview.
 </script><script>document.addEventListener('DOMContentLoaded',()=>{const q=id=>document.getElementById(id);for(const [a,b] of [['globalSoundOpen','audioSettings'],['globalHelpOpen','help']])q(a).addEventListener('click',()=>{q('setupSheet').close();q(b).click()});});</script></html>
