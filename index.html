@@ -3490,9 +3490,11 @@ function paint(name,mono=false){
  return pair
 }
 
+// Mutable practice position shared across the player and views.
 let pos=0,shape=0,bar=0,beat=-1,running=false,countdown=0;
 let triadIndex=0;const four=()=>idx('quality')===8,triads=[0,9,8,7];
 const dir=()=>idx('direction')?1:-1,qual=()=>four()?triads[triadIndex]:idx('quality'),ex=()=>idx('exercise');
+
 const rings=[keys,'A E B F♯ C♯ G♯ D♯ B♭ F C G D'.split(' '),'B F♯ C♯ G♯ D♯ A♯ E♯ C G D A E'.split(' ')];
 const ring=q=>[0,1,0,1,0,2,2,0,0,0][q],pitch=(i,q)=>(7*i+[0,9,11][ring(q)])%12;
 const symbol=(i,q=qual())=>rings[ring(q)][i]+['','m','maj7','m7','7','°','ø7','+','°','m'][q];
@@ -3550,6 +3552,7 @@ function sequence(pc,keyName,steps,pat){
  return {d,degree,name,m,y,...possible[0],color:paint(name)}
  })
 }
+
 let notationOnly=false,guitar=false,scales=false,tonic=0;
 const modes=['Ionian','Dorian','Phrygian','Lydian','Mixolydian','Aeolian','Locrian','Harmonic minor','Melodic minor','Major pentatonic','Minor pentatonic','Blues'];
 const modeSteps=[[0,2,4,5,7,9,11],[0,2,3,5,7,9,10],[0,1,3,5,7,8,10],[0,2,4,6,7,9,11],[0,2,4,5,7,9,10],[0,2,3,5,7,8,10],[0,1,3,5,6,8,10],[0,2,3,5,7,8,11],[0,2,3,5,7,9,11],[0,2,4,5,7,9,11],[0,2,3,5,7,8,10],[0,2,3,5,7,8,10]];
@@ -3609,6 +3612,7 @@ function buildLine(pat){
  const m=idx('mode'),r=rootFor(m);
  return lineFor(r.pc,r.label,m,pat,idx('zone'))
 }
+const {run, invalidateScale} = (() => {
 let cachedPattern='',cachedNotes;
 function run(){
  const m=idx('mode'),root=rootFor(m),drill=idx('drill'),order=idx('order');
@@ -3616,8 +3620,11 @@ function run(){
  if(k!==cachedPattern){cachedNotes=buildLine(patternFor(m,drill,order));cachedPattern=k}
  return cachedNotes
 }
+return {run, invalidateScale(){cachedPattern='';cachedNotes=undefined}}
+})()
 const current=()=>scales?run().slice(bar*4,bar*4+4):circleNotes()
 function changed(d){return lesson===1&&modeSteps[previous][(d-1)%7]!==modeSteps[idx('mode')][(d-1)%7]}
+
 function setLesson(l){
  modeRange=[]
  let mode=idx('mode');
@@ -3978,6 +3985,7 @@ $('circle').addEventListener('pointerup',e=>{
 $('circle').onpointercancel=()=>dragStart=null
 
 // A bar has 16 written positions. Swing moves the second eighth to 2/3.
+
 const rhythms=[
  ['Quarter notes', [0,4,8,12]],['Whole notes',[0]],['Half notes',[0,8]],['Quarter notes',[0,4,8,12]],
  ['Eighth notes',[0,2,4,6,8,10,12,14]],['Swing eighths',[0,2,4,6,8,10,12,14]],
@@ -4068,6 +4076,7 @@ function rhythmPlan(ns,measure=bar){
  return {t,i,length,n:ns[i]}
  })
 }
+
 function phraseNotes(){return studying?item().notes:scales?run():current()}
 // ID 0 preserves original exercise timing in saved exercises. Explicit choices
 // retain their own IDs, including quarter notes (3) and whole notes (1).
@@ -4205,6 +4214,7 @@ $('applyRhythm').onclick=()=>{
  restart(()=>{if(quickCadence()||walking())cursor=0});savePrefs()
  $('rhythm').focus({preventScroll:true})
 }
+
 function rhythmScaleTick(sec){
  if(stage==='intro'){scaleTick(sec);return}
  if(++beat===4){
@@ -4248,6 +4258,7 @@ function scheduleRhythm(sec){
  else subTimers.push(setTimeout(()=>onAudioTime(now+at(t),update),Math.max(0,(now+at(t)-ctx.currentTime-.016)*1000)))
  }
 }
+
 function rhythmHighlight(){
  for(const frame of $('systems').querySelectorAll('.measureFrame')){
  const active=running&&!countdown&&beat>=0&&+frame.dataset.measure===bar
@@ -4273,6 +4284,7 @@ function restoreRhythm(p){
  $('sustain').checked=r.hold??true;$('carry').selectedIndex=r.carry||0
  closeRhythmEditor()
 }
+
 // Written measures use the same sixteenth-slot event plans as playback.
 // Complete every 4/4 bar. Use dots when grouping is clear; split offbeat sustains with ties.
 const durationName={16:'whole',12:'dotted half',8:'half',6:'dotted quarter',4:'quarter',3:'dotted eighth',2:'eighth',1:'sixteenth'}
@@ -4475,7 +4487,8 @@ function playBand(b,sec){
  }
 }
 
-let studying=false,chart=[],cursor=0,edits=[],resolved=[],endTime=0
+// Chart position and exercise selection are shared by playback and rendering.
+let studying=false,chart=[],cursor=0,edits=[],resolved=[]
 const figureNames={'Walk scale':'Diatonic approach',Roots:'Roots',Octaves:'Root + octave',Fifths:'Root + fifth',Triad:'Triads','First inversion':'First inversion','Second inversion':'Second inversion',Sevenths:'Seventh arpeggios','Guide tones':'Guide tones','Voice leading':'Voice leading',Walk:'Walking · from below','Walk from above':'Walking · from above'}
 Object.assign(figureNames,{'Walk descent':'Diatonic descent','Walk chromatic':'Chromatic approach','Walk ascent':'Chromatic ascent','Walk mixed':'Mixed walking patterns'})
 for(const [j,k] of patternKeys.entries())figureNames[k]??=patterns[j][0]
@@ -4493,6 +4506,7 @@ const item=()=>walking()?{
 }:quickCadence()?{notes:cadenceRoots(),pattern:'Roots',reason:'Play one root per beat. Strike the tonic again on beat 4.'}:fullBar()
 const symbols=()=>chart.map(c=>c.symbol).join(' ')
 const lineData=()=>({chords:symbols(),figure:$('figure').value,edits:JSON.parse(JSON.stringify(edits))})
+
 const basePath=location.pathname.replace(/index\.html$/,'')
 const storageKey='fretlab.essential:'+basePath
 const readLocal=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
@@ -4587,6 +4601,7 @@ function restore(){
  $('demo').setAttribute('aria-pressed',p.demo??true)
  $('shapeView').setAttribute('aria-pressed',false);$('allView').setAttribute('aria-pressed',true)
 }
+
 function studyChange(fn){resetPass();shape=0;carryOffset=0;pause();beat=-1;bar=0;fn();render()}
 function displayMusic(){
  let why=''
@@ -4654,6 +4669,7 @@ function displayMusic(){
  $('why').textContent=why;$('hearWhy').hidden=!resolved.length
  $('hearWhy').textContent=studying?'Hear the movement':scales?'Hear the scale':'Hear the chord tones'
 }
+
 function studyTick(sec){
  countdown=0
  if(walking()){
@@ -4692,6 +4708,7 @@ function studyTick(sec){
  tone(beat?84:91,'click',.07);highlight()
  return true
 }
+
 function editBar(){
  const i=idx('barEdit'),entry=edits[i],custom=Array.isArray(entry)
  $('override').value=custom?'Custom':entry||''
@@ -4719,7 +4736,11 @@ function useChart(){
  }
  fillEditor();render();savePrefs()
 }
+
 // Practice timer: wall-clock deadline, foreground wake lock, and completion feedback.
+const {initPracticeTimer, clearPracticeTimer, syncPracticeWakeLock} = createPracticeTimer()
+function createPracticeTimer(){
+let endTime=0
 const practiceMessages=['Time well spent.','Every note counts.','A moment for music.','Showing up is what matters.','One loop closer.','Enjoy the progress.','Small steps. Stronger musicianship.']
 let practiceMinutes=5,practiceMessageIndex=0
 let practiceWakeLock=null,practiceWakeRequest=false,practicePageHidden=false,wakeFailed=false
@@ -4864,6 +4885,9 @@ function initPracticeTimer(){
  window.addEventListener('pagehide',()=>{practicePageHidden=true;syncPracticeWakeLock()})
  window.addEventListener('pageshow',()=>{practicePageHidden=false;if(endTime&&Date.now()>=endTime)finishPracticeTimer();syncPracticeWakeLock()})
 }
+return {initPracticeTimer, clearPracticeTimer, syncPracticeWakeLock}
+}
+
 function initEssential(){
  const old=readLocal('fretlab.v1:'+basePath)
  if(!prefs.migrated&&old){
@@ -4982,9 +5006,9 @@ function highlight(){
  drawGuidance(step)
  $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':studying?'Start playback':'Play')
 }
-let ctx,buses={},timer,due=0,remaining=0;
-function audio(){
- if(!ctx){ctx=new AudioContext();// Resize only the fretboard, not the practice session.
+
+function observeNeckSize(){
+// Resize only the fretboard, not the practice session.
 function reflowNeck(){
  const el=$('neck'),w=el.clientWidth;
  if(!notationOnly&&show(2)&&lastNeckNotes&&w>0&&Math.abs(w-lastNeckWidth)>1){
@@ -4996,7 +5020,11 @@ if(typeof ResizeObserver!=='undefined'){
  const neckObserver=new ResizeObserver(reflowNeck);
  neckObserver.observe($('neck'));
 }else window.addEventListener('resize',reflowNeck);
+}
 
+let ctx,buses={};
+function audio(){
+ if(!ctx){ctx=new AudioContext()
 for(let id of ['piano','bass','click','manual','drums']){let g=buses[id]=ctx.createGain();g.connect(ctx.destination)}mix()}
  if(ctx.state==='suspended')ctx.resume()
 }
@@ -5012,6 +5040,8 @@ function tone(m,id,duration,kind=id,t=running?beatAt:ctx.currentTime,strength=1,
  parts.forEach((amp,j)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*(j+1)*(1+j*j*.00009);o.connect(g);g.connect(buses[id]);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp*strength,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.04,duration/(1+j*.45)));o.start(t);o.stop(t+duration+.02)})
 }
 function silence(){if(ctx){stopDrone();Object.values(buses).forEach(g=>g.disconnect());ctx.close();ctx=null}}
+
+let timer,due=0,remaining=0;
 function nextMode(n,automatic){
  const list=modeRange.length?modeRange:lesson===0?[0,1,2,3,4,5,6]:families[lesson]||bright
  const pos=(list.indexOf(idx('mode'))+n+list.length)%list.length
@@ -5099,6 +5129,7 @@ function pause(){if(typeof analyticsPlayback==="function")analyticsPlayback(fals
 function start(){if(typeof rhythmDraft!=='undefined'&&rhythmDraft){$('pulseHelp').textContent='Apply or cancel your rhythm before playing.';$('applyRhythm').focus();return}if(phrasing){audio();running=true;beat=-1;bar=0;rhythmScore(phraseParts().notes);syncPhrasePage();$('systems').scrollLeft=0;remaining=$('count').checked?activePhrase().beats:0;due=ctx.currentTime+.018;if(typeof analyticsPlayback==='function')analyticsPlayback(true);syncPracticeWakeLock();tick();return}markQuickStartSeen();rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;if(typeof analyticsPlayback==="function")analyticsPlayback(true);syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
 function restart(fn){materialPass=0;resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
+
 $('play').onclick=()=>{
  if(running){pause();return}
  start()
@@ -5197,12 +5228,13 @@ $('notes').onclick=e=>{const b=e.target.closest('[data-note]');if(b){audio();if(
  tone(n.m,'manual',.45,'bass')
  if(n.goal)tone(n.goal.m,'manual',.55,'bass',ctx.currentTime+.45)
  }else tone(+b.dataset.note,'manual',1,'bass')}}
+
 function applyView(){
  const view=$('visual').value
  notationOnly=view==='notation'
  guitar=view==='guitar'||notationOnly
  tuning.splice(0,tuning.length,...(guitar?[64,59,55,50,45,40]:view==='bass5'?[43,38,33,28,23]:[43,38,33,28]))
- cachedPattern=''
+ invalidateScale()
 }
 function demoName(){
  $('demo').textContent=$('voice').selectedOptions[0].text+' demo'
@@ -6848,6 +6880,7 @@ if(!location.hash)location.hash="#circle";
 initPhrases()
 $('advancedSound').onclick=()=>$('audioSettings').click();$('advancedView').onclick=()=>openSettings(true);
 initEssential()
+observeNeckSize()
 
 // Keep fixed-player reservation accurate and fit the wheel above it when space allows.
 // Keep a readable minimum: on very short screens normal page scrolling remains available.

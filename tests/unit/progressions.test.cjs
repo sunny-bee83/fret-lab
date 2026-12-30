@@ -112,7 +112,7 @@ console.log('Full-bar jazz cadences and turnaround match at 60, 80 and 140 BPM.'
 
 // Accompaniment keeps the meter but must clear all note tiles.
 {
- const source=require('node:fs').readFileSync('src/player.js','utf8')
+ const source=require('node:fs').readFileSync('src/practice-view.js','utf8')
  const strip={style:{setProperty(){}},innerHTML:'previous'}
  const renderStrip=new Function('ns','$','show','scales',source.slice(
    source.indexOf('const count=ns.length;'),source.indexOf("$('fret').hidden",source.indexOf('const count=ns.length;'))))

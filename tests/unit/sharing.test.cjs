@@ -1,10 +1,11 @@
-const { assert, fs, html, script, lib, rhythm, practiceTimerCode } = require('../fixtures/sources.cjs')
+const { assert, fs, html, script, lib, rhythm } = require('../fixtures/sources.cjs')
 
 // Exercise URLs: test the actual encoder, decoder, capture and restore functions.
 const shareSource=fs.readFileSync('src/share.js','utf8')
-const saveSource=practiceTimerCode.slice(practiceTimerCode.indexOf('const save=(',),practiceTimerCode.indexOf('function addLines('))
+const preferences=fs.readFileSync('src/preferences.js','utf8')
+const saveSource=preferences.slice(preferences.indexOf('const save=(',),preferences.indexOf('function addLines('))
 const routeCode=script.slice(script.indexOf('function route(){'),script.indexOf('// The timeline controls position.'))
-new Function('assert',lib+shareSource+saveSource+routeCode+`
+new Function('assert',lib+fs.readFileSync('src/scale-view.js','utf8')+shareSource+saveSource+routeCode+`
 const CUSTOM=10,storageKey='test',writes=[]
 const localStorage={setItem(k,v){writes.push(JSON.parse(v))}}
 const controls=new Map()

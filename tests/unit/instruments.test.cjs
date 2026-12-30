@@ -31,7 +31,7 @@ assert.equal(low.y,130)
 console.log('Four/five-string bass switching, open B0, labels and bass clef passed.')
 `)(assert)
 assert.match(html,/href="mailto:support@triadloop.com">support@triadloop.com<\/a>/)
-assert.match(fs.readFileSync('src/rhythm.js','utf8'),/stringLabel\(s\)/)
+assert.match(fs.readFileSync('src/notation.js','utf8'),/stringLabel\(s\)/)
 assert.match(fs.readFileSync('src/fretboard.js','utf8'),/stringLabel\(r\)/)
 
 // Low B practice keeps the exact pitch, order and note spelling, while

@@ -59,7 +59,7 @@ scales=true
 assert.equal(rhythmPlan(notes).filter(e=>e.n).length,4)
 `)(assert)
 console.log('Quarter, eighth, sixteenth and triplet preset checks passed.')
-const pulseSource=fs.readFileSync('src/rhythm.js','utf8')
+const pulseSource=fs.readFileSync('src/rhythm-editor.js','utf8')
 new Function('assert',pulseSource.slice(pulseSource.indexOf('function syncExercisePulse'),pulseSource.indexOf('function rhythmUI'))+`
 let scales=false
 const menu={selectedIndex:0,options:[{},{},{},{}]},$=()=>menu,quickCadence=()=>false,walking=()=>false
