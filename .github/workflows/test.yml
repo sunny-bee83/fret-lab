@@ -34,3 +34,29 @@ jobs:
       - run: python -m pip install -r requirements-test.txt
       - run: python -m playwright install --with-deps chromium webkit
       - run: npm run test:browser
+  visual:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Compare against the exact PR base
+        env:
+          VISUAL_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python tests/browser/visual.py
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-review
+          path: test-results/visual/
+          retention-days: 7

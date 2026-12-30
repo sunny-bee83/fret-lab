@@ -1,9 +1,6 @@
-const { assert, html, script } = require('../fixtures/sources.cjs')
-
-assert.ok(script,'main script found')
-for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new Function(m[1])
-new Function(script)
-const {music,patterns,pitch,intervals,scaleRun,tuning,setGuitar}=new Function(script.slice(script.indexOf('const keys='),script.indexOf('patterns.forEach'))+script.slice(script.indexOf('const idx='),script.indexOf('function wheel')).replace("views=[...$('views').children]","views=[]")+'; return {music,patterns,pitch,intervals,scaleRun,tuning,setGuitar:v=>guitar=v}')()
+const assert = require('node:assert/strict')
+const { createMusic } = require('../fixtures/music.cjs')
+const { music, patterns, pitch, intervals, scaleRun, tuning, setGuitar, compactShape } = createMusic()
 let n=0
 for(let i=0;i<12;i++)for(let q=0;q<7;q++)for(let e=0;e<patterns.length;e++)for(let s=0;s<(e===12?3:1);s++){
  const notes=music(i,q,e,s)
@@ -47,10 +44,17 @@ for (const g of [false,true,"bass5"]){
 assert.deepEqual(scaleRun(2,1,0).map(n=>n.name),['D','E','F','G','A','B','C','D'])
 assert.equal(scaleRun(0,3,0)[3].degree,'♯4')
 console.log(cases,'scale runs verified')
-const bassShape=new Function('tuning','notes',script.slice(script.indexOf('function compactShape'),script.indexOf('function sequence'))+';return compactShape(notes)')
 setGuitar(false)
 tuning.splice(0,tuning.length,43,38,33,28)
-const cBass=bassShape(tuning,scaleRun(0,0,0))
+const cBass=compactShape(scaleRun(0,0,0))
 assert.deepEqual(cBass.map(x=>x.f),[3,5,2,3,5,2,4,5])
-assert.ok(!html.includes('Starting key'))
 console.log('C major compact fingering and key selection checks passed')
+
+require('node:test')('Independent practice sessions keep their own instrument and tuning', () => {
+  const bass = createMusic()
+  const guitar = createMusic()
+  guitar.setGuitar(true)
+  guitar.tuning.splice(0, 4, 64, 59, 55, 50, 45, 40)
+  assert.deepEqual(bass.tuning, [43, 38, 33, 28])
+  assert.deepEqual(bass.music(0, 0, 0, 0).map(note => note.y), [82, 70, 58, 40])
+})

@@ -15,7 +15,7 @@ root for the existing Pages setup. Only CNAME is maintained manually.
 ## Tests
 
 - tests/unit groups checks by feature. Run one with `node --test tests/unit/wheel.test.cjs`.
-  Shared source extraction lives in tests/fixtures/sources.cjs.
+  Use `createMusic()` from `tests/fixtures/music.cjs` for music logic. It loads complete scripts in browser order with fresh state per call. Older UI and playback tests still use snippets in `tests/fixtures/sources.cjs`.
 - tests/integration checks clean builds, generated assets and the worker with
   a mock cache. Use `npm run test:integration`.
 - tests/browser uses Playwright against the generated local page. These tests
@@ -26,7 +26,7 @@ root for the existing Pages setup. Only CNAME is maintained manually.
 | File(s) | Purpose |
 | --- | --- |
 | `src/template.html` | HTML structure, controls and source assembly order |
-| `src/core-init.js`, `src/theory.js`, `src/harmony.js`, `src/palette.js` | Core music theory, note spelling, chord/scale exercises, pitch colors |
+| `src/core-init.js`, `src/patterns.js`, `src/selectors.js`, `src/theory.js`, `src/harmony.js`, `src/palette.js` | Core music theory, note spelling, chord/scale exercises, pitch colors |
 | `src/fretboard.js`, `src/display.js`, `src/rhythm.js` | Fretboard, notation, TAB, rhythm and display profiles |
 | `src/player.js`, `src/groove.js`, `src/motion.js`, `src/essential.js` | Playback, accompaniment, practice timer, storage |
 | `src/progression.js`, `src/loops.js`, `src/mode-picker.js`, `src/simple.js` | Progressions, loop selection and material controls |
@@ -39,3 +39,18 @@ root for the existing Pages setup. Only CNAME is maintained manually.
 | `src/sw.js`, `src/footer.json`, icon and wordmark files | Existing offline worker, configurable footer and branding |
 
 The build keeps all CSS and main scripts embedded in one HTML file so local/offline HTML use continues to work. The current dark stylesheet is kept explicitly instead of regenerating it from light colors, to preserve the exact existing cascade. When adding a JS/CSS module, reference it once in `src/template.html` using the existing source-marker convention.
+
+## Visual review
+
+The visual PR job renders the base commit and the proposed page with the same
+Chromium build. It covers three viewport sizes, two themes and four states
+(circle, jazz seventh inversion, accompaniment and scales with TAB and sheet).
+The build check separately verifies that index.html matches source.
+
+For local checks install requirements-test.txt and Playwright Chromium, then
+run `npm run build` and `VISUAL_BASE=origin/main npm run test:visual`.
+Without VISUAL_BASE the script uses HEAD, useful for uncommitted changes.
+A size change or 24 pixels differing by more than 12 in any RGB channel
+triggers review. Download visual-review from the failed run and compare base,
+current and pink-highlighted diff images. For intentional changes review the
+images before merging. The next PR uses the newly merged design as its base.

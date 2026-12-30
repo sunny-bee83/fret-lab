@@ -1,9 +1,10 @@
 const { assert, lib, player } = require('../fixtures/sources.cjs')
 
-const verify=new Function('assert',lib+`
+const { createMusic } = require('../fixtures/music.cjs')
+const { tuning, relative, sequence, modeSteps, degrees, scaleKeys, major, lineFor, patternFor, setGuitar } = createMusic()
 let count=0
 for(const g of [false,true,"bass5"]){
- guitar=g===true;tuning.splice(0,tuning.length,...(g===true?[64,59,55,50,45,40]:g==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
+ setGuitar(g===true);tuning.splice(0,tuning.length,...(g===true?[64,59,55,50,45,40]:g==="bass5"?[43,38,33,28,23]:[43,38,33,28]))
  for(let key=0;key<12;key++)for(let m=0;m<12;m++){
  if(m<7){
  const rr=relative(key,m)
@@ -21,8 +22,7 @@ for(const g of [false,true,"bass5"]){
  }
 }
 console.log(count,'mode, direction, exercise, instrument and fret area combinations passed')
-`)
-verify(assert)
+
 const simulate=new Function('assert',lib+player+`
 const inputs={backing:{selectedIndex:1},echo:{checked:true},cycle:{selectedIndex:1},zone:{selectedIndex:0},drill:{selectedIndex:0},mode:{selectedIndex:0},order:{selectedIndex:0},click:{value:'0'}}
 const $=id=>inputs[id];let sound=[],toneLog=[]
