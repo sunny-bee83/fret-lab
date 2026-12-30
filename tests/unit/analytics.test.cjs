@@ -46,19 +46,70 @@ for(const [host,protocol] of [['localhost','http:'],['preview.example.com','http
 assert.match(html,/id="analyticsBanner" hidden/)
 assert.match(html,/id="analyticsSettings" type="button" hidden/)
 assert.match(fs.readFileSync('src/boot.js','utf8'),/initEssential\(\)/)
-assert.doesNotMatch(fs.readFileSync('src/boot.js','utf8'),/initAnalytics\(\)/) // current release deliberately disables analytics
+assert.match(fs.readFileSync('src/boot.js','utf8'),/^initAnalytics\(\)$/m)
 assert.ok(!html.includes('<script async src="https://www.googletagmanager.com'))
 console.log('V24: opt-in, offline/preview exclusion, routing, event allowlist, sanitized payloads, duration and revocation passed (mocked Google tag).')
 
 // V24.1: concise first-person copy, neutral equally prominent choices.
 const privacyBanner=html.match(/<aside id="analyticsBanner"[\s\S]*?<\/aside>/)[0]
 assert.match(privacyBanner,/help me understand how TriadLoop is used/)
-assert.match(privacyBanner,/All features remain available without analytics/)
-assert.match(privacyBanner,/id="analyticsDecline">Decline analytics<\/button>/)
-assert.match(privacyBanner,/id="analyticsAllow">Allow analytics<\/button>/)
+assert.match(privacyBanner,/All features remain available without Google Analytics/)
+assert.match(privacyBanner,/id="analyticsDecline">Decline Google Analytics<\/button>/)
+assert.match(privacyBanner,/id="analyticsAllow">Allow Google Analytics<\/button>/)
 assert.ok(!privacyBanner.includes('Sana'))
 assert.match(html,/I use optional Google Analytics/)
 assert.match(html,/Site operator: Sana Ben Driss/)
 assert.ok(!html.includes('helps Sana'))
 assert.match(html,/\.analyticsActions button\{[^}]*flex:1 1 0/)
 console.log('V24.1: analytics copy, equally styled options and operator details passed.')
+
+const analyticsSource=fs.readFileSync('src/analytics.js','utf8')
+testAnalyticsWiring()
+function testAnalyticsWiring(){
+ const t=fakeAnalytics(),nodes={},tags=[]
+ const $=id=>nodes[id]??={hidden:true}
+ $("visual").value="bass"
+ $('playPattern').value='Triad'
+ t.win.addEventListener=()=>{}
+ const doc={querySelector:()=>null,head:{append:tag=>tags.push(tag)},createElement:()=>({setAttribute(){}}),cookie:''}
+ const init=new Function('window','document','$',`
+ const running=false,scales=false,phrasing=false,studying=false,figureNames={Triad:'Triads'}
+ ${analyticsSource.replace(/const cloudflareSiteToken='[^']*'/,"const cloudflareSiteToken=''")}
+ initAnalytics()
+ return {analyticsTrack,analyticsPlayback,analyticsPage,analytics}
+ `)
+ const api=init(t.win,doc,$)
+ assert.equal($('analyticsBanner').hidden,false)
+ api.analytics.enable()
+ assert.equal(tags.length,0)
+ $('analyticsAllow').onclick()
+ assert.equal(tags.length,1)
+ assert.equal($('analyticsBanner').hidden,true)
+ api.analyticsPage()
+ assert.equal(t.commands.filter(c=>c[1]==='page_view').length,1)
+ api.analyticsPlayback(true)
+ api.analyticsTrack('practice_start')
+ assert.equal(t.commands.find(c=>c[1]==='practice_start')[2].exercise_type,'Triad')
+ $('playPattern').value='PRIVATE'
+ api.analyticsTrack('practice_start')
+ assert.equal(t.commands.at(-1)[2].exercise_type,'other')
+ $('analyticsDialogDecline').onclick()
+ const n=t.commands.length
+ api.analyticsTrack('practice_start')
+ assert.equal(t.commands.length,n)
+}
+{
+ const load=new Function(analyticsSource.slice(analyticsSource.indexOf('function loadTraffic'),analyticsSource.indexOf('function initAnalytics'))+';return loadTraffic')()
+ const token='a'.repeat(32),tags=[]
+ const doc={querySelector:()=>tags[0],head:{append:t=>tags.push(t)},createElement:()=>({setAttribute(k,v){this[k]=v}})}
+ const {win}=fakeAnalytics()
+ for(const bad of ['', 'invalid'])assert.equal(load(win,doc,bad),false)
+ assert.equal(load(fakeAnalytics('localhost').win,doc,token),false)
+ assert.equal(load(fakeAnalytics('www.triadloop.com','http:').win,doc,token),false)
+ assert.equal(load(win,doc,token),true)
+ assert.equal(load(win,doc,token),false)
+ assert.equal(tags.length,1)
+ assert.equal(tags[0].type,'module')
+ assert.equal(tags[0].src,'https://static.cloudflareinsights.com/beacon.min.js')
+ assert.deepEqual(JSON.parse(tags[0]['data-cf-beacon']),{token,spa:false})
+}

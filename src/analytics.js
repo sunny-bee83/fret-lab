@@ -11,6 +11,7 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
  function safeContext(){
   const c=context()
   return {practice_mode:['scales','circle','progression','phrases'].includes(c.mode)?c.mode:'scales',
+   exercise_type:typeof c.exercise==='string'&&/^[a-zA-Z0-9 –+,-]{1,50}$/.test(c.exercise)?c.exercise:'other',
    instrument:['bass','bass5','guitar','notation'].includes(c.instrument)?c.instrument:'bass'}
  }
  function pageInfo(c=safeContext()){
@@ -49,7 +50,7 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
   if(seconds>=1)track('practice_duration',{duration_seconds:seconds},c)
  }
  function enable(){
-  if(!eligible||active)return
+  if(!eligible||choice!=='allow'||active)return
   active=true; win[disable]=false
   if(!loaded){
    win.dataLayer=win.dataLayer||[]
@@ -89,17 +90,41 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
  }
  return {eligible,get choice(){return choice},get active(){return active},enable,setChoice,page,track,playback}
 }
-const analytics=createAnalytics(window,document,()=>({mode:phrasing?'phrases':scales?'scales':studying?'progression':'circle',instrument:$('visual').value}))
-function analyticsPage(){}
-function analyticsTrack(name,params){}
-function analyticsPlayback(on){}
+const analytics=createAnalytics(window,document,()=>({mode:phrasing?'phrases':scales?'scales':studying?'progression':'circle',instrument:$('visual').value,exercise:analyticsExercise()}))
+// Only built-in exercise labels can reach Google. Never read a chart or shared URL.
+function analyticsExercise(){
+ if(phrasing)return 'phrases'
+ if(scales)return ['Full scale','Triad','Seventh arpeggio','Colour tones','Thirds','Groups of 4'][$('drill').selectedIndex]||'other'
+ const pattern=$('playPattern').value
+ return (pattern==='Chords only'||Object.hasOwn(figureNames,pattern))?pattern:'other'
+}
+function analyticsPage(){analytics.page()}
+function analyticsTrack(name,params){analytics.track(name,params)}
+function analyticsPlayback(on){analytics.playback(on)}
+
+// Public site token from the Cloudflare Web Analytics snippet. Never use an API key.
+const cloudflareSiteToken='20d39c8a0545447ca76ccd1d4458b33f'
+function loadTraffic(win,doc,token){
+ if(win.location.protocol!=='https:'||!['triadloop.com','www.triadloop.com'].includes(win.location.hostname))return false
+ if(!/^[a-f0-9]{32}$/i.test(token)||doc.querySelector('script[data-cf-beacon]'))return false
+ const tag=doc.createElement('script')
+ tag.type='module'
+ tag.src='https://static.cloudflareinsights.com/beacon.min.js'
+ tag.async=true
+ tag.crossOrigin='anonymous'
+ tag.referrerPolicy='no-referrer'
+ tag.setAttribute('data-cf-beacon',JSON.stringify({token,spa:false}))
+ doc.head.append(tag)
+ return true
+}
 function initAnalytics(){
  const banner=$('analyticsBanner'),settings=$('analyticsSettings'),dialog=$('analyticsDialog')
  if(!analytics.eligible)return
  settings.hidden=false
+ $('trafficNotice').hidden=!loadTraffic(window,document,cloudflareSiteToken)
  function refresh(){
   banner.hidden=analytics.choice!==null
-  $('analyticsStatus').textContent=analytics.choice==='allow'?'Analytics is on.':analytics.choice==='deny'?'Analytics is off.':'Analytics is off until you allow it.'
+  $('analyticsStatus').textContent=analytics.choice==='allow'?'Google Analytics is on.':analytics.choice==='deny'?'Google Analytics is off.':'Google Analytics is off until you allow it.'
  }
  function choose(value){
   analytics.setChoice(value)
