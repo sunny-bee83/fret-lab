@@ -43,7 +43,7 @@ with sync_playwright() as p:
             page.add_style_tag(content="#systems .tab {grid-template-columns:none!important}")
         for route in ("circle", "scales", "progressions"):
             page.evaluate("(route)=>location.hash=route", route)
-            page.wait_for_function("(route)=>document.querySelector('#practice a[href=\"#'+route+'\"]').getAttribute('aria-current')==='page'", arg=route)
+            page.wait_for_function("(route)=>document.querySelector(route==='scales'?'#scaleLink':'#circleLink').getAttribute('aria-current')==='page' && document.body.classList.contains('training')===(route==='progressions')", arg=route)
             for instrument, strings in [("bass","GDAE"),("bass5","GDAEB"),("guitar","eBGDAE")]:
                 # Set the actual display selector and use its normal change handler.
                 page.locator("#visual").evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))}", instrument)
@@ -53,6 +53,10 @@ with sync_playwright() as p:
                 for rhythm in (0, 4, 6, 8):
                     page.locator("#rhythm").evaluate("(el,i)=>{el.selectedIndex=i;el.dispatchEvent(new Event('change',{bubbles:true}))}", rhythm)
                     page.wait_for_function("document.querySelector('.tab')?.getBoundingClientRect().width>0")
+                    assert page.locator('#systems .measureSet').count() == 1
+                    assert page.get_by_role('heading', name='Tablature', exact=True).count() == 1
+                    measures = page.locator('#systems .measureFrame').evaluate_all('els=>els.map(e=>e.dataset.measure)')
+                    assert len(measures) == len(set(measures))
                     for tab in page.locator("#systems .tab").all():
                         d = tab.evaluate(geometry)
                         labels, cells, staff = d["labels"], d["cells"], d["staff"]

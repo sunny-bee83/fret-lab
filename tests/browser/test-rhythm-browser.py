@@ -3,7 +3,7 @@ Run after npm run build. Optional env TRIADLOOP_BROWSER_EXECUTABLE.
 """
 import os, math
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT=Path(__file__).resolve().parents[2]
 URL=(ROOT/'index.html').resolve().as_uri()
@@ -48,7 +48,9 @@ with sync_playwright() as p:
         assert page.locator('#rhythm option:checked').inner_text()=='Custom · 2 bars'
         assert page.evaluate('practiceBars()')==2
         # Enable both forms of score; notes and rests align regardless of instrument.
-        if mobile:page.locator('#setupSheet [data-close]').click()
+        if mobile:
+            page.locator('#setupSheet [data-close]').click()
+            expect(page.locator('main .panel #practiceToolbar')).to_be_visible()
         for instrument,strings in [('bass','GDAE'),('bass5','GDAEB'),('guitar','eBGDAE')]:
             page.locator('#visual').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))}",instrument)
             for label in ('TAB','Sheet music'):
@@ -77,7 +79,9 @@ with sync_playwright() as p:
         page.locator('.rhythmCell button').first.click()
         page.locator('#cancelRhythm').click()
         assert page.evaluate('customBars')==BARS
-        if mobile:page.locator('#setupSheet [data-close]').click()
+        if mobile:
+            page.locator('#setupSheet [data-close]').click()
+            expect(page.locator('main .panel #practiceToolbar')).to_be_visible()
         # Play at high tempo, inspect note/measure highlights and real audio scheduler.
         page.locator('#bpm').evaluate("(el)=>{el.value=180;el.dispatchEvent(new Event('change',{bubbles:true}))}")
         page.locator('#count').evaluate('(el)=>el.checked=false')

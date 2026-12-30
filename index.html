@@ -2985,7 +2985,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 #progressionLabel select{width:100%}
 @media(max-width:760px){
  body:not(.focused) main>.heading{display:flex!important;margin:4px 0 12px}
- body:not(.focused) main>.heading #practice{display:grid!important;grid-template-columns:1.1fr 1.1fr .95fr;gap:4px;width:100%;align-items:stretch}
+ body:not(.focused) main>.heading #practice{display:grid!important;grid-template-columns:1.4fr 1fr;gap:4px;width:100%;align-items:stretch}
  body:not(.focused) main>.heading #practice a{font-size:clamp(12px,3.6vw,15px);justify-content:center;white-space:normal;text-align:center;line-height:1.15;min-height:44px;padding:5px 2px}
  body:not(.focused):not(.performing) main>#scaleNav:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px}
  body:not(.focused):not(.performing) main .panel>#unified:not([hidden]),body:not(.focused):not(.performing) main .panel>#scaleFields:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -3015,7 +3015,7 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
  <p><strong>Help improve TriadLoop.</strong> Optional Google Analytics cookies help me understand how TriadLoop is used and improve the practice experience. All features remain available without analytics. <button type="button" id="analyticsDetails">Privacy details</button></p>
  <div class="analyticsActions"><button type="button" id="analyticsDecline">Decline analytics</button><button type="button" id="analyticsAllow">Allow analytics</button></div>
 </aside>
-<main><div class="row heading"><div id="practice"><a id="circleLink" href="#circle">Circle of fifths</a><a id="scaleLink" href="#scales">Scales &amp; modes</a><a id="progressionLink" href="#progressions">Progressions</a><a id="phraseLink" hidden aria-hidden="true" tabindex="-1"></a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
+<main><div class="row heading"><div id="practice"><a id="circleLink" href="#circle">Chords &amp; Progressions</a><a id="scaleLink" href="#scales">Scales &amp; modes</a><a id="phraseLink" hidden aria-hidden="true" tabindex="-1"></a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
 <div id="sharedExerciseStatus" hidden><span id="temporaryExerciseLabel">Shared exercise</span><button id="exitSharedExercise" type="button">Return to my practice</button></div>
 <div id="quickStart"><button id="startBeginner" type="button" aria-describedby="quickStartDetails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg> Play demo</button><span id="quickStartDetails"><strong>C Ionian · 60 BPM · Metronome</strong></span></div>
@@ -3448,6 +3448,15 @@ body:not(.focused) main .panel #phrase #notes{margin-top:8px}
 /* The beat meter already shows time during accompaniment-only practice. */
 #phrase #notes:empty{display:none;margin:0}
 #practiceToolbar .rhythmGlyph.wholeNote{width:13px;height:9px;border:solid currentColor;border-width:1px 4px;border-radius:50%;box-sizing:border-box}
+
+/* A single staff and TAB strip, with aligned bar boundaries. */
+#systems .continuousScore{gap:0;align-items:start}
+#systems .continuousScore .measureFrame+.measureFrame{border-inline-start:1px solid var(--line)}
+#systems .continuousScore .measureFrame+.measureFrame :is(.meter44,.clef,.chooseClef){display:none!important}
+#systems .continuousScore .clefName:disabled{opacity:1;cursor:default;padding-left:10px;color:var(--ink)}
+#systems .continuousScore .clefName:disabled::after{display:none}
+#systems .continuousScore .continuationTitle{padding-left:10px}
+#systems .continuousScore .continuationTitle:empty::before{content:"";display:inline-block;width:0;height:1em}
 </style>
 
 <script>
@@ -4392,7 +4401,31 @@ function rhythmScore(ns){
   const cols=widths.map(w=>'minmax('+w+'px,1fr)').join(' ')
   if(show(4)){pages.style.gridTemplateColumns=cols;area.append(pages)}
   if(tabPages){const heading=document.createElement('h2');heading.className='phraseTabHeading';heading.textContent='Tablature';tabPages.style.gridTemplateColumns=cols;area.append(heading,tabPages)}
- }else area.append(pages)
+ }else{
+  if(widths.length>1){
+   // One scrolling system. Keep measures separate for timing and highlighting.
+   pages.className+=' continuousScore'
+   pages.style.gridTemplateColumns=widths.map(w=>'minmax('+w+'px,1fr)').join(' ')
+   const frames=Array.from(pages.children)
+   const scores=frames.map(f=>f.querySelector('.score'))
+   const top=Math.max(...scores.map(s=>parseFloat(s.style.marginTop)||0))
+   const bottom=Math.max(...frames.map(f=>parseFloat(f.querySelector('.notation').style.paddingBottom)||0))
+   frames.forEach((f,i)=>{
+    scores[i].style.marginTop=top+'px'
+    f.querySelector('.notation').style.paddingBottom=bottom+'px'
+    if(!i)return
+    const caption=f.querySelector('.clefName')
+    caption.textContent='Bar '+(+f.dataset.measure+1)
+    caption.disabled=true
+    if(!notationOnly){
+     const heading=f.querySelector('.tabs h2')
+     heading.textContent=show(4)?'':'Bar '+(+f.dataset.measure+1)
+     heading.className='continuationTitle'
+    }
+   })
+  }
+  area.append(pages)
+ }
 }
 // Follow the horizontal playhead only, without pulling the page away from the player.
 let lastWrittenPosition=''
@@ -5204,8 +5237,8 @@ function route(){
  $('direction').parentNode.hidden=true
  $('demo').disabled=false
  for(const id of ['bass','piano','click','drums'])$(id).value=prefs.levels?.[id]??$(id).defaultValue
- $('circleLink').href='#circle';$('scaleLink').href='#scales'
- $('circleLink').setAttribute('aria-current',!scales&&!studying?'page':'false');$('scaleLink').setAttribute('aria-current',scales?'page':'false');$('progressionLink').setAttribute('aria-current',studying?'page':'false');
+ $('circleLink').href=(studying||scales&&pref().progressionOn)?'#progressions':'#circle';$('scaleLink').href='#scales'
+ $('circleLink').setAttribute('aria-current',!scales?'page':'false');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
  $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales);$('chordFields').hidden=scales||studying;
  $('bars').parentNode.hidden=scales;
  $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';
@@ -5277,7 +5310,7 @@ function choosePattern(k){
  })
 }
 function syncControls(){
- $('progressionLabel').hidden=!studying;$('unified').hidden=scales
+ $('progressionLabel').hidden=scales;$('unified').hidden=scales
  $('circle').setAttribute('aria-label',studying?'Select a key to transpose progression':'Select a chord')
  $('progression').selectedIndex=studying?idx('song')+1:0
  for(const option of $('playPattern').options){
@@ -5306,14 +5339,14 @@ function syncControls(){
 function initProgressions(){
  const menu=$('progression')
  $('unified').append($('area').parentNode)
- menu.add(new Option('Circle of fifths'));menu.options[0].hidden=true;menu.options[0].disabled=true
+ menu.add(new Option('Circle of fifths'))
  songs.forEach(([name])=>menu.add(new Option(name)))
  const groups=[
  ['Fundamentals',['Roots','Fifths','Octaves','Fifth only','Third only','Root + third','Chords only']],
  ['Arpeggios',['Triad','Triad down','Up and down','Root position','First inversion','Second inversion','Cycle inversions','Sevenths','Seventh down','Root, third, seventh','Jazz 1–2–3–5','Root return','Broken triad','Alternate']],
  ['Voice leading',['Guide tones','Voice leading']],
  ['Walking bass',['Walk scale','Walk','Walk from above',...connectionPatterns]]]
- const names={Triad:'Triads',Roots:'Roots',Sevenths:'7th arpeggio','Jazz 1–2–3–5':'1–2–3–5',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
+ const names={'Chords only':'Accompaniment only',Triad:'Triads',Roots:'Roots',Sevenths:'7th arpeggio','Jazz 1–2–3–5':'1–2–3–5',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
  for(const [label,values] of groups){
  const group=document.createElement('optgroup');group.label=label
  for(const k of values)if(basePattern(k)===k)group.append(new Option(names[k]||figureNames[k],k))
@@ -5323,18 +5356,31 @@ function initProgressions(){
  menu.onchange=()=>{
  resetPass();once=false
  const j=menu.selectedIndex-1,k=patternValue(),was=studying
+ const previousSong=idx('song'),previousTiming=idx('timing')
+ materialPass=0
  pause();beat=-1;bar=shape=carryOffset=0;picking=false;anchor=null;clearRange()
  studying=j>=0
+ const routeHash=studying?'#progressions':'#circle'
+ $('circleLink').href=routeHash
+ try{history.replaceState(null,'',routeHash)}catch{}
  if(studying){
  const key=was?idx('keyOf'):pitch(pos,qual())
  $('song').selectedIndex=j;$('keyOf').selectedIndex=key
  chart=transposeChart(parseChart(songs[j][1]),key,'C',scaleKeys[key])
  cursor=0;edits=[];$('figure').value=k
- // Every chart opens on the same bar grid. Only explicit timing edits shorten it.
- $('timing').selectedIndex=1
+ // Only the two cadence presets share short timing modes.
+ $('timing').selectedIndex=was&&previousSong<2&&j<2?previousTiming:1
  render()
  if(j===songs.length-1)$('write').click()
- }else choosePattern(k)
+ }else{
+  if(was){
+   const key=idx('keyOf')
+   pos=Array.from({length:12},(_,i)=>i).find(i=>pitch(i,qual())===key)??pos
+   if(!arc.includes(pos))arc=[]
+  }
+  choosePattern(k)
+ }
+ schedulePracticeLayout()
  savePrefs()
  }
  $('timing').onchange=()=>restart(()=>{
