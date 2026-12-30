@@ -13,7 +13,7 @@ function wheel(){
  const split=['maj7','m7','ø7'].includes(suffix)
  const size=split?[18,17,16][row]:Math.min([22,20,17][row],label.length>2?16:22)
  const caption=split?'<tspan x="0" y="-6">'+root+'</tspan><tspan x="0" y="8" font-size="'+(suffix==='maj7'?12:13)+'">'+suffix+'</tspan>':label
- html+='<g tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-row="'+row+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
+ html+='<g tabindex="'+(sel?0:-1)+'" role="button" aria-pressed="'+sel+'" aria-label="'+label+'" data-i="'+i+'" data-row="'+row+'" data-q="'+q+'" fill="'+type+'"><path stroke="'+(sel?'#121210':'#b5b4ac')+'" stroke-width="'+(sel?2:0.8)+'" fill="'+fill+'" d="M'+xy(outer,b)+' A'+outer+' '+outer+' 0 0 1 '+xy(outer,c)+' L'+xy(inner,c)+' A'+inner+' '+inner+' 0 0 0 '+xy(inner,b)+'Z"/><path fill="none" stroke="'+(sel?ink:ringColor)+'" stroke-width="5" d="M'+xy(outer-4,b+.017)+' A'+(outer-4)+' '+(outer-4)+' 0 0 1 '+xy(outer-4,c-.017)+'"/><text text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="700" transform="translate('+xy((outer+inner)/2-2,a)+')">'+caption+'</text></g>'
  }}
  // The current/next chord cue already displays the selected chord.
  $('circle').innerHTML=html;
@@ -48,6 +48,11 @@ function renderNeck(ns){
  const last=Math.max(12,...ns.map(n=>n.f).filter(Number.isFinite));
  const tones=scales?buildLine(patternFor(idx('mode'),0,0)):!ns.length?music(pos,qual(),seventh(qual())?14:0,0):ns;
  const el=$('neck');
+ const previous=el.querySelector('button[tabindex="0"]')
+ const restore=previous&&previous===document.activeElement
+ const selectedString=Math.min(tuning.length-1,Number(previous?.dataset.string)||0)
+ const selectedFret=Math.min(last,Number(previous?.dataset.fret)||0)
+ el.dataset.lastFret=last
  lastNeckWidth=el.clientWidth||$('fret').clientWidth||Math.max(240,window.innerWidth-32);
  let neck='';
  for(const [first,end] of neckBands(last,lastNeckWidth)){
@@ -60,7 +65,7 @@ function renderNeck(ns){
     const n=shaped?ns.find(here):tones.find(x=>(x.m-t-f)%12===0);
     const active=ns.map((x,i)=>here(x)?i:'').join(' ');
     const inside=z&&f>=lo&&f<=lo+7;
-    neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+inlay(f,r)+'" style="--th:'+(guitar?1+r*.65:2+r*.8)+'px" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?noteLabel(n.name):show(0)?n.degree:'•')+'</i>':'')+'</button>';
+    neck+='<button class="cell '+(inside?'inZone ':'')+(!f?'open ':'')+inlay(f,r)+'" style="--th:'+(guitar?1+r*.65:2+r*.8)+'px" data-string="'+r+'" data-fret="'+f+'" tabindex="'+(r===selectedString&&f===selectedFret?0:-1)+'" data-m="'+(t+f)+'" data-beats="'+active+'" aria-label="'+str+' string fret '+f+(n?', '+n.name:'')+'">'+(n?'<i class="'+(scales&&changed(n.d)?'altered':'')+'" style="'+style(n)+'">'+(show(1)?noteLabel(n.name):show(0)?n.degree:'•')+'</i>':'')+'</button>';
    }
   });
   neck+='<b></b>'+Array.from({length:cols},(_,i)=>'<div class="num">'+(first+i)+'</div>').join('')+'</div>';
@@ -68,4 +73,5 @@ function renderNeck(ns){
  el.classList.toggle('bass',!guitar);
  el.classList.toggle('bass5',!guitar&&tuning.length===5);
  el.innerHTML=neck;
+ if(restore)el.querySelector('button[tabindex="0"]')?.focus({preventScroll:true})
 }

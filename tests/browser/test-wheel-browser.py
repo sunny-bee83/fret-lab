@@ -25,6 +25,23 @@ with sync_playwright() as runtime:
                 wheel = page.locator("#circle")
                 sectors = wheel.locator('g[role="button"]')
                 assert sectors.count() == 36
+                entry = wheel.locator('g[tabindex="0"]')
+                assert entry.count() == 1
+                entry.focus()
+                original = entry.get_attribute("data-i")
+                page.keyboard.press("ArrowRight")
+                assert entry.get_attribute("data-i") == str((int(original)+1)%12)
+                assert wheel.locator('g[aria-pressed="true"]').get_attribute("data-i") == original
+                page.keyboard.press("ArrowLeft")
+                assert entry.get_attribute("data-i") == original
+                fret = page.locator('#neck button[tabindex="0"]')
+                if fret.is_visible():
+                    fret.focus()
+                    page.keyboard.press("End")
+                    assert fret.get_attribute("data-fret") == page.locator("#neck").get_attribute("data-last-fret")
+                    page.keyboard.press("Home")
+                    assert fret.get_attribute("data-fret") == "0"
+                    menu.focus()
                 assert wheel.locator('g[aria-pressed="true"]').count() == 1
                 colors = sectors.evaluate_all("""nodes => nodes.map(n => {
                     const rim = n.querySelector('path:nth-child(2)')

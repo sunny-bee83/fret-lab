@@ -157,10 +157,10 @@ let lastWrittenPosition=''
 function followWrittenRhythm(){
  const area=$('systems')
  if(!running||area.hidden){lastWrittenPosition='';return}
- const note=area.querySelector(show(4)?'.activeMeasure .staff .hit':'.activeMeasure .tab .hit')
- if(!note)return
  const key=bar+':'+pulse
  if(lastWrittenPosition===key)return
+ const note=area.querySelector(show(4)?'.activeMeasure .staff .hit':'.activeMeasure .tab .hit')
+ if(!note)return
  lastWrittenPosition=key
  const bounds=area.getBoundingClientRect(),n=note.getBoundingClientRect()
  if(n.right>bounds.right-12)area.scrollLeft+=n.right-bounds.right+12

@@ -218,3 +218,12 @@ body:not(.focused) main .panel #phrase #notes{margin-top:8px}
 #systems .continuousScore .clefName:disabled::after{display:none}
 #systems .continuousScore .continuationTitle{padding-left:10px}
 #systems .continuousScore .continuationTitle:empty::before{content:"";display:inline-block;width:0;height:1em}
+
+/* Keep keyboard focus visible without changing the resting palette. */
+#circle g[role=button]:focus-visible>path:first-child{
+ stroke:var(--ink)!important;stroke-width:4px!important;stroke-dasharray:6 3
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+#neck button[data-fret]:focus-visible{outline:3px solid var(--ink)!important;outline-offset:-3px;scroll-margin-block:100px}

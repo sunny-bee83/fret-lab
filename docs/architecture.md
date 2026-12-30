@@ -68,3 +68,14 @@ A size change or 24 pixels differing by more than 12 in any RGB channel
 triggers review. Download visual-review from the failed run and compare base,
 current and pink-highlighted diff images. For intentional changes review the
 images before merging. The next PR uses the newly merged design as its base.
+
+## Keyboard and playback
+
+The wheel and fretboard each expose one Tab stop. Arrow keys move focus.
+Home and End move to the ends of the current ring or string. Enter or Space
+selects a chord or plays the focused fret. Keep keyboard listeners on the
+stable containers because their children are replaced during rendering.
+
+The score index uses the first rendered child of the systems container as
+its cache key. When changing timing data, replace the score as rhythmScore
+does. Mutating timing attributes in place would leave the cached times stale.

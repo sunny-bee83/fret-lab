@@ -1,9 +1,35 @@
+// rhythmScore replaces the entire score on every redraw. Key the index by
+// its first child so detached DOM nodes and their timing data can be collected.
+const scoreIndexes = new WeakMap()
 function rhythmHighlight(){
- for(const frame of $('systems').querySelectorAll('.measureFrame')){
- const active=running&&!countdown&&beat>=0&&+frame.dataset.measure===bar
- frame.classList.toggle('activeMeasure',active)
- for(const b of frame.querySelectorAll('[data-time]'))b.classList.toggle('hit',active&&pulse>=+b.dataset.time-1e-8&&pulse<+b.dataset.until-1e-8)
+ const area=$('systems'), root=area.firstElementChild
+ if(!root || area.hidden){followWrittenRhythm();return}
+ let index=scoreIndexes.get(root)
+ if(!index){
+  index={byBar:new Map(), active:[], hits:new Set()}
+  for(const frame of area.querySelectorAll('.measureFrame')){
+   const measure=+frame.dataset.measure
+   if(!index.byBar.has(measure))index.byBar.set(measure,[])
+   const cells=Array.from(frame.querySelectorAll('[data-time]'),node=>({
+    node, start:+node.dataset.time, end:+node.dataset.until
+   }))
+   index.byBar.get(measure).push({frame,cells})
+  }
+  scoreIndexes.set(root,index)
  }
+ const active=running&&!countdown&&beat>=0?index.byBar.get(bar):null
+ if(active!==index.active){
+  for(const item of index.active||[])item.frame.classList.remove('activeMeasure')
+  for(const item of active||[])item.frame.classList.add('activeMeasure')
+  index.active=active
+ }
+ const hits=new Set()
+ for(const item of active||[])for(const {node,start,end} of item.cells){
+  if(pulse>=start-1e-8&&pulse<end-1e-8)hits.add(node)
+ }
+ for(const node of index.hits)if(!hits.has(node))node.classList.remove('hit')
+ for(const node of hits)if(!index.hits.has(node))node.classList.add('hit')
+ index.hits=hits
  followWrittenRhythm()
 }
 function saveRhythm(p){
