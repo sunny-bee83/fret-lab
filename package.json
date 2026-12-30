@@ -12,6 +12,6 @@
     "test:integration": "node --test tests/integration/*.test.cjs",
     "test": "npm run check:build && npm run test:integration && npm run test:unit",
     "test:visual": "python3 tests/browser/visual.py",
-    "test:browser": "python3 tests/browser/test-wheel-browser.py && python3 tests/browser/test-toolbar-browser.py && python3 tests/browser/test-rhythm-browser.py && python3 tests/browser/test-tab-browser.py --browser chromium && python3 tests/browser/test-tab-browser.py --browser webkit"
+    "test:browser": "python3 tests/browser/test-wheel-browser.py && python3 tests/browser/test-toolbar-browser.py && python3 tests/browser/test-rhythm-browser.py && python3 tests/browser/test-tab-browser.py --browser chromium && python3 tests/browser/test-tab-browser.py --browser webkit && python3 tests/browser/test-analytics-browser.py"
   }
 }

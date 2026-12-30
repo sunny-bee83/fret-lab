@@ -32,4 +32,4 @@ if(typeof ResizeObserver!=='undefined'){
 document.fonts?.ready.then(schedulePracticeLayout)
 schedulePracticeLayout()
 
-// Analytics disabled in the private preview.
+initAnalytics()

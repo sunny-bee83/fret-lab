@@ -3012,8 +3012,8 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
  </div>
 </div>
 <aside id="analyticsBanner" hidden aria-label="Optional analytics">
- <p><strong>Help improve TriadLoop.</strong> Optional Google Analytics cookies help me understand how TriadLoop is used and improve the practice experience. All features remain available without analytics. <button type="button" id="analyticsDetails">Privacy details</button></p>
- <div class="analyticsActions"><button type="button" id="analyticsDecline">Decline analytics</button><button type="button" id="analyticsAllow">Allow analytics</button></div>
+ <p><strong>Help improve TriadLoop.</strong> Optional Google Analytics cookies help me understand how TriadLoop is used and improve the practice experience. All features remain available without Google Analytics. <button type="button" id="analyticsDetails">Privacy details</button></p>
+ <div class="analyticsActions"><button type="button" id="analyticsDecline">Decline Google Analytics</button><button type="button" id="analyticsAllow">Allow Google Analytics</button></div>
 </aside>
 <main><div class="row heading"><div id="practice" role="navigation" aria-label="Practice modes"><a id="circleLink" href="#circle">Chords &amp; Progressions</a><a id="scaleLink" href="#scales">Scales &amp; modes</a><a id="phraseLink" hidden aria-hidden="true" tabindex="-1"></a></div><div class="headingActions"><button id="shareExercise" aria-label="Share exercise" title="Share exercise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.5 12.5l7-5m-7 4l7 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg><span>Share</span></button><button id="openDisplay" aria-haspopup="dialog">Display</button></div></div>
 <div id="notice" role="status"></div>
@@ -3105,11 +3105,12 @@ html[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}}
 <footer id="credit"><span>© 2026 Sana Ben Driss</span><a href="mailto:support@triadloop.com">support@triadloop.com</a><button id="analyticsSettings" type="button" hidden>Privacy &amp; analytics</button></footer>
 <dialog id="analyticsDialog" aria-labelledby="analyticsTitle">
  <div class="row"><h2 id="analyticsTitle">Privacy &amp; analytics</h2><button type="button" data-close aria-label="Close">×</button></div>
+ <p id="trafficNotice" hidden>Cloudflare Web Analytics measures visits and page performance without cookies. It runs independently of your Google Analytics choice. <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">About Cloudflare Web Analytics</a></p>
  <p>I use optional Google Analytics to understand visits, device types, approximate regions and how the practice tools are used. Google Analytics uses cookies and receives usage information after you allow analytics. Advertising features are disabled in this integration.</p>
  <p>TriadLoop sends coarse practice categories, playback time, timer use and sharing events, not saved chord text or exact shared exercise links as custom event parameters. Your choice is remembered in this browser.</p>
  <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy information</a></p>
  <p>Site operator: Sana Ben Driss · <a href="mailto:support@triadloop.com">Contact</a></p>
- <p id="analyticsStatus" role="status"></p><div class="analyticsActions"><button type="button" id="analyticsDialogDecline">Decline analytics</button><button type="button" id="analyticsDialogAllow">Allow analytics</button></div>
+ <p id="analyticsStatus" role="status"></p><div class="analyticsActions"><button type="button" id="analyticsDialogDecline">Decline Google Analytics</button><button type="button" id="analyticsDialogAllow">Allow Google Analytics</button></div>
 </dialog>
 <dialog id="loops" aria-labelledby="loopTitle">
 <div class="row"><h2 id="loopTitle">Loop</h2><button data-close aria-label="Close loop settings">×</button></div>
@@ -6135,6 +6136,7 @@ function openSettings(menu=false){
  sheet.classList.toggle('globalSettings',menu)
  const items=menu?['globalSound','displayBody','neckTools','globalExtras']:
  [scales?'scaleNav':'progressionLabel','reference','referencePanel','exerciseControls',chartTools,'shareExercise']
+ if(menu&&!document.getElementById('analyticsSettings').hidden)items.push('analyticsSettings')
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')
@@ -6697,6 +6699,7 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
  function safeContext(){
   const c=context()
   return {practice_mode:['scales','circle','progression','phrases'].includes(c.mode)?c.mode:'scales',
+   exercise_type:typeof c.exercise==='string'&&/^[a-zA-Z0-9 –+,-]{1,50}$/.test(c.exercise)?c.exercise:'other',
    instrument:['bass','bass5','guitar','notation'].includes(c.instrument)?c.instrument:'bass'}
  }
  function pageInfo(c=safeContext()){
@@ -6735,7 +6738,7 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
   if(seconds>=1)track('practice_duration',{duration_seconds:seconds},c)
  }
  function enable(){
-  if(!eligible||active)return
+  if(!eligible||choice!=='allow'||active)return
   active=true; win[disable]=false
   if(!loaded){
    win.dataLayer=win.dataLayer||[]
@@ -6775,17 +6778,41 @@ function createAnalytics(win,doc,context,now=()=>Date.now()){
  }
  return {eligible,get choice(){return choice},get active(){return active},enable,setChoice,page,track,playback}
 }
-const analytics=createAnalytics(window,document,()=>({mode:phrasing?'phrases':scales?'scales':studying?'progression':'circle',instrument:$('visual').value}))
-function analyticsPage(){}
-function analyticsTrack(name,params){}
-function analyticsPlayback(on){}
+const analytics=createAnalytics(window,document,()=>({mode:phrasing?'phrases':scales?'scales':studying?'progression':'circle',instrument:$('visual').value,exercise:analyticsExercise()}))
+// Only built-in exercise labels can reach Google. Never read a chart or shared URL.
+function analyticsExercise(){
+ if(phrasing)return 'phrases'
+ if(scales)return ['Full scale','Triad','Seventh arpeggio','Colour tones','Thirds','Groups of 4'][$('drill').selectedIndex]||'other'
+ const pattern=$('playPattern').value
+ return (pattern==='Chords only'||Object.hasOwn(figureNames,pattern))?pattern:'other'
+}
+function analyticsPage(){analytics.page()}
+function analyticsTrack(name,params){analytics.track(name,params)}
+function analyticsPlayback(on){analytics.playback(on)}
+
+// Public site token from the Cloudflare Web Analytics snippet. Never use an API key.
+const cloudflareSiteToken='20d39c8a0545447ca76ccd1d4458b33f'
+function loadTraffic(win,doc,token){
+ if(win.location.protocol!=='https:'||!['triadloop.com','www.triadloop.com'].includes(win.location.hostname))return false
+ if(!/^[a-f0-9]{32}$/i.test(token)||doc.querySelector('script[data-cf-beacon]'))return false
+ const tag=doc.createElement('script')
+ tag.type='module'
+ tag.src='https://static.cloudflareinsights.com/beacon.min.js'
+ tag.async=true
+ tag.crossOrigin='anonymous'
+ tag.referrerPolicy='no-referrer'
+ tag.setAttribute('data-cf-beacon',JSON.stringify({token,spa:false}))
+ doc.head.append(tag)
+ return true
+}
 function initAnalytics(){
  const banner=$('analyticsBanner'),settings=$('analyticsSettings'),dialog=$('analyticsDialog')
  if(!analytics.eligible)return
  settings.hidden=false
+ $('trafficNotice').hidden=!loadTraffic(window,document,cloudflareSiteToken)
  function refresh(){
   banner.hidden=analytics.choice!==null
-  $('analyticsStatus').textContent=analytics.choice==='allow'?'Analytics is on.':analytics.choice==='deny'?'Analytics is off.':'Analytics is off until you allow it.'
+  $('analyticsStatus').textContent=analytics.choice==='allow'?'Google Analytics is on.':analytics.choice==='deny'?'Google Analytics is off.':'Google Analytics is off until you allow it.'
  }
  function choose(value){
   analytics.setChoice(value)
@@ -7029,5 +7056,5 @@ if(typeof ResizeObserver!=='undefined'){
 document.fonts?.ready.then(schedulePracticeLayout)
 schedulePracticeLayout()
 
-// Analytics disabled in the private preview.
+initAnalytics()
 </script><script>document.addEventListener('DOMContentLoaded',()=>{const q=id=>document.getElementById(id);for(const [a,b] of [['globalSoundOpen','audioSettings'],['globalHelpOpen','help']])q(a).addEventListener('click',()=>{q('setupSheet').close();q(b).click()});});</script></html>

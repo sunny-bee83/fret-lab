@@ -43,6 +43,7 @@ function openSettings(menu=false){
  sheet.classList.toggle('globalSettings',menu)
  const items=menu?['globalSound','displayBody','neckTools','globalExtras']:
  [scales?'scaleNav':'progressionLabel','reference','referencePanel','exerciseControls',chartTools,'shareExercise']
+ if(menu&&!document.getElementById('analyticsSettings').hidden)items.push('analyticsSettings')
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')
