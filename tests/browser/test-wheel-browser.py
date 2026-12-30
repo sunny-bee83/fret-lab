@@ -29,12 +29,24 @@ with sync_playwright() as runtime:
                 entry = wheel.locator('g[tabindex="0"]')
                 assert entry.count() == 1
                 entry.focus()
-                original = entry.get_attribute("data-i")
-                page.keyboard.press("ArrowRight")
-                assert entry.get_attribute("data-i") == str((int(original)+1)%12)
-                assert wheel.locator('g[aria-pressed="true"]').get_attribute("data-i") == original
-                page.keyboard.press("ArrowLeft")
-                assert entry.get_attribute("data-i") == original
+                # Keyboard focus can differ from the selected chord after a redraw.
+                def position(locator):
+                    return locator.evaluate("g => [Number(g.dataset.row), Number(g.dataset.i)]")
+
+                selected = wheel.locator('g[aria-pressed="true"]')
+                focused = wheel.locator('g:focus')
+                chord = position(selected)
+                start = position(entry)
+                row, column = start
+                assert position(focused) == start
+                for key, expected in (("ArrowRight", [row, (column + 1) % 12]),
+                                      ("ArrowLeft", start)):
+                    page.keyboard.press(key)
+                    context = (engine.name, theme, route, key)
+                    assert position(focused) == expected, context
+                    assert position(entry) == expected, context
+                    after = position(selected)
+                    assert after == chord, (context, chord, after)
                 fret = page.locator('#neck button[tabindex="0"]')
                 if fret.is_visible():
                     fret.focus()
