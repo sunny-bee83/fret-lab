@@ -1,7 +1,7 @@
 process.chdir(require('node:path').resolve(__dirname, '../..'))
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const html=fs.readFileSync('index.html','utf8'),script=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('const portableIcons='))
-const lib=script.slice(script.indexOf('const keys='),script.indexOf('patterns.forEach'))+script.slice(script.indexOf('const idx='),script.indexOf('function wheel')).replace("views=[...$('views').children]","views=[]")
+const lib=require('./music.cjs').source.replace("views=[...$('views').children]","views=[]")
 const player=script.slice(script.indexOf('function nextMode('),script.indexOf('function tick()'))
 const ui=fs.readFileSync('src/essential.js','utf8')
 const roots='let materialPass=0;'+ui.slice(ui.indexOf('let studying'),ui.indexOf('const symbols='))

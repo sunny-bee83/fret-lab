@@ -1,7 +1,6 @@
-const { assert, fs, script } = require('../fixtures/sources.cjs')
-const {music}=new Function(script.slice(script.indexOf('const keys='),script.indexOf('patterns.forEach'))+script.slice(script.indexOf('const idx='),script.indexOf('function wheel')).replace("views=[...$('views').children]","views=[]")+'; return {music,patterns,pitch,intervals,scaleRun,tuning,setGuitar:v=>guitar=v}')()
-
-const {paint,palette,luminance}=new Function(fs.readFileSync('src/palette.js','utf8')+';return {paint,palette,luminance}')()
+const assert = require('node:assert/strict')
+const { createMusic } = require('../fixtures/music.cjs')
+const { music, paint, palette, luminance } = createMusic()
 const light=hex=>luminance(hex.slice(1).match(/../g).map(v=>parseInt(v,16)))
 let minimum=Infinity
 for(const key of 'CDEFGAB'){

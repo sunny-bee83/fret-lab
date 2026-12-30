@@ -15,7 +15,7 @@ root for the existing Pages setup. Only CNAME is maintained manually.
 ## Tests
 
 - tests/unit groups checks by feature. Run one with `node --test tests/unit/wheel.test.cjs`.
-  Shared source extraction lives in tests/fixtures/sources.cjs.
+  Use `createMusic()` from `tests/fixtures/music.cjs` for music logic. It loads complete scripts in browser order with fresh state per call. Older UI and playback tests still use snippets in `tests/fixtures/sources.cjs`.
 - tests/integration checks clean builds, generated assets and the worker with
   a mock cache. Use `npm run test:integration`.
 - tests/browser uses Playwright against the generated local page. These tests
@@ -26,7 +26,7 @@ root for the existing Pages setup. Only CNAME is maintained manually.
 | File(s) | Purpose |
 | --- | --- |
 | `src/template.html` | HTML structure, controls and source assembly order |
-| `src/core-init.js`, `src/theory.js`, `src/harmony.js`, `src/palette.js` | Core music theory, note spelling, chord/scale exercises, pitch colors |
+| `src/core-init.js`, `src/patterns.js`, `src/selectors.js`, `src/theory.js`, `src/harmony.js`, `src/palette.js` | Core music theory, note spelling, chord/scale exercises, pitch colors |
 | `src/fretboard.js`, `src/display.js`, `src/rhythm.js` | Fretboard, notation, TAB, rhythm and display profiles |
 | `src/player.js`, `src/groove.js`, `src/motion.js`, `src/essential.js` | Playback, accompaniment, practice timer, storage |
 | `src/progression.js`, `src/loops.js`, `src/mode-picker.js`, `src/simple.js` | Progressions, loop selection and material controls |
