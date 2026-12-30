@@ -488,7 +488,31 @@ function rhythmScore(ns){
   const cols=widths.map(w=>'minmax('+w+'px,1fr)').join(' ')
   if(show(4)){pages.style.gridTemplateColumns=cols;area.append(pages)}
   if(tabPages){const heading=document.createElement('h2');heading.className='phraseTabHeading';heading.textContent='Tablature';tabPages.style.gridTemplateColumns=cols;area.append(heading,tabPages)}
- }else area.append(pages)
+ }else{
+  if(widths.length>1){
+   // One scrolling system. Keep measures separate for timing and highlighting.
+   pages.className+=' continuousScore'
+   pages.style.gridTemplateColumns=widths.map(w=>'minmax('+w+'px,1fr)').join(' ')
+   const frames=Array.from(pages.children)
+   const scores=frames.map(f=>f.querySelector('.score'))
+   const top=Math.max(...scores.map(s=>parseFloat(s.style.marginTop)||0))
+   const bottom=Math.max(...frames.map(f=>parseFloat(f.querySelector('.notation').style.paddingBottom)||0))
+   frames.forEach((f,i)=>{
+    scores[i].style.marginTop=top+'px'
+    f.querySelector('.notation').style.paddingBottom=bottom+'px'
+    if(!i)return
+    const caption=f.querySelector('.clefName')
+    caption.textContent='Bar '+(+f.dataset.measure+1)
+    caption.disabled=true
+    if(!notationOnly){
+     const heading=f.querySelector('.tabs h2')
+     heading.textContent=show(4)?'':'Bar '+(+f.dataset.measure+1)
+     heading.className='continuationTitle'
+    }
+   })
+  }
+  area.append(pages)
+ }
 }
 // Follow the horizontal playhead only, without pulling the page away from the player.
 let lastWrittenPosition=''

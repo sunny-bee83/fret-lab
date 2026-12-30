@@ -299,8 +299,8 @@ function route(){
  $('direction').parentNode.hidden=true
  $('demo').disabled=false
  for(const id of ['bass','piano','click','drums'])$(id).value=prefs.levels?.[id]??$(id).defaultValue
- $('circleLink').href='#circle';$('scaleLink').href='#scales'
- $('circleLink').setAttribute('aria-current',!scales&&!studying?'page':'false');$('scaleLink').setAttribute('aria-current',scales?'page':'false');$('progressionLink').setAttribute('aria-current',studying?'page':'false');
+ $('circleLink').href=(studying||scales&&pref().progressionOn)?'#progressions':'#circle';$('scaleLink').href='#scales'
+ $('circleLink').setAttribute('aria-current',!scales?'page':'false');$('scaleLink').setAttribute('aria-current',scales?'page':'false');
  $('scaleCard').hidden=$('scaleFields').hidden=!scales;$('circle').toggleAttribute('hidden',scales);$('chordFields').hidden=scales||studying;
  $('bars').parentNode.hidden=scales;
  $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';

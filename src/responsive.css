@@ -14,7 +14,7 @@
 #progressionLabel select{width:100%}
 @media(max-width:760px){
  body:not(.focused) main>.heading{display:flex!important;margin:4px 0 12px}
- body:not(.focused) main>.heading #practice{display:grid!important;grid-template-columns:1.1fr 1.1fr .95fr;gap:4px;width:100%;align-items:stretch}
+ body:not(.focused) main>.heading #practice{display:grid!important;grid-template-columns:1.4fr 1fr;gap:4px;width:100%;align-items:stretch}
  body:not(.focused) main>.heading #practice a{font-size:clamp(12px,3.6vw,15px);justify-content:center;white-space:normal;text-align:center;line-height:1.15;min-height:44px;padding:5px 2px}
  body:not(.focused):not(.performing) main>#scaleNav:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px}
  body:not(.focused):not(.performing) main .panel>#unified:not([hidden]),body:not(.focused):not(.performing) main .panel>#scaleFields:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

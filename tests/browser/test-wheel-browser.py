@@ -16,8 +16,11 @@ with sync_playwright() as runtime:
             assert page.evaluate("document.documentElement.dataset.theme") == theme
             sizes = []
             for route in ("circle", "progressions", "circle"):
-                page.locator(f'#practice a[href="#{route}"]').click()
-                page.wait_for_selector(f'#practice a[href="#{route}"][aria-current="page"]')
+                menu = page.locator('#progression')
+                assert menu.is_visible()
+                menu.select_option(label='Jazz ii–V–I' if route == 'progressions' else 'Circle of fifths')
+                page.wait_for_selector('#circleLink[aria-current="page"]')
+                assert page.locator('#coach').is_visible() == (route == 'progressions')
                 page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
                 wheel = page.locator("#circle")
                 sectors = wheel.locator('g[role="button"]')
@@ -35,6 +38,14 @@ with sync_playwright() as runtime:
                     inactive = wheel.locator('g[data-order]:not([data-order=""])[aria-pressed="false"]')
                     fills = inactive.evaluate_all("els=>els.map(e=>getComputedStyle(e.firstElementChild).fill)")
                     assert len(set(fills)) >= 2, fills
+                    assert page.locator('#playPattern').input_value() == 'Triad'
+                    page.locator('#inversions button').nth(1).click()
+                    page.locator('#rhythm').select_option(label="Eighth notes")
+                    menu.select_option(label="Turnaround")
+                    assert page.locator('#inversions button').nth(1).get_attribute('aria-pressed') == 'true'
+                    assert page.locator('#rhythm option:checked').inner_text() == 'Eighth notes'
+                    assert page.locator('#notes .tile').count() == 4
+                    menu.select_option(label="Jazz ii–V–I")
                     page.locator("#timing").select_option(index=1, force=True)
                     pattern = page.locator("#playPattern")
                     pattern.select_option(value="Chords only", force=True)

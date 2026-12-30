@@ -122,3 +122,32 @@ console.log('Full-bar jazz cadences and turnaround match at 60, 80 and 140 BPM.'
  assert.match(strip.innerHTML,/data-note="60"/)
  assert.match(strip.innerHTML,/background:transparent/)
 }
+
+// Exercise the actual selector handler and note generator without a browser.
+const simpleSource=fs.readFileSync('src/simple.js','utf8')
+new Function('assert',lib+roots+mergedSource+
+ simpleSource.slice(0,simpleSource.indexOf('const arrows')).replace('let materialPass=0;','')+
+ simpleSource.slice(simpleSource.indexOf('function triadDirection'),simpleSource.indexOf('function selectTriad'))+`
+const controls={},$=id=>controls[id]??={selectedIndex:0,options:[],add(o){this.options.push(o)},append(){},onchange(){}}
+const document={createElement:()=>({append(){}})},prefs={seventhInversion:1}
+function Option(text,value){this.text=text;this.value=value}
+function resetPass(){} function schedulePracticeLayout(){} function savePrefs(){} function pause(){} function render(){}
+function restart(fn){fn()}
+let once=false,carryOffset=0,picking=false,anchor=null,arc=[]
+initProgressions()
+const select=i=>{$('progression').selectedIndex=i;$('progression').onchange()}
+$('exercise').selectedIndex=10
+$('rhythm').selectedIndex=4
+select(1)
+assert.equal(patternValue(),'First inversion')
+assert.deepEqual(item().notes.map(n=>n.name),['F','A','D','F'])
+choosePattern('Sevenths')
+assert.deepEqual(item().notes.map(n=>n.name),['F','A','C','D'])
+select(3)
+assert.equal(patternValue(),'Sevenths')
+assert.deepEqual(item().notes.map(n=>n.name),['E','G','B','C'])
+select(0)
+assert.equal(studying,false)
+assert.equal(patternValue(),'Sevenths')
+assert.equal($('rhythm').selectedIndex,4)
+`)(assert)

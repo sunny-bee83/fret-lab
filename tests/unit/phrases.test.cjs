@@ -42,6 +42,7 @@ assert.match(html,/id="phraseLink" hidden aria-hidden="true"/);
 assert.ok(html.includes('id="phrasePage"'));
 assert.ok(html.includes('id="globalSoundOpen"'));
 assert.ok(html.includes('id="globalHelpOpen"'));
-assert.ok(html.includes('id="progressionLink" href="#progressions"'));
+assert.ok(html.includes('id="circleLink" href="#circle">Chords &amp; Progressions</a>'))
+assert.ok(!html.includes('id="progressionLink"'))
 assert.match(html,/id="ux-v3-polish"/);
 assert.match(html,/id="darkTheme294"/);

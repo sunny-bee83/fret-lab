@@ -209,3 +209,12 @@ body:not(.focused) main .panel #phrase #notes{margin-top:8px}
 /* The beat meter already shows time during accompaniment-only practice. */
 #phrase #notes:empty{display:none;margin:0}
 #practiceToolbar .rhythmGlyph.wholeNote{width:13px;height:9px;border:solid currentColor;border-width:1px 4px;border-radius:50%;box-sizing:border-box}
+
+/* A single staff and TAB strip, with aligned bar boundaries. */
+#systems .continuousScore{gap:0;align-items:start}
+#systems .continuousScore .measureFrame+.measureFrame{border-inline-start:1px solid var(--line)}
+#systems .continuousScore .measureFrame+.measureFrame :is(.meter44,.clef,.chooseClef){display:none!important}
+#systems .continuousScore .clefName:disabled{opacity:1;cursor:default;padding-left:10px;color:var(--ink)}
+#systems .continuousScore .clefName:disabled::after{display:none}
+#systems .continuousScore .continuationTitle{padding-left:10px}
+#systems .continuousScore .continuationTitle:empty::before{content:"";display:inline-block;width:0;height:1em}

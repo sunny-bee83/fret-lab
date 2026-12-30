@@ -61,7 +61,7 @@ function choosePattern(k){
  })
 }
 function syncControls(){
- $('progressionLabel').hidden=!studying;$('unified').hidden=scales
+ $('progressionLabel').hidden=scales;$('unified').hidden=scales
  $('circle').setAttribute('aria-label',studying?'Select a key to transpose progression':'Select a chord')
  $('progression').selectedIndex=studying?idx('song')+1:0
  for(const option of $('playPattern').options){
@@ -90,14 +90,14 @@ function syncControls(){
 function initProgressions(){
  const menu=$('progression')
  $('unified').append($('area').parentNode)
- menu.add(new Option('Circle of fifths'));menu.options[0].hidden=true;menu.options[0].disabled=true
+ menu.add(new Option('Circle of fifths'))
  songs.forEach(([name])=>menu.add(new Option(name)))
  const groups=[
  ['Fundamentals',['Roots','Fifths','Octaves','Fifth only','Third only','Root + third','Chords only']],
  ['Arpeggios',['Triad','Triad down','Up and down','Root position','First inversion','Second inversion','Cycle inversions','Sevenths','Seventh down','Root, third, seventh','Jazz 1–2–3–5','Root return','Broken triad','Alternate']],
  ['Voice leading',['Guide tones','Voice leading']],
  ['Walking bass',['Walk scale','Walk','Walk from above',...connectionPatterns]]]
- const names={Triad:'Triads',Roots:'Roots',Sevenths:'7th arpeggio','Jazz 1–2–3–5':'1–2–3–5',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
+ const names={'Chords only':'Accompaniment only',Triad:'Triads',Roots:'Roots',Sevenths:'7th arpeggio','Jazz 1–2–3–5':'1–2–3–5',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
  for(const [label,values] of groups){
  const group=document.createElement('optgroup');group.label=label
  for(const k of values)if(basePattern(k)===k)group.append(new Option(names[k]||figureNames[k],k))
@@ -107,18 +107,31 @@ function initProgressions(){
  menu.onchange=()=>{
  resetPass();once=false
  const j=menu.selectedIndex-1,k=patternValue(),was=studying
+ const previousSong=idx('song'),previousTiming=idx('timing')
+ materialPass=0
  pause();beat=-1;bar=shape=carryOffset=0;picking=false;anchor=null;clearRange()
  studying=j>=0
+ const routeHash=studying?'#progressions':'#circle'
+ $('circleLink').href=routeHash
+ try{history.replaceState(null,'',routeHash)}catch{}
  if(studying){
  const key=was?idx('keyOf'):pitch(pos,qual())
  $('song').selectedIndex=j;$('keyOf').selectedIndex=key
  chart=transposeChart(parseChart(songs[j][1]),key,'C',scaleKeys[key])
  cursor=0;edits=[];$('figure').value=k
- // Every chart opens on the same bar grid. Only explicit timing edits shorten it.
- $('timing').selectedIndex=1
+ // Only the two cadence presets share short timing modes.
+ $('timing').selectedIndex=was&&previousSong<2&&j<2?previousTiming:1
  render()
  if(j===songs.length-1)$('write').click()
- }else choosePattern(k)
+ }else{
+  if(was){
+   const key=idx('keyOf')
+   pos=Array.from({length:12},(_,i)=>i).find(i=>pitch(i,qual())===key)??pos
+   if(!arc.includes(pos))arc=[]
+  }
+  choosePattern(k)
+ }
+ schedulePracticeLayout()
  savePrefs()
  }
  $('timing').onchange=()=>restart(()=>{
