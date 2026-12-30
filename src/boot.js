@@ -2,6 +2,7 @@ if(!location.hash)location.hash="#circle";
 initPhrases()
 $('advancedSound').onclick=()=>$('audioSettings').click();$('advancedView').onclick=()=>openSettings(true);
 initEssential()
+observeNeckSize()
 
 // Keep fixed-player reservation accurate and fit the wheel above it when space allows.
 // Keep a readable minimum: on very short screens normal page scrolling remains available.

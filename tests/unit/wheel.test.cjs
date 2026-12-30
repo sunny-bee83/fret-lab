@@ -5,7 +5,7 @@ const simple=fs.readFileSync('src/simple.js','utf8')
 assert.doesNotMatch(html,/Up fifths|Down fifths|Choose chord|id="keyHint"/);
 assert.match(html,/<select id="quality" aria-label="Chord type"/);
 assert.doesNotMatch(fs.readFileSync('src/simple.js','utf8'),/appendControlLabel\((scaleButton|b),/);
-const circleControls=fs.readFileSync('src/rhythm.js','utf8');
+const circleControls=fs.readFileSync('src/circle-loop.js','utf8');
 new Function('assert',circleControls.slice(0,circleControls.indexOf('function selectArc('))+
  simple.slice(simple.indexOf('function svgPath('),simple.indexOf('function appendControlLabel('))+`
 const nodes=new Map();

@@ -21,14 +21,28 @@ root for the existing Pages setup. Only CNAME is maintained manually.
 - tests/browser uses Playwright against the generated local page. These tests
   do not exercise a deployed service worker.
 
+## Module boundaries
+
+Files below are in `src/`. Source markers still assemble classic scripts into
+one standalone page. The session, chart and transport share some mutable
+bindings. Keep DOM rendering out of theory and scheduling out of view code.
+Use `run()` and `invalidateScale()` to read or reset the scale cache. Use
+`initPracticeTimer()`, `clearPracticeTimer()` and `syncPracticeWakeLock()`
+for timer lifecycle changes. The fretboard observer starts once at boot.
+
 ## Source map
 
 | File(s) | Purpose |
 | --- | --- |
 | `src/template.html` | HTML structure, controls and source assembly order |
-| `src/core-init.js`, `src/patterns.js`, `src/selectors.js`, `src/theory.js`, `src/harmony.js`, `src/palette.js` | Core music theory, note spelling, chord/scale exercises, pitch colors |
-| `src/fretboard.js`, `src/display.js`, `src/rhythm.js` | Fretboard, notation, TAB, rhythm and display profiles |
-| `src/player.js`, `src/groove.js`, `src/motion.js`, `src/essential.js` | Playback, accompaniment, practice timer, storage |
+| `core-init.js`, `selectors.js`, `initialize.js`, `routing.js` | Browser bootstrap, control lookup and route restoration |
+| `patterns.js`, `theory.js`, `harmony.js`, `scales.js`, `palette.js` | Note generation, harmony, scale cache and pitch colors |
+| `session.js`, `chart-state.js`, `preferences.js` | Session position, active chart and persisted settings |
+| `player.js`, `audio.js`, `chart-playback.js`, `rhythm-playback.js`, `groove.js`, `motion.js` | Transport, synthesis, event scheduling and accompaniment |
+| `practice-timer.js` | Timer, wake lock and chime. The timer owns its deadline and audio resources. |
+| `rhythm.js`, `rhythm-editor.js`, `rhythm-display.js`, `notation.js` | Beat plans, editing, highlighting, rhythm settings and score rendering |
+| `practice-view.js`, `scale-view.js`, `chart-view.js`, `chart-editor.js`, `controls.js` | Rendering and user input |
+| `circle-loop.js`, `fretboard.js`, `display.js` | Circle selection, fingering and display preferences |
 | `src/progression.js`, `src/loops.js`, `src/mode-picker.js`, `src/simple.js` | Progressions, loop selection and material controls |
 | `src/mobile.js`, `src/settings-wiring.js` | Responsive settings and dialog wiring |
 | `src/phrases.js`, `src/phrases.css` | Existing phrase library and UI (tab intentionally hidden in the current release) |

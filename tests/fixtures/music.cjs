@@ -3,7 +3,7 @@
 const { readFileSync } = require('node:fs')
 const { join } = require('node:path')
 const { compileFunction } = require('node:vm')
-const files = ['patterns', 'selectors', 'palette', 'theory', 'harmony']
+const files = ['patterns', 'selectors', 'palette', 'session', 'theory', 'scales', 'harmony']
 const source = files.map(name =>
   readFileSync(join(__dirname, '../../src', name + '.js'), 'utf8')
 ).join('\n')
