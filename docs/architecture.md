@@ -39,3 +39,18 @@ root for the existing Pages setup. Only CNAME is maintained manually.
 | `src/sw.js`, `src/footer.json`, icon and wordmark files | Existing offline worker, configurable footer and branding |
 
 The build keeps all CSS and main scripts embedded in one HTML file so local/offline HTML use continues to work. The current dark stylesheet is kept explicitly instead of regenerating it from light colors, to preserve the exact existing cascade. When adding a JS/CSS module, reference it once in `src/template.html` using the existing source-marker convention.
+
+## Visual review
+
+The visual PR job renders the base commit and the proposed page with the same
+Chromium build. It covers three viewport sizes, two themes and four states
+(circle, jazz seventh inversion, accompaniment and scales with TAB and sheet).
+The build check separately verifies that index.html matches source.
+
+For local checks install requirements-test.txt and Playwright Chromium, then
+run `npm run build` and `VISUAL_BASE=origin/main npm run test:visual`.
+Without VISUAL_BASE the script uses HEAD, useful for uncommitted changes.
+A size change or 24 pixels differing by more than 12 in any RGB channel
+triggers review. Download visual-review from the failed run and compare base,
+current and pink-highlighted diff images. For intentional changes review the
+images before merging. The next PR uses the newly merged design as its base.
