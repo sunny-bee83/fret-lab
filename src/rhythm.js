@@ -66,12 +66,14 @@ $('circle').onpointercancel=()=>dragStart=null
 
 // A bar has 16 written positions. Swing moves the second eighth to 2/3.
 const rhythms=[
- ['As written', [0,4,8,12]],['Whole notes',[0]],['Half notes',[0,8]],['Straight quarters',[0,4,8,12]],
- ['Straight eighths',[0,2,4,6,8,10,12,14]],['Swing eighths',[0,2,4,6,8,10,12,14]],
+ ['Quarter notes', [0,4,8,12]],['Whole notes',[0]],['Half notes',[0,8]],['Quarter notes',[0,4,8,12]],
+ ['Eighth notes',[0,2,4,6,8,10,12,14]],['Swing eighths',[0,2,4,6,8,10,12,14]],
  ['Syncopated',[0,6,8,14]],['Offbeats',[2,6,10,14]],['Funk · 16ths',[0,3,6,7,10,12,15]],
- ['Bossa nova',[0,6,8,14]],['Custom',[]]
+ ['Bossa nova',[0,6,8,14]],['Custom',[]],['Sixteenth notes',Array.from({length:16},(_,i)=>i)],['Triplets',Array.from({length:12},(_,i)=>i*4/3)]
 ]
-const CUSTOM=rhythms.length-1
+// Keep published preset IDs stable. Preset 3 is the legacy quarter override.
+const CUSTOM=10,TRIPLETS=12
+const tripletBars=[Array.from({length:4},()=>[1,1,1])]
 let custom=[0,4,8,12],pulse=-1,noteIndex=-1,carryOffset=0,subTimers=[]
 // A custom phrase contains 1–16 bars, each with four independent beat grids.
 // Integer ticks (12 per quarter) represent quarters, eighths, triplets and
@@ -82,10 +84,12 @@ const cloneRhythm=bars=>bars.map(b=>b.map(p=>p.slice()))
 const validRhythmBars=bars=>Array.isArray(bars)&&bars.length>=1&&bars.length<=MAX_RHYTHM_BARS&&bars.every(b=>Array.isArray(b)&&b.length===4&&b.every(p=>Array.isArray(p)&&p.length>=1&&p.length<=4&&p.every(n=>n===0||n===1)))
 const rhythmIndex=()=>rhythmDraft?draftPreset:idx('rhythm')
 const rhythmic=()=>rhythmIndex()>0
-const mixedRhythm=()=>rhythmIndex()===CUSTOM&&validRhythmBars(customBars)
+const customActive=()=>rhythmIndex()===CUSTOM&&validRhythmBars(customBars)
+const activeBars=()=>rhythmIndex()===TRIPLETS?tripletBars:customBars
+const mixedRhythm=()=>rhythmIndex()===TRIPLETS||customActive()
 const hits=()=>rhythmIndex()===CUSTOM?custom:rhythms[rhythmIndex()][1]
-const mixedBar=(measure,bars=customBars)=>bars[((measure%bars.length)+bars.length)%bars.length]
-function mixedSlots(measure,bars=customBars){
+const mixedBar=(measure,bars=activeBars())=>bars[((measure%bars.length)+bars.length)%bars.length]
+function mixedSlots(measure,bars=activeBars()){
  return mixedBar(measure,bars).flatMap((pattern,b)=>pattern.map((on,j)=>{
   const ticks=12/pattern.length,start=b*12+j*ticks
   return {ticks:start,end:start+ticks,t:start/3,length:ticks/3,on:!!on,beat:b,sub:j,div:pattern.length,tuplet:pattern.length===3}
@@ -94,15 +98,15 @@ function mixedSlots(measure,bars=customBars){
 const rhythmAttackCount=(measure)=>mixedRhythm()?mixedSlots(measure).filter(s=>s.on).length:hits().length
 function attacksBefore(measure){
  if(!mixedRhythm())return measure*hits().length
- const counts=customBars.map(b=>b.flat().filter(Boolean).length)
+ const counts=activeBars().map(b=>b.flat().filter(Boolean).length)
  return Math.floor(measure/counts.length)*counts.reduce((a,b)=>a+b,0)+counts.slice(0,measure%counts.length).reduce((a,b)=>a+b,0)
 }
 function scaleRhythmBars(ns){
  if(!mixedRhythm())return Math.ceil(ns.length/hits().length)
- const attacks=attacksBefore(customBars.length)
- return customBars.length*(attacks?Math.max(1,Math.ceil(ns.length/attacks)):1)
+ const attacks=attacksBefore(activeBars().length)
+ return activeBars().length*(attacks?Math.max(1,Math.ceil(ns.length/attacks)):1)
 }
-const practiceBars=()=>mixedRhythm()?customBars.length:+$('bars').value
+const practiceBars=()=>customActive()?customBars.length:+$('bars').value
 function legacyToBars(list){
  return [Array.from({length:4},(_,b)=>{
   const positions=list.filter(t=>t>=b*4&&t<(b+1)*4)
@@ -115,6 +119,7 @@ function mixedRhythmPlan(ns,measure){
  let next=offset
  return slots.filter(s=>s.on).map(s=>{
   let i=ns.length?next++%ns.length:-1
+  if(scales&&rhythmIndex()===TRIPLETS&&next>ns.length)i=-1
   if(quickCadence())i=s.beat
   if(walking()){
    const first=measure===1?0:s.beat<2?0:2
@@ -151,22 +156,39 @@ function rhythmPlan(ns,measure=bar){
  })
 }
 function phraseNotes(){return studying?item().notes:scales?run():current()}
+// ID 0 preserves original exercise timing in saved exercises. Explicit choices
+// retain their own IDs, including quarter notes (3) and whole notes (1).
+function syncExercisePulse(ns){
+ const whole=!scales&&!quickCadence()&&!walking()&&ns.length===0
+ const menu=$('rhythm'),automatic=menu.selectedIndex===0
+ const original=menu.options[0]
+ original.text=whole?'Whole notes':'Quarter notes'
+ original.value=original.text
+ original.hidden=!automatic
+ menu.options[1].hidden=automatic&&whole
+ menu.options[3].hidden=automatic&&!whole
+ menu.options[3].value='Quarter notes'
+}
 function rhythmUI(ns){
- const isMixed=mixedRhythm(),r=rhythmIndex()
+ syncExercisePulse(ns)
+ const isMixed=customActive(),r=rhythmIndex()
+ const clipped=isMixed&&(quickCadence()||walking())&&customBars.length>(walking()?2:1)
  $('rhythmSummary').hidden=!isMixed
+ $('rhythmSummary').classList.toggle('rhythmWarning',clipped)
  $('rhythmSummary').textContent=isMixed?'Custom · '+customBars.length+(customBars.length===1?' bar':' bars'):rhythms[r][0]
- if(isMixed&&(quickCadence()||walking())&&customBars.length>(walking()?2:1))
+ if(clipped)
   $('rhythmSummary').textContent+=' · short cadence'
  $('bars').parentNode.hidden=scales||quickCadence()||walking()||isMixed
  $('carryLabel').hidden=true
  $('pulseHelp').textContent=rhythmDraft?'Filled = note · empty = rest.': ''
- $('editPulse').hidden=r!==CUSTOM&&!rhythmDraft
+ $('editPulse').hidden=false
 }
 function draftFrom(r){
+ if(r===TRIPLETS)return cloneRhythm(tripletBars)
  if(validRhythmBars(customBars))return cloneRhythm(customBars)
  const shared=pref()?.lastCustomRhythm
  if(validRhythmBars(shared))return cloneRhythm(shared)
- return legacyToBars(r===CUSTOM?custom:rhythms[r][1])
+ return legacyToBars(r===CUSTOM?custom:rhythms[r===0&&$('rhythm').options[1].hidden?1:r][1])
 }
 function closeRhythmEditor(){
  rhythmDraft=null;$('pulseEditor').hidden=true;$('shareExercise').disabled=false
@@ -182,7 +204,7 @@ function openRhythmEditor(){
  $('editPulse').setAttribute('aria-expanded','true');$('editPulse').title='Cancel rhythm edit'
  $('editPulse').setAttribute('aria-label','Cancel rhythm edit')
  $('pulseHelp').textContent='Filled = note · empty = rest.'
- renderRhythmDraft()
+ renderRhythmDraft();syncPracticeToolbar()
 }
 const subdivisionNames=['','Quarter','Eighths','Triplet','16ths']
 function renderRhythmDraft(focusKey){
@@ -241,7 +263,14 @@ function setPreset(){
  $('sustain').checked=![7,8].includes(r)
  restart(()=>{if(quickCadence()||walking())cursor=0})
 }
-rhythms.forEach(([label])=>$('rhythm').add(new Option(label)))
+function addRhythmOptions(menu){
+ rhythms.forEach(([label],i)=>{
+  const option=new Option(label,i===3?'Straight quarters':label)
+  option.hidden=menu.id==='sampleChoice'?i===0:i===3
+  menu.add(option)
+ })
+}
+addRhythmOptions($('rhythm'))
 $('rhythm').onchange=setPreset
 $('resetPulse').onclick=()=>{if(!rhythmDraft)return;rhythmDraft=legacyToBars([0,4,8,12]);renderRhythmDraft()}
 $('editPulse').onclick=()=>{if(rhythmDraft)cancelRhythmDraft();else openRhythmEditor()}

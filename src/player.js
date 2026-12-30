@@ -33,7 +33,7 @@ function render(){
  if(notationOnly){$('neckTools').hidden=$('zoneHint').hidden=true;$('neck').replaceChildren()}
  else renderNeck(ns);
  rhythmScore(ns)
- syncLoop();updateFocusTitle();highlight();mobileSummary();syncPatternUI();syncMetronome()
+ syncLoop();updateFocusTitle();highlight();mobileSummary();syncPatternUI();syncPracticeToolbar();syncMetronome()
 }
 function highlight(){
  if(phrasing){highlightPhrase();return}

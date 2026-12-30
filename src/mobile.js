@@ -42,7 +42,7 @@ function openSettings(menu=false){
  $('setupTitle').textContent=menu?'Settings':'Exercise'
  sheet.classList.toggle('globalSettings',menu)
  const items=menu?['globalSound','displayBody','neckTools','globalExtras']:
- [scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields','rhythmDetails',chartTools,'shareExercise']
+ [scales?'scaleNav':'progressionLabel','reference','referencePanel','exerciseControls',chartTools,'shareExercise']
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')

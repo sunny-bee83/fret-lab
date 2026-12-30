@@ -73,8 +73,10 @@ function syncControls(){
  $('timing').options[1].text=perChord+' beats per chord'
  $('timingHelp').hidden=!quickCadence()&&!walking()
  $('timingHelp').textContent=quickCadence()?'Roots only. Choose '+perChord+' beats per chord for all exercises.':'Two beats each · ii, V, I, I. Choose '+perChord+' beats per chord for all exercises.'
- $('playPattern').parentNode.firstChild.textContent=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default pattern':'Pattern'
- $('quality').parentNode.hidden=studying
+ const patternLabel=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default pattern':'Pattern'
+ $('playPattern').parentNode.firstChild.textContent=patternLabel
+ $('playPattern').setAttribute('aria-label',patternLabel);$('playPattern').title=patternLabel
+ $('quality').parentNode.hidden=scales||studying
  $('area').parentNode.hidden=true
  $('study').hidden=!studying
  $('coach').hidden=!studying
@@ -87,7 +89,6 @@ function syncControls(){
 }
 function initProgressions(){
  const menu=$('progression')
- $('unified').prepend($('quality').parentNode)
  $('unified').append($('area').parentNode)
  menu.add(new Option('Circle of fifths'));menu.options[0].hidden=true;menu.options[0].disabled=true
  songs.forEach(([name])=>menu.add(new Option(name)))
@@ -96,7 +97,7 @@ function initProgressions(){
  ['Arpeggios',['Triad','Triad down','Up and down','Root position','First inversion','Second inversion','Cycle inversions','Sevenths','Seventh down','Root, third, seventh','Jazz 1–2–3–5','Root return','Broken triad','Alternate']],
  ['Voice leading',['Guide tones','Voice leading']],
  ['Walking bass',['Walk scale','Walk','Walk from above',...connectionPatterns]]]
- const names={Triad:'Triads',Roots:'Roots',Sevenths:'Seventh arpeggios','Jazz 1–2–3–5':'1–2–3–5',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
+ const names={Triad:'Triads',Roots:'Roots',Sevenths:'7th arpeggio','Jazz 1–2–3–5':'1–2–3–5',Fifths:'1–5',Octaves:'1–8','Root + third':'1–3','Root, third, seventh':'1–3–7–3','Cycle inversions':'All inversions','Voice leading':'Nearest guide tones'}
  for(const [label,values] of groups){
  const group=document.createElement('optgroup');group.label=label
  for(const k of values)if(basePattern(k)===k)group.append(new Option(names[k]||figureNames[k],k))

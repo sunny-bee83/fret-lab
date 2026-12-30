@@ -693,7 +693,7 @@ assert.ok(html.includes('id="shareExercise"'))
 assert.ok(html.includes('id="shareDialog"'))
 assert.ok(html.includes('/* SHARE */')===false)
 assert.ok(html.includes('initSharing()'))
-assert.match(fs.readFileSync('src/mobile.js','utf8'),/'study','chordFields','rhythmDetails',chartTools/)
+assert.match(fs.readFileSync('src/mobile.js','utf8'),/'exerciseControls',chartTools/)
 assert.match(fs.readFileSync('src/mobile.js','utf8'),/chartTools,'shareExercise'/)
 // Share dialog interactions: native share supported/unsupported/cancelled and manual copy fallback.
 const shareUiCode=shareSource.slice(shareSource.indexOf('let quickStartActive='))
@@ -824,15 +824,15 @@ assert.equal(controls.zone.options[4].hidden,true);assert.equal(controls.area.op
 `)(assert)
 
 // V23: UI labels and progressive disclosure keep the underlying controls.
-assert.match(html,/id="familyLabel">Scale type/)
+assert.match(html,/id="familyLabel"><span class="visuallyHidden">Scale type/)
 assert.match(html,/id="shapeView" aria-pressed="false">Played shape/)
 assert.match(html,/aria-labelledby="exerciseEdit exerciseName"/)
 assert.match(html,/id="editModes" hidden/)
 assert.match(html,/<section id="rhythmDetails" aria-label="Rhythm">/)
-assert.match(html,/id="rhythmSummary" role="status" hidden>As written/)
+assert.match(html,/id="rhythmSummary" role="status" hidden>Quarter notes/)
 assert.match(html,/id="pulseEditor" hidden/)
 assert.ok(!fs.readFileSync('src/settings.css','utf8').includes('main #rhythmDetails,main #neckTools'))
-assert.match(fs.readFileSync('src/ux-polish.css','utf8'),/body:not\(\.focused\) main \.panel>#rhythmDetails\{display:block!important\}/)
+assert.match(html,/<div id="practiceToolbar" role="group" aria-label="Exercise options" data-layout="chords">/)
 assert.ok(!fs.readFileSync('src/mobile.css','utf8').includes('.panel>#rhythmDetails,#coach'))
 assert.ok(!fs.readFileSync('src/mobile.css','utf8').includes('#scaleNav,#rhythmDetails,#scaleFields,#unified,#study'))
 assert.ok(!fs.readFileSync('src/mobile.css','utf8').includes('header{display:none}'))
@@ -876,7 +876,7 @@ assert.equal(loopShiftIndex(false,false,true,1),0)
 `)(assert)
 assert.match(loopSrc231,/loopOne'\).setAttribute\('aria-pressed',!once&&/)
 assert.match(html,/<header><nav>[\s\S]*?id="clockReadout"[\s\S]*?<\/nav><\/header>/)
-assert.match(html,/id="rootTitle">Major key/)
+assert.match(html,/id="rootTitle" class="visuallyHidden">Major key/)
 assert.match(html,/#practiceProgress\{top:48px\}/)
 assert.match(html,/grid-area:1\/1\/3\/2;width:48px;min-width:0;height:44px/)
 console.log('V23.1: mode chooser toggle, timer layout, 44px tempo target, and loop shift/once state checked.')
@@ -1110,7 +1110,7 @@ assert.match(html,/id="darkTheme294"/);
 
 // Minimal visual labels with meaningful accessible names, preserving circular order.
 assert.doesNotMatch(html,/Up fifths|Down fifths|Choose chord|id="keyHint"/);
-assert.match(html,/Chord type<select id="quality">/);
+assert.match(html,/<select id="quality" aria-label="Chord type"/);
 assert.doesNotMatch(fs.readFileSync('src/simple.js','utf8'),/appendControlLabel\((scaleButton|b),/);
 const circleControls=fs.readFileSync('src/rhythm.js','utf8');
 new Function('assert',circleControls.slice(0,circleControls.indexOf('function selectArc('))+
@@ -1251,3 +1251,97 @@ for(const [i,f] of frames.entries()){
 assert.match(frames[1].querySelector('.staff').innerHTML,/Rest, eighth-note triplet/)
 `)(assert)
 console.log('Mixed rhythm score: full measures, marked triplets, silent bar, and exact shared TAB/notation slot boundaries passed.')
+
+// Value-only toolbar preserves the underlying musical selection and custom rhythm state.
+const toolbarSource=fs.readFileSync('src/simple.js','utf8').split('function chordOptionLabel')[1].split("glyph($('editPulse')")[0]
+const chordTheory=fs.readFileSync('src/theory.js','utf8').split('const rings=')[1].split('const seventh=')[0]
+new Function('assert','const keys="C G D A E B F♯ D♭ A♭ E♭ B♭ F".split(" ");const rings='+chordTheory+'function chordOptionLabel'+toolbarSource+`
+let scales=false,studying=false,lesson=0,pos=0,customBars=null
+const CUSTOM=10
+const select=(names,index=0)=>({options:names.map(text=>({text,value:text})),selectedIndex:index,get selectedOptions(){return [this.options[this.selectedIndex]]},style:{setProperty(key,value){this[key]=value}}})
+const controls={practiceToolbar:{dataset:{}},timingLabel:{hidden:true},quality:select(['Major','Minor','maj7','m7','7','Diminished','ø7','Augmented','Four triad sounds'],2),
+rhythm:select(Array.from({length:11},(_,i)=>i===10?'Custom':i===4?'Straight eighths':'Preset '+i),10)}
+for(const id of ['qualityField','patternField','modeLabel','drillField'])controls[id]={hidden:false}
+for(const id of ['playPattern','mode','drill','timing','family','scaleKey','progression'])controls[id]=select(['Triads'])
+const $=id=>controls[id]
+const validRhythmBars=bars=>Array.isArray(bars)&&bars.length>0
+const oldValues=controls.quality.options.map(o=>o.value)
+syncPracticeToolbar()
+assert.equal(controls.quality.selectedOptions[0].text,'Cmaj7')
+assert.equal(controls.quality.options[1].text,'A minor')
+assert.equal(controls.quality.options[6].text,'Bø7')
+assert.deepEqual(controls.quality.options.map(o=>o.value),oldValues)
+assert.equal(controls.quality.selectedIndex,2)
+assert.equal(controls.qualityField.hidden,false)
+assert.equal(controls.modeLabel.hidden,true)
+assert.equal(controls.practiceToolbar.dataset.layout,'chords')
+assert.equal(controls.rhythm.options[4].text,'Straight 8ths')
+assert.equal(controls.rhythm.options[4].value,'Straight eighths')
+for(pos=0;pos<12;pos++)for(let q=0;q<9;q++){assert.ok(chordOptionLabel(pos,q));if(q!==8)assert.ok(chordOptionLabel(pos,q).startsWith(rings[ring(q)][pos]))}
+pos=1;customBars=[[],[]];syncPracticeToolbar()
+assert.equal(controls.quality.selectedOptions[0].text,'Gmaj7')
+assert.equal(controls.rhythm.selectedOptions[0].text,'Custom · 2 bars')
+assert.equal(controls.rhythm.selectedOptions[0].value,'Custom')
+assert.equal(controls.rhythm.selectedIndex,CUSTOM)
+studying=true;syncPracticeToolbar()
+assert.equal(controls.qualityField.hidden,true);assert.equal(controls.patternField.hidden,false)
+assert.equal(controls.practiceToolbar.dataset.layout,'progression')
+controls.timingLabel.hidden=false;syncPracticeToolbar();assert.equal(controls.practiceToolbar.dataset.layout,'cadence')
+controls.timingLabel.hidden=true
+studying=false;scales=true;syncPracticeToolbar()
+assert.equal(controls.patternField.hidden,true);assert.equal(controls.drillField.hidden,false)
+assert.equal(controls.practiceToolbar.dataset.layout,'scale')
+lesson=2;syncPracticeToolbar();assert.equal(controls.modeLabel.hidden,false)
+assert.equal(controls.practiceToolbar.dataset.layout,'mode')
+`)(assert)
+const toolbarCss=fs.readFileSync('src/ux-polish.css','utf8')
+assert.ok(!toolbarCss.includes('--control-width'))
+assert.ok(!toolbarSource.includes('style.setProperty'))
+assert.match(toolbarCss,/container:practice \/ inline-size/)
+assert.match(toolbarCss,/grid-template-areas:"quality pattern rhythm"/)
+assert.match(toolbarCss,/grid-template-areas:"quality pattern" "rhythm rhythm"/)
+assert.match(toolbarCss,/grid-template-columns:44px 44px/)
+assert.match(toolbarCss,/@container practice \(max-width:279px\)/)
+assert.match(toolbarCss,/@container practice \(min-width:550px\)/)
+console.log('Stable grid toolbar: five practice contexts, fixed-width action tracks, responsive grid areas, option identifiers and custom rhythm selection passed.')
+
+// Compact instrument panel: grouped outline, fixed-size secondary controls, no dead action slot.
+assert.match(toolbarCss,/border:1px solid var\(--control-line\);border-radius:3px/)
+assert.match(toolbarCss,/grid-template-columns:repeat\(3,44px\)/)
+assert.match(toolbarCss,/grid-template-columns:repeat\(4,48px\)/)
+assert.match(toolbarCss,/html\[data-theme=dark\] #exerciseControls\{--control-line:/)
+assert.match(html,/id="editPulse" type="button" aria-label="Customize rhythm"/)
+assert.ok(!fs.readFileSync('src/rhythm.js','utf8').includes("hidden=r!==CUSTOM&&!rhythmDraft"))
+console.log('Grouped control strip: visible outline in both themes, compact controls, custom rhythm shortcut and fixed grid preserved.')
+new Function('assert',v25Plan+`
+let r=0,bar=0,scales=false
+const idx=id=>id==='rhythm'?r:0,$=id=>({checked:true,value:'4'}),quickCadence=()=>false,walking=()=>false
+const notes=[1,2,3,4]
+assert.equal(rhythms[0][0],'Quarter notes')
+assert.deepEqual(hits(),[0,4,8,12])
+for(const [preset,n] of [[4,8],[11,16],[12,12]]){
+ r=preset
+ const plan=rhythmPlan(notes)
+ assert.equal(plan.length,n)
+ assert.ok(plan.every((e,i)=>Math.abs(e.t-i*16/n)<1e-8))
+}
+assert.ok(mixedSlots(0).every(e=>e.tuplet))
+scales=true
+assert.equal(rhythmPlan(notes).filter(e=>e.n).length,4)
+`)(assert)
+console.log('Quarter, eighth, sixteenth and triplet preset checks passed.')
+const pulseSource=fs.readFileSync('src/rhythm.js','utf8')
+new Function('assert',pulseSource.slice(pulseSource.indexOf('function syncExercisePulse'),pulseSource.indexOf('function rhythmUI'))+`
+let scales=false
+const menu={selectedIndex:0,options:[{},{},{},{}]},$=()=>menu,quickCadence=()=>false,walking=()=>false
+syncExercisePulse([1,3,5,8]);assert.equal(menu.options[0].text,'Quarter notes');assert.ok(menu.options[3].hidden)
+syncExercisePulse([]);assert.equal(menu.options[0].text,'Whole notes');assert.ok(menu.options[1].hidden&&!menu.options[3].hidden)
+syncExercisePulse([1,3,5,8]);assert.equal(menu.options[0].text,'Quarter notes')
+for(const i of [1,3,4,10,11,12]){
+ menu.selectedIndex=i
+ for(const notes of [[],[1,3,5,8]]){
+ syncExercisePulse(notes);assert.equal(menu.selectedIndex,i);assert.ok(menu.options[0].hidden&&!menu.options[1].hidden&&!menu.options[3].hidden)
+ }
+}
+`)(assert)
+console.log('Chords only, triads, and explicit rhythm choices passed.')

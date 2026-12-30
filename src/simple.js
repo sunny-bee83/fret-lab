@@ -75,10 +75,52 @@ function syncPatternUI(){
  $('configure').firstElementChild.textContent=symbol(pos)+' · '+(tri?'Triad':'7th')+(inv?' '+['','1st','2nd','all'][inv]:'')+' '+['↑','↓','↕'][direction]
  }
 
- $('editPulse').title=$('pulseEditor').hidden?'Edit rhythm':'Cancel rhythm edit'
+ $('editPulse').title=$('pulseEditor').hidden?(rhythmIndex()===CUSTOM?'Edit rhythm':'Customize rhythm'):'Cancel rhythm edit'
  $('editPulse').setAttribute('aria-label',$('editPulse').title)
 }
-glyph($('editPulse'),'M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3','Edit rhythm')
+// Use current musical values as readable native select controls.
+function chordOptionLabel(i,q){
+ if(q===8)return '4 triad sounds'
+ const root=rings[ring(q)][i]
+ return q===0?root+' major':q===1?root+' minor':q===5?root+' dim':q===7?root+' aug':symbol(i,q)
+}
+function syncPracticeToolbar(){
+ $('qualityField').hidden=scales||studying
+ $('patternField').hidden=scales
+ $('modeLabel').hidden=!scales||lesson!==2
+ $('drillField').hidden=!scales
+ // Layout depends on the practice area, never on selected text.
+ $('practiceToolbar').dataset.layout=scales?(lesson===2?'mode':'scale'):studying?($('timingLabel').hidden?'progression':'cadence'):'chords'
+ for(const [q,option] of Array.from($('quality').options).entries()){
+  const label=chordOptionLabel(pos,q)
+  if(option.text!==label)option.text=label
+ }
+ const glyph=$('rhythm').parentElement?.querySelector('.rhythmGlyph')
+ if(glyph)glyph.textContent=$('rhythm').selectedIndex===0&&$('rhythm').options[1].hidden?'𝅝':['♩','𝅝','𝅗𝅥','♩','♪','♪','♪','♪','♬','♪','♪','♬','♫'][$('rhythm').selectedIndex]||'♪'
+ const option=$('rhythm').options[CUSTOM]
+ const label=validRhythmBars(customBars)?'Custom · '+customBars.length+(customBars.length===1?' bar':' bars'):'Custom'
+ if(option.text!==label)option.text=label
+ // Keep shorter visible wording while preserving stable values and musical meaning.
+ const conciseRhythms={'Straight eighths':'Straight 8ths','Swing eighths':'Swing 8ths'}
+ for(const option of $('rhythm').options){
+  if(conciseRhythms[option.value])option.text=conciseRhythms[option.value]
+ }
+ // Full value is still available on the native control and as a mouse tooltip.
+ const fields={quality:'Chord type',playPattern:'Pattern',mode:'Scale or mode',drill:'Scale pattern',timing:'Chord timing',rhythm:'Rhythm pattern',family:'Scale type',scaleKey:'Key',progression:'Progression'}
+ for(const [id,caption] of Object.entries(fields)){
+  const el=$(id),option=el.selectedOptions[0]
+  let selected=option?.text||''
+  if(id==='quality'){
+   const q=el.selectedIndex,root=rings[ring(q)][pos]
+   if(q===5)selected=root+' diminished'
+   if(q===7)selected=root+' augmented'
+   if(q===8)selected='Four triad sounds'
+  }
+  if(id==='rhythm'&&option&&conciseRhythms[option.value])selected=option.value
+  el.title=caption+(selected?': '+selected:'')
+ }
+}
+glyph($('editPulse'),'M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3','Customize rhythm')
 glyph($('resetPulse'),icons.reset,'Reset rhythm');appendControlLabel($('resetPulse'),'Reset rhythm')
 glyph($('listenRhythm'),'M6 4l13 8-13 8z','Preview rhythm')
 $('demoLabel').closest('label').before($('demo'))

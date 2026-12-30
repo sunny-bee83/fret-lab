@@ -213,9 +213,6 @@
 #directionGroup svg,#chordArrows svg,#editPulse svg,#arcDir svg{width:20px;height:20px}
 #insight summary{display:flex;align-items:center;gap:8px;cursor:pointer}
 #insight summary::-webkit-details-marker{display:none}
-#rhythmPanel>.rhythmRow:first-child{display:flex;align-items:center;gap:8px}
-#rhythmPanel>.rhythmRow:first-child label{display:flex;flex:1;justify-content:space-between;align-items:center}
-#rhythmPanel>.rhythmRow:first-child select{flex:1;min-width:0;margin-left:12px;min-height:44px}
 #sound #demo{margin:8px 0 0 auto;min-height:44px}
 #keyWheel button{touch-action:none;user-select:none}
 #loops .loopActions:has(#loopOne[hidden]){grid-template-columns:1fr 1fr}

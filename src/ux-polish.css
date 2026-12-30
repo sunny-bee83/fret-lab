@@ -83,15 +83,130 @@ body{padding-bottom:calc(var(--measured-dock,var(--dock)) + 12px)}
  #pulseGrid .rhythmCells{gap:4px}
 }
 
-/* Rhythm belongs to practice, not the hidden Settings area. */
-body:not(.focused) main .panel>#rhythmDetails{display:block!important}
-#rhythmDetails #rhythmPanel>.rhythmRow:first-child{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
-#rhythmDetails #rhythmPanel>.rhythmRow:first-child>label{display:flex;flex:1;align-items:center;gap:10px;min-width:0;font-weight:600;color:var(--ink)}
-#rhythmDetails #rhythmPanel #rhythm{flex:1;width:100%;min-width:0;max-width:unset;margin:0;min-height:44px}
-#rhythmDetails .sampleButtons{flex:0 0 auto}
-#rhythmDetails #rhythmSummary{margin-left:0}
-@media(max-width:360px){
- #rhythmDetails #rhythmPanel>.rhythmRow:first-child{gap:4px}
- #rhythmDetails #rhythmPanel>.rhythmRow:first-child>label{gap:5px}
- #rhythmDetails .sampleButtons button{min-width:36px;padding-inline:6px}
+
+/* One value-only control group for every practice area. */
+.visuallyHidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#exerciseControls{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;container:practice / inline-size;--control-line:#929087}
+html[data-theme=dark] #exerciseControls{--control-line:#696b62}
+body.focused #exerciseControls{display:none!important}
+/* Anchor the control panel to the same top alignment as the reference wheel. */
+body:not(.focused) main .grid>.panel{justify-content:flex-start;min-width:0}
+/* A fixed, container-responsive instrument panel: values never resize slots. */
+#practiceToolbar{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
+ grid-template-areas:"quality pattern" "rhythm rhythm";align-items:stretch;gap:0;
+ min-width:0;width:100%;border:1px solid var(--control-line);border-radius:3px;box-sizing:border-box
+}
+#practiceToolbar[data-layout=mode]{grid-template-areas:"mode drill" "rhythm rhythm";grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr)}
+#practiceToolbar[data-layout=scale]{grid-template-areas:"drill drill" "rhythm rhythm"}
+#practiceToolbar[data-layout=progression]{grid-template-areas:"pattern pattern" "rhythm rhythm"}
+#practiceToolbar[data-layout=cadence]{grid-template-areas:"pattern timing" "rhythm rhythm";grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+#practiceToolbar #qualityField{grid-area:quality}
+#practiceToolbar #patternField{grid-area:pattern}
+#practiceToolbar #modeLabel{grid-area:mode}
+#practiceToolbar #drillField{grid-area:drill}
+#practiceToolbar #timingLabel{grid-area:timing}
+#practiceToolbar #rhythmControl{grid-area:rhythm}
+#practiceToolbar .practiceOption{display:flex;align-items:center;width:100%;min-width:0;max-width:100%;position:relative;margin:0}
+#practiceToolbar .practiceOption[hidden]{display:none!important}
+/* The frame and dividers identify one control strip, including in dark mode. */
+#practiceToolbar select{box-sizing:border-box;min-height:44px;height:44px;width:100%;max-width:100%;min-width:0;margin:0;padding:0 28px 0 12px;font:600 14px "DM Sans",sans-serif;line-height:1.25;color:var(--ink);border:0!important;border-radius:0;appearance:none;background-color:transparent!important;background-image:none!important;text-overflow:ellipsis;white-space:nowrap}
+#practiceToolbar :is(label.practiceOption,.rhythmPicker)::after{content:"";position:absolute;right:12px;top:calc(50% - 5px);width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.72;pointer-events:none}
+#practiceToolbar select:focus-visible,#practiceToolbar button:focus-visible{outline:2px solid var(--gold)!important;outline-offset:-3px!important}
+#practiceToolbar select:hover,#practiceToolbar .sampleButtons button:hover{background-color:color-mix(in srgb,var(--ink) 6%,transparent)!important}
+#practiceToolbar #timingLabel{margin:0}
+#practiceToolbar :is(#qualityField,#modeLabel){border-inline-end:1px solid var(--control-line)}
+#practiceToolbar[data-layout=cadence] #patternField{border-inline-end:1px solid var(--control-line)}
+#practiceToolbar #rhythmControl{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:stretch;gap:0;min-width:0;max-width:100%;border-top:1px solid var(--control-line)}
+#practiceToolbar .rhythmPicker{display:flex;align-items:center;position:relative;min-width:0;width:100%}
+#practiceToolbar #rhythm{padding-left:28px;width:100%;min-width:0;max-width:100%}
+#practiceToolbar .rhythmGlyph{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:17px;line-height:1;color:var(--ink)}
+/* Both fixed actions are useful in every preset: audition and build/edit Custom. */
+#practiceToolbar .sampleButtons{display:grid;grid-template-columns:44px 44px;gap:0;align-items:stretch}
+#practiceToolbar .sampleButtons button{height:44px;min-width:44px;width:44px;padding:0;border:0!important;border-inline-start:1px solid var(--control-line)!important;border-radius:0;background:transparent!important;color:var(--ink);box-shadow:none;text-decoration:none}
+#practiceToolbar .sampleButtons #editPulse[aria-expanded=true]{color:#121210!important;background:var(--gold)!important}
+@container practice (min-width:550px){
+ #practiceToolbar{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,2.15fr);grid-template-areas:"quality pattern rhythm"}
+ #practiceToolbar[data-layout=mode]{grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,2.15fr);grid-template-areas:"mode drill rhythm"}
+ #practiceToolbar[data-layout=scale]{grid-template-areas:"drill drill rhythm"}
+ #practiceToolbar[data-layout=progression]{grid-template-areas:"pattern pattern rhythm"}
+ #practiceToolbar[data-layout=cadence]{grid-template-columns:minmax(0,1.25fr) minmax(0,1.45fr) minmax(0,2.15fr);grid-template-areas:"pattern timing rhythm"}
+ #practiceToolbar :is(#patternField,#drillField,#timingLabel){border-inline-end:1px solid var(--control-line)}
+ #practiceToolbar #rhythmControl{border-top:0}
+}
+@container practice (max-width:279px){
+ #practiceToolbar{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"quality" "pattern" "rhythm"}
+ #practiceToolbar[data-layout=mode]{grid-template-areas:"mode" "drill" "rhythm"}
+ #practiceToolbar[data-layout=scale]{grid-template-areas:"drill" "rhythm"}
+ #practiceToolbar[data-layout=progression]{grid-template-areas:"pattern" "rhythm"}
+ #practiceToolbar[data-layout=cadence]{grid-template-areas:"pattern" "timing" "rhythm"}
+ #practiceToolbar :is(#qualityField,#modeLabel,#patternField,#drillField,#timingLabel){border-inline-end:0!important}
+ #practiceToolbar[data-layout=chords] #qualityField,#practiceToolbar[data-layout=mode] #modeLabel,#practiceToolbar[data-layout=cadence] #patternField{border-bottom:1px solid var(--control-line)}
+}
+#exerciseControls #rhythmDetails{border:0;margin:0;padding:0;min-width:0;background:transparent}
+#exerciseControls #rhythmDetails:has(#pulseEditor[hidden]):not(:has(#rhythmSummary.rhythmWarning:not([hidden]))){display:none!important}
+#exerciseControls #rhythmSummary:not(.rhythmWarning){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#exerciseControls #rhythmSummary.rhythmWarning{display:block;margin:3px 0;font-size:12px}
+#exerciseControls #pulseEditor{margin:0;padding-top:10px;border-top:1px solid var(--line)}
+#exerciseControls #unified:not([hidden]),#exerciseControls #scaleFields:not([hidden]){display:flex;flex-direction:column;gap:6px;padding:0;margin:0;min-width:0;align-items:stretch}
+#exerciseControls #unified:not(:has(> :not([hidden]))){display:none!important}
+#exerciseControls #patternTools:not([hidden]){display:grid;grid-template-columns:68px max-content;gap:8px;justify-content:start;align-items:center;margin:0}
+#exerciseControls #patternTools .directionCaption,#exerciseControls #patternTools .inversionCaption{flex-basis:auto;font-size:12px;white-space:nowrap}
+#exerciseControls #patternTools #chordArrows,#exerciseControls #patternTools #inversions{display:grid;min-width:0;max-width:100%;width:max-content;flex-basis:auto}
+#exerciseControls #patternTools #chordArrows{grid-template-columns:repeat(3,44px)}
+#exerciseControls #patternTools #inversions{grid-template-columns:repeat(4,48px)}
+#exerciseControls #patternTools #inversions[hidden]{display:none!important}
+#exerciseControls #patternTools button,#exerciseControls #directionGroup button{height:44px;min-width:44px;width:100%;padding:0 4px;border-color:var(--control-line)}
+html[data-theme=dark] #setupItems #exerciseControls :is(#patternTools,#directionGroup) button:not([aria-pressed=true]){border-color:var(--control-line);background:transparent}
+#exerciseControls #directionGroup{display:grid;grid-template-columns:68px max-content;gap:8px;align-items:center;align-self:stretch;justify-content:start}
+#exerciseControls #directionGroup .dirLabel{margin:0;font-size:12px}
+#exerciseControls #directionGroup>div{display:grid;grid-template-columns:repeat(3,44px);width:max-content;min-width:0}
+#exerciseControls #directionGroup button{min-height:44px}
+#scaleNav #familyLabel,#scaleNav #scaleSetup label,#referencePanel #progressionLabel{position:relative}
+#scaleNav #familyLabel{flex:0 1 190px;min-width:0;width:190px;max-width:100%}
+#scaleNav #familyLabel select{width:100%;min-width:0;min-height:44px;margin:0}
+#scaleNav #scaleSetup{flex:0 0 auto;min-width:0;max-width:100%}
+#scaleNav #scaleKey{width:128px;min-height:44px;margin:0}
+#progressionLabel{width:100%;max-width:100%}
+#progressionLabel #progression{width:100%;min-width:0;min-height:44px;margin:0}
+#setupItems #scaleNav #familyLabel,#setupItems #scaleNav #scaleSetup,#setupItems #scaleNav #scaleKey{width:100%;min-width:0}
+#setupItems #scaleNav #scaleSetup label{min-width:0}
+#setupItems #exerciseControls{width:100%;margin:0}
+#setupItems #exerciseControls #rhythmDetails:has(#pulseEditor[hidden]):not(:has(#rhythmSummary.rhythmWarning:not([hidden]))){display:none!important}
+#setupItems #practiceToolbar select{font-size:16px;max-width:100%}
+@media(max-width:760px){
+ #practiceToolbar select{font-size:16px}
+ #practiceToolbar #rhythmControl{max-width:100%}
+ #setupItems #exerciseControls #patternTools #inversions{flex-basis:auto}
+ #setupItems #exerciseControls #patternTools #chordArrows{max-width:none}
+}
+@container practice (min-width:550px){
+ #exerciseControls #patternTools:not([hidden]){grid-template-columns:68px 132px 76px 192px}
+ #exerciseControls #patternTools .inversionCaption{padding-left:8px}
+}
+@container practice (max-width:279px){
+ #exerciseControls #patternTools:not([hidden]),#exerciseControls #directionGroup{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Shared vertical rhythm: less dead space without reducing touch areas. */
+body:not(.focused) main .grid>.panel{gap:16px}
+body:not(.focused) main .panel #phrase #notes{margin-top:8px}
+@media(min-width:761px){
+ body:not(.focused) main .grid>.panel{padding-block:16px;padding-inline-start:24px}
+ body:not(.focused) main .grid.solo>.panel{padding-inline-start:0}
+ body:not(.focused) main .panel #meter:not(.chartCue){min-height:48px;margin:0 0 8px}
+ /* Put the rotation control in the unused corner of the wheel, not on its own
+    full-width row. When selecting a loop, instructions still get their own row. */
+ body:not(.focused) main #referencePanel:has(#arcTools:not([hidden])){padding-block:16px}
+ body:not(.focused) main #referencePanel:has(#arcTools:not([hidden])) #circle:not([hidden]){width:min(100%,390px,var(--wheel-fit,390px))!important}
+}
+@media(min-width:1000px){
+ body:not(.focused) main #referencePanel #arcTools:not([hidden]):has(#arcPick[hidden]):has(#arcHint:empty){position:absolute;top:16px;left:8px;width:auto;margin:0;z-index:1}
+}
+@media(min-width:1100px){
+ body:not(.focused) main .grid:has(#arcTools:not([hidden])){grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+}
+@media(max-width:760px){
+ body:not(.focused) main .grid>.panel{gap:8px}
+ body:not(.focused) main .panel #phrase #notes{margin-top:4px}
 }

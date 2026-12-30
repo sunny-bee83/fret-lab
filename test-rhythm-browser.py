@@ -19,7 +19,7 @@ with sync_playwright() as p:
         assert page.locator('#rhythm').is_visible(), 'Rhythm selector must be visible on the main practice screen'
         if mobile:page.locator('#configure').click()
         assert page.locator('#rhythm').is_visible()
-        page.locator('#rhythm').select_option(label='Custom')
+        page.locator('#rhythm').select_option(value='Custom')
         assert page.locator('#pulseEditor').is_visible()
         assert page.locator('.rhythmBeat').count()==4
         # Independently change the four beat subdivisions; toggle individual rests.
@@ -45,7 +45,7 @@ with sync_playwright() as p:
         page.locator('#applyRhythm').click()
         assert page.locator('#pulseEditor').is_hidden()
         assert page.evaluate('customBars')==BARS
-        assert page.locator('#rhythmSummary').inner_text()=='Custom · 2 bars'
+        assert page.locator('#rhythm option:checked').inner_text()=='Custom · 2 bars'
         assert page.evaluate('practiceBars()')==2
         # Enable both forms of score; notes and rests align regardless of instrument.
         if mobile:page.locator('#setupSheet [data-close]').click()
@@ -94,7 +94,7 @@ with sync_playwright() as p:
         fresh=context.new_page();fresh.on('pageerror',lambda e:errors.append(str(e)))
         fresh.goto(URL+'?'+query+'#circle')
         assert fresh.evaluate('customBars')==BARS
-        assert fresh.locator('#rhythmSummary').inner_text()=='Custom · 2 bars'
+        assert fresh.locator('#rhythm option:checked').inner_text()=='Custom · 2 bars'
         assert not fresh.evaluate('running')
         fresh.close()
         # Save/restore local preferences, then confirm the other pages retain their own rhythms.
@@ -104,7 +104,7 @@ with sync_playwright() as p:
         page.wait_for_function('scales')
         assert page.evaluate('rhythmIndex()')!=10
         if mobile:page.locator('#configure').click()
-        page.locator('#rhythm').select_option(label='Custom')
+        page.locator('#rhythm').select_option(value='Custom')
         edit_bar(0,[[1,1,1],[0,0],[1,0,1,0],[1]])
         page.locator('#applyRhythm').click()
         assert page.evaluate('mixedRhythm()')

@@ -9,7 +9,7 @@ const shareIds={
  direction:['descending','ascending'],timing:['roots','full-bars','walk'],
  song:['jazz-ii-v-i','minor-ii-v-i','turnaround','circle-progression','jazz-blues','i-iv-v','autumn-leaves-first-8','12-bar-blues','custom'],
  walk:['roots','fifth','chord-tones','from-below','from-above'],
- rhythm:['as-written','whole','half','quarters','eighths','swing','syncopated','offbeats','funk','bossa','custom'],
+ rhythm:['as-written','whole','half','quarters','eighths','swing','syncopated','offbeats','funk','bossa','custom','sixteenths','triplets'],
  backing:['scale-only','chord-first','root-drone','chords-throughout'],groove:['piano','jazz-swing','straight-eighths'],
  inversion:['up','down','up-down']
 }

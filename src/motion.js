@@ -91,7 +91,7 @@ function stopPreview(){
 function listenBar(){
  stopPreview();audio();previewing=true
  const r=idx('sampleChoice'),sec=60/tempo(),start=ctx.currentTime+.035
- const bars=r===CUSTOM?(rhythmDraft||(validRhythmBars(customBars)?customBars:null)):null
+ const bars=r===TRIPLETS?tripletBars:r===CUSTOM?(rhythmDraft||(validRhythmBars(customBars)?customBars:null)):null
  if(bars){
   const grid=$('sampleGrid');grid.replaceChildren()
   const slots=bars.flatMap((_,b)=>mixedSlots(b,bars).map(s=>({...s,bar:b,at:b*4+s.t/4,endAt:b*4+s.end/12})))
@@ -146,9 +146,11 @@ function listenBar(){
  }
  draw()
 }
-rhythms.forEach(([label],i)=>$('sampleChoice').add(new Option(i?label:'As written · straight pulse')))
+addRhythmOptions($('sampleChoice'))
 $('listenRhythm').onclick=()=>{
- pause();$('sampleChoice').selectedIndex=rhythmDraft?CUSTOM:rhythmIndex()
+ pause()
+ const r=rhythmIndex()
+ $('sampleChoice').selectedIndex=rhythmDraft?CUSTOM:r===0?($('rhythm').options[1].hidden?1:3):r
  $('sampleChoice').disabled=!!rhythmDraft;$('applySample').textContent=rhythmDraft?'Done':'Use rhythm'
  $('sampleTempo').textContent='One bar · '+tempo()+' BPM'
  $('audition').showModal();listenBar()
