@@ -35,7 +35,8 @@ function choose(e){let g=e.target.closest('[data-i]');if(g){
  if(picking){selectArc(g);return}
  if(!arc.includes(+g.dataset.i))arc=[]
  pos=+g.dataset.i;if(!four()||+g.dataset.q!==0)$('quality').selectedIndex=+g.dataset.q;$('quality').onchange();$('circle').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}}
-$('circle').onclick=choose;$('circle').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e)}}
+$('circle').onclick=choose;installWheelKeyboard($('circle'))
+installFretKeyboard($('neck'))
 $('neck').onclick=e=>{let b=e.target.closest('[data-m]');if(b){audio();tone(+b.dataset.m,'manual',1,'bass')}}
 for(let id of ['piano','bass','click'])$(id).oninput=mix
 for(let [id,d] of [['audioSettings','sound'],['help','guide']]){$(id).onclick=()=>$(d).showModal();$(d).querySelector('button').onclick=()=>$(d).close()}

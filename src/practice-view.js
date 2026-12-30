@@ -18,7 +18,12 @@ function render(){
  const short={2:'Up / down',6:'1 + 5',7:'1 + 3',8:'1 + 8',9:'Root pos.',10:'1st inv.',11:'2nd inv.',12:'All inv.',13:'1–3–7–3',14:'7th up',15:'7th down',16:'3–7–3–7',17:'1–2–3–5',18:'1–3–5–1',19:'1–5–8–3',21:'Chords'};
  Array.from($('exercise').options).forEach((o,i)=>o.text=compact&&short[i]?short[i]:patterns[i][0]);
 
+ const focusedSector=$('circle').contains(document.activeElement)?document.activeElement.closest('g[data-i]'):null
  if(scales)displayScale();else if(studying)progressionWheel();else wheel()
+ if(focusedSector&&!scales){
+  const {row,i}=focusedSector.dataset
+  $('circle').querySelector('g[data-row="'+row+'"][data-i="'+i+'"]')?.focus({preventScroll:true})
+ }
  syncControls()
  displayMusic()
  const ns=studying?item().notes:scales?run():current(),only=!ns.length;
@@ -40,9 +45,13 @@ function highlight(){
  rhythmHighlight();const step=beat<0?-1:rhythmic()?noteIndex:walking()?bar*4+beat:quickCadence()?cursor:(scales?bar*4:0)+beat;
  $('status').textContent=countdown?'Count in · '+countdown:walking()?(beat<0?'2 bars':'Bar '+(bar+1)+' · Beat '+(beat+1)):quickCadence()?(beat<0?'4/4':'Beat '+(beat+1)+' of 4'):scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(practiceBars()>1?'Bar '+(bar+1)+' of '+practiceBars():'');
  [...$('notes').children].forEach((c,i)=>c.classList.toggle('on',i===step));
- document.querySelectorAll('[data-beats].hit').forEach(c=>c.classList.remove('hit'));if(step>=0)document.querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
+ $('neck').querySelectorAll('[data-beats].hit').forEach(c=>c.classList.remove('hit'));if(step>=0)$('neck').querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
  drawGuidance(step)
- $('play').innerHTML=icon(running?'pause':'play');$('play').setAttribute('aria-label',running?'Pause':studying?'Start playback':'Play')
+ const play=$('play'),label=running?'Pause':studying?'Start playback':'Play'
+ if(play.getAttribute('aria-label')!==label||!play.firstElementChild){
+  play.innerHTML=icon(running?'pause':'play')
+  play.setAttribute('aria-label',label)
+ }
 }
 
 function observeNeckSize(){

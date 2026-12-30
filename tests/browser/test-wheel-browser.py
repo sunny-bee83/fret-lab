@@ -14,6 +14,7 @@ with sync_playwright() as runtime:
             page.goto(URL + "#circle")
             page.evaluate("document.fonts.ready.then(()=>true)")
             assert page.evaluate("document.documentElement.dataset.theme") == theme
+            assert not page.locator("#circle").evaluate("svg => svg === document.activeElement")
             sizes = []
             for route in ("circle", "progressions", "circle"):
                 menu = page.locator('#progression')
@@ -25,6 +26,35 @@ with sync_playwright() as runtime:
                 wheel = page.locator("#circle")
                 sectors = wheel.locator('g[role="button"]')
                 assert sectors.count() == 36
+                entry = wheel.locator('g[tabindex="0"]')
+                assert entry.count() == 1
+                entry.focus()
+                # Keyboard focus can differ from the selected chord after a redraw.
+                def position(locator):
+                    return locator.evaluate("g => [Number(g.dataset.row), Number(g.dataset.i)]")
+
+                selected = wheel.locator('g[aria-pressed="true"]')
+                focused = wheel.locator('g:focus')
+                chord = position(selected)
+                start = position(entry)
+                row, column = start
+                assert position(focused) == start
+                for key, expected in (("ArrowRight", [row, (column + 1) % 12]),
+                                      ("ArrowLeft", start)):
+                    page.keyboard.press(key)
+                    context = (engine.name, theme, route, key)
+                    assert position(focused) == expected, context
+                    assert position(entry) == expected, context
+                    after = position(selected)
+                    assert after == chord, (context, chord, after)
+                fret = page.locator('#neck button[tabindex="0"]')
+                if fret.is_visible():
+                    fret.focus()
+                    page.keyboard.press("End")
+                    assert fret.get_attribute("data-fret") == page.locator("#neck").get_attribute("data-last-fret")
+                    page.keyboard.press("Home")
+                    assert fret.get_attribute("data-fret") == "0"
+                    menu.focus()
                 assert wheel.locator('g[aria-pressed="true"]').count() == 1
                 colors = sectors.evaluate_all("""nodes => nodes.map(n => {
                     const rim = n.querySelector('path:nth-child(2)')
