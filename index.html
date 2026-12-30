@@ -5194,7 +5194,9 @@ function wheelDestination(row, column, key) {
 }
 
 function installWheelKeyboard(wheel) {
- wheel.addEventListener('focusin', event => {
+ // A focus listener on the SVG can make #circle take focus on URL navigation.
+ wheel.parentElement.addEventListener('focusin', event => {
+  if (!wheel.contains(event.target)) return
   const cell = event.target.closest('g[data-i]')
   if (!cell) return
   const previous = wheel.querySelector('g[tabindex="0"]')

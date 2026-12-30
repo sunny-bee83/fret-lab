@@ -14,6 +14,7 @@ with sync_playwright() as runtime:
             page.goto(URL + "#circle")
             page.evaluate("document.fonts.ready.then(()=>true)")
             assert page.evaluate("document.documentElement.dataset.theme") == theme
+            assert not page.locator("#circle").evaluate("svg => svg === document.activeElement")
             sizes = []
             for route in ("circle", "progressions", "circle"):
                 menu = page.locator('#progression')
