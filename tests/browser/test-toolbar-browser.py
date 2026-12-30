@@ -4,7 +4,7 @@ Optionally set TRIADLOOP_BROWSER_EXECUTABLE to a Chromium executable.
 """
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 URL = (Path(__file__).resolve().parents[2] / 'index.html').resolve().as_uri()
 FIELDS = ('#quality', '#playPattern', '#rhythm', '#listenRhythm', '#editPulse')
@@ -97,7 +97,10 @@ with sync_playwright() as p:
             page.locator('#playPattern').select_option(value='Triad')
             assert_stable(dialog_grid,check_geometry(page))
             page.locator('#setupSheet [data-close]').click()
-            assert page.locator('main #practiceToolbar').is_visible()
+            # The native close event restores the controls after the click returns.
+            expect(page.locator('#setupSheet')).not_to_be_visible()
+            expect(page.locator('main .panel #practiceToolbar')).to_be_visible()
+            expect(page.locator('#practiceToolbar')).to_have_count(1)
         assert not errors,errors
         print('Stable grid checked at viewport',width)
         context.close()
