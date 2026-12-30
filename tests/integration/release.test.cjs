@@ -1,3 +1,4 @@
+process.chdir(require('node:path').resolve(__dirname, '../..'))
 // Offline worker contract. Use an isolated fake cache and never call the network.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')

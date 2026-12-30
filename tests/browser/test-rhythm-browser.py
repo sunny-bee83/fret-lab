@@ -1,11 +1,11 @@
 """Test mixed custom rhythms in the real app (Chromium / mobile emulation).
-Run after node build.cjs. Optional env TRIADLOOP_BROWSER_EXECUTABLE.
+Run after npm run build. Optional env TRIADLOOP_BROWSER_EXECUTABLE.
 """
 import os, math
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT=Path(__file__).parent
+ROOT=Path(__file__).resolve().parents[2]
 URL=(ROOT/'index.html').resolve().as_uri()
 BARS=[[[1,0,1,1],[1,1,1],[1,0],[1]],[[0,1],[1,0,1,0],[0,0,0],[1]]]
 with sync_playwright() as p:

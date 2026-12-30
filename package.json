@@ -2,10 +2,15 @@
   "name": "triadloop",
   "private": true,
   "version": "0.0.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "build": "node build.cjs",
-    "test": "node build.cjs --check && node test-build.cjs && node test.cjs && node test-release.cjs",
-    "test:browser": "python3 test-wheel-browser.py && python3 test-toolbar-browser.py && python3 test-rhythm-browser.py && python3 test-tab-browser.py --browser chromium && python3 test-tab-browser.py --browser webkit"
+    "build": "node scripts/build.cjs",
+    "check:build": "node scripts/build.cjs --check",
+    "test:unit": "node --test tests/unit/*.test.cjs",
+    "test:integration": "node tests/integration/build.test.cjs && node tests/integration/release.test.cjs",
+    "test": "npm run check:build && npm run test:integration && npm run test:unit",
+    "test:browser": "python3 tests/browser/test-wheel-browser.py && python3 tests/browser/test-toolbar-browser.py && python3 tests/browser/test-rhythm-browser.py && python3 tests/browser/test-tab-browser.py --browser chromium && python3 tests/browser/test-tab-browser.py --browser webkit"
   }
 }

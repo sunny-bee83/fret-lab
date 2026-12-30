@@ -3444,6 +3444,10 @@ body:not(.focused) main .panel #phrase #notes{margin-top:8px}
  body:not(.focused) main .grid>.panel{gap:8px}
  body:not(.focused) main .panel #phrase #notes{margin-top:4px}
 }
+
+/* The beat meter already shows time during accompaniment-only practice. */
+#phrase #notes:empty{display:none;margin:0}
+#practiceToolbar .rhythmGlyph.wholeNote{width:13px;height:9px;border:solid currentColor;border-width:1px 4px;border-radius:50%;box-sizing:border-box}
 </style>
 
 <script>
@@ -4924,10 +4928,10 @@ function render(){
  displayMusic()
  const ns=studying?item().notes:scales?run():current(),only=!ns.length;
  $('pattern').textContent=studying?'':!scales&&ex()===12?patterns[9+shape][0]:only?'Piano accompaniment':'';
- const count=ns.length||4;
- $('notes').style.setProperty('--count',Math.min(count,8));
+ const count=ns.length;
+ $('notes').style.setProperty('--count',Math.max(1,Math.min(count,8)));
  $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i];
- const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+noteLabel(n.name)+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
+ const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:transparent;color:var(--ink)':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+noteLabel(n.name)+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
  $('fret').hidden=!show(2)
  syncDisplay()
  loopUI();rhythmUI(ns);
@@ -6060,7 +6064,12 @@ function syncPracticeToolbar(){
   if(option.text!==label)option.text=label
  }
  const glyph=$('rhythm').parentElement?.querySelector('.rhythmGlyph')
- if(glyph)glyph.textContent=$('rhythm').selectedIndex===0&&$('rhythm').options[1].hidden?'𝅝':['♩','𝅝','𝅗𝅥','♩','♪','♪','♪','♪','♬','♪','♪','♬','♫'][$('rhythm').selectedIndex]||'♪'
+ if(glyph){
+  const choice=$('rhythm').selectedIndex
+  const whole=choice===1||(choice===0&&$('rhythm').options[1].hidden)
+  glyph.classList.toggle('wholeNote',whole)
+  glyph.textContent=whole?'':(['♩','','𝅗𝅥','♩','♪','♪','♪','♪','♬','♪','♪','♬','♫'][choice]||'♪')
+ }
  const option=$('rhythm').options[CUSTOM]
  const label=validRhythmBars(customBars)?'Custom · '+customBars.length+(customBars.length===1?' bar':' bars'):'Custom'
  if(option.text!==label)option.text=label

@@ -1,0 +1,41 @@
+# TriadLoop architecture
+
+TriadLoop is a static browser application. The browser handles practice state,
+audio, rendering and saved exercises. The generated page loads the source
+modules in the order defined in src/template.html. Shared declarations make
+this order important.
+
+## Build and output
+
+Run `npm run build` to execute scripts/build.cjs. It embeds styles, scripts
+and the wordmark into index.html and derives the service worker revision
+from the HTML. Keep index.html, sw.js, the favicons and CNAME at the repository
+root for the existing Pages setup. Only CNAME is maintained manually.
+
+## Tests
+
+- tests/unit groups checks by feature. Run one with `node --test tests/unit/wheel.test.cjs`.
+  Shared source extraction lives in tests/fixtures/sources.cjs.
+- tests/integration checks clean builds, generated assets and the worker with
+  a mock cache. Use `npm run test:integration`.
+- tests/browser uses Playwright against the generated local page. These tests
+  do not exercise a deployed service worker.
+
+## Source map
+
+| File(s) | Purpose |
+| --- | --- |
+| `src/template.html` | HTML structure, controls and source assembly order |
+| `src/core-init.js`, `src/theory.js`, `src/harmony.js`, `src/palette.js` | Core music theory, note spelling, chord/scale exercises, pitch colors |
+| `src/fretboard.js`, `src/display.js`, `src/rhythm.js` | Fretboard, notation, TAB, rhythm and display profiles |
+| `src/player.js`, `src/groove.js`, `src/motion.js`, `src/essential.js` | Playback, accompaniment, practice timer, storage |
+| `src/progression.js`, `src/loops.js`, `src/mode-picker.js`, `src/simple.js` | Progressions, loop selection and material controls |
+| `src/mobile.js`, `src/settings-wiring.js` | Responsive settings and dialog wiring |
+| `src/phrases.js`, `src/phrases.css` | Existing phrase library and UI (tab intentionally hidden in the current release) |
+| `src/share.js`, `src/analytics.js`, `src/boot.js` | Exercise links, optional analytics implementation, startup |
+| `src/base.css`, `src/fonts.css`, `src/theme.css`, `src/essential.css`, `src/mobile.css`, `src/display.css` | Original design, layout and font assets |
+| `src/dark.css`, `src/dark-overrides.css` | Preserved dark theme rules; update these when changing relevant light-theme styles |
+| `src/responsive.css`, `src/guide-voices.css`, `src/settings.css`, `src/settings-playback.css`, `src/metronome.css`, `src/ux-refinement.css`, `src/ux-polish.css` | Current release layout and UI refinements in their original cascade order |
+| `src/sw.js`, `src/footer.json`, icon and wordmark files | Existing offline worker, configurable footer and branding |
+
+The build keeps all CSS and main scripts embedded in one HTML file so local/offline HTML use continues to work. The current dark stylesheet is kept explicitly instead of regenerating it from light colors, to preserve the exact existing cascade. When adding a JS/CSS module, reference it once in `src/template.html` using the existing source-marker convention.

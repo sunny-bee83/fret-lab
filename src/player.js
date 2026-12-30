@@ -23,10 +23,10 @@ function render(){
  displayMusic()
  const ns=studying?item().notes:scales?run():current(),only=!ns.length;
  $('pattern').textContent=studying?'':!scales&&ex()===12?patterns[9+shape][0]:only?'Piano accompaniment':'';
- const count=ns.length||4;
- $('notes').style.setProperty('--count',Math.min(count,8));
+ const count=ns.length;
+ $('notes').style.setProperty('--count',Math.max(1,Math.min(count,8)));
  $('notes').innerHTML=Array.from({length:count},(_,i)=>{const n=ns[i];
- const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:#edf3f6':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+noteLabel(n.name)+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
+ const hide=!n||(!show(0)&&!show(1));return '<button '+(n?'data-note="'+n.m+'"':'disabled')+' class="tile '+(scales&&changed(n.d)?'altered':'')+'" style="'+(hide?'background:transparent;color:var(--ink)':style(n))+'">'+(hide?'<b>'+(i+1)+'</b>':(show(1)?'<b>'+noteLabel(n.name)+'</b>':'')+(show(0)?'<span>'+n.degree+'</span>':''))+'</button>'}).join('')
  $('fret').hidden=!show(2)
  syncDisplay()
  loopUI();rhythmUI(ns);

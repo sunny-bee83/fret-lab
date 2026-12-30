@@ -1,7 +1,7 @@
 // Assemble the canonical source files into a standalone GitHub Pages website.
 // A build must not depend on a previously generated index.html.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const root = __dirname, src = name => path.join(root, 'src', name);
+const root = path.resolve(__dirname,'..'), src = name => path.join(root, 'src', name);
 const read = name => fs.readFileSync(src(name), 'utf8');
 const bytes = name => fs.readFileSync(src(name));
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -30,7 +30,7 @@ const output = {'index.html':Buffer.from(html),'sw.js':Buffer.from(read('sw.js')
 for(const [file,content] of Object.entries(output)){
  const dest=path.join(root,file);
  if(process.argv.includes('--check')){
-   if(!fs.existsSync(dest)||!fs.readFileSync(dest).equals(content)) throw Error(file+' is out of date. Run node build.cjs and commit the generated files.');
+   if(!fs.existsSync(dest)||!fs.readFileSync(dest).equals(content)) throw Error(file+' is out of date. Run npm run build and commit the generated files.');
  }else fs.writeFileSync(dest,content);
 }
 console.log(process.argv.includes('--check')?'Build outputs match sources.':'Built TriadLoop '+revision);

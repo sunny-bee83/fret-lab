@@ -205,3 +205,7 @@ body:not(.focused) main .panel #phrase #notes{margin-top:8px}
  body:not(.focused) main .grid>.panel{gap:8px}
  body:not(.focused) main .panel #phrase #notes{margin-top:4px}
 }
+
+/* The beat meter already shows time during accompaniment-only practice. */
+#phrase #notes:empty{display:none;margin:0}
+#practiceToolbar .rhythmGlyph.wholeNote{width:13px;height:9px;border:solid currentColor;border-width:1px 4px;border-radius:50%;box-sizing:border-box}

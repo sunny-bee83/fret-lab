@@ -1,5 +1,5 @@
 """Browser layout regression for TAB. pip install playwright; playwright install webkit chromium.
-Run: python test-tab-browser.py [--fault] [--browser webkit|chromium]
+Run: python3 tests/browser/test-tab-browser.py [--fault] [--browser webkit|chromium]
 --fault deliberately removes TAB grid columns to model a single-column grid failure,
 not a claim that a particular iOS version has this exact bug.
 """
@@ -13,7 +13,7 @@ parser.add_argument("--fault", action="store_true")
 parser.add_argument("--browser", choices=["webkit", "chromium"], default="webkit")
 parser.add_argument("--screenshots", type=Path)
 args = parser.parse_args()
-url = (Path(__file__).parent / "index.html").resolve().as_uri()
+url = (Path(__file__).resolve().parents[2] / "index.html").resolve().as_uri()
 geometry = """tab => {
  const box = node => {const r=node.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
  const labels = [...tab.querySelectorAll('b')];

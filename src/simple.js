@@ -96,7 +96,12 @@ function syncPracticeToolbar(){
   if(option.text!==label)option.text=label
  }
  const glyph=$('rhythm').parentElement?.querySelector('.rhythmGlyph')
- if(glyph)glyph.textContent=$('rhythm').selectedIndex===0&&$('rhythm').options[1].hidden?'𝅝':['♩','𝅝','𝅗𝅥','♩','♪','♪','♪','♪','♬','♪','♪','♬','♫'][$('rhythm').selectedIndex]||'♪'
+ if(glyph){
+  const choice=$('rhythm').selectedIndex
+  const whole=choice===1||(choice===0&&$('rhythm').options[1].hidden)
+  glyph.classList.toggle('wholeNote',whole)
+  glyph.textContent=whole?'':(['♩','','𝅗𝅥','♩','♪','♪','♪','♪','♬','♪','♪','♬','♫'][choice]||'♪')
+ }
  const option=$('rhythm').options[CUSTOM]
  const label=validRhythmBars(customBars)?'Custom · '+customBars.length+(customBars.length===1?' bar':' bars'):'Custom'
  if(option.text!==label)option.text=label

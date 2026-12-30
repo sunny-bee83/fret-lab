@@ -104,53 +104,6 @@ TriadLoop stores preferences and saved lines in your browser. Use **Guide → Tr
 
 Open `index.html` in a browser. The app runs entirely on the client and needs no backend or API keys.
 
-## Development workflow
-
-The **canonical editable source** is `src/`. The root `index.html`, `sw.js` and favicon files are generated. Do not edit the generated HTML directly.
-
-After editing a source file, run:
-
-```sh
-node build.cjs
-node build.cjs --check
-node test-build.cjs
-node test.cjs
-```
-
-Commit the source files and generated outputs together. The GitHub Actions test workflow checks that the committed outputs match the sources and that the tests pass. It does not publish the site.
-
-### Source map
-
-| File(s) | Purpose |
-| --- | --- |
-| `src/template.html` | HTML structure, controls and source assembly order |
-| `src/core-init.js`, `src/theory.js`, `src/harmony.js`, `src/palette.js` | Core music theory, note spelling, chord/scale exercises, pitch colors |
-| `src/fretboard.js`, `src/display.js`, `src/rhythm.js` | Fretboard, notation, TAB, rhythm and display profiles |
-| `src/player.js`, `src/groove.js`, `src/motion.js`, `src/essential.js` | Playback, accompaniment, practice timer, storage |
-| `src/progression.js`, `src/loops.js`, `src/mode-picker.js`, `src/simple.js` | Progressions, loop selection and material controls |
-| `src/mobile.js`, `src/settings-wiring.js` | Responsive settings and dialog wiring |
-| `src/phrases.js`, `src/phrases.css` | Existing phrase library and UI (tab intentionally hidden in the current release) |
-| `src/share.js`, `src/analytics.js`, `src/boot.js` | Exercise links, optional analytics implementation, startup |
-| `src/base.css`, `src/fonts.css`, `src/theme.css`, `src/essential.css`, `src/mobile.css`, `src/display.css` | Original design, layout and font assets |
-| `src/dark.css`, `src/dark-overrides.css` | Preserved dark theme rules; update these when changing relevant light-theme styles |
-| `src/responsive.css`, `src/guide-voices.css`, `src/settings.css`, `src/settings-playback.css`, `src/metronome.css`, `src/ux-refinement.css`, `src/ux-polish.css` | Current release layout and UI refinements in their original cascade order |
-| `src/sw.js`, `src/footer.json`, icon and wordmark files | Existing offline worker, configurable footer and branding |
-
-The build keeps all CSS and main scripts embedded in one HTML file so local/offline HTML use continues to work. The current dark stylesheet is kept explicitly instead of regenerating it from light colors, to preserve the exact existing cascade. When adding a JS/CSS module, reference it once in `src/template.html` using the existing source-marker convention.
-
-The synchronized build was verified against the original committed website at `ad4cb64`: `index.html`, the worker, and favicons are byte-for-byte identical. No UI, musical content, analytics setting or PWA behavior was changed by the synchronization.
-
-
----
-
-Created by **Sana Ben Driss**. Questions or feedback: [support@triadloop.com](mailto:support@triadloop.com).
-
-## Optional analytics
-
-The committed release currently keeps analytics disabled at startup. If enabled in a later release, GA4 (G-5RTH9BEZ3C) is designed to run only on the HTTPS TriadLoop domain after an explicit Allow choice. Local previews and offline HTML never load Google Analytics. The footer (Settings on mobile) lets visitors change their choice. Events include virtual page views, practice starts and measured playback segments, Quick Start, timer starts/completions and successful share actions. No user ID or custom chord text is sent as a custom parameter.
-
-In Google Analytics, open **Admin → Data streams → www.triadloop.com** and turn **Enhanced measurement off** to avoid duplicate automatic page views and automatic collection that is not needed. Disable Google signals/ads personalization in property settings. Use Realtime to verify consented events after deployment. For reporting, register event-scoped custom dimensions `practice_mode`, `instrument`, `method` and custom metrics `duration_seconds`, `timer_minutes`. Playback seconds estimate the time the player was running, not proof of actual instrument practice. The implementation strips exercise query strings from manually sent page locations and reduces referrers to their origins. Review the site's privacy information and property configuration before production use.
-
 ## Development and release checks
 
 Use Node 24 (see .nvmrc). No runtime package installation is needed by the website.
@@ -172,20 +125,15 @@ On Linux, install Playwright's system dependencies if missing. The browser suite
 covers the wheel, mobile toolbar, rhythm editor, sharing and TAB. WebKit emulation
 does not replace checking playback on a physical iPhone.
 
-### Release procedure
+See [Architecture](docs/architecture.md) for the source map and test layout.
+Follow [Deployment and rollback](docs/deployment.md) for releases.
 
-1. Push a topic branch and open a pull request. Review the diff, especially
-   generated output, CNAME, public analytics settings and offline cache changes.
-2. Wait for both GitHub Actions jobs (test and browser). To enforce this, configure
-   a main branch ruleset requiring pull requests and both status checks after
-   their first successful run. The workflow alone cannot block a direct Pages push.
-3. Merge after review. Keep the existing Pages source and custom domain.
-4. Verify the live site in light and dark modes. Switch Circle → Progressions →
-   Circle, play a bar, check TAB, reload a shared link and test offline reload
-   after the service worker is active.
-5. If needed, revert the release commit in a new branch, run the same checks
-   and merge the revert. For a merge commit use git revert -m 1 with its SHA.
-   Confirm the old behavior in a fresh browser and a previously cached session.
+---
 
-All files published by Pages are public. Never commit credentials or private
-data, including in generated HTML, logs, test fixtures or share URLs.
+Created by **Sana Ben Driss**. Questions or feedback: [support@triadloop.com](mailto:support@triadloop.com).
+
+## Optional analytics
+
+The committed release currently keeps analytics disabled at startup. If enabled in a later release, GA4 (G-5RTH9BEZ3C) is designed to run only on the HTTPS TriadLoop domain after an explicit Allow choice. Local previews and offline HTML never load Google Analytics. The footer (Settings on mobile) lets visitors change their choice. Events include virtual page views, practice starts and measured playback segments, Quick Start, timer starts/completions and successful share actions. No user ID or custom chord text is sent as a custom parameter.
+
+In Google Analytics, open **Admin → Data streams → www.triadloop.com** and turn **Enhanced measurement off** to avoid duplicate automatic page views and automatic collection that is not needed. Disable Google signals/ads personalization in property settings. Use Realtime to verify consented events after deployment. For reporting, register event-scoped custom dimensions `practice_mode`, `instrument`, `method` and custom metrics `duration_seconds`, `timer_minutes`. Playback seconds estimate the time the player was running, not proof of actual instrument practice. The implementation strips exercise query strings from manually sent page locations and reduces referrers to their origins. Review the site's privacy information and property configuration before production use.

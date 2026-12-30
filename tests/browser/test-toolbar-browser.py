@@ -1,12 +1,12 @@
 """Regression test for stable responsive toolbar geometry.
-Run: node build.cjs && python test-toolbar-browser.py
+Run: npm run build && python3 tests/browser/test-toolbar-browser.py
 Optionally set TRIADLOOP_BROWSER_EXECUTABLE to a Chromium executable.
 """
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-URL = (Path(__file__).parent / 'index.html').resolve().as_uri()
+URL = (Path(__file__).resolve().parents[2] / 'index.html').resolve().as_uri()
 FIELDS = ('#quality', '#playPattern', '#rhythm', '#listenRhythm', '#editPulse')
 
 def snapshot(page, selectors=FIELDS):

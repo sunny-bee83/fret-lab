@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-URL = Path(__file__).with_name("index.html").resolve().as_uri()
+URL = (Path(__file__).resolve().parents[2] / "index.html").as_uri()
 with sync_playwright() as runtime:
     for engine in (runtime.chromium, runtime.webkit):
         browser = engine.launch()
@@ -35,6 +35,14 @@ with sync_playwright() as runtime:
                     inactive = wheel.locator('g[data-order]:not([data-order=""])[aria-pressed="false"]')
                     fills = inactive.evaluate_all("els=>els.map(e=>getComputedStyle(e.firstElementChild).fill)")
                     assert len(set(fills)) >= 2, fills
+                    page.locator("#timing").select_option(index=1, force=True)
+                    pattern = page.locator("#playPattern")
+                    pattern.select_option(value="Chords only", force=True)
+                    assert page.locator("#notes .tile").count() == 0
+                    assert page.locator("#notes").is_hidden()
+                    assert page.locator("#beats span").count() == 4
+                    pattern.select_option(value="Roots", force=True)
+                    assert page.locator("#notes .tile").count() > 0
                 else:
                     wheel.locator('g[aria-label="G"]').press("Enter")
                     assert wheel.locator('g[aria-label="G"]').get_attribute("aria-pressed") == "true"
