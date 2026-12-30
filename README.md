@@ -150,3 +150,42 @@ Created by **Sana Ben Driss**. Questions or feedback: [support@triadloop.com](ma
 The committed release currently keeps analytics disabled at startup. If enabled in a later release, GA4 (G-5RTH9BEZ3C) is designed to run only on the HTTPS TriadLoop domain after an explicit Allow choice. Local previews and offline HTML never load Google Analytics. The footer (Settings on mobile) lets visitors change their choice. Events include virtual page views, practice starts and measured playback segments, Quick Start, timer starts/completions and successful share actions. No user ID or custom chord text is sent as a custom parameter.
 
 In Google Analytics, open **Admin → Data streams → www.triadloop.com** and turn **Enhanced measurement off** to avoid duplicate automatic page views and automatic collection that is not needed. Disable Google signals/ads personalization in property settings. Use Realtime to verify consented events after deployment. For reporting, register event-scoped custom dimensions `practice_mode`, `instrument`, `method` and custom metrics `duration_seconds`, `timer_minutes`. Playback seconds estimate the time the player was running, not proof of actual instrument practice. The implementation strips exercise query strings from manually sent page locations and reduces referrers to their origins. Review the site's privacy information and property configuration before production use.
+
+## Development and release checks
+
+Use Node 24 (see .nvmrc). No runtime package installation is needed by the website.
+Edit the canonical files under src/. Commit the generated outputs with their sources.
+
+    npm ci --ignore-scripts
+    npm run build
+    npm test
+
+To run the browser suite locally with Python 3.12:
+
+    python3 -m venv .venv
+    . .venv/bin/activate
+    python3 -m pip install -r requirements-test.txt
+    python3 -m playwright install chromium webkit
+    npm run test:browser
+
+On Linux, install Playwright's system dependencies if missing. The browser suite
+covers the wheel, mobile toolbar, rhythm editor, sharing and TAB. WebKit emulation
+does not replace checking playback on a physical iPhone.
+
+### Release procedure
+
+1. Push a topic branch and open a pull request. Review the diff, especially
+   generated output, CNAME, public analytics settings and offline cache changes.
+2. Wait for both GitHub Actions jobs (test and browser). To enforce this, configure
+   a main branch ruleset requiring pull requests and both status checks after
+   their first successful run. The workflow alone cannot block a direct Pages push.
+3. Merge after review. Keep the existing Pages source and custom domain.
+4. Verify the live site in light and dark modes. Switch Circle → Progressions →
+   Circle, play a bar, check TAB, reload a shared link and test offline reload
+   after the service worker is active.
+5. If needed, revert the release commit in a new branch, run the same checks
+   and merge the revert. For a merge commit use git revert -m 1 with its SHA.
+   Confirm the old behavior in a fresh browser and a previously cached session.
+
+All files published by Pages are public. Never commit credentials or private
+data, including in generated HTML, logs, test fixtures or share URLs.

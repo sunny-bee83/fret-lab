@@ -58,8 +58,8 @@ with sync_playwright() as p:
             assert page.locator('#practiceToolbar').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='1px'
             assert page.locator('#quality').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='0px'
             assert_stable(before,check_geometry(page))
-        for sel,width in (('#chordArrows button',44),('#inversions button',48)):
-            assert page.locator(sel).evaluate_all("(els,w)=>els.every(el=>Math.abs(el.getBoundingClientRect().width-w)<1&&el.getBoundingClientRect().height>=43)",width)
+        for sel,button_width in (('#chordArrows button',44),('#inversions button',48)):
+            assert page.locator(sel).evaluate_all("(els,w)=>els.every(el=>Math.abs(el.getBoundingClientRect().width-w)<1&&el.getBoundingClientRect().height>=43)",button_width)
         # Switch to the long label that previously moved other controls.
         page.locator('#quality').select_option(value='maj7')
         page.locator('#playPattern').select_option(value='Sevenths')
@@ -78,7 +78,7 @@ with sync_playwright() as p:
         page.locator('#applyRhythm').click()
         assert page.locator('#rhythm option:checked').inner_text()=='Custom · 2 bars'
         assert_stable(before,check_geometry(page))
-        page.locator('#rhythm').select_option(value='Quarter notes')
+        page.locator('#rhythm').select_option(index=3)
         assert page.locator('#editPulse').is_visible()
         assert page.locator('#editPulse').get_attribute('aria-label')=='Customize rhythm'
         page.locator('#editPulse').click()

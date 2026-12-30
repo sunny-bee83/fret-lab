@@ -1,17 +1,37 @@
 name: TriadLoop tests
-on:
-  push:
-  pull_request:
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: triadloop-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: node build.cjs --check
-      - run: node test-build.cjs
-      - run: node test.cjs
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm test
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python test-wheel-browser.py
+      - run: python test-toolbar-browser.py
+      - run: python test-rhythm-browser.py
+      - run: python test-tab-browser.py --browser chromium
+      - run: python test-tab-browser.py --browser webkit

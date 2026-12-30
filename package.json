@@ -1,0 +1,11 @@
+{
+  "name": "triadloop",
+  "private": true,
+  "version": "0.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs --check && node test-build.cjs && node test.cjs && node test-release.cjs",
+    "test:browser": "python3 test-wheel-browser.py && python3 test-toolbar-browser.py && python3 test-rhythm-browser.py && python3 test-tab-browser.py --browser chromium && python3 test-tab-browser.py --browser webkit"
+  }
+}
