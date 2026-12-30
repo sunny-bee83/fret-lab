@@ -148,10 +148,11 @@ function progressionWheel(){
  const root=chord?.root||rings[row][i],suffix=chord?chord.q.replace('m7b5','ø7').replace('dim','°').replace('aug','+'):[ '', 'm','°'][row]
  const [color,ink]=paint(root,!show(5))
  const title=root+suffix
- const split=title.length>3
+ const split=title.length>3||['maj7','m7','ø7'].includes(suffix)
  const content=split?'<tspan x="0" y="-7">'+root+'</tspan><tspan x="0" y="9" font-size="12">'+suffix+'</tspan>':title
  const path='M'+xy(o,b)+' A'+o+' '+o+' 0 0 1 '+xy(o,d)+' L'+xy(r,d)+' A'+r+' '+r+' 0 0 0 '+xy(r,b)+'Z'
- cells+='<g role="button" tabindex="0" data-i="'+i+'" data-row="'+row+'" data-order="'+seq.filter(x=>x.row===row&&x.i===i).map(x=>x.j).join(' ')+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/><text transform="translate('+xy((o+r)/2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(row===2?16:18)+'" font-weight="'+700+'" fill="'+(active?ink:'#121210')+'">'+content+'</text></g>'
+ const rim='<path fill="none" stroke="'+(active?ink:color)+'" stroke-width="5" d="M'+xy(o-4,b+.017)+' A'+(o-4)+' '+(o-4)+' 0 0 1 '+xy(o-4,d-.017)+'"/>'
+ cells+='<g fill="'+(active?ink:'#121210')+'" style="--pitch:'+color+';--selected-ink:'+ink+'" role="button" tabindex="0" data-i="'+i+'" data-row="'+row+'" data-order="'+seq.filter(x=>x.row===row&&x.i===i).map(x=>x.j).join(' ')+'" data-pc="'+pc+'" aria-pressed="'+active+'" aria-label="'+title+' · transpose to '+scaleKeys[pc]+'"><path d="'+path+'" stroke="'+(active?'#121210':hit?color:'#d4d1ca')+'" stroke-width="'+(active?2.5:1)+'" fill="'+(active?color:hit?color+'50':'#fbfaf7')+'"/>'+rim+'<text transform="translate('+xy((o+r)/2-2,a)+')" dominant-baseline="central" text-anchor="middle" font-size="'+(split?[18,17,16][row]:Math.min([22,20,17][row],title.length>2?16:22))+'" font-weight="'+700+'" fill="'+(active?ink:'#121210')+'">'+content+'</text></g>'
  }
  const points=visible.map(x=>({...x,p:xy(x.r,x.a+(x.row===1?.16:-.159))}))
  for(const [j,x] of points.entries()){

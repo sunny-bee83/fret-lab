@@ -1,5 +1,5 @@
 function wheel(){
- $('circle').setAttribute('viewBox','-200 -200 400 400')
+ $('circle').setAttribute('viewBox','-213 -213 426 426')
  const xy=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].join(' ');let html='';
  const active=ring(qual()),next=circleNext();
 

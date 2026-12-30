@@ -195,16 +195,11 @@ body:not(.focused) main .panel #phrase #notes{margin-top:8px}
  body:not(.focused) main .grid>.panel{padding-block:16px;padding-inline-start:24px}
  body:not(.focused) main .grid.solo>.panel{padding-inline-start:0}
  body:not(.focused) main .panel #meter:not(.chartCue){min-height:48px;margin:0 0 8px}
- /* Put the rotation control in the unused corner of the wheel, not on its own
-    full-width row. When selecting a loop, instructions still get their own row. */
- body:not(.focused) main #referencePanel:has(#arcTools:not([hidden])){padding-block:16px}
- body:not(.focused) main #referencePanel:has(#arcTools:not([hidden])) #circle:not([hidden]){width:min(100%,390px,var(--wheel-fit,390px))!important}
-}
-@media(min-width:1000px){
- body:not(.focused) main #referencePanel #arcTools:not([hidden]):has(#arcPick[hidden]):has(#arcHint:empty){position:absolute;top:16px;left:8px;width:auto;margin:0;z-index:1}
+ body:not(.focused) main .grid:not(.learning)>#referencePanel{padding-block:16px;grid-template-columns:minmax(0,1fr);row-gap:8px}
+ body:not(.focused) main .grid:not(.learning)>#referencePanel :is(#arcTools,#progressionLabel){margin:0;min-height:45px;width:100%}
 }
 @media(min-width:1100px){
- body:not(.focused) main .grid:has(#arcTools:not([hidden])){grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+ body:not(.focused) main .grid:not(.learning){grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
 }
 @media(max-width:760px){
  body:not(.focused) main .grid>.panel{gap:8px}

@@ -1345,3 +1345,25 @@ for(const i of [1,3,4,10,11,12]){
 }
 `)(assert)
 console.log('Chords only, triads, and explicit rhythm choices passed.')
+
+const progressionRender=fs.readFileSync('src/progression.js','utf8').split('function progressionWheel(){')[1].split('\n}')[0]
+new Function('assert',fs.readFileSync('src/palette.js','utf8')+wheelCode+'function progressionWheel(){'+progressionRender+'\n}\n'+`
+const node={setAttribute(k,v){this[k]=v}},$=()=>node,show=()=>true
+const keys='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),scaleKeys=keys,range=[],idx=()=>0
+`+ 'const rings='+chordTheory+`
+const qual=()=>0,four=()=>false,circleNext=()=>1,pos=0
+const chart=[{pc:2,q:'m7',root:'D',symbol:'Dm7'},{pc:7,q:'7',root:'G',symbol:'G7'},{pc:0,q:'maj7',root:'C',symbol:'Cmaj7'}]
+wheel()
+const view=node.viewBox
+let cursor
+for(cursor=0;cursor<3;cursor++){
+ progressionWheel()
+ assert.equal(node.viewBox,view)
+ assert.equal(node.innerHTML.split('role="button"').length-1,36)
+ assert.equal(node.innerHTML.split('stroke-width="5"').length-1,36)
+ assert.equal(node.innerHTML.split('aria-pressed="true"').length-1,1)
+ assert.ok(node.innerHTML.includes('--pitch:'+paint(chart[cursor].root)[0]))
+}
+wheel();assert.equal(node.viewBox,view)
+`)(assert)
+console.log('Both wheels: matching viewBox, pitch rims and 36 sectors passed.')

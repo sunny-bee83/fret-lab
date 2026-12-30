@@ -3,9 +3,10 @@
 html[data-theme=dark] body{--paper:#191a18;--ink:#eeece4;--line:#454840;--gold:#d48b70;--green:#e29b7f;--surface:#262824;background:var(--paper);color:var(--ink)}
 html[data-theme=dark] #circle{background:var(--paper)}
 html[data-theme=dark] #circle g[role=button][aria-pressed=false]>path:first-child{fill:#30332e;stroke:#191a18}
-html[data-theme=dark] #circle g[role=button][aria-pressed=false]>path:first-child[fill$="50"]{fill:#45413b}
+html[data-theme=dark] #circle g[role=button][aria-pressed=false]>path:first-child[fill$="50"]{fill:color-mix(in srgb,var(--pitch) 24%,#30332e);stroke:var(--pitch)}
 html[data-theme=dark] #circle g[role=button][aria-pressed=false]>text{fill:#eeece4}
 html[data-theme=dark] #circle g[role=button][aria-pressed=true]>path:first-child{stroke:#eeece4}
+html[data-theme=dark] #circle g[data-order][aria-pressed=true]>text{fill:var(--selected-ink)}
 html[data-theme=dark] #circle>g:not([role])>text{fill:#eeece4}
 html[data-theme=dark] #circle>g:not([role])>text:first-child{fill:#a7a9a1}
 html[data-theme=dark] #circle g[role=button]:is(:hover,:focus-visible)>path:first-child{stroke:#e29b7f;stroke-width:2}
