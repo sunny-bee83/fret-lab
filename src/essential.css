@@ -108,7 +108,12 @@ body:not(.training) #now{display:none}
 .pulseScore .staff>div{position:relative}
 #systems .pulseScore .staff svg{position:absolute;left:1px;top:0;width:40px;height:166px;overflow:visible;transform:none}
 .pulseScore em{position:absolute;left:24px;width:calc(100% - 9px);height:9px;border-bottom:2px solid;border-radius:50%}
-#systems .pulseScore .tab{display:grid;min-width:0}
+/* TAB strings own their rows; a failed grid track declaration cannot reorder them. */
+#systems .pulseScore .tab{display:block;min-width:0}
+#systems .pulseScore .tabString{display:flex;align-items:center;min-width:0}
+#systems .pulseScore .tabString>b{flex:0 0 62px}
+#systems .pulseScore .tabNotes{display:flex;flex:1 1 0px;min-width:0}
+#systems .pulseScore .tabNotes>.cell{flex:0 0 auto;min-width:0}
 #systems .pulseScore .tab .cell{justify-content:flex-start;padding-left:8px}
 .focused #rhythmPanel{display:none}
 @media(max-width:540px){.rhythmRow button,.rhythmRow select,#arcTools button{font-size:13px;padding:0 6px}.rhythmRow label{font-size:13px;gap:4px}#pulseGrid[style*="16"]{grid-template-columns:repeat(8,1fr)}}

@@ -62,7 +62,7 @@ a{color:inherit;text-decoration:none}
 #systems{overflow-x:auto}
 #systems .system{min-width:var(--systemMin);margin:8px 0 0}
 #systems .system+.system{border-top:1px solid var(--line)}
-#systems .tab{grid-template-columns:35px repeat(var(--beats),minmax(0,1fr));min-width:0}
+#systems .tab{min-width:0}
 #systems .staff{grid-template-columns:repeat(var(--beats),minmax(0,1fr))}
 #systems .tab .cell:nth-child(4n){border-right:0}
 #systems .tab .cell.break{border-left:1px solid #8997a3}

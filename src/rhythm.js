@@ -308,7 +308,7 @@ function rhythmScore(ns){
   // Meter is outside the note grid. Each frame is one full measure, never a midpoint guess.
   frame.querySelector('.score').insertAdjacentHTML('beforeend','<span class="meter44" aria-label="'+(meter===4?'Four':'Two')+' four time"><b>'+meter+'</b><b>4</b></span>')
   const cols=fragments.map(f=>'minmax(0,'+f.len+'fr)').join(' ')
-  score.style.gridTemplateColumns=cols;tab.style.gridTemplateColumns='62px '+cols
+  score.style.gridTemplateColumns=cols
   const seen=new Map(),beams=beamGroups(fragments)
   const data=f=>'data-time="'+f.t+'" data-until="'+(f.t+f.len)+'"'
   score.innerHTML=fragments.map((f,i)=>{
@@ -322,7 +322,12 @@ function rhythmScore(ns){
    return '<div '+data(f)+' class="writtenSlot"><svg role="img" aria-label="Bar '+(index+1)+', '+(n?n.name:'Rest')+', '+durationName[len]+(f.tied?', tied from previous note':'')+(f.toNext?', tied to next note':'')+'" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+links+(f.toNext?'<span aria-hidden="true" class="writtenTie'+(tieAbove?' above':'')+'" style="top:'+(n.y+(tieAbove?-15:6))+'px"></span>':'')+'</div>'
   }).join('')
   if(notationOnly)frame.querySelector('.tabs').remove()
-  else tab.innerHTML=tuning.map((_,s)=>'<b>'+stringLabel(s)+'</b>'+fragments.map(f=>'<div class="cell" style="--th:1px" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')).join('')
+  else {
+   // Each string is a real row, not a run of auto-placed grid cells.
+   // Percent widths keep attacks aligned to the staff's proportional slots.
+   const total=fragments.reduce((sum,f)=>sum+f.len,0)
+   tab.innerHTML=tuning.map((_,s)=>'<div class="tabString"><b>'+stringLabel(s)+'</b><div class="tabNotes">'+fragments.map(f=>'<div class="cell" style="--th:1px;width:'+(100*f.len/total)+'%" '+data(f)+'>'+(f.n?.string===s?'<i style="'+style(f.n)+'">'+(f.tied?'–':f.n.f)+'</i>':'')+'</div>').join('')+'</div></div>').join('')
+  }
   if(phrasing){
    const label='Bar '+(index+1)+' · '+phraseChordLabel(index)
    if(show(4)){frame.querySelector('.clefName').textContent=(staffClef==='treble'?'Treble':'Bass')+' clef · '+meter+'/4 · '+label;pages.append(frame)}
