@@ -140,14 +140,10 @@ body:not(.focused) #quickDisplay{display:none}
  body:not(.focused) #phrase #notes .tile,
  body.performing:not(.focused) #phrase #notes .tile{min-height:44px}
 }
-#rhythmDetails{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#rhythmDetails>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 0;cursor:pointer;font-size:14px;font-weight:600;list-style:none}
-#rhythmDetails>summary::-webkit-details-marker{display:none}
-#rhythmDetails>summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 7px 4px 2px;flex:none}
-#rhythmDetails[open]>summary:after{transform:rotate(225deg);margin-top:6px}
-#rhythmSummary{margin-left:auto;font-size:13px;font-weight:400;color:var(--ink);opacity:.78}
-#rhythmDetails[open] #rhythmPanel{padding:6px 0 12px}
-#rhythmDetails>summary:focus-visible,#configure:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#rhythmDetails{margin:0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;box-shadow:none;min-width:0}
+#rhythmDetails #rhythmPanel{padding:0;margin:0}
+#rhythmSummary{display:block;margin:5px 0 0;font-size:12px;font-weight:500;color:var(--ink);opacity:.78}
+#configure:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .focused #rhythmDetails{display:none}
 .focused #clockReadout{min-height:44px}
 

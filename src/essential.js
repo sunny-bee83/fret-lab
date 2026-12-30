@@ -203,7 +203,7 @@ function studyTick(sec){
  }
  if(++beat===4){
  materialPass++;beat=0
- if(++bar>=+$('bars').value){bar=0
+ if(++bar>=(typeof practiceBars==='function'?practiceBars():+$('bars').value)){bar=0
  if($('figure').value==='Cycle inversions')shape=(shape+1)%3
  if($('figure').value!=='Cycle inversions'||shape===0)cursor=chartNext()
  }

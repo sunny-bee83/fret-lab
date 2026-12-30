@@ -41,8 +41,8 @@ function openSettings(menu=false){
  restoreSettings()
  $('setupTitle').textContent=menu?'Settings':'Exercise'
  sheet.classList.toggle('globalSettings',menu)
- const items=menu?['globalSound','rhythmDetails','displayBody','neckTools','globalExtras']:
- [scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields',chartTools,'shareExercise']
+ const items=menu?['globalSound','displayBody','neckTools','globalExtras']:
+ [scales?'scaleNav':'progressionLabel','reference','referencePanel',scales?'scaleFields':'unified','study','chordFields','rhythmDetails',chartTools,'shareExercise']
  for(const id of items){
   const el=typeof id==='string'?$(id):id
   const slot=document.createComment('settings')
@@ -55,7 +55,7 @@ function openSettings(menu=false){
 }
 $('mobileMenu').onclick=()=>openSettings(true)
 $('configure').onclick=()=>openSettings()
-sheet.addEventListener('close',()=>{if(!sheet.open)restoreSettings()})
+sheet.addEventListener('close',()=>{if(!sheet.open){restoreSettings();if(rhythmDraft)cancelRhythmDraft()}})
 sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()})
 window.addEventListener('hashchange',()=>{
  if(sheet.open){restoreSettings();requestAnimationFrame(()=>{if(sheet.open)openSettings()})}

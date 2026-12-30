@@ -75,7 +75,7 @@ function syncPatternUI(){
  $('configure').firstElementChild.textContent=symbol(pos)+' · '+(tri?'Triad':'7th')+(inv?' '+['','1st','2nd','all'][inv]:'')+' '+['↑','↓','↕'][direction]
  }
 
- $('editPulse').title=$('pulseEditor').hidden?'Edit rhythm':'Close rhythm editor'
+ $('editPulse').title=$('pulseEditor').hidden?'Edit rhythm':'Cancel rhythm edit'
  $('editPulse').setAttribute('aria-label',$('editPulse').title)
 }
 glyph($('editPulse'),'M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3','Edit rhythm')

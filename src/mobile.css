@@ -7,7 +7,7 @@
 @media(max-width:760px){
  :root{--dock:68px}
  .phoneTip{display:block}
- main>#scaleNav,.heading #visualLabel,.panel>.fields,.panel>#rhythmDetails,#coach .tools,
+ main>#scaleNav,.heading #visualLabel,.panel>.fields,#coach .tools,
  #referencePanel:not(.expanded),#referencePanel #progressionLabel,body:not(.focused) #dock #audioSettings{display:none!important}
  body:not(.focused) #mobileBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
  #mobileBar button{font-size:14px;min-height:44px;height:auto;padding:6px 10px;line-height:1.35}
@@ -323,7 +323,7 @@
  #neck .cell{height:clamp(36px,5.7vh,52px)}
  #neck .cell i{min-width:30px;line-height:30px}
  body.performing:not(.focused,.fullPlayback) main{max-width:980px}
- body.performing:not(.focused,.fullPlayback) main :is(#scaleNav,#rhythmDetails,#scaleFields,#unified,#study,#chordFields,#insight,#neckTools,.board>.row,#coach .tools,#qualities,#zoneHint){display:none!important}
+ body.performing:not(.focused,.fullPlayback) main :is(#scaleNav,#scaleFields,#unified,#study,#chordFields,#insight,#neckTools,.board>.row,#coach .tools,#qualities,#zoneHint){display:none!important}
  body.performing:not(.focused,.fullPlayback) main .grid{display:block;margin:0}
  body.performing:not(.focused,.fullPlayback) main .grid .panel{border:0;padding:0;gap:0;width:100%;display:flex;flex-direction:column}
  body.performing:not(.focused,.fullPlayback) #coach{width:100%;border:0;padding:0}

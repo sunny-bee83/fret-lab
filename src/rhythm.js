@@ -73,15 +73,67 @@ const rhythms=[
 ]
 const CUSTOM=rhythms.length-1
 let custom=[0,4,8,12],pulse=-1,noteIndex=-1,carryOffset=0,subTimers=[]
-const rhythmic=()=>idx('rhythm')>0
-const hits=()=>idx('rhythm')===CUSTOM?custom:rhythms[idx('rhythm')][1]
+// A custom phrase contains 1–16 bars, each with four independent beat grids.
+// Integer ticks (12 per quarter) represent quarters, eighths, triplets and
+// sixteenths exactly. Convert to the existing score's sixteenth units only at its boundary.
+let customBars=null,rhythmDraft=null,draftPreset=0,committedPreset=0
+const MAX_RHYTHM_BARS=16
+const cloneRhythm=bars=>bars.map(b=>b.map(p=>p.slice()))
+const validRhythmBars=bars=>Array.isArray(bars)&&bars.length>=1&&bars.length<=MAX_RHYTHM_BARS&&bars.every(b=>Array.isArray(b)&&b.length===4&&b.every(p=>Array.isArray(p)&&p.length>=1&&p.length<=4&&p.every(n=>n===0||n===1)))
+const rhythmIndex=()=>rhythmDraft?draftPreset:idx('rhythm')
+const rhythmic=()=>rhythmIndex()>0
+const mixedRhythm=()=>rhythmIndex()===CUSTOM&&validRhythmBars(customBars)
+const hits=()=>rhythmIndex()===CUSTOM?custom:rhythms[rhythmIndex()][1]
+const mixedBar=(measure,bars=customBars)=>bars[((measure%bars.length)+bars.length)%bars.length]
+function mixedSlots(measure,bars=customBars){
+ return mixedBar(measure,bars).flatMap((pattern,b)=>pattern.map((on,j)=>{
+  const ticks=12/pattern.length,start=b*12+j*ticks
+  return {ticks:start,end:start+ticks,t:start/3,length:ticks/3,on:!!on,beat:b,sub:j,div:pattern.length,tuplet:pattern.length===3}
+ }))
+}
+const rhythmAttackCount=(measure)=>mixedRhythm()?mixedSlots(measure).filter(s=>s.on).length:hits().length
+function attacksBefore(measure){
+ if(!mixedRhythm())return measure*hits().length
+ const counts=customBars.map(b=>b.flat().filter(Boolean).length)
+ return Math.floor(measure/counts.length)*counts.reduce((a,b)=>a+b,0)+counts.slice(0,measure%counts.length).reduce((a,b)=>a+b,0)
+}
+function scaleRhythmBars(ns){
+ if(!mixedRhythm())return Math.ceil(ns.length/hits().length)
+ const attacks=attacksBefore(customBars.length)
+ return customBars.length*(attacks?Math.max(1,Math.ceil(ns.length/attacks)):1)
+}
+const practiceBars=()=>mixedRhythm()?customBars.length:+$('bars').value
+function legacyToBars(list){
+ return [Array.from({length:4},(_,b)=>{
+  const positions=list.filter(t=>t>=b*4&&t<(b+1)*4)
+  const div=positions.some(t=>t%2)?4:positions.some(t=>t%4)?2:1
+  return Array.from({length:div},(_,j)=>Number(positions.includes(b*4+j*4/div)))
+ })]
+}
+function mixedRhythmPlan(ns,measure){
+ const slots=mixedSlots(measure),offset=attacksBefore(measure)
+ let next=offset
+ return slots.filter(s=>s.on).map(s=>{
+  let i=ns.length?next++%ns.length:-1
+  if(quickCadence())i=s.beat
+  if(walking()){
+   const first=measure===1?0:s.beat<2?0:2
+   const count=measure===1?4:2
+   const k=slots.filter(x=>x.on&&x.beat>=first&&x.t<s.t).length
+   i=measure*4+first+k%count
+  }
+  return {...s,i,n:ns[i]}
+ })
+}
+
 const stepSize=()=>+$('division').value===4?1:2
-const swung=t=>idx('rhythm')===5&&t%4===2?t+2/3:t
+const swung=t=>rhythmIndex()===5&&t%4===2?t+2/3:t
 function resetClock(){
  subTimers.forEach(clearTimeout);subTimers=[];pulse=noteIndex=-1
  if(beat<0)carryOffset=0
 }
 function rhythmPlan(ns,measure=bar){
+ if(mixedRhythm())return mixedRhythmPlan(ns,measure)
  const list=hits(),hold=$('sustain').checked
  const offset=scales?measure*list.length:idx('carry')?carryOffset:0
  return list.map((t,k)=>{
@@ -100,63 +152,122 @@ function rhythmPlan(ns,measure=bar){
 }
 function phraseNotes(){return studying?item().notes:scales?run():current()}
 function rhythmUI(ns){
- const active=rhythmic(),steps=hits(),size=stepSize()
- $('rhythmSummary').textContent=rhythms[idx('rhythm')][0]
- $('carryLabel').hidden=scales||walking()||quickCadence()
- $('pulseHelp').textContent=(active?steps.length+(steps.length===1?' attack · ':' attacks · '):'')+(idx('rhythm')===5?'Swing 2:1 · editing switches to straight time.':scales?'The scale continues across bars.':walking()||quickCadence()?'Notes stop at chord changes.':'Tap a dot to add or remove a note.')
+ const isMixed=mixedRhythm(),r=rhythmIndex()
+ $('rhythmSummary').hidden=!isMixed
+ $('rhythmSummary').textContent=isMixed?'Custom · '+customBars.length+(customBars.length===1?' bar':' bars'):rhythms[r][0]
+ if(isMixed&&(quickCadence()||walking())&&customBars.length>(walking()?2:1))
+  $('rhythmSummary').textContent+=' · short cadence'
+ $('bars').parentNode.hidden=scales||quickCadence()||walking()||isMixed
+ $('carryLabel').hidden=true
+ $('pulseHelp').textContent=rhythmDraft?'Filled = note · empty = rest.': ''
+ $('editPulse').hidden=r!==CUSTOM&&!rhythmDraft
+}
+function draftFrom(r){
+ if(validRhythmBars(customBars))return cloneRhythm(customBars)
+ const shared=pref()?.lastCustomRhythm
+ if(validRhythmBars(shared))return cloneRhythm(shared)
+ return legacyToBars(r===CUSTOM?custom:rhythms[r][1])
+}
+function closeRhythmEditor(){
+ rhythmDraft=null;$('pulseEditor').hidden=true;$('shareExercise').disabled=false
+ $('editPulse').setAttribute('aria-expanded','false');$('editPulse').title='Edit rhythm'
+ $('editPulse').setAttribute('aria-label','Edit rhythm')
+}
+function openRhythmEditor(){
+ if(rhythmDraft)return
+ pause();draftPreset=committedPreset
+ rhythmDraft=draftFrom(draftPreset);$('shareExercise').disabled=true
+ $('rhythm').selectedIndex=CUSTOM
+ $('pulseEditor').hidden=false;$('editPulse').hidden=false
+ $('editPulse').setAttribute('aria-expanded','true');$('editPulse').title='Cancel rhythm edit'
+ $('editPulse').setAttribute('aria-label','Cancel rhythm edit')
+ $('pulseHelp').textContent='Filled = note · empty = rest.'
+ renderRhythmDraft()
+}
+const subdivisionNames=['','Quarter','Eighths','Triplet','16ths']
+function renderRhythmDraft(focusKey){
  const grid=$('pulseGrid')
- grid.style.setProperty('--steps',16/size)
- const plan=rhythmPlan(ns)
- const focus=grid.contains(document.activeElement)?document.activeElement.dataset.t:null
  grid.replaceChildren()
- for(let t=0;t<16;t+=size){
- const e=plan.find(x=>x.t===t),b=document.createElement('button')
- const count=t%4?['','e','&','a'][t%4]:String(1+t/4)
- b.dataset.t=t;if(t%4===0)b.className='down';b.setAttribute('aria-pressed',!!e)
- b.setAttribute('aria-label','Beat '+(1+Math.floor(t/4))+(t%4?' '+count:'')+(e?.n?' '+e.n.name:''))
- b.innerHTML='<small>'+count+'</small><i></i>'
- if(e)b.style.setProperty('--dot',e.n?paint(e.n.name,!show(5))[0]:'var(--ink)')
- b.onclick=()=>{
- if(e&&steps.length===1){$('pulseHelp').textContent='Keep one attack. Add another before removing this one.';return}
- custom=e?steps.filter(x=>x!==t):[...steps,t].sort((a,b)=>a-b)
- $('rhythm').selectedIndex=CUSTOM;restart(()=>{if(quickCadence()||walking())cursor=0})
- $('pulseGrid').querySelector('[data-t="'+t+'"]')?.focus({preventScroll:true})
+ for(const [i,bar] of rhythmDraft.entries()){
+  const block=document.createElement('section');block.className='rhythmBar'
+  const header=document.createElement('div');header.className='rhythmBarHead'
+  const heading=document.createElement('strong');heading.textContent='Bar '+(i+1);header.append(heading)
+  for(const [name,icon,action] of [
+   ['Duplicate','copy',()=>{rhythmDraft.splice(i+1,0,bar.map(p=>p.slice()));renderRhythmDraft('bar-'+(i+1)+'-beat-0')}],
+   ['Remove','trash',()=>{rhythmDraft.splice(i,1);renderRhythmDraft('bar-'+Math.min(i,rhythmDraft.length-1)+'-beat-0')}]
+  ]){
+   const btn=document.createElement('button');btn.type='button';btn.className='rhythmIcon'
+   btn.textContent=icon==='copy'?'⧉':'×';btn.title=name+' bar '+(i+1);btn.setAttribute('aria-label',btn.title)
+   btn.disabled=icon==='copy'?rhythmDraft.length===MAX_RHYTHM_BARS:rhythmDraft.length===1
+   btn.onclick=action;header.append(btn)
+  }
+  block.append(header)
+  const beats=document.createElement('div');beats.className='rhythmBeats'
+  for(const [j,pattern] of bar.entries()){
+   const box=document.createElement('div');box.className='rhythmBeat'
+   const label=document.createElement('label');label.textContent='Beat '+(j+1)
+   const sel=document.createElement('select');sel.dataset.focus='bar-'+i+'-beat-'+j
+   sel.setAttribute('aria-label','Bar '+(i+1)+', beat '+(j+1)+', subdivision')
+   for(let d=1;d<=4;d++)sel.add(new Option(subdivisionNames[d],String(d)))
+   sel.value=String(pattern.length)
+   sel.onchange=()=>{const d=+sel.value;bar[j]=Array(d).fill(1);renderRhythmDraft(sel.dataset.focus)}
+   label.append(sel);box.append(label)
+   const steps=document.createElement('div');steps.className='rhythmCells';steps.style.setProperty('--subdivision',pattern.length)
+   const counts=pattern.length===1?[j+1]:pattern.length===2?[j+1,'&']:pattern.length===3?[j+1,'tri','let']:[j+1,'e','&','a']
+   for(const [k,on] of pattern.entries()){
+    const cell=document.createElement('div');cell.className='rhythmCell'
+    const btn=document.createElement('button');btn.type='button'
+    const update=()=>{
+     btn.setAttribute('aria-pressed',Boolean(pattern[k]));btn.textContent=pattern[k]?'●':''
+     btn.setAttribute('aria-label','Bar '+(i+1)+', beat '+(j+1)+', subdivision '+(k+1)+': '+(pattern[k]?'note':'rest'))
+    }
+    update();btn.onclick=()=>{pattern[k]=1-pattern[k];update()}
+    const count=document.createElement('small');count.textContent=counts[k]
+    cell.append(btn,count);steps.append(cell)
+   }
+   box.append(steps);beats.append(box)
+  }
+  block.append(beats);grid.append(block)
  }
- grid.append(b)
- if(focus===String(t))b.focus({preventScroll:true})
- }
+ $('addRhythmBar').disabled=rhythmDraft.length>=MAX_RHYTHM_BARS
+ $('rhythmDraftHint').textContent=quickCadence()||walking()?'Short cadences use '+(walking()?'two bars':'one bar')+'. Choose full-bar timing to use the entire rhythm.':''
+ if(focusKey)grid.querySelector('[data-focus="'+focusKey+'"]')?.focus({preventScroll:true})
 }
 function setPreset(){
  const r=idx('rhythm')
+ if(r===CUSTOM){openRhythmEditor();return}
+ closeRhythmEditor();committedPreset=r
  $('division').value=hits().some(x=>x%2)?'4':'2'
  $('sustain').checked=![7,8].includes(r)
- $('pulseEditor').hidden=r!==CUSTOM
- $('editPulse').setAttribute('aria-expanded',!$('pulseEditor').hidden)
  restart(()=>{if(quickCadence()||walking())cursor=0})
 }
 rhythms.forEach(([label])=>$('rhythm').add(new Option(label)))
 $('rhythm').onchange=setPreset
-$('resetPulse').onclick=()=>{$('rhythm').selectedIndex=0;custom=[0,4,8,12];$('carry').selectedIndex=0;setPreset()}
-$('editPulse').onclick=()=>{
- $('pulseEditor').hidden=!$('pulseEditor').hidden
- $('editPulse').setAttribute('aria-expanded',!$('pulseEditor').hidden)
- syncPatternUI()
+$('resetPulse').onclick=()=>{if(!rhythmDraft)return;rhythmDraft=legacyToBars([0,4,8,12]);renderRhythmDraft()}
+$('editPulse').onclick=()=>{if(rhythmDraft)cancelRhythmDraft();else openRhythmEditor()}
+function cancelRhythmDraft(){
+ $('rhythm').selectedIndex=draftPreset;closeRhythmEditor();render();$('rhythm').focus({preventScroll:true})
 }
-$('division').onchange=()=>{
- if(stepSize()===2&&hits().some(x=>x%2)){
- custom=[...new Set(hits().map(x=>x-x%2))];$('rhythm').selectedIndex=CUSTOM
- }
- restart(()=>{if(quickCadence()||walking())cursor=0})
+$('cancelRhythm').onclick=cancelRhythmDraft
+$('addRhythmBar').onclick=()=>{
+ if(rhythmDraft.length>=MAX_RHYTHM_BARS)return
+ rhythmDraft.push(Array.from({length:4},()=>[1,1,1,1]))
+ renderRhythmDraft('bar-'+(rhythmDraft.length-1)+'-beat-0')
 }
-for(const id of ['carry','sustain'])$(id).onchange=()=>restart(()=>{
- if(quickCadence()||walking())cursor=0
- if(!rhythmic()||id==='sustain'&&idx('rhythm')!==5){custom=[...hits()];$('rhythm').selectedIndex=CUSTOM}
-})
+$('applyRhythm').onclick=()=>{
+ if(!validRhythmBars(rhythmDraft))return
+ customBars=cloneRhythm(rhythmDraft);if(pref())pref().lastCustomRhythm=cloneRhythm(customBars)
+ custom=[0,4,8,12];closeRhythmEditor()
+ committedPreset=CUSTOM;$('rhythm').selectedIndex=CUSTOM
+ $('division').value='4';$('sustain').checked=false;$('carry').selectedIndex=1
+ restart(()=>{if(quickCadence()||walking())cursor=0});savePrefs()
+ $('rhythm').focus({preventScroll:true})
+}
 function rhythmScaleTick(sec){
  if(stage==='intro'){scaleTick(sec);return}
  if(++beat===4){
  beat=0
- if(++bar*hits().length>=run().length){
+ if(++bar>=scaleRhythmBars(run())){
  bar=0
  if(stage==='demo'&&$('echo').checked)stage='turn'
  else{
@@ -178,16 +289,17 @@ function scheduleRhythm(sec){
  const at=t=>(swung(t)-from)*sec/4
  for(const e of plan){
  if(e.t<from||e.t>=from+4||scales&&stage==='turn')continue
- const duration=at(e.t+e.length)-at(e.t)
+ const duration=at(e.end!==undefined?e.end/3:e.t+e.length)-at(e.t)
  if(!e.n){
  if(!scales&&!ns.length)for(const n of studying?chart[cursor].tones:intervals(qual()))tone(48+(studying?chart[cursor].pc:pitch(pos,qual()))+n,'piano',duration*.98,'piano',now+at(e.t))
  continue
  }
- tone(e.n.m,'bass',duration*.98,'bass',now+at(e.t),idx('rhythm')===9&&e.t%4?.66:1,true)
+ tone(e.n.m,'bass',duration*.98,'bass',now+at(e.t),rhythmIndex()===9&&e.t%4?.66:1,true)
  }
- for(let t=from;t<from+4;t+=stepSize()){
+ const subdivisions=mixedRhythm()?mixedSlots(bar).filter(s=>s.beat===beat).map(s=>s.t):Array.from({length:4/stepSize()},(_,k)=>from+k*stepSize())
+ for(const t of subdivisions){
  const update=()=>{
- pulse=t;noteIndex=plan.find(e=>t>=e.t&&t<e.t+e.length)?.i??-1
+ pulse=t;noteIndex=plan.find(e=>mixedRhythm()?e.t===t:t>=e.t&&t<e.t+e.length)?.i??-1
  highlight()
  }
  if(t===from)update()
@@ -195,18 +307,17 @@ function scheduleRhythm(sec){
  }
 }
 function rhythmHighlight(){
- for(const b of $('pulseGrid').children)b.classList.toggle('playing',running&&+b.dataset.t===pulse)
  for(const frame of $('systems').querySelectorAll('.measureFrame')){
  const active=running&&!countdown&&beat>=0&&+frame.dataset.measure===bar
  frame.classList.toggle('activeMeasure',active)
- for(const b of frame.querySelectorAll('[data-time]'))b.classList.toggle('hit',active&&pulse>=+b.dataset.time&&pulse<+b.dataset.until)
+ for(const b of frame.querySelectorAll('[data-time]'))b.classList.toggle('hit',active&&pulse>=+b.dataset.time-1e-8&&pulse<+b.dataset.until-1e-8)
  }
  followWrittenRhythm()
 }
 function saveRhythm(p){
  if(!studying&&!scales)p.arc=arc
  p.rhythms??={}
- p.rhythms[studying?'harmony':scales?'scales':'circle']={preset:idx('rhythm'),custom,size:stepSize(),hold:$('sustain').checked,carry:idx('carry')}
+ p.rhythms[studying?'harmony':scales?'scales':'circle']={preset:rhythmIndex(),custom,size:stepSize(),hold:$('sustain').checked,carry:idx('carry'),bars:customBars}
 }
 function restoreRhythm(p){
  const r=p.rhythms?.[studying?'harmony':scales?'scales':'circle']||{}
@@ -214,10 +325,11 @@ function restoreRhythm(p){
  if(arc.length&&!arc.includes(pos))pos=arc[0]
  anchor=null;picking=false;carryOffset=0;resetClock()
  $('rhythm').selectedIndex=rhythms[r.preset]?r.preset:0
+ committedPreset=idx('rhythm');customBars=validRhythmBars(r.bars)?cloneRhythm(r.bars):null
  custom=r.custom?.length?r.custom:[0,4,8,12]
  $('division').value=r.size===1?'4':'2'
  $('sustain').checked=r.hold??true;$('carry').selectedIndex=r.carry||0
- $('pulseEditor').hidden=true;$('editPulse').setAttribute('aria-expanded','false')
+ closeRhythmEditor()
 }
 // Written measures use the same sixteenth-slot event plans as playback.
 // Complete every 4/4 bar. Use dots when grouping is clear; split offbeat sustains with ties.
@@ -241,7 +353,7 @@ function beamGroups(parts){
   const f=parts[i]
   if(!f.n||f.len>3){i++;continue}
   const beat=Math.floor(f.t/4);let j=i+1
-  while(j<parts.length&&parts[j].n&&parts[j].len<=3&&Math.floor(parts[j].t/4)===beat&&parts[j].t+parts[j].len<=beat*4+4)j++
+  while(j<parts.length&&parts[j].n&&parts[j].len<=3&&Math.floor(parts[j].t/4)===beat&&parts[j].t+parts[j].len<=beat*4+4+1e-8)j++
   if(j-i>=2){
    const group=parts.slice(i,j),ys=group.map(x=>x.n.y)
    const down=ys.reduce((a,b)=>a+b,0)/ys.length<=76
@@ -256,7 +368,7 @@ function beamGroups(parts){
  return result
 }
 function scoreNote(f,seen,beam){
- const {n,len}=f,base=len===12?8:len===6?4:len===3?2:len,dotted=base!==len
+ const {n,len}=f,base=f.tuplet?2:len===12?8:len===6?4:len===3?2:len,dotted=!f.tuplet&&base!==len
  let ink=''
  if(n){
   const down=beam?beam.down:n.y<=76,x=down?-6:6,sign=n.name.slice(1),acc=(seen.get(n.y)||'')===sign?'':sign||'♮'
@@ -282,7 +394,8 @@ function rhythmScore(ns){
  area.hidden=!ns.length||(!show(3)&&!show(4));area.replaceChildren()
  if(area.hidden)return
  const activeRhythm=phrasing||rhythmic(),sequential=phrasing||scales||walking()
- const count=phrasing?activePhrase().bars.length:sequential?Math.ceil(ns.length/(activeRhythm&&scales?hits().length:4)):1
+ const mixed=!phrasing&&activeRhythm&&typeof mixedRhythm==='function'&&mixedRhythm()
+ const count=phrasing?activePhrase().bars.length:mixed?(scales?scaleRhythmBars(ns):walking()?2:quickCadence()?1:practiceBars()):sequential?Math.ceil(ns.length/(activeRhythm&&scales?hits().length:4)):1
  const pages=document.createElement('div'),tabPages=phrasing&&show(3)&&!notationOnly?document.createElement('div'):null,widths=[]
  pages.className='measureSet'+(activeRhythm?' subdivided':'')
  if(tabPages)tabPages.className='measureSet phraseMeasureSet'
@@ -291,9 +404,12 @@ function rhythmScore(ns){
  const first=activeRhythm&&count>4?Math.floor(activeBar/4)*4:0
  const end=activeRhythm&&count>4?Math.min(count,first+4):count
  for(let measure=first;measure<end;measure++){
-  const index=sequential?measure:activeBar
+  const index=sequential||mixed?measure:activeBar
   const plan=phrasing?phrasePlan(index):activeRhythm?rhythmPlan(ns,index):quarterPlan(ns,sequential?measure:0)
-  const frame=document.createElement('div'),fragments=writtenBar(plan,phrasing?activePhrase().beats*4:16)
+  const frame=document.createElement('div'),fragments=mixed?mixedSlots(index).map(slot=>{
+   const hit=plan.find(e=>e.ticks===slot.ticks)
+   return {...slot,len:slot.length,n:hit?.n,i:hit?.i,tied:false,toNext:false}
+  }):writtenBar(plan,phrasing?activePhrase().beats*4:16)
   frame.className='pulseScore measureFrame'
   frame.dataset.measure=index
   const width=Math.max(220,62+Math.max(...fragments.map(f=>16/f.len*34)))
@@ -302,7 +418,7 @@ function rhythmScore(ns){
   frame.querySelector('.notation').hidden=!show(4);frame.querySelector('.tabs').hidden=!show(3)
   for(const f of fragments)if(f.n)f.n=staffNote(f.n)
   const meter=phrasing?activePhrase().beats:4
-  const context=' · '+meter+'/4 · Bar '+(index+1)+(!phrasing&&activeRhythm&&idx('rhythm')===5?' · Swing 2:1':'')
+  const context=' · '+meter+'/4 · Bar '+(index+1)+(!phrasing&&activeRhythm&&rhythmIndex()===5?' · Swing 2:1':'')
   setScoreClef(frame,fragments.map(f=>f.n).filter(Boolean),context)
   const score=frame.querySelector('.staff'),tab=frame.querySelector('.tab')
   // Meter is outside the note grid. Each frame is one full measure, never a midpoint guess.
@@ -310,7 +426,7 @@ function rhythmScore(ns){
   const cols=fragments.map(f=>'minmax(0,'+f.len+'fr)').join(' ')
   score.style.gridTemplateColumns=cols
   const seen=new Map(),beams=beamGroups(fragments)
-  const data=f=>'data-time="'+f.t+'" data-until="'+(f.t+f.len)+'"'
+  const data=f=>'data-time="'+f.t+'" data-until="'+(f.ticks!==undefined?f.end/3:f.t+f.len)+'"'
   score.innerHTML=fragments.map((f,i)=>{
    const {n,len}=f,b=beams[i],ink=scoreNote(f,seen,b)
    // All noteheads are 21px from their cell start. Link stems across cell widths.
@@ -319,7 +435,7 @@ function rhythmScore(ns){
    const secondary=b?b.y+(b.down?-7:7):0
    const tieAbove=n&&(b?b.down:n.y<=76)
    const links=b?(b.next?line(b.y):'')+(b.second?line(secondary):'')+(b.hook?line(secondary,'hook '+b.hook):''):''
-   return '<div '+data(f)+' class="writtenSlot"><svg role="img" aria-label="Bar '+(index+1)+', '+(n?n.name:'Rest')+', '+durationName[len]+(f.tied?', tied from previous note':'')+(f.toNext?', tied to next note':'')+'" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+links+(f.toNext?'<span aria-hidden="true" class="writtenTie'+(tieAbove?' above':'')+'" style="top:'+(n.y+(tieAbove?-15:6))+'px"></span>':'')+'</div>'
+   return '<div '+data(f)+' class="writtenSlot"><svg role="img" aria-label="Bar '+(index+1)+', '+(n?n.name:'Rest')+', '+(f.tuplet?'eighth-note triplet':durationName[len])+(f.tied?', tied from previous note':'')+(f.toNext?', tied to next note':'')+'" viewBox="-20 0 40 166" stroke="currentColor" stroke-width="1.5" fill="currentColor">'+ink+'</svg>'+links+(f.tuplet&&f.sub===0?'<span class="tupletMark" aria-hidden="true"><b>3</b></span>':'')+(f.toNext?'<span aria-hidden="true" class="writtenTie'+(tieAbove?' above':'')+'" style="top:'+(n.y+(tieAbove?-15:6))+'px"></span>':'')+'</div>'
   }).join('')
   if(notationOnly)frame.querySelector('.tabs').remove()
   else {

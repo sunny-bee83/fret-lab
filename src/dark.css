@@ -1332,7 +1332,7 @@ html[data-theme=dark] #rhythmDetails{border-top:1px solid var(--line);border-bot
 
 html[data-theme=dark] #rhythmSummary{color:var(--ink)}
 
-html[data-theme=dark] #rhythmDetails>summary:focus-visible,html[data-theme=dark] #configure:focus-visible{outline:2px solid var(--gold)}
+html[data-theme=dark] #configure:focus-visible{outline:2px solid var(--gold)}
 
 
 

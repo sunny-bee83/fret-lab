@@ -38,7 +38,7 @@ function render(){
 function highlight(){
  if(phrasing){highlightPhrase();return}
  rhythmHighlight();const step=beat<0?-1:rhythmic()?noteIndex:walking()?bar*4+beat:quickCadence()?cursor:(scales?bar*4:0)+beat;
- $('status').textContent=countdown?'Count in · '+countdown:walking()?(beat<0?'2 bars':'Bar '+(bar+1)+' · Beat '+(beat+1)):quickCadence()?(beat<0?'4/4':'Beat '+(beat+1)+' of 4'):scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(+$('bars').value>1?'Bar '+(bar+1)+' of '+$('bars').value:'');
+ $('status').textContent=countdown?'Count in · '+countdown:walking()?(beat<0?'2 bars':'Bar '+(bar+1)+' · Beat '+(beat+1)):quickCadence()?(beat<0?'4/4':'Beat '+(beat+1)+' of 4'):scales?(stage==='intro'?'Chord · '+leadBeat+' / 4':$('echo').checked?(stage==='turn'?'Your turn':'Listen'):''):(practiceBars()>1?'Bar '+(bar+1)+' of '+practiceBars():'');
  [...$('notes').children].forEach((c,i)=>c.classList.toggle('on',i===step));
  document.querySelectorAll('[data-beats].hit').forEach(c=>c.classList.remove('hit'));if(step>=0)document.querySelectorAll('[data-beats~="'+step+'"]').forEach(c=>c.classList.add('hit'));
  drawGuidance(step)
@@ -143,12 +143,12 @@ function tick(){
  beatAt=Math.max(due,ctx.currentTime)
  cancelAnimationFrame(frameId)
  if(!remaining&&beat===3&&rhythmic()&&!scales&&!quickCadence()&&!walking()){
- carryOffset=(carryOffset+hits().length)%4
+ carryOffset=(carryOffset+rhythmAttackCount(bar))%4
  }
  if(remaining){countdown=remaining--;tone(countdown===4?91:84,'manual',.08,'click');highlight()}
  else if(studying){if(!studyTick(sec))return}else if(scales){countdown=0;if(rhythmic())rhythmScaleTick(sec);else scaleTick(sec)}else{
  countdown=0;
- if(++beat===4){materialPass++;beat=0;if(++bar>=+$('bars').value){bar=0;if(ex()!==12||++shape===3){shape=0;move(1);beat=0}}render()}
+ if(++beat===4){materialPass++;beat=0;if(++bar>=(typeof practiceBars==='function'?practiceBars():+$('bars').value)){bar=0;if(ex()!==12||++shape===3){shape=0;move(1);beat=0}}render()}
  if(beat===0&&(!rhythmic()||ex()!==patterns.length-1)){let root=48+pitch(pos,qual());intervals(qual()).forEach(v=>tone(root+v,'piano',sec*4))}
  let n=quarterPlan(current())[beat]?.n;if(n)tone(n.m,'bass',sec*.99);tone(beat?84:91,'click',.07);highlight()
  }
@@ -158,7 +158,7 @@ function tick(){
  timer=setTimeout(tick,Math.max(0,(due-ctx.currentTime-.012)*1000))
 }
 function pause(){if(typeof analyticsPlayback==="function")analyticsPlayback(false);document.body.classList.remove('fullPlayback');cancelAnimationFrame(frameId);resetClock();clearTimeout(timer);running=false;countdown=0;silence();highlight();syncPracticeWakeLock()}
-function start(){if(phrasing){audio();running=true;beat=-1;bar=0;rhythmScore(phraseParts().notes);syncPhrasePage();$('systems').scrollLeft=0;remaining=$('count').checked?activePhrase().beats:0;due=ctx.currentTime+.018;if(typeof analyticsPlayback==='function')analyticsPlayback(true);syncPracticeWakeLock();tick();return}markQuickStartSeen();rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;if(typeof analyticsPlayback==="function")analyticsPlayback(true);syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
+function start(){if(typeof rhythmDraft!=='undefined'&&rhythmDraft){$('pulseHelp').textContent='Apply or cancel your rhythm before playing.';$('applyRhythm').focus();return}if(phrasing){audio();running=true;beat=-1;bar=0;rhythmScore(phraseParts().notes);syncPhrasePage();$('systems').scrollLeft=0;remaining=$('count').checked?activePhrase().beats:0;due=ctx.currentTime+.018;if(typeof analyticsPlayback==='function')analyticsPlayback(true);syncPracticeWakeLock();tick();return}markQuickStartSeen();rememberShareOrigin();$('transportStatus').textContent='';beginPass();if(picking){picking=false;anchor=null;render()}audio();if(scales&&beat===-1&&!leadBeat)beginScale();running=true;if(typeof analyticsPlayback==="function")analyticsPlayback(true);syncPracticeWakeLock();remaining=beat===-1&&$('count').checked?4:0;due=ctx.currentTime+.018;tick()}
 function restart(fn){materialPass=0;resetPass();carryOffset=0;if(studying){const playAgain=running;studyChange(fn);if(playAgain)start();return}let was=running;pause();beat=-1;bar=shape=0;fn();stage='demo';leadBeat=0;render();if(was)start()}
 function tempo(){return Math.max(30,Math.min(200,+$('bpm').value||80))}
 $('play').onclick=()=>{

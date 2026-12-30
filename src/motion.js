@@ -91,10 +91,37 @@ function stopPreview(){
 function listenBar(){
  stopPreview();audio();previewing=true
  const r=idx('sampleChoice'),sec=60/tempo(),start=ctx.currentTime+.035
+ const bars=r===CUSTOM?(rhythmDraft||(validRhythmBars(customBars)?customBars:null)):null
+ if(bars){
+  const grid=$('sampleGrid');grid.replaceChildren()
+  const slots=bars.flatMap((_,b)=>mixedSlots(b,bars).map(s=>({...s,bar:b,at:b*4+s.t/4,endAt:b*4+s.end/12})))
+  let currentBar=-1
+  const drawBar=b=>{
+   currentBar=b;grid.replaceChildren()
+   const items=slots.filter(s=>s.bar===b)
+   grid.style.gridTemplateColumns=items.map(s=>'minmax(0,'+(s.end-s.ticks)+'fr)').join(' ')
+   for(const s of items){const el=document.createElement('span');el.textContent=s.sub===0?s.beat+1:'·';el.classList.toggle('attack',s.on);grid.append(el)}
+  }
+  // Schedule only this private rhythm preview on the existing manual voice.
+  for(let i=0;i<bars.length*4;i++)tone(i%4?84:91,'manual',.065,'click',start+i*sec,.45)
+  for(const s of slots)if(s.on)tone(guitar?48:36,'manual',.96*(s.endAt-s.at)*sec,'bass',start+s.at*sec)
+  $('listenBar').textContent='Stop'
+  function drawMixed(){
+   if(!previewing)return
+   const elapsed=(ctx.currentTime-start)/sec
+   if(elapsed>=bars.length*4){stopPreview();return}
+   const b=Math.max(0,Math.floor(elapsed/4))
+   if(b!==currentBar)drawBar(b)
+   $('sampleTempo').textContent='Bar '+(b+1)+' of '+bars.length+' · '+tempo()+' BPM'
+   slots.filter(s=>s.bar===b).forEach((s,i)=>grid.children[i].classList.toggle('current',elapsed>=s.at&&elapsed<s.endAt))
+   previewFrame=requestAnimationFrame(drawMixed)
+  }
+  drawMixed();return
+ }
  const list=r===CUSTOM?custom:rhythms[r][1]
  const grid=$('sampleGrid'),unit=list.some(t=>t%2)?1:2
  const time=t=>(t+(r===5&&t%4===2?2/3:0))*sec/4
- grid.replaceChildren()
+ grid.replaceChildren();grid.style.gridTemplateColumns=''
  grid.style.setProperty('--units',16/unit)
  for(let t=0;t<16;t+=unit){
  const el=document.createElement('span')
@@ -121,7 +148,8 @@ function listenBar(){
 }
 rhythms.forEach(([label],i)=>$('sampleChoice').add(new Option(i?label:'As written · straight pulse')))
 $('listenRhythm').onclick=()=>{
- pause();$('sampleChoice').selectedIndex=idx('rhythm')
+ pause();$('sampleChoice').selectedIndex=rhythmDraft?CUSTOM:rhythmIndex()
+ $('sampleChoice').disabled=!!rhythmDraft;$('applySample').textContent=rhythmDraft?'Done':'Use rhythm'
  $('sampleTempo').textContent='One bar · '+tempo()+' BPM'
  $('audition').showModal();listenBar()
 }
@@ -130,7 +158,7 @@ $('sampleChoice').onchange=listenBar
 $('applySample').onclick=()=>{
  const r=idx('sampleChoice')
  $('audition').close();stopPreview()
- if(idx('rhythm')!==r){$('rhythm').selectedIndex=r;setPreset();savePrefs()}
+ if(!rhythmDraft&&rhythmIndex()!==r){$('rhythm').selectedIndex=r;setPreset();savePrefs()}
 }
 $('audition').onclose=stopPreview
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()})

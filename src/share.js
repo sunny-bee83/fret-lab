@@ -13,7 +13,7 @@ const shareIds={
  backing:['scale-only','chord-first','root-drone','chords-throughout'],groove:['piano','jazz-swing','straight-eighths'],
  inversion:['up','down','up-down']
 }
-const shareFields=['v','exercise','bpm','rhythm','grid','hits','hold','carry','groove','count','once','family','key','mode','pattern','direction','cycle','loop','natural','backing','echo','quality','inversion','bars','song','chords','edits','timing','walk','start','phrase']
+const shareFields=['v','exercise','bpm','rhythm','grid','hits','rhythmBars','hold','carry','groove','count','once','family','key','mode','pattern','direction','cycle','loop','natural','backing','echo','quality','inversion','bars','song','chords','edits','timing','walk','start','phrase']
 const shareMaxQuery=6000
 const shareHome='https://www.triadloop.com/'
 const shareFail=()=>{throw Error('Invalid exercise link')}
@@ -36,11 +36,14 @@ function encodeSharedExercise(s){
  const add=(k,v)=>p.set(k,String(v))
  const choice=(k,ids,i)=>add(k,ids[i])
  const flag=(k,v)=>add(k,v?1:0)
- add('v',1);add('exercise',s.type);add('bpm',s.bpm)
+ add('v',s.rhythmBars?2:1);add('exercise',s.type);add('bpm',s.bpm)
  if(s.type==='phrase'){add('phrase',phraseLibrary[s.phrase]?.id);choice('key',scaleKeys,s.key);return p}
  choice('rhythm',shareIds.rhythm,s.rhythm);add('grid',s.grid);flag('hold',s.hold);flag('carry',s.carry)
  choice('groove',shareIds.groove,s.groove);flag('count',s.count);flag('once',s.once)
- if(s.rhythm===CUSTOM)add('hits',s.hits.join(','))
+ if(s.rhythm===CUSTOM){
+  add('hits',s.hits.join(','))
+  if(s.rhythmBars){if(!validRhythmBars(s.rhythmBars))shareFail();add('rhythmBars',s.rhythmBars.map(b=>b.map(p=>p.join('')).join('.')).join('/'))}
+ }
  if(s.type==='scale'){
   choice('family',shareIds.family,s.family);choice('key',scaleKeys,s.key);choice('mode',shareIds.mode,s.mode)
   choice('pattern',shareIds.drill,s.pattern);choice('direction',shareIds.order,s.direction);choice('cycle',shareIds.cycle,s.cycle)
@@ -64,9 +67,9 @@ function decodeSharedExercise(search){
  const p=new URLSearchParams(search)
  const get=k=>{if(p.getAll(k).length!==1)shareFail();return p.get(k)}
  const opt=(k,fallback)=>p.has(k)?get(k):fallback
- if(get('v')!=='1')shareFail()
+ const version=get('v');if(!['1','2'].includes(version)||version==='2'&&!p.has('rhythmBars')||version==='1'&&p.has('rhythmBars'))shareFail()
  const type=get('exercise')
- if(type==='phrase'){const phrase=phraseLibrary.findIndex(x=>x.id===get('phrase'));if(phrase<0)shareFail();return {type,phrase,key:shareChoice(scaleKeys,get('key')),bpm:shareBpm(get('bpm'))}}
+ if(type==='phrase'){if(version!=='1')shareFail();const phrase=phraseLibrary.findIndex(x=>x.id===get('phrase'));if(phrase<0)shareFail();return {type,phrase,key:shareChoice(scaleKeys,get('key')),bpm:shareBpm(get('bpm'))}}
  if(!['scale','circle','progression'].includes(type))shareFail()
  const number=(k,a,b)=>shareNumber(get(k),a,b),choice=(k,ids)=>shareChoice(ids,get(k)),flag=k=>shareBool(get(k))
  const s={type,bpm:shareBpm(get('bpm')),rhythm:choice('rhythm',shareIds.rhythm),grid:number('grid',1,2),
@@ -74,7 +77,14 @@ function decodeSharedExercise(search){
  if(s.rhythm===CUSTOM){
   s.hits=shareList(get('hits'),[],v=>shareNumber(v,0,15))
   if(!s.hits.length||s.hits.some((v,i)=>v%s.grid!==0||i&&v<=s.hits[i-1]))shareFail()
- }else s.hits=[0,4,8,12]
+  if(p.has('rhythmBars')){
+   const raw=get('rhythmBars')
+   if(raw.length>320||!/^[01./]+$/.test(raw))shareFail()
+   const bars=raw.split('/').map(b=>b.split('.').map(beat=>beat.split('').map(Number)))
+   if(!validRhythmBars(bars))shareFail()
+   s.rhythmBars=bars
+  }
+ }else{if(p.has('rhythmBars'))shareFail();s.hits=[0,4,8,12]}
  if(type==='scale'){
   Object.assign(s,{family:choice('family',shareIds.family),key:choice('key',scaleKeys),mode:choice('mode',shareIds.mode),
    pattern:choice('pattern',shareIds.drill),direction:choice('direction',shareIds.order),cycle:choice('cycle',shareIds.cycle),
@@ -122,8 +132,9 @@ function rememberShareOrigin(){sharePlayOrigin={scales,studying,lesson,mode:idx(
 function captureSharedExercise(){
  if(typeof phrasing!=='undefined'&&phrasing)return {type:'phrase',phrase:phraseIndex,key:phraseKey,bpm:tempo()}
  const origin=running&&sharePlayOrigin&&sharePlayOrigin.scales===scales&&sharePlayOrigin.studying===studying&&sharePlayOrigin.lesson===lesson?sharePlayOrigin:null
- const s={type:scales?'scale':studying?'progression':'circle',bpm:tempo(),rhythm:idx('rhythm'),grid:stepSize(),hits:custom.slice(),
+ const s={type:scales?'scale':studying?'progression':'circle',bpm:tempo(),rhythm:rhythmIndex(),grid:stepSize(),hits:custom.slice(),
   hold:$('sustain').checked,carry:!!idx('carry'),groove:idx('groove'),count:$('count').checked,once}
+ if(s.rhythm===CUSTOM&&validRhythmBars(customBars))s.rhythmBars=cloneRhythm(customBars)
  if(scales){
   Object.assign(s,{family:lesson,key:lesson===0?(origin?.parentKey??parentKey):(origin?.tonic??tonic),
    mode:modeRange[0]??origin?.mode??idx('mode'),pattern:idx('drill'),direction:idx('order'),cycle:idx('cycle'),loop:modeRange.slice(),
@@ -163,9 +174,9 @@ function applySharedExercise(s){
  const select=(id,i)=>{$(id).selectedIndex=i}
  $('bpm').value=s.bpm
  once=s.once
- select('rhythm',s.rhythm);$('division').value=s.grid===1?'4':'2';custom=s.hits.slice()
+ select('rhythm',s.rhythm);committedPreset=s.rhythm;customBars=validRhythmBars(s.rhythmBars)?cloneRhythm(s.rhythmBars):null;$('division').value=s.grid===1?'4':'2';custom=s.hits.slice()
  $('sustain').checked=s.hold;select('carry',s.carry?1:0);select('groove',s.groove);$('count').checked=s.count
- $('pulseEditor').hidden=true;$('editPulse').setAttribute('aria-expanded','false')
+ closeRhythmEditor()
  if(s.type==='scale'){
   setLesson(s.family);parentKey=s.key;tonic=s.key
   select('mode',s.mode);select('drill',s.pattern);select('order',s.direction);select('cycle',s.cycle);select('backing',s.backing)

@@ -73,19 +73,22 @@
 <label>Chord type<select id="quality"><option>Major</option><option>Minor</option><option>maj7</option><option>m7</option><option>7</option><option>Diminished</option><option>ø7</option><option>Augmented</option><option>Four triad sounds</option></select></label>
 
 <label>Pattern<select id="exercise"></select></label></div>
-<details id="rhythmDetails"><summary><span>Rhythm &amp; timing</span><span id="rhythmSummary">As written</span></summary>
+<section id="rhythmDetails" aria-label="Rhythm">
 <div id="rhythmPanel">
- <div class="rhythmRow"><label>Pattern <select id="rhythm" aria-label="Rhythm pattern"></select></label>
- <div class="sampleButtons"><button id="editPulse" aria-expanded="false" aria-controls="pulseEditor">Rhythm tools</button></div></div>
- <div id="pulseEditor" hidden><button id="listenRhythm" aria-label="Preview rhythm">Preview</button>
-  <div class="rhythmRow"><label>Grid <select id="division"><option value="2">8ths</option><option value="4">16ths</option></select></label>
-  <label><input id="sustain" type="checkbox"> Hold to next</label></div>
-  <div id="pulseGrid" aria-label="Rhythm steps"></div>
-  <div class="rhythmRow"><label id="carryLabel"><select id="carry" aria-label="Note order"><option>Restart each bar</option><option>Continue pattern</option></select></label><button id="resetPulse">Reset</button></div>
-  <small id="pulseHelp" role="status"></small>
+ <div class="rhythmRow"><label>Rhythm <select id="rhythm" aria-label="Rhythm pattern"></select></label>
+ <div class="sampleButtons"><button id="listenRhythm" aria-label="Preview rhythm" title="Preview rhythm">Preview</button><button id="editPulse" hidden aria-expanded="false" aria-controls="pulseEditor">Edit rhythm</button></div></div>
+ <small id="rhythmSummary" role="status" hidden>As written</small>
+ <div id="pulseEditor" hidden>
+  <small id="pulseHelp">Filled = note · empty = rest.</small>
+  <div id="pulseGrid" aria-label="Rhythm bars"></div>
+  <div class="rhythmEditorActions"><button id="addRhythmBar" type="button">+ Add bar</button><button id="resetPulse" type="button">Reset</button></div>
+  <small id="rhythmDraftHint" role="status"></small>
+  <div class="rhythmEditorActions"><button id="cancelRhythm" type="button">Cancel</button><button id="applyRhythm" type="button">Apply rhythm</button></div>
  </div>
+ <div hidden aria-hidden="true"><select id="division"><option value="2">8ths</option><option value="4">16ths</option></select>
+ <input id="sustain" type="checkbox"><label id="carryLabel"><select id="carry"><option>Restart each bar</option><option>Continue pattern</option></select></label></div>
 </div>
-</details>
+</section>
 <details id="advancedDisplay"><summary>Sound &amp; display</summary><div class="tools"><button type="button" id="advancedSound">Sound settings</button><button type="button" id="advancedView">Display settings</button></div></details>
 <div id="qualities" hidden></div><div id="phrase"><div id="focusTitle"><strong id="focusName"></strong><small id="focusInfo"></small></div><div id="meter"><strong id="cueNow"></strong><div id="beats" aria-label="Four beats"><span>1</span><span>2</span><span>3</span><span>4</span></div><strong id="cueNext"></strong></div><div class="row"><div class="small" id="pattern"></div><div class="small" id="status"></div></div><div class="strip" id="notes"></div><div id="walkHint" hidden aria-live="polite"></div></div>
 <details id="insight"><summary>Learn</summary><p id="learnContext" hidden></p><div id="learnNotes" hidden></div><p id="why"></p><button id="hearWhy">Hear the change</button></details></section></div>
@@ -149,7 +152,7 @@
 <div class="row"><h2 id="sampleTitle">Preview rhythm</h2><button data-close aria-label="Close preview">×</button></div>
 <p id="sampleTempo"></p><select id="sampleChoice" aria-label="Rhythm to preview"></select>
 <div id="sampleGrid" aria-hidden="true"></div>
-<p>Listen to the rhythm on one note against four clicks.</p>
+<p>Listen to the rhythm on one note against the metronome.</p>
 <div class="row"><button id="listenBar">Replay</button><button id="applySample">Use rhythm</button></div></dialog>
 <dialog id="sound"><div class="row"><h2>Sound & playback</h2><button class="flat" aria-label="Close">✕</button></div>
 <label class="item">Demo sound<select id="voice"><option value="bass">Bass</option><option value="guitar">Guitar</option><option value="piano">Piano</option></select></label>
@@ -161,7 +164,7 @@
 <button type="button" id="gotIt">Got it</button>
 <details><summary>Scales and modes</summary><p>Choose Relative modes and a major key, then press Play to loop through all seven. Select a row to start there. Parallel modes keeps one root and changes the notes.</p><p>All frets shows every note of the scale. Played shape shows only the current fingering. On five-string bass, choose Low B practice to explore alternative compact fingerings. The neck stays still in both.</p></details>
 <details><summary>Chord progressions</summary><p>Pick a progression. Tap the circle to change key, or a chord on the timeline to start there. The circle shows your current chord. Choose a full-bar exercise to loop part of a progression.</p><p>Chords → Edit chords lets you write and save your own lines.</p></details>
-<details><summary>Loops and rhythm</summary><p>Tap the loop icon to play once or repeat everything. To pick keys or modes, tap them in playback order, then Apply loop. Tap one again to remove it. Natural order sorts by scale degree.</p><p>For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range, or use the range button.</p><p>Rhythm tools lets you preview a rhythm or edit its steps. Hold to next sustains notes until the next attack or bar line. As written restores the original timing.</p></details>
+<details><summary>Loops and rhythm</summary><p>Tap the loop icon to play once or repeat everything. To pick keys or modes, tap them in playback order, then Apply loop. Tap one again to remove it. Natural order sorts by scale degree.</p><p>For full-bar progressions, choose two endpoints. A selection starts at the first item. Play once stops at the end of the list, or after one trip around the circle. Drag across the key wheel to pick a range, or use the range button.</p><p>Choose a rhythm preset, or select Custom to edit individual beats across bars. Filled cells play the next note; empty cells are rests. Apply rhythm returns you to practice. As written restores the original timing. A custom rhythm can be reused in another practice area by selecting Custom.</p></details>
 <details><summary>Display and sound</summary><p>Open Display to choose an instrument and combine fretboard, TAB and sheet music. Tap a clef to change it without changing pitch. Other uses concert pitch. Do Re Mi uses fixed Do.</p><p>Tap the metronome beside BPM to turn it on or off. Open Sound for its volume, the demo switch, voice and count-in. Tap Timer to set a practice session. When it ends, playback continues until you stop it. Switch the demo off to play along. Tap any note or fret to hear it.</p><p>On a phone, find Display and Sound in the menu.</p><div class="legend" id="legend"></div></details>
 <details><summary>Keyboard shortcuts</summary><ul><li>Space: play or pause</li><li>L: open Loop</li><li>F: full view</li><li>Escape: leave full view or cancel loop edits</li></ul></details>
 <details><summary>Save and offline</summary><p>Use Share exercise to copy a link to your current setup. Opening a shared exercise does not replace saved preferences. Your lines and preferences stay in this browser. Import adds lines from this or an earlier version and leaves existing ones untouched.</p><div class="tools"><button id="exportLines">Export lines</button><button id="importLines">Import lines</button><input type="file" id="backupFile" hidden accept="application/json,.json"></div><p id="backupStatus" role="status"></p><p id="offlineInfo">Download one file to practise offline. Export lines separately before changing sites.</p><button id="download">Save offline HTML</button></details></dialog>

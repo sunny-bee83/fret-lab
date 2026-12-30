@@ -24,11 +24,11 @@ function atPassEnd(){
  if(!once||beat<0||remaining||countdown||!lastItem())return false
  if(scales){
  if(stage==='intro'||stage==='demo'&&$('echo').checked)return false
- return beat===3&&(bar+1)*(rhythmic()?hits().length:4)>=run().length
+ return beat===3&&bar+1>=(rhythmic()&&typeof scaleRhythmBars==='function'?scaleRhythmBars(run()):Math.ceil(run().length/(rhythmic()?hits().length:4)))
  }
  if(beat!==3)return false
  if(shortChart())return true
- return bar+1>=+$('bars').value&&(!(studying?$('figure').value==='Cycle inversions':ex()===12)||shape===2)
+ return bar+1>=(typeof practiceBars==='function'?practiceBars():+$('bars').value)&&(!(studying?$('figure').value==='Cycle inversions':ex()===12)||shape===2)
 }
 function finishPass(){
  pause()
