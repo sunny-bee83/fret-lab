@@ -66,7 +66,19 @@ def capture(browser, path, size, theme, scene, output):
             expect(page.locator('#systems .tab').first).to_be_visible()
         page.mouse.move(0, 0)
         page.evaluate('async()=>{await document.fonts.ready; window.scrollTo(0,0); await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))}')
-        page.screenshot(path=output, full_page=True, animations='disabled', caret='hide')
+        # A native select can repaint its label after fonts and layout are ready.
+        # Require identical consecutive frames independently on each side.
+        previous = None
+        for _ in range(6):
+            frame = page.screenshot(full_page=True, animations='disabled', caret='hide')
+            if frame == previous:
+                output.write_bytes(frame)
+                break
+            previous = frame
+            page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))')
+        else:
+            output.write_bytes(previous)
+            raise RuntimeError(f'Unstable screenshot after 6 captures: {output.name}')
         if errors:
             raise RuntimeError(errors)
     finally:
