@@ -1,5 +1,5 @@
 // Only cache the public app shell at this project path. Never cache unrelated requests.
-const prefix='fretlab-'+self.registration.scope+'-',version=prefix+'ce664694dc73e5dd'
+const prefix='fretlab-'+self.registration.scope+'-',version=prefix+'e82bd0173d42f01b'
 const page=new URL('index.html',self.registration.scope).href
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const response=await fetch(page,{cache:'reload'})

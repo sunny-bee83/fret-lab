@@ -142,7 +142,7 @@ function captureSharedExercise(){
  }else if(studying){
   const line=lineData()
   Object.assign(s,{song:idx('song'),key:idx('keyOf'),chords:line.chords,pattern:line.figure,edits:line.edits,
-   timing:cadence()?idx('timing'):1,walk:idx('walkStyle'),inversion:prefs.inversionDirection||0,
+   timing:cadence()?idx('timing'):1,walk:idx('walkStyle'),inversion:line.figure==='Alternate'?extraDirection(line.figure):prefs.inversionDirection||0,
    bars:+$('bars').value,start:range[0]??origin?.cursor??cursor,loop:range.slice()})
  }else{
   Object.assign(s,{quality:idx('quality'),key:arc[0]??origin?.pos??pos,pattern:patternValue(),direction:idx('direction'),
@@ -189,7 +189,12 @@ function applySharedExercise(s){
  }else{
   select('song',s.song);select('keyOf',s.key);select('timing',s.timing);select('walkStyle',s.walk)
   chart=parseChart(s.chords);edits=JSON.parse(JSON.stringify(s.edits));$('figure').value=s.pattern
-  $('bars').value=String(s.bars);range=s.loop.slice();cursor=s.start;prefs.inversionDirection=s.inversion
+  $('bars').value=String(s.bars);range=s.loop.slice();cursor=s.start
+  if(s.pattern==='Alternate'){
+   prefs.materialDirections??={}
+   prefs.materialDirections.Alternate=s.inversion
+   materialPass=0
+  }else prefs.inversionDirection=s.inversion
  }
  beat=-1;bar=shape=leadBeat=carryOffset=0;stage='demo';resetPass();resetClock()
 }
