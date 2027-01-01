@@ -63,7 +63,8 @@ function syncPatternUI(){
  $('guideVoiceTools').hidden=scales||k!=='Voice leading'
  $('guideVoice').selectedIndex=prefs.guideVoice??0
  document.querySelector('.inversionCaption').hidden=!(tri||eligible)
- const direction=tri?triadDirection(k):extraDirection(k)
+ const activeTriad=tri&&studying&&typeof hasAlternatingTriads==='function'&&hasAlternatingTriads()?edits[cursor]:k
+ const direction=tri?triadDirection(activeTriad):extraDirection(k)
  const inv=Math.max(0,inversionKeys.indexOf(k))
  $('inversions').hidden=!(tri||eligible)
  Array.from($('inversions').children).forEach((b,i)=>{b.textContent=(eligible?['Root','1st','2nd','3rd']:['Root','1st','2nd','All'])[i];b.title=(eligible?['Root position','First inversion','Second inversion','Third inversion']:['Root position','First inversion','Second inversion','Cycle all inversions'])[i];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===(eligible?(prefs.seventhInversion||0):inv))})
