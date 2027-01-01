@@ -45,6 +45,7 @@ function route(){
  $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';
  $('scaleNav').hidden=$('nowScale').hidden=!scales;document.querySelector('.grid').classList.toggle('learning',scales);document.querySelector('.grid').classList.toggle('solo',scales&&lesson===2);
  if(scales){$('prev').ariaLabel=lesson===2?'Previous root':'Previous mode';$('next').ariaLabel=lesson===2?'Next root':'Next mode'}
- document.body.classList.toggle('mono',!show(5));document.title=(scales?'Scales & Modes':'Chords & Progressions')+' · TriadLoop';
+ document.body.classList.toggle('mono',!show(5));
+ document.title=scales?'TriadLoop | Bass & Guitar Scales and Modes':'TriadLoop | Interactive Music Theory Practice for Bass & Guitar';
  phraseRoute(false,null);render();savePrefs();window.scrollTo(0,0);if(typeof analyticsPage==="function")analyticsPage()
 }
