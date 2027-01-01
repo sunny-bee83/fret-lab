@@ -91,7 +91,14 @@ def main():
     failures = []
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
         base = Path(folder) / 'index.html'
-        base.write_bytes(subprocess.check_output(['git', 'show', f'{ref}:index.html'], cwd=ROOT))
+        reference = subprocess.check_output(['git', 'show', f'{ref}:index.html'], cwd=ROOT)
+        # PR #11 predates the Lessons link. Render that one expected addition
+        # on the reference side only. All subsequent bases compare unchanged.
+        if ref == '1fbb8c1adb790d5974ae7632a88a225cb72b06f4':
+            contact = b'<a href="mailto:support@triadloop.com">'
+            anchor = reference.index(contact, reference.index(b'<footer id="credit">'))
+            reference = reference[:anchor] + b'<a href="/lessons/">Lessons</a>' + reference[anchor:]
+        base.write_bytes(reference)
         browser = p.chromium.launch()
         for size in SIZES:
             for theme in ('light', 'dark'):
