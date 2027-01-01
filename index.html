@@ -1,4 +1,27 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TriadLoop</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TriadLoop | Interactive Music Theory Practice for Bass &amp; Guitar</title>
+<meta name="description" content="Practice music theory on bass and guitar with free interactive exercises. Explore triads, arpeggios, seventh chords, inversions, scales and chord progressions.">
+<link rel="canonical" href="https://www.triadloop.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TriadLoop">
+<meta property="og:url" content="https://www.triadloop.com/">
+<meta property="og:title" content="TriadLoop | Put music theory into practice">
+<meta property="og:description" content="Pick a key and loop triads, inversions or chord progressions at your own tempo. Free interactive practice for bass and guitar.">
+<meta property="og:image" content="https://www.triadloop.com/src/wordmark.png">
+<meta property="og:image:alt" content="TriadLoop">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TriadLoop",
+  "url": "https://www.triadloop.com/",
+  "description": "Free interactive music theory exercises for bass and guitar with a fretboard, tablature and notation.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
+}
+</script>
 <link rel="icon" href="./favicon.ico?v=1020" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=1020">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=1020">
@@ -5396,7 +5419,8 @@ function route(){
  $('prev').ariaLabel=scales?'Previous root':'Previous chord';$('next').ariaLabel=scales?'Next root':'Next chord';
  $('scaleNav').hidden=$('nowScale').hidden=!scales;document.querySelector('.grid').classList.toggle('learning',scales);document.querySelector('.grid').classList.toggle('solo',scales&&lesson===2);
  if(scales){$('prev').ariaLabel=lesson===2?'Previous root':'Previous mode';$('next').ariaLabel=lesson===2?'Next root':'Next mode'}
- document.body.classList.toggle('mono',!show(5));document.title=(scales?'Scales & Modes':'Chords & Progressions')+' · TriadLoop';
+ document.body.classList.toggle('mono',!show(5));
+ document.title=scales?'TriadLoop | Bass & Guitar Scales and Modes':'TriadLoop | Interactive Music Theory Practice for Bass & Guitar';
  phraseRoute(false,null);render();savePrefs();window.scrollTo(0,0);if(typeof analyticsPage==="function")analyticsPage()
 }
 // The timeline controls position. Every ring transposes the complete chart.

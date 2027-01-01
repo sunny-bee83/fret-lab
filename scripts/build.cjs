@@ -27,6 +27,25 @@ const unused = fs.readdirSync(src('.')).filter(file=>/\.(js|css)$/.test(file)&&f
 if(unused.length) throw Error('Unreferenced source modules: '+unused.join(', '));
 const revision = crypto.createHash('sha256').update(html).digest('hex').slice(0,16);
 const output = {'index.html':Buffer.from(html),'sw.js':Buffer.from(read('sw.js').replace('BUILD_ID',revision)),'favicon.png':bytes('favicon.png'),'favicon.ico':bytes('favicon.ico'),'favicon.svg':Buffer.from(icon)};
+// Only scan public content sections. Hash routes and exercise parameters share the homepage.
+const siteOrigin = 'https://www.triadloop.com';
+const urls = ['/'];
+function collectPages(dir) {
+ const folder = path.join(root, dir);
+ if (!fs.existsSync(folder)) return;
+ if (fs.existsSync(path.join(folder,'index.html'))) urls.push('/'+dir+'/');
+ for (const entry of fs.readdirSync(folder, {withFileTypes:true})) {
+  if (!/^[a-z0-9-]+$/.test(entry.name) || !entry.isDirectory()) continue;
+  collectPages(dir+'/'+entry.name);
+ }
+}
+for (const section of ['bass','guitar','blog','learn']) collectPages(section);
+output['sitemap.xml'] = Buffer.from([
+ '<?xml version="1.0" encoding="UTF-8"?>',
+ '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+ ...urls.sort().map(url=>'  <url><loc>'+siteOrigin+url+'</loc></url>'),
+ '</urlset>', ''
+].join('\n'));
 for(const [file,content] of Object.entries(output)){
  const dest=path.join(root,file);
  if(process.argv.includes('--check')){
