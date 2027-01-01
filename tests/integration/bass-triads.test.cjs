@@ -42,8 +42,17 @@ test('Practice links keep all 12 keys, the four patterns and backing chords', ()
     assert.equal(q.get('key'), 'C')
     const mode = q.get('exercise')
     if (mode === 'progression') assert.equal(q.get('chords'), 'C F G G')
-    patterns[mode].add(q.get('pattern'))
+    if (mode === 'progression' && q.has('edits')) {
+      assert.equal(q.get('pattern'), 'Triad')
+      assert.equal(q.get('start'), '0')
+      assert.equal(q.get('bars'), '1')
+      assert.equal(q.get('timing'), 'full-bars')
+      assert.deepEqual(JSON.parse(q.get('edits')), ['Triad','Triad down','Triad','Triad down'])
+      patterns.progression.add('Alternating directions')
+    } else {
+      patterns[mode].add(q.get('pattern'))
+    }
   }
   assert.deepEqual(patterns.circle, new Set(['Triad','First inversion','Second inversion']))
-  assert.deepEqual(patterns.progression, new Set(['Triad','Triad down','Up and down','Alternate','Chords only']))
+  assert.deepEqual(patterns.progression, new Set(['Triad','Triad down','Up and down','Alternating directions','Chords only']))
 })
