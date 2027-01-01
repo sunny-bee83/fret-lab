@@ -8,7 +8,7 @@ const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<'
 const {name, year, coffeeUrl} = JSON.parse(read('footer.json'));
 if (coffeeUrl && new URL(coffeeUrl).protocol !== 'https:') throw Error('Use an HTTPS support link');
 const support = coffeeUrl ? '<a href="'+escapeHtml(coffeeUrl)+'" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true" class="arrow">↗</span></a>' : '';
-const footer = '<footer id="credit"><span>© '+escapeHtml(year)+' '+escapeHtml(name)+'</span><a href="mailto:support@triadloop.com">support@triadloop.com</a>'+support+'<button id="analyticsSettings" type="button" hidden>Privacy &amp; analytics</button></footer>';
+const footer = '<footer id="credit"><span>© '+escapeHtml(year)+' '+escapeHtml(name)+'</span><a href="/lessons/">Lessons</a><a href="mailto:support@triadloop.com">support@triadloop.com</a>'+support+'<button id="analyticsSettings" type="button" hidden>Privacy &amp; analytics</button></footer>';
 const icon = read('triadloop.svg').trim();
 const mark = '<img alt="TriadLoop" width="720" height="165" src="data:image/png;base64,'+bytes('wordmark.png').toString('base64')+'">';
 const favicon = '<link rel="icon" href="./favicon.ico?v=1020" sizes="16x16 32x32 48x48 64x64">\n<link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=1020">\n<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=1020">';
@@ -39,7 +39,7 @@ function collectPages(dir) {
   collectPages(dir+'/'+entry.name);
  }
 }
-for (const section of ['bass','guitar','blog','learn']) collectPages(section);
+for (const section of ['bass','guitar','blog','learn','lessons']) collectPages(section);
 output['sitemap.xml'] = Buffer.from([
  '<?xml version="1.0" encoding="UTF-8"?>',
  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

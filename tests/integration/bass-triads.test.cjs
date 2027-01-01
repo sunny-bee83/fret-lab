@@ -5,7 +5,16 @@ const html = fs.readFileSync('bass/triads/index.html', 'utf8')
 const canonical = 'https://www.triadloop.com/bass/triads/'
 
 test('Bass lesson is linked, canonical and included in the generated sitemap', () => {
-  assert.match(fs.readFileSync('index.html', 'utf8'), /href="\/bass\/triads\/"/)
+  const home = fs.readFileSync('index.html', 'utf8')
+  const lessons = fs.readFileSync('lessons/index.html', 'utf8')
+  const footer = home.match(/<footer id="credit">([\s\S]*?)<\/footer>/)[1]
+  assert.ok(footer.includes('<a href="/lessons/">Lessons</a>'))
+  assert.doesNotMatch(home, /href="\/bass\/triads\/"/)
+  assert.match(lessons, /href="\/bass\/triads\/"/)
+  assert.match(html, /href="\/lessons\/"/)
+  const library = 'https://www.triadloop.com/lessons/'
+  assert.ok(lessons.includes('<link rel="canonical" href="' + library + '">'))
+  assert.equal(fs.readFileSync('sitemap.xml','utf8').split('<loc>' + library + '</loc>').length, 2)
   assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'))
   const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
   assert.equal(article.mainEntityOfPage, canonical)
