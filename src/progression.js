@@ -5,6 +5,18 @@ function chartNext(n=1){
  if(range.length)return range[(range.indexOf(cursor)+n+range.length)%range.length]
  return (cursor+n+chart.length)%chart.length
 }
+// Keep the shared-line format. Each bar has its own direction, even on repeated chords.
+function alternatingTriadAt(i){
+ return i%2?'Triad down':'Triad'
+}
+function hasAlternatingTriads(){
+ return studying&&!scales&&!quickCadence()&&!walking()&&$('figure').value==='Triad'&&
+  chart.length>1&&edits.length===chart.length&&chart.every((_,i)=>edits[i]===alternatingTriadAt(i))
+}
+function setAlternatingTriads(){
+ $('figure').value='Triad'
+ edits=chart.map((_,i)=>alternatingTriadAt(i))
+}
 function fullBar(){
  const k=edits[cursor]||$('figure').value
  if(k==='Chords only')return {notes:[],pattern:k,reason:'Listen to the piano or play your own line.'}
@@ -55,6 +67,12 @@ function choosePattern(k){
  const w=twoBarExercises.indexOf(k)
  if(quickCadence()||walking()&&w<0)return
  restart(()=>{
+ if(k==='Alternating triads'){
+  setAlternatingTriads()
+  cursor=range[0]??0
+  return
+ }
+ if(hasAlternatingTriads())edits=[]
  if(walking())$('walkStyle').selectedIndex=w
  $('figure').value=k
  cursor=range[0]??0
@@ -64,16 +82,23 @@ function syncControls(){
  $('progressionLabel').hidden=scales;$('unified').hidden=scales
  $('circle').setAttribute('aria-label',studying?'Select a key to transpose progression':'Select a chord')
  $('progression').selectedIndex=studying?idx('song')+1:0
+ const selector=$('playPattern')
+ const alternating=hasAlternatingTriads()
+ const available=studying&&!scales&&!quickCadence()&&!walking()&&chart.length>1&&
+  (alternating||!edits.some(Boolean))
+ const choice=Array.from(selector.options).find(o=>o.value==='Alternating triads')
+ if(available&&!choice)selector.add(new Option('Alternating triads','Alternating triads'))
+ if(!available&&choice)choice.remove()
  for(const option of $('playPattern').options){
  option.disabled=quickCadence()?option.value!=='Roots':walking()&&!twoBarExercises.includes(option.value)
  }
  $('playPattern').disabled=quickCadence()
- $('playPattern').value=basePattern(patternValue())
+ $('playPattern').value=alternating?'Alternating triads':basePattern(patternValue())
  const perChord=+$('bars').value*4
  $('timing').options[1].text=perChord+' beats per chord'
  $('timingHelp').hidden=!quickCadence()&&!walking()
  $('timingHelp').textContent=quickCadence()?'Roots only. Choose '+perChord+' beats per chord for all exercises.':'Two beats each · ii, V, I, I. Choose '+perChord+' beats per chord for all exercises.'
- const patternLabel=studying&&!quickCadence()&&!walking()&&edits.some(Boolean)?'Default pattern':'Pattern'
+ const patternLabel=studying&&!quickCadence()&&!walking()&&!alternating&&edits.some(Boolean)?'Default pattern':'Pattern'
  $('playPattern').parentNode.firstChild.textContent=patternLabel
  $('playPattern').setAttribute('aria-label',patternLabel);$('playPattern').title=patternLabel
  $('quality').parentNode.hidden=scales||studying
@@ -107,6 +132,7 @@ function initProgressions(){
  menu.onchange=()=>{
  resetPass();once=false
  const j=menu.selectedIndex-1,k=patternValue(),was=studying
+ const keepAlternating=hasAlternatingTriads()
  const previousSong=idx('song'),previousTiming=idx('timing')
  materialPass=0
  pause();beat=-1;bar=shape=carryOffset=0;picking=false;anchor=null;clearRange()
@@ -121,6 +147,7 @@ function initProgressions(){
  cursor=0;edits=[];$('figure').value=k
  // Only the two cadence presets share short timing modes.
  $('timing').selectedIndex=was&&previousSong<2&&j<2?previousTiming:1
+ if(keepAlternating&&chart.length>1&&!quickCadence()&&!walking())setAlternatingTriads()
  render()
  if(j===songs.length-1)$('write').click()
  }else{
