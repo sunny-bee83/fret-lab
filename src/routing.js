@@ -20,11 +20,11 @@ function route(){
  const old=!shared&&['bass','guitar'].includes(first)
  let practice=shared?(shared.type==='phrase'?'phrases':shared.type==='scale'?'scales':shared.type==='progression'?'harmony':'circle'):(old?second:first==='home'?'':first)||pref().tab||'scales'
  if(practice==='phrases'||practice==='home')practice='circle'
- const lessonGuitar=shared?.instrument==='guitar'
- const view=lessonGuitar?'guitar':old?first:prefs.visual||legacyView
+ const lessonInstrument=shared?.instrument
+ const view=lessonInstrument||(old?first:prefs.visual||legacyView)
  $('visual').value=view
  applyView()
- $('voice').value=lessonGuitar?'guitar':prefs.voice||(view==='guitar'?'guitar':'bass')
+ $('voice').value=lessonInstrument||prefs.voice||(view==='guitar'?'guitar':'bass')
  demoName()
  scales=practice==='scales'
  studying=shared?shared.type==='progression':['lessons','harmony','progressions'].includes(practice)

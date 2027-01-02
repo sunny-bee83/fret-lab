@@ -43,3 +43,14 @@ test('All seven fretboards match standard guitar tuning and the brightness seque
     })
   }
 })
+test('Minor shapes use the fifth-string root box and fit the displayed frets',()=>{
+  const shapes=JSON.parse(lesson.match(/const shapes=(.*);/)[1])
+  assert.deepEqual(shapes.Aeolian.map(n=>n.slice(1)),[[4,3],[4,5],[4,6],[3,3],[3,5],[3,6],[2,3],[2,5]])
+  assert.deepEqual([...lesson.matchAll(/y="250"[^>]*>(\d+)</g)].map(m=>Number(m[1])),[2,3,4,5,6])
+  for(const [mode,notes] of Object.entries(shapes)){
+    const frets=notes.map(n=>n[2])
+    assert.ok(frets.every(f=>f>=2&&f<=6))
+    assert.ok(Math.max(...frets)-Math.min(...frets)<=(mode==='Dorian'?4:3))
+    for(let i=1;i<notes.length;i++)assert.ok(Math.abs(frets[i]-frets[i-1])<=3)
+  }
+})
