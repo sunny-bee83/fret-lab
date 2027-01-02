@@ -163,7 +163,7 @@ function readSharedRoute(){
   if(!first&&location.hash!==hash){shareStripURL();return null}
   if(!sharedOriginalPrefs){sharedOriginalPrefs=prefs; prefs=JSON.parse(JSON.stringify(prefs))}
   // Only override the temporary exercise. Keep the visitor's saved instrument.
-  if(p.getAll('instrument').length===1&&p.get('instrument')==='guitar')s.instrument='guitar'
+  if(p.getAll('instrument').length===1&&['guitar','bass'].includes(p.get('instrument')))s.instrument=p.get('instrument')
   $('sharedExerciseStatus').hidden=false
   return s
  }catch{
