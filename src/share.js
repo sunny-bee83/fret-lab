@@ -13,7 +13,7 @@ const shareIds={
  backing:['scale-only','chord-first','root-drone','chords-throughout'],groove:['piano','jazz-swing','straight-eighths'],
  inversion:['up','down','up-down']
 }
-const shareFields=['v','exercise','bpm','rhythm','grid','hits','rhythmBars','hold','carry','groove','count','once','family','key','mode','pattern','direction','cycle','loop','natural','backing','echo','quality','inversion','bars','song','chords','edits','timing','walk','start','phrase']
+const shareFields=['v','exercise','bpm','rhythm','grid','hits','rhythmBars','hold','carry','groove','count','once','family','key','mode','pattern','direction','cycle','loop','natural','backing','echo','quality','inversion','bars','song','chords','edits','timing','walk','start','phrase','instrument']
 const shareMaxQuery=6000
 const shareHome='https://www.triadloop.com/'
 const shareFail=()=>{throw Error('Invalid exercise link')}
@@ -162,6 +162,8 @@ function readSharedRoute(){
   if(s.type==='phrase'){shareStripURL();return null}
   if(!first&&location.hash!==hash){shareStripURL();return null}
   if(!sharedOriginalPrefs){sharedOriginalPrefs=prefs; prefs=JSON.parse(JSON.stringify(prefs))}
+  // Only override the temporary exercise. Keep the visitor's saved instrument.
+  if(p.getAll('instrument').length===1&&p.get('instrument')==='guitar')s.instrument='guitar'
   $('sharedExerciseStatus').hidden=false
   return s
  }catch{
