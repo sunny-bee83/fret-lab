@@ -108,7 +108,7 @@
 #keyPicker .row button{min-height:44px}
 @media(max-width:760px){
  body:not(.focused) #mobileMenu{display:flex!important;background:none;border:none;width:44px;height:44px;padding:0}
- #navTools #focusToggle,#navTools #help,main>.heading,body>#credit,#dock #demo,#mobileBar #reference,#nowScale,#now,.board>.row,.board>#neckTools,#cueNow{display:none!important}
+ #navTools #focusToggle,#navTools #help,main>.heading,#dock #demo,#mobileBar #reference,#nowScale,#now,.board>.row,.board>#neckTools,#cueNow{display:none!important}
  header{border:none!important}
  header nav{height:clamp(56px,10dvh,78px)}
  header .brand img{width:136px;height:auto}
